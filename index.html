@@ -599,47 +599,156 @@ button:disabled{opacity:.5;cursor:not-allowed}
   box-shadow:0 1px 4px #0008;
 }
 
-/* لعبة 4: لودو السريع */
+/* لعبة 4: لودو الأصلية 15x15 */
 .ludo-panel{
   background:#132b49;
   border:1px solid #355478;
   border-radius:16px;
-  padding:12px;
+  padding:10px;
   margin:12px 0;
 }
-.ludo-track{
+.ludo-board-classic{
   display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:5px;
+  grid-template-columns:repeat(15,1fr);
+  grid-template-rows:repeat(15,1fr);
+  width:100%;
+  aspect-ratio:1;
+  background:#e2e8f0;
+  border:3px solid #1e293b;
+  border-radius:10px;
+  overflow:hidden;
   direction:ltr;
   margin-bottom:10px;
+  position:relative;
 }
-.ludo-cell{
-  aspect-ratio:1;
-  border-radius:9px;
-  background:#1f3b5f;
-  border:1px solid #345379;
+.ludo-sq{
+  border:0.5px solid #94a3b8;
+  background:#f8fafc;
   display:flex;
-  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  padding:0;
+  font-size:10px;
+  color:#475569;
+}
+.ludo-sq.safe-star{background:#eef2ff;color:#475569;font-size:11px;font-weight:bold}
+.ludo-sq.path-red{background:#ef4444;color:#fff}
+.ludo-sq.path-green{background:#22c55e;color:#fff}
+.ludo-sq.path-yellow{background:#eab308;color:#fff}
+.ludo-sq.path-blue{background:#3b82f6;color:#fff}
+.ludo-yard{
+  border:1px solid #1e293b;
+  padding:11%;
+  display:grid;
+  place-items:center;
+}
+.ludo-yard.red{background:#dc2626}
+.ludo-yard.green{background:#16a34a}
+.ludo-yard.yellow{background:#eab308}
+.ludo-yard.blue{background:#2563eb}
+.ludo-yard-inner{
+  width:100%;
+  height:100%;
+  background:#ffffff;
+  border-radius:12px;
+  border:1.5px solid rgba(15,23,42,.25);
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  grid-template-rows:repeat(2,1fr);
+  gap:10%;
+  padding:12%;
+  place-items:center;
+}
+.ludo-yard-slot{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  background:#e2e8f0;
+  border:1.5px solid #cbd5e1;
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+.ludo-center-home{
+  position:relative;
+  border:1px solid #1e293b;
+  background:#fff;
+  overflow:hidden;
+}
+.ludo-center-svg{
+  width:100%;
+  height:100%;
+  display:block;
+}
+.ludo-center-tokens{
+  position:absolute;
+  inset:2px;
+  display:flex;
+  flex-wrap:wrap;
   align-items:center;
   justify-content:center;
   gap:2px;
-  font-size:10px;
-  color:#aebdd0;
-  position:relative;
+  pointer-events:none;
 }
-.ludo-cell.safe{background:#284a6e;border-color:var(--gold)}
+.ludo-tok-cluster{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:1px;
+  z-index:3;
+}
+.ludo-pawn-piece{
+  width:78%;
+  height:78%;
+  min-width:11px;
+  min-height:11px;
+  max-width:22px;
+  max-height:22px;
+  border-radius:50%;
+  border:2px solid #ffffff;
+  box-shadow:0 1.5px 3px rgba(0,0,0,.45);
+  margin:0;
+  padding:0;
+  cursor:default;
+}
+.ludo-sq .ludo-pawn-piece{
+  width:72%;
+  height:72%;
+  max-width:17px;
+  max-height:17px;
+}
+.ludo-tok-cluster.multi .ludo-pawn-piece{
+  width:44%;
+  height:44%;
+  min-width:8px;
+  min-height:8px;
+  border-width:1px;
+}
+.ludo-pawn-piece.red{background:#dc2626}
+.ludo-pawn-piece.green{background:#16a34a}
+.ludo-pawn-piece.yellow{background:#eab308}
+.ludo-pawn-piece.blue{background:#2563eb}
+.ludo-pawn-piece.movable{
+  cursor:pointer;
+  box-shadow:0 0 0 2px #0f172a, 0 0 0 4px #ffffff;
+  transform:scale(1.12);
+  z-index:5;
+}
 .ludo-pawns-bar{
   display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:8px;
+  grid-template-columns:repeat(4,1fr);
+  gap:6px;
   margin-top:8px;
 }
 .ludo-pawn-btn{
   margin:0;
-  padding:10px 8px;
-  font-size:12px;
-  border-radius:11px;
+  padding:8px 4px;
+  font-size:11px;
+  border-radius:10px;
   background:#243e5e;
   color:#fff;
   border:1px solid #3f5d80;
@@ -1125,8 +1234,8 @@ const GAMES = [
   },
   {
     id: "ludo",
-    nameAr: "لودو السريع",
-    nameEn: "Ludo Sprint",
+    nameAr: "لودو الأصلية",
+    nameEn: "Classic Ludo",
     playersAr: "2 إلى 4 لاعبين",
     playersEn: "2-4 Players",
     maxPlayers: 4,
@@ -2256,7 +2365,7 @@ function initialBoardForGame(gameType){
   if(gameType === "xo") return Array(9).fill("");
   if(gameType === "connect4") return Array(42).fill("");
   if(gameType === "snakes") return ["1", "1", "1", "1"];
-  if(gameType === "ludo") return ["0", "0", "0", "0", "0", "0", "0", "0", ""];
+  if(gameType === "ludo") return [...Array(16).fill("0"), ""];
   return Array(9).fill("");
 }
 
@@ -3052,109 +3161,277 @@ async function playSnakesRoll(){
   });
 }
 
-/* 4. لعبة لودو السريع (2 إلى 4 لاعبين، بيدقين لكل لاعب على مسار دائري مشترك من 24 خانة + 30 للوصول للهدف) */
-const LUDO_SAFE_TILES = new Set([0, 6, 12, 18]);
+/* 4. لعبة لودو الأصلية (اللوحة الكلاسيكية 15×15، 4 أحجار لكل لاعب، خروج بـ 6، نجوم أمان) */
+const LUDO_SEAT_META = [
+  { key: "red",    hex: "#dc2626", startOffset: 0,  yardSlots: [[1,1],[1,4],[4,1],[4,4]],     homeCols: [[7,1],[7,2],[7,3],[7,4],[7,5]] },
+  { key: "green",  hex: "#16a34a", startOffset: 13, yardSlots: [[1,10],[1,13],[4,10],[4,13]], homeCols: [[1,7],[2,7],[3,7],[4,7],[5,7]] },
+  { key: "yellow", hex: "#eab308", startOffset: 26, yardSlots: [[10,10],[10,13],[13,10],[13,13]], homeCols: [[7,13],[7,12],[7,11],[7,10],[7,9]] },
+  { key: "blue",   hex: "#2563eb", startOffset: 39, yardSlots: [[10,1],[10,4],[13,1],[13,4]], homeCols: [[13,7],[12,7],[11,7],[10,7],[9,7]] }
+];
 
-function ludoGlobalTile(playerIdx, progress){
-  if(progress <= 0 || progress > 24) return -1;
-  return (playerIdx * 6 + progress - 1) % 24;
+const LUDO_MAIN_PATH = [
+  [6,1],[6,2],[6,3],[6,4],[6,5],
+  [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
+  [0,7],
+  [0,8],[1,8],[2,8],[3,8],[4,8],[5,8],
+  [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+  [7,14],
+  [8,14],[8,13],[8,12],[8,11],[8,10],[8,9],
+  [9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+  [14,7],
+  [14,6],[13,6],[12,6],[11,6],[10,6],[9,6],
+  [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+  [7,0],[6,0]
+];
+
+const LUDO_SAFE_INDICES = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
+const LUDO_START_BY_IDX = { 0: "red", 13: "green", 26: "yellow", 39: "blue" };
+
+function ludoSeatForPlayer(playerIdx, totalPlayers){
+  if(totalPlayers === 2) return playerIdx === 0 ? 0 : 2;
+  return playerIdx % 4;
+}
+
+function ludoOuterIndex(seat, progress){
+  if(progress < 1 || progress > 51) return -1;
+  return (LUDO_SEAT_META[seat].startOffset + progress - 1) % 52;
 }
 
 function ludoLegalPawns(board, playerIdx, roll){
   const legal = [];
-  for(let p = 0; p < 2; p++){
-    const val = Number(board[playerIdx * 2 + p] || "0") || 0;
-    if(val === 30) continue;
+  for(let p = 0; p < 4; p++){
+    const val = Number(board[playerIdx * 4 + p] || "0") || 0;
+    if(val === 57) continue;
     if(val === 0){
-      if(roll === 6 || roll === 1) legal.push(p);
-    }else if(val + roll <= 30){
+      if(roll === 6) legal.push(p);
+    }else if(val + roll <= 57){
       legal.push(p);
     }
   }
   return legal;
 }
 
+function ludoNormalizeBoard(raw){
+  return Array.from({ length: 17 }, (_, i) => (raw && raw[i]) || (i < 16 ? "0" : ""));
+}
+
 function renderLudoBoard(container, r, myIndex){
   const pids = r.playerUids || [];
   const pnames = r.playerNames || [];
-  const board = Array.from({ length: 9 }, (_, i) => (r.board && r.board[i]) || (i < 8 ? "0" : ""));
-  const rolledStr = board[8] || "";
+  const board = ludoNormalizeBoard(r.board);
+  const rolledStr = board[16] || "";
   const pendingRoll = rolledStr.startsWith("r:") ? Number(rolledStr.slice(2)) : 0;
+
+  const isMyTurn = myIndex !== -1 && r.status === "playing" && r.turnUid === uid && !r.winnerUid && navigator.onLine;
+  const myLegal = (isMyTurn && pendingRoll > 0) ? new Set(ludoLegalPawns(board, myIndex, pendingRoll)) : new Set();
+
+  // خريطة المواقع: كل إحداثي "row,col" يحتوي على البيادق الموجودة فيه
+  const outerTokens = new Map();
+  const homeStretchTokens = new Map();
+  const yardTokens = new Map();
+  const finishedTokens = [];
+
+  pids.forEach((_, pIdx) => {
+    const seat = ludoSeatForPlayer(pIdx, pids.length);
+    const meta = LUDO_SEAT_META[seat];
+    for(let pawn = 0; pawn < 4; pawn++){
+      const prog = Number(board[pIdx * 4 + pawn] || "0") || 0;
+      const movable = pIdx === myIndex && myLegal.has(pawn);
+      const tokenObj = { pIdx, seat, colorKey: meta.key, pawn, prog, movable };
+
+      if(prog === 0){
+        yardTokens.set(seat + ":" + pawn, tokenObj);
+      }else if(prog >= 1 && prog <= 51){
+        const outerIdx = ludoOuterIndex(seat, prog);
+        if(!outerTokens.has(outerIdx)) outerTokens.set(outerIdx, []);
+        outerTokens.get(outerIdx).push(tokenObj);
+      }else if(prog >= 52 && prog <= 56){
+        const hc = meta.homeCols[prog - 52];
+        const key = hc[0] + "," + hc[1];
+        if(!homeStretchTokens.has(key)) homeStretchTokens.set(key, []);
+        homeStretchTokens.get(key).push(tokenObj);
+      }else if(prog >= 57){
+        finishedTokens.push(tokenObj);
+      }
+    }
+  });
+
+  const makePawnEl = tok => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "ludo-pawn-piece " + tok.colorKey + (tok.movable ? " movable" : "");
+    btn.disabled = !tok.movable;
+    btn.title = "#" + (tok.pawn + 1);
+    if(tok.movable){
+      btn.onclick = () => moveLudoPawn(tok.pawn);
+    }
+    return btn;
+  };
+
+  // بناء خريطة البحث السريع عن المسار الرئيسي وخطوط المنزل
+  const mainLookup = new Map();
+  LUDO_MAIN_PATH.forEach(([rr, cc], idx) => mainLookup.set(rr + "," + cc, idx));
+
+  const homeLookup = new Map();
+  LUDO_SEAT_META.forEach(meta => {
+    meta.homeCols.forEach(([rr, cc]) => homeLookup.set(rr + "," + cc, meta.key));
+  });
 
   const panel = document.createElement("div");
   panel.className = "ludo-panel";
 
-  // رسم المسار الدائري 24 خانة
-  const track = document.createElement("div");
-  track.className = "ludo-track";
-  for(let tIdx = 0; tIdx < 24; tIdx++){
-    const cell = document.createElement("div");
-    cell.className = "ludo-cell" + (LUDO_SAFE_TILES.has(tIdx) ? " safe" : "");
-    const lbl = document.createElement("span");
-    lbl.textContent = LUDO_SAFE_TILES.has(tIdx) ? "★" : String(tIdx + 1);
-    cell.appendChild(lbl);
+  const boardEl = document.createElement("div");
+  boardEl.className = "ludo-board-classic";
 
-    const cluster = document.createElement("div");
-    cluster.className = "tokens-cluster";
-    for(let pIdx = 0; pIdx < pids.length; pIdx++){
-      for(let pawn = 0; pawn < 2; pawn++){
-        const prog = Number(board[pIdx * 2 + pawn] || "0") || 0;
-        if(ludoGlobalTile(pIdx, prog) === tIdx){
-          const dot = document.createElement("span");
-          dot.className = "board-token";
-          dot.style.background = PLAYER_COLORS[pIdx % PLAYER_COLORS.length];
-          cluster.appendChild(dot);
-        }
+  // 1. بناء الـ 4 ساحات (6x6 في كل ركن)
+  const yardCoords = [
+    { seat: 0, rowStart: 1, colStart: 1 },
+    { seat: 1, rowStart: 1, colStart: 10 },
+    { seat: 2, rowStart: 10, colStart: 10 },
+    { seat: 3, rowStart: 10, colStart: 1 }
+  ];
+  yardCoords.forEach(yc => {
+    const meta = LUDO_SEAT_META[yc.seat];
+    const yard = document.createElement("div");
+    yard.className = "ludo-yard " + meta.key;
+    yard.style.gridRow = yc.rowStart + " / span 6";
+    yard.style.gridColumn = yc.colStart + " / span 6";
+
+    const inner = document.createElement("div");
+    inner.className = "ludo-yard-inner";
+    for(let s = 0; s < 4; s++){
+      const slot = document.createElement("div");
+      slot.className = "ludo-yard-slot";
+      const tok = yardTokens.get(yc.seat + ":" + s);
+      if(tok){
+        slot.appendChild(makePawnEl(tok));
       }
+      inner.appendChild(slot);
     }
-    cell.appendChild(cluster);
-    track.appendChild(cell);
-  }
-  panel.appendChild(track);
+    yard.appendChild(inner);
+    boardEl.appendChild(yard);
+  });
 
-  // ملخص مواقع كل لاعب
+  // 2. المربع المركزي (3x3 في الوسط) بالمثلثات الأربعة الكلاسيكية
+  const center = document.createElement("div");
+  center.className = "ludo-center-home";
+  center.style.gridRow = "7 / span 3";
+  center.style.gridColumn = "7 / span 3";
+  const cSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  cSvg.setAttribute("viewBox", "0 0 100 100");
+  cSvg.setAttribute("class", "ludo-center-svg");
+  cSvg.innerHTML =
+    '<polygon points="0,0 50,50 0,100" fill="#dc2626" stroke="#1e293b" stroke-width="1.5"/>' +
+    '<polygon points="0,0 100,0 50,50" fill="#16a34a" stroke="#1e293b" stroke-width="1.5"/>' +
+    '<polygon points="100,0 100,100 50,50" fill="#eab308" stroke="#1e293b" stroke-width="1.5"/>' +
+    '<polygon points="0,100 100,100 50,50" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>' +
+    '<circle cx="50" cy="50" r="14" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>' +
+    '<text x="50" y="54" text-anchor="middle" font-size="13" fill="#0f172a">★</text>';
+  center.appendChild(cSvg);
+
+  if(finishedTokens.length){
+    const cCluster = document.createElement("div");
+    cCluster.className = "ludo-center-tokens";
+    finishedTokens.forEach(tok => {
+      const mini = document.createElement("span");
+      mini.className = "board-token";
+      mini.style.background = LUDO_SEAT_META[tok.seat].hex;
+      cCluster.appendChild(mini);
+    });
+    center.appendChild(cCluster);
+  }
+  boardEl.appendChild(center);
+
+  // 3. خلايا المسار الـ 52 وخطوط الوصول الملونة
+  for(let row = 0; row < 15; row++){
+    for(let col = 0; col < 15; col++){
+      const inYard =
+        (row < 6 && col < 6) ||
+        (row < 6 && col > 8) ||
+        (row > 8 && col > 8) ||
+        (row > 8 && col < 6);
+      const inCenter = row >= 6 && row <= 8 && col >= 6 && col <= 8;
+      if(inYard || inCenter) continue;
+
+      const sq = document.createElement("div");
+      sq.className = "ludo-sq";
+      sq.style.gridRow = String(row + 1);
+      sq.style.gridColumn = String(col + 1);
+
+      const coordKey = row + "," + col;
+      const mainIdx = mainLookup.get(coordKey);
+      const homeColor = homeLookup.get(coordKey);
+      let cellTokens = [];
+
+      if(mainIdx !== undefined){
+        const startColor = LUDO_START_BY_IDX[mainIdx];
+        if(startColor){
+          sq.classList.add("path-" + startColor);
+          sq.textContent = "★";
+        }else if(LUDO_SAFE_INDICES.has(mainIdx)){
+          sq.classList.add("safe-star");
+          sq.textContent = "★";
+        }
+        cellTokens = outerTokens.get(mainIdx) || [];
+      }else if(homeColor){
+        sq.classList.add("path-" + homeColor);
+        cellTokens = homeStretchTokens.get(coordKey) || [];
+      }
+
+      if(cellTokens.length){
+        const cluster = document.createElement("div");
+        cluster.className = "ludo-tok-cluster" + (cellTokens.length > 1 ? " multi" : "");
+        cellTokens.forEach(tok => cluster.appendChild(makePawnEl(tok)));
+        sq.appendChild(cluster);
+      }
+
+      boardEl.appendChild(sq);
+    }
+  }
+
+  panel.appendChild(boardEl);
+
+  // ملخص اللاعبين والبيادق الأربعة لكل لاعب
   const roster = document.createElement("div");
   roster.className = "players-roster";
   pids.forEach((_, idx) => {
-    const a = Number(board[idx * 2] || "0");
-    const b = Number(board[idx * 2 + 1] || "0");
+    const seat = ludoSeatForPlayer(idx, pids.length);
+    const meta = LUDO_SEAT_META[seat];
+    const doneCount = [0, 1, 2, 3].filter(p => Number(board[idx * 4 + p] || "0") >= 57).length;
     const row = document.createElement("div");
     row.className = "roster-row";
     const left = document.createElement("span");
     const dot = document.createElement("span");
     dot.className = "roster-dot";
-    dot.style.background = PLAYER_COLORS[idx % PLAYER_COLORS.length];
+    dot.style.background = meta.hex;
     left.appendChild(dot);
     left.appendChild(document.createTextNode(pnames[idx] || "Player"));
 
     const right = document.createElement("span");
-    const fmt = v => (v === 0 ? t("inBase") : (v >= 30 ? t("homeDone") : v + "/30"));
-    right.textContent = fmt(a) + " | " + fmt(b);
+    right.textContent = doneCount + "/4 🏠";
     row.appendChild(left);
     row.appendChild(right);
     roster.appendChild(row);
   });
   panel.appendChild(roster);
 
-  const isMyTurn = myIndex !== -1 && r.status === "playing" && r.turnUid === uid && !r.winnerUid && navigator.onLine;
-
+  // أزرار سريعة اختيارية للأحجار المتاحة عند التكدس في نفس الخانة
   if(isMyTurn && pendingRoll > 0){
     const hint = document.createElement("div");
     hint.className = "small";
     hint.textContent = t("choosePawnHint") + " (" + pendingRoll + ")";
     panel.appendChild(hint);
 
-    const legal = ludoLegalPawns(board, myIndex, pendingRoll);
     const pawnsBar = document.createElement("div");
     pawnsBar.className = "ludo-pawns-bar";
-    [0, 1].forEach(p => {
+    [0, 1, 2, 3].forEach(p => {
       const btn = document.createElement("button");
       btn.type = "button";
-      const val = Number(board[myIndex * 2 + p] || "0");
-      const canMove = legal.includes(p);
+      const val = Number(board[myIndex * 4 + p] || "0");
+      const canMove = myLegal.has(p);
       btn.className = "ludo-pawn-btn" + (canMove ? " movable" : "");
       btn.disabled = !canMove;
-      btn.textContent = "#" + (p + 1) + " (" + (val === 0 ? t("inBase") : val + "/30") + ")";
+      btn.textContent = "#" + (p + 1) + " (" + (val === 0 ? "🏠" : (val >= 57 ? "✓" : val + "/57")) + ")";
       if(canMove){
         btn.onclick = () => moveLudoPawn(p);
       }
@@ -3185,15 +3462,15 @@ async function rollLudoDice(){
   const roll = Math.floor(1 + Math.random() * 6);
   playSfx("dice");
   await runTurnMove(room => {
-    const board = Array.from({ length: 9 }, (_, i) => (room.board && room.board[i]) || (i < 8 ? "0" : ""));
-    if((board[8] || "").startsWith("r:")) return null;
+    const board = ludoNormalizeBoard(room.board);
+    if((board[16] || "").startsWith("r:")) return null;
     const myIdx = room.playerUids.indexOf(uid);
     const legal = ludoLegalPawns(board, myIdx, roll);
     const name = room.playerNames[myIdx] || "P";
 
     if(legal.length === 0){
       return {
-        board: [...board.slice(0, 8), ""],
+        board: [...board.slice(0, 16), ""],
         turnUid: room.playerUids[(myIdx + 1) % room.playerUids.length],
         winnerUid: "",
         lastRoll: roll,
@@ -3201,7 +3478,7 @@ async function rollLudoDice(){
       };
     }
 
-    board[8] = "r:" + roll;
+    board[16] = "r:" + roll;
     return {
       board,
       turnUid: uid,
@@ -3215,46 +3492,48 @@ async function rollLudoDice(){
 async function moveLudoPawn(pawnIndex){
   playSfx("move");
   await runTurnMove(room => {
-    const board = Array.from({ length: 9 }, (_, i) => (room.board && room.board[i]) || (i < 8 ? "0" : ""));
-    const rolledStr = board[8] || "";
+    const board = ludoNormalizeBoard(room.board);
+    const rolledStr = board[16] || "";
     if(!rolledStr.startsWith("r:")) return null;
     const roll = Number(rolledStr.slice(2)) || 0;
     const myIdx = room.playerUids.indexOf(uid);
     const legal = ludoLegalPawns(board, myIdx, roll);
     if(!legal.includes(pawnIndex)) return null;
 
-    const cur = Number(board[myIdx * 2 + pawnIndex] || "0") || 0;
-    const nextVal = cur === 0 ? 1 : Math.min(30, cur + roll);
-    board[myIdx * 2 + pawnIndex] = String(nextVal);
-    board[8] = "";
+    const mySeat = ludoSeatForPlayer(myIdx, room.playerUids.length);
+    const cur = Number(board[myIdx * 4 + pawnIndex] || "0") || 0;
+    const nextVal = cur === 0 ? 1 : Math.min(57, cur + roll);
+    board[myIdx * 4 + pawnIndex] = String(nextVal);
+    board[16] = "";
 
     let captured = false;
-    const landedTile = ludoGlobalTile(myIdx, nextVal);
-    if(landedTile !== -1 && !LUDO_SAFE_TILES.has(landedTile)){
+    const landedOuter = ludoOuterIndex(mySeat, nextVal);
+    if(landedOuter !== -1 && !LUDO_SAFE_INDICES.has(landedOuter)){
       for(let opp = 0; opp < room.playerUids.length; opp++){
         if(opp === myIdx) continue;
-        for(let opPawn = 0; opPawn < 2; opPawn++){
-          const opVal = Number(board[opp * 2 + opPawn] || "0") || 0;
-          if(ludoGlobalTile(opp, opVal) === landedTile){
-            board[opp * 2 + opPawn] = "0";
+        const oppSeat = ludoSeatForPlayer(opp, room.playerUids.length);
+        for(let opPawn = 0; opPawn < 4; opPawn++){
+          const opVal = Number(board[opp * 4 + opPawn] || "0") || 0;
+          if(ludoOuterIndex(oppSeat, opVal) === landedOuter){
+            board[opp * 4 + opPawn] = "0";
             captured = true;
           }
         }
       }
     }
 
-    const pA = Number(board[myIdx * 2] || "0");
-    const pB = Number(board[myIdx * 2 + 1] || "0");
+    const allHome = [0, 1, 2, 3].every(p => Number(board[myIdx * 4 + p] || "0") >= 57);
     let winnerUid = "";
     let turnUid = room.turnUid;
-    let eventTxt = (room.playerNames[myIdx] || "P") + " → " + nextVal + "/30";
+    let eventTxt = (room.playerNames[myIdx] || "P") + " 🎲 " + roll;
 
-    if(pA >= 30 && pB >= 30){
+    if(allHome){
       winnerUid = uid;
       playSfx("win");
-    }else if(roll === 6 || captured){
+    }else if(roll === 6 || captured || nextVal === 57){
       turnUid = uid;
       if(captured) eventTxt += " 💥";
+      else if(nextVal === 57) eventTxt += " ★";
     }else{
       turnUid = room.playerUids[(myIdx + 1) % room.playerUids.length];
     }
