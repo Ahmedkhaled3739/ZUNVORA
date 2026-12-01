@@ -3,172 +3,365 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#081426">
-<meta name="description" content="XO ONLINE - العب ألعاب ثنائية وجماعية أونلاين مع أصدقائك.">
-<title>XO ONLINE</title>
+<meta name="theme-color" content="#0b1120">
+<meta name="description" content="ZUNVORA — YOUR WORLD OF GAMES. منصة ألعاب أونلاين وجماعية متكاملة.">
+<meta property="og:title" content="ZUNVORA — YOUR WORLD OF GAMES">
+<meta property="og:description" content="العب ألعاب المتصفح الأونلاين والألعاب الجماعية مع أصدقائك على ZUNVORA.">
+<meta property="og:type" content="website">
+<title>ZUNVORA — YOUR WORLD OF GAMES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#081426;
-  --card:#122640;
-  --panel:#192f4b;
-  --panel-soft:#223a5a;
-  --gold:#efbd52;
-  --text:#f5f7fb;
-  --muted:#aebdd0;
-  --border:#304966;
-  --blue:#60a5fa;
+  --bg:#0b1120;
+  --surface:#131c31;
+  --surface-2:#1a2642;
+  --surface-3:#223154;
+  --border:rgba(255,255,255,0.09);
+  --border-strong:rgba(255,255,255,0.16);
+  --gold:#f59e0b;
+  --gold-soft:#efbd52;
+  --emerald:#10b981;
+  --emerald-dark:#059669;
+  --sky:#38bdf8;
   --danger:#f87171;
-  --success:#34d399;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --radius-lg:20px;
+  --radius-md:14px;
+  --radius-sm:10px;
+  --ease:cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 *{box-sizing:border-box}
+
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+
 body{
-  margin:0;
   min-height:100vh;
-  padding:14px;
   background:
-    radial-gradient(circle at 50% 0%,#1b3658 0,transparent 48%),
+    radial-gradient(ellipse 80% 420px at 50% -80px, rgba(56,189,248,0.11), transparent 70%),
+    radial-gradient(ellipse 60% 340px at 85% 0%, rgba(245,158,11,0.08), transparent 65%),
     var(--bg);
-  color:var(--text);
-  font-family:'Plus Jakarta Sans',Arial,sans-serif;
-  text-align:center;
+  font-family:'Cairo','Outfit',system-ui,-apple-system,sans-serif;
+  line-height:1.55;
   -webkit-tap-highlight-color:transparent;
 }
-main{
-  width:100%;
-  max-width:540px;
-  margin:10px auto;
-  padding:20px;
-  background:rgba(18,38,64,.97);
-  border:1px solid var(--border);
-  border-radius:24px;
-  box-shadow:0 20px 60px #0006;
-}
-.header-wrap{margin-bottom:10px}
-.logo{
-  color:var(--gold);
-  font-size:34px;
-  font-weight:900;
-  letter-spacing:2px;
-  margin:2px 0 4px;
-}
-.subtitle{color:var(--muted);font-size:13px;margin:0}
-h2{color:var(--gold);font-size:18px;margin:4px 0 6px}
-p{line-height:1.65}
 
-/* شريط التحكم العلوي: الموسيقى + اللغة */
-.top-controls{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:8px;
-  align-items:stretch;
-  margin:12px 0;
+button,input,select{
+  font-family:inherit;
 }
-.music-bar{
+
+button{
+  cursor:pointer;
+  border:0;
+  border-radius:var(--radius-sm);
+  transition:transform .16s var(--ease), background-color .16s ease, border-color .16s ease, opacity .16s ease;
+}
+button:active:not(:disabled){transform:scale(0.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,input:focus-visible,a:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:2px;
+}
+
+[hidden]{display:none!important}
+
+/* ========= الشريط العلوي الموحد (3 مناطق) ========= */
+.site-header{
+  position:sticky;
+  top:0;
+  z-index:120;
+  background:rgba(11,17,32,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.header-inner{
+  max-width:1320px;
+  margin:0 auto;
+  padding:10px 16px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:7px 10px;
-  min-width:0;
+  gap:16px;
 }
-.music-meta{
+.brand-zone{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  flex-shrink:0;
+}
+.menu-btn{
+  width:42px;
+  height:42px;
+  padding:0;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  border-radius:11px;
+  color:var(--text);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.menu-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+.brand-link{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:transparent;
+  padding:0;
+  color:var(--text);
+  text-decoration:none;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.brand-mark{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  color:#0b1120;
+  display:grid;
+  place-items:center;
+  font-family:'Outfit',sans-serif;
+  font-weight:800;
+  font-size:19px;
+  box-shadow:0 4px 14px rgba(245,158,11,0.28);
+  flex-shrink:0;
+}
+.brand-wordmark{
+  font-family:'Outfit',sans-serif;
+  font-weight:800;
+  font-size:21px;
+  letter-spacing:1.4px;
+  color:#ffffff;
+  white-space:nowrap;
+}
+
+.top-nav{
+  display:none;
+  align-items:center;
+  gap:24px;
+}
+@media(min-width:780px){
+  .top-nav{display:flex}
+}
+.nav-text-btn{
+  background:transparent;
+  color:var(--muted);
+  padding:6px 2px;
+  border-radius:0;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:.4px;
+  border-bottom:2px solid transparent;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.nav-text-btn:hover{color:#fff}
+.nav-text-btn.active{
+  color:var(--gold);
+  border-bottom-color:var(--gold);
+}
+
+.header-actions{
   display:flex;
   align-items:center;
   gap:8px;
-  min-width:0;
+  flex-shrink:0;
+}
+.icon-pill-btn{
+  height:40px;
+  padding:0 11px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:11px;
+  color:var(--text);
+  font-size:12px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  white-space:nowrap;
+  flex-shrink:0;
+}
+.icon-pill-btn:hover{border-color:var(--gold);color:var(--gold)}
+.icon-pill-btn.muted{color:var(--muted)}
+.account-cta-btn{
+  height:40px;
+  padding:0 14px;
+  background:var(--gold);
+  color:#0b1120;
+  border-radius:11px;
+  font-size:13px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  max-width:155px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  flex-shrink:0;
+}
+.account-cta-btn.signed-in{
+  background:var(--surface-2);
+  color:#fff;
+  border:1px solid var(--border-strong);
+}
+@media(max-width:460px){
+  .header-inner{padding:8px 12px;gap:8px}
+  .brand-wordmark{font-size:18px}
+  .hide-xs{display:none}
+  .icon-pill-btn{padding:0 9px;height:38px}
+  .account-cta-btn{height:38px;padding:0 11px;font-size:12px;max-width:118px}
+}
+
+/* ========= القائمة الجانبية المنزلقة (☰) — قسمان فقط ========= */
+.drawer-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(4,8,18,0.72);
+  backdrop-filter:blur(4px);
+  z-index:200;
+  display:flex;
+}
+.sidebar-drawer{
+  width:min(300px, 85vw);
+  height:100%;
+  background:var(--surface);
+  border-inline-end:1px solid var(--border-strong);
+  padding:18px 16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow-y:auto;
+  box-shadow:0 20px 60px rgba(0,0,0,0.65);
+}
+.drawer-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--border);
+}
+.drawer-tagline{
+  font-family:'Outfit','Cairo',sans-serif;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:1.4px;
+  color:var(--gold);
+  margin-top:4px;
+}
+.drawer-close{
+  width:38px;
+  height:38px;
+  background:var(--surface-2);
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:10px;
+  font-size:18px;
+  display:grid;
+  place-items:center;
+}
+.drawer-nav{
+  display:grid;
+  gap:10px;
+  margin:18px 0;
+}
+.drawer-nav-item{
+  width:100%;
+  padding:14px 14px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:var(--radius-md);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
   text-align:start;
 }
-.music-badge{
-  width:32px;
-  height:32px;
-  border-radius:9px;
-  background:#263e5c;
+.drawer-nav-item:hover{border-color:rgba(245,158,11,0.45)}
+.drawer-nav-item.active{
+  background:linear-gradient(135deg,rgba(245,158,11,0.18),rgba(245,158,11,0.06));
+  border-color:var(--gold);
+}
+.drawer-nav-main{
+  display:flex;
+  align-items:center;
+  gap:11px;
+}
+.drawer-nav-icon{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:rgba(255,255,255,0.06);
   color:var(--gold);
   display:grid;
   place-items:center;
   flex-shrink:0;
 }
-.music-text{min-width:0}
-.music-title{
-  font-size:12px;
-  font-weight:bold;
-  color:#fff;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  direction:ltr;
-  text-align:left;
+.drawer-nav-title{
+  font-family:'Outfit','Cairo',sans-serif;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.5px;
 }
-.music-sub{
-  font-size:11px;
+.drawer-nav-sub{
+  font-size:11.5px;
   color:var(--muted);
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
 }
-.music-toggle-btn{
-  width:auto;
-  min-width:86px;
-  margin:0;
-  padding:7px 10px;
-  border-radius:10px;
-  background:#263e5c;
-  color:var(--gold);
-  border:1px solid #3f5c80;
-  font-size:12px;
-  font-weight:bold;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:5px;
-  flex-shrink:0;
-  white-space:nowrap;
-}
-.music-toggle-btn.muted{
-  background:#202f44;
-  color:#94a3b8;
-  border-color:#33465e;
-}
-.music-toggle-btn svg{width:16px;height:16px;flex-shrink:0}
-.lang-toggle-btn{
-  width:auto;
-  min-width:68px;
-  margin:0;
-  padding:0 12px;
-  border-radius:14px;
-  background:var(--panel);
-  color:#fff;
-  border:1px solid var(--border);
-  font-size:13px;
-  font-weight:bold;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  white-space:nowrap;
-}
-.lang-toggle-btn:hover{border-color:var(--gold);color:var(--gold)}
 
-/* إشعار علوي مؤقت 3 ثوانٍ */
+.drawer-footer{
+  border-top:1px solid var(--border);
+  padding-top:14px;
+  display:grid;
+  gap:10px;
+}
+.drawer-music-box{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 12px;
+  background:var(--surface-2);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+
+/* ========= المحتوى الرئيسي ========= */
+.page-shell{
+  max-width:1320px;
+  margin:0 auto;
+  padding:16px 16px 40px;
+}
+@media(max-width:480px){
+  .page-shell{padding:12px 12px 32px}
+}
+
+/* إشعار علوي مؤقت 3 ثوانٍ + اتصال */
 .toast-banner{
-  background:linear-gradient(135deg,#1d405f,#234e6f);
-  border:1px solid rgba(52,211,153,.55);
+  background:linear-gradient(135deg,#0f3c33,#134e43);
+  border:1px solid rgba(16,185,129,0.55);
   color:#ecfdf5;
-  border-radius:14px;
+  border-radius:13px;
   padding:10px 14px;
-  margin:10px 0;
+  margin-bottom:14px;
   font-size:13px;
-  font-weight:bold;
-  line-height:1.65;
-  box-shadow:0 8px 24px rgba(0,0,0,.28);
-  animation:toastFadeIn .2s ease-out;
+  font-weight:700;
+  text-align:center;
+  box-shadow:0 10px 28px rgba(0,0,0,0.3);
+  animation:toastFadeIn .2s var(--ease);
 }
 .toast-banner.error{
-  background:rgba(127,29,29,.45);
-  border-color:rgba(248,113,113,.65);
+  background:rgba(127,29,29,0.55);
+  border-color:rgba(248,113,113,0.65);
   color:#fee2e2;
 }
 @keyframes toastFadeIn{
@@ -176,172 +369,661 @@ p{line-height:1.65}
   to{opacity:1;transform:translateY(0)}
 }
 
-input,select,button{
+.notice{
+  background:var(--surface-2);
+  border:1px solid var(--border-strong);
+  border-radius:13px;
+  padding:11px 14px;
+  margin:10px 0;
+  font-size:13px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+.notice.offline{
+  border-color:rgba(248,113,113,0.65);
+  background:rgba(127,29,29,0.38);
+  color:#fecaca;
+}
+.notice.waiting{
+  border-color:rgba(245,158,11,0.55);
+  background:rgba(245,158,11,0.1);
+}
+
+/* ========= قسم ONLINE GAMES ========= */
+.hero-spotlight{
+  display:grid;
+  grid-template-columns:1fr;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  border-radius:var(--radius-lg);
+  overflow:hidden;
+  margin-bottom:20px;
+}
+@media(min-width:860px){
+  .hero-spotlight{
+    grid-template-columns:1.05fr 1fr;
+    align-items:stretch;
+  }
+}
+.hero-content{
+  padding:24px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:12px;
+  text-align:start;
+}
+.hero-kicker{
+  font-family:'Outfit','Cairo',sans-serif;
+  font-size:12px;
+  font-weight:800;
+  letter-spacing:1.5px;
+  color:var(--gold);
+}
+.hero-title{
+  margin:0;
+  font-family:'Outfit','Cairo',sans-serif;
+  font-size:clamp(1.65rem, 3vw, 2.5rem);
+  font-weight:800;
+  line-height:1.18;
+  color:#ffffff;
+  text-wrap:balance;
+}
+.hero-desc{
+  margin:0;
+  font-size:14.5px;
+  color:var(--muted);
+  max-width:58ch;
+  line-height:1.65;
+}
+.hero-meta{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+  font-size:12.5px;
+  color:#cbd5e1;
+}
+.hero-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px;
+  margin-top:4px;
+}
+.play-primary-btn{
+  padding:12px 26px;
+  background:linear-gradient(135deg,#10b981,#059669);
+  color:#032219;
+  font-family:'Outfit','Cairo',sans-serif;
+  font-size:15px;
+  font-weight:800;
+  letter-spacing:.5px;
+  border-radius:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  white-space:nowrap;
+}
+.play-primary-btn:hover{filter:brightness(1.08)}
+.ghost-action-btn{
+  padding:12px 18px;
+  background:var(--surface-2);
+  color:#fff;
+  border:1px solid var(--border-strong);
+  font-size:13.5px;
+  font-weight:700;
+  border-radius:12px;
+  min-height:44px;
+  white-space:nowrap;
+}
+.ghost-action-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+.hero-media{
+  position:relative;
+  min-height:220px;
+  background:#0d1526;
+  overflow:hidden;
+}
+.hero-media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.hero-media::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(to top, rgba(11,17,32,0.75) 0%, rgba(11,17,32,0.12) 45%, transparent 100%);
+  pointer-events:none;
+}
+
+/* شريط البحث والتصنيفات داخل ONLINE GAMES */
+.discovery-toolbar{
+  display:grid;
+  gap:12px;
+  margin-bottom:22px;
+}
+.search-bar-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.search-icon{
+  position:absolute;
+  inset-inline-start:15px;
+  color:var(--muted);
+  pointer-events:none;
+  display:grid;
+  place-items:center;
+}
+.search-input{
+  width:100%;
+  height:48px;
+  padding-inline-start:44px;
+  padding-inline-end:44px;
+  background:var(--surface);
+  border:1px solid var(--border-strong);
+  border-radius:14px;
+  color:#fff;
+  font-size:14.5px;
+}
+.search-input::placeholder{color:var(--muted)}
+.search-clear-btn{
+  position:absolute;
+  inset-inline-end:8px;
+  width:34px;
+  height:34px;
+  background:var(--surface-2);
+  color:var(--muted);
+  border-radius:9px;
+  font-size:15px;
+  display:grid;
+  place-items:center;
+}
+.category-tabs{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:4px;
+  scrollbar-width:none;
+}
+.category-tabs::-webkit-scrollbar{display:none}
+.cat-tab{
+  padding:8px 15px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:10px;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+  white-space:nowrap;
+  flex-shrink:0;
+  min-height:40px;
+}
+.cat-tab:hover{color:#fff;border-color:var(--border-strong)}
+.cat-tab.active{
+  background:var(--gold);
+  color:#0b1120;
+  border-color:var(--gold);
+}
+
+/* صفوف الألعاب الأفقية القابلة للتمرير */
+.game-section{
+  margin-bottom:26px;
+}
+.section-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.section-title-wrap{
+  display:flex;
+  align-items:baseline;
+  gap:10px;
+  min-width:0;
+}
+.section-title{
+  margin:0;
+  font-size:18px;
+  font-weight:800;
+  color:#ffffff;
+}
+.section-count{
+  font-size:12px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.carousel-controls{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.scroll-arrow-btn{
+  width:34px;
+  height:34px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:9px;
+  color:#fff;
+  display:grid;
+  place-items:center;
+  font-size:14px;
+}
+.scroll-arrow-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+.games-carousel{
+  display:flex;
+  gap:14px;
+  overflow-x:auto;
+  scroll-snap-type:x proximity;
+  padding-bottom:8px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(255,255,255,0.18) transparent;
+}
+.games-carousel::-webkit-scrollbar{height:6px}
+.games-carousel::-webkit-scrollbar-thumb{
+  background:rgba(255,255,255,0.16);
+  border-radius:99px;
+}
+
+.games-results-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(215px, 1fr));
+  gap:14px;
+}
+@media(max-width:480px){
+  .games-results-grid{
+    grid-template-columns:repeat(2, 1fr);
+    gap:10px;
+  }
+}
+
+.portal-card{
+  flex:0 0 228px;
+  scroll-snap-align:start;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  transition:transform .18s var(--ease), border-color .18s ease;
+}
+@media(max-width:480px){
+  .portal-card{flex:0 0 185px}
+}
+.games-results-grid .portal-card{
+  flex:none;
+  width:100%;
+}
+.portal-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(245,158,11,0.55);
+}
+.portal-thumb{
+  position:relative;
+  width:100%;
+  aspect-ratio:16/10;
+  background:#0e172b;
+  overflow:hidden;
+  cursor:pointer;
+}
+.portal-thumb img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.thumb-fallback{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:12px;
+  background:linear-gradient(135deg,#182644,#0f172a);
+  color:var(--gold);
+  font-weight:800;
+  font-size:14px;
+  text-align:center;
+}
+.portal-card-body{
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  flex:1;
+  text-align:start;
+}
+.portal-card-title{
+  margin:0;
+  font-size:14.5px;
+  font-weight:800;
+  color:#ffffff;
+  line-height:1.35;
+  display:-webkit-box;
+  -webkit-line-clamp:1;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  cursor:pointer;
+}
+.portal-card-meta{
+  font-size:12px;
+  color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.card-play-btn{
+  margin-top:auto;
+  width:100%;
+  min-height:40px;
+  padding:9px 12px;
+  background:linear-gradient(135deg,#10b981,#059669);
+  color:#032219;
+  font-family:'Outfit','Cairo',sans-serif;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.6px;
+  border-radius:10px;
+}
+.card-play-btn:hover{filter:brightness(1.08)}
+
+.section-empty-note{
+  width:100%;
+  padding:16px;
+  background:var(--surface);
+  border:1px dashed var(--border-strong);
+  border-radius:14px;
+  color:var(--muted);
+  font-size:13px;
+  text-align:center;
+}
+
+/* ========= صفحة تشغيل اللعبة المستقلة ========= */
+.player-page{
+  display:grid;
+  gap:16px;
+}
+.player-topbar{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:12px 14px;
+}
+.player-title-block{
+  display:flex;
+  flex-direction:column;
+  gap:2px;
+  text-align:start;
+  min-width:0;
+  flex:1;
+}
+.player-title{
+  margin:0;
+  font-family:'Outfit','Cairo',sans-serif;
+  font-size:18px;
+  font-weight:800;
+  color:#fff;
+}
+.player-subtitle{
+  font-size:12px;
+  color:var(--muted);
+}
+.player-controls{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+.player-btn{
+  min-height:40px;
+  padding:8px 14px;
+  background:var(--surface-2);
+  border:1px solid var(--border-strong);
+  color:#fff;
+  font-size:13px;
+  font-weight:700;
+  border-radius:10px;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+}
+.player-btn:hover{border-color:var(--gold);color:var(--gold)}
+.player-btn.play{
+  background:linear-gradient(135deg,#10b981,#059669);
+  border-color:transparent;
+  color:#032219;
+  font-weight:800;
+}
+
+.player-stage-shell{
+  position:relative;
+  width:100%;
+  background:#060a14;
+  border:1px solid var(--border-strong);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 20px 50px rgba(0,0,0,0.45);
+}
+.player-stage-shell.landscape{
+  aspect-ratio:16/9;
+  min-height:300px;
+  max-height:76vh;
+}
+.player-stage-shell.portrait{
+  aspect-ratio:9/16;
+  max-width:460px;
+  margin:0 auto;
+  max-height:76vh;
+}
+.player-stage-shell.pseudo-fullscreen{
+  position:fixed!important;
+  inset:0!important;
+  width:100vw!important;
+  height:100vh!important;
+  max-width:none!important;
+  max-height:none!important;
+  aspect-ratio:auto!important;
+  border-radius:0!important;
+  z-index:950!important;
+}
+.player-exit-fs{
+  position:absolute;
+  top:12px;
+  inset-inline-end:12px;
+  z-index:20;
+  padding:8px 14px;
+  background:rgba(11,17,32,0.88);
+  color:#fff;
+  border:1px solid var(--border-strong);
+  border-radius:10px;
+  font-size:12.5px;
+  font-weight:700;
+}
+.game-iframe{
+  width:100%;
+  height:100%;
+  border:0;
+  display:block;
+  background:#060a14;
+}
+.stage-overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(11,17,32,0.9);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:14px;
+  padding:24px;
+  text-align:center;
+  z-index:10;
+}
+.stage-cover-bg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  opacity:0.26;
+  filter:blur(3px);
+  pointer-events:none;
+}
+.stage-overlay-inner{
+  position:relative;
+  z-index:2;
+  max-width:460px;
+  display:grid;
+  gap:12px;
+  justify-items:center;
+}
+.spinner{
+  width:42px;
+  height:42px;
+  border:3px solid rgba(255,255,255,0.16);
+  border-top-color:var(--gold);
+  border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.player-info-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+@media(min-width:800px){
+  .player-info-grid{grid-template-columns:1.4fr 1fr}
+}
+.info-panel{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:16px;
+  text-align:start;
+}
+.info-panel h3{margin:0 0 8px;color:var(--gold);font-size:15.5px}
+.info-panel p{margin:0 0 8px;font-size:13.5px;color:#cbd5e1;line-height:1.7}
+.compat-list{
+  display:grid;
+  gap:8px;
+  font-size:13px;
+}
+.compat-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--border);
+}
+.compat-row:last-child{border-bottom:0;padding-bottom:0}
+.compat-key{color:var(--muted)}
+.compat-val{color:#fff;font-weight:700}
+
+/* ========= قسم MULTIPLAYER + ألعاب XO الأصلية ========= */
+.mp-shell{
+  max-width:620px;
+  margin:0 auto;
+}
+.card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:16px;
+  margin:12px 0;
+  text-align:center;
+}
+.card.featured{
+  border-color:rgba(245,158,11,0.48);
+}
+.card h2{margin:0 0 6px;color:var(--gold);font-size:17px}
+.small{font-size:12.5px;color:var(--muted);line-height:1.65;margin:4px 0}
+
+.mp-shell input,.mp-shell select,.mp-shell button,.modal-box button,.auth-box button{
   width:100%;
   padding:13px;
   margin:6px 0;
   border:0;
-  border-radius:13px;
-  font-size:15px;
-  font-family:inherit;
+  border-radius:12px;
+  font-size:14.5px;
 }
-input,select{
-  color:white;
-  background:#263e5c;
-  outline:1px solid transparent;
+.mp-shell input,.mp-shell select{
+  color:#fff;
+  background:var(--surface-2);
+  border:1px solid var(--border);
 }
-input:focus{outline:1px solid var(--gold)}
-input::placeholder{color:#aebdd0}
-button{
+.mp-shell button,.modal-box button,.auth-box button{
   background:var(--gold);
-  color:#142238;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.18s;
+  color:#0b1120;
+  font-weight:800;
 }
-button:active:not(:disabled){transform:scale(.98)}
-button:disabled{opacity:.5;cursor:not-allowed}
-.secondary{background:#304967;color:white}
-.danger-btn{background:#7f1d1d;color:#fee2e2}
+.mp-shell .secondary,.modal-box .secondary,.auth-box .secondary{
+  background:var(--surface-3);
+  color:#fff;
+}
+.mp-shell .danger-btn{background:#7f1d1d;color:#fee2e2}
 
-.card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:18px;
-  padding:15px;
-  margin:12px 0;
-}
-.card.featured{
-  border-color:rgba(239,189,82,.55);
-  box-shadow:0 0 24px rgba(239,189,82,.08);
-}
-.notice{
-  background:#263e5c;
-  border:1px solid #3a5471;
-  border-radius:13px;
-  padding:11px 12px;
-  margin:10px 0;
-  font-size:13px;
-  line-height:1.7;
-  overflow-wrap:anywhere;
-}
-.notice.offline{
-  border-color:rgba(248,113,113,.65);
-  background:rgba(127,29,29,.35);
-  color:#fecaca;
-}
-.notice.waiting{
-  border-color:rgba(239,189,82,.6);
-  background:rgba(239,189,82,.12);
-}
-.small{font-size:12px;color:var(--muted);line-height:1.65;margin:4px 0}
-
-/* بطاقة الملف الشخصي + الآيدي العشوائي + خانة التقييم والسجل */
 .profile-card{
-  background:var(--panel);
+  background:var(--surface);
   border:1px solid var(--border);
   border-radius:18px;
-  padding:13px 14px;
-  margin:10px 0;
+  padding:14px;
+  margin:10px 0 14px;
   text-align:start;
 }
 .profile-top{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:8px;
+  gap:10px;
 }
 .player-details{min-width:0;flex:1}
-.player-name{
-  font-size:14px;
-  font-weight:bold;
-  color:#fff;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-.player-sub{
-  font-size:12px;
-  color:var(--muted);
-  margin-top:2px;
-  overflow-wrap:anywhere;
-}
-.player-id-line{
-  font-size:12px;
-  color:#e2e8f0;
-  margin-top:3px;
-  font-variant-numeric:tabular-nums;
-}
-.player-id-code{
-  font-family:monospace;
-  color:var(--gold);
-  font-weight:bold;
-  letter-spacing:.5px;
-}
-.player-actions{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  flex-shrink:0;
-}
-.compact-btn{
-  width:auto;
-  margin:0;
-  padding:8px 11px;
-  border-radius:10px;
-  font-size:12px;
-  white-space:nowrap;
-}
+.player-name{font-size:15px;font-weight:800;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-sub{font-size:12px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+.player-id-line{font-size:12px;color:#e2e8f0;margin-top:3px;font-variant-numeric:tabular-nums}
+.player-id-code{font-family:monospace;color:var(--gold);font-weight:800}
+.player-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.compact-btn{width:auto!important;margin:0!important;padding:8px 12px!important;font-size:12px!important;white-space:nowrap}
+
 .rank-trigger-btn{
-  width:100%;
-  margin:10px 0 0;
-  padding:10px 12px;
-  background:#223a5a;
-  color:#fff;
-  border:1px solid #395578;
-  border-radius:13px;
+  width:100%!important;
+  margin:10px 0 0!important;
+  padding:10px 12px!important;
+  background:var(--surface-2)!important;
+  color:#fff!important;
+  border:1px solid var(--border-strong)!important;
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:10px;
   text-align:start;
 }
-.rank-trigger-btn:hover{border-color:var(--gold)}
-.rank-left{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-width:0;
-}
+.rank-trigger-btn:hover{border-color:var(--gold)!important}
+.rank-left{display:flex;align-items:center;gap:10px;min-width:0}
 .rank-medal-wrap{
-  width:36px;
-  height:36px;
-  border-radius:10px;
-  background:#162840;
-  border:1px solid #355070;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
+  width:36px;height:36px;border-radius:10px;
+  background:#0f172a;border:1px solid var(--border);
+  display:grid;place-items:center;flex-shrink:0;
 }
-.rank-title-line{
-  font-size:13px;
-  font-weight:bold;
-  color:#fff;
-}
-.rank-xp-line{
-  font-size:11px;
-  color:var(--muted);
-  font-variant-numeric:tabular-nums;
-}
-.rank-cta{
-  font-size:12px;
-  font-weight:bold;
-  color:var(--gold);
-  white-space:nowrap;
-  flex-shrink:0;
-}
+.rank-title-line{font-size:13px;font-weight:800}
+.rank-xp-line{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.rank-cta{font-size:12px;font-weight:800;color:var(--gold);white-space:nowrap}
 
-/* شبكة الألعاب المربعة */
 .section-head{
   display:flex;
   align-items:center;
@@ -349,659 +1031,572 @@ button:disabled{opacity:.5;cursor:not-allowed}
   margin:14px 2px 8px;
   text-align:start;
 }
-.section-head h2{margin:0;font-size:16px}
+.section-head h2{margin:0;font-size:16px;color:var(--gold)}
 .section-head span{font-size:12px;color:var(--muted)}
+
 .games-grid{
   display:grid;
   grid-template-columns:repeat(2,1fr);
   gap:10px;
   margin-bottom:12px;
 }
-@media(min-width:500px){
+@media(min-width:520px){
   .games-grid{grid-template-columns:repeat(4,1fr)}
 }
 .game-tile{
-  margin:0;
-  padding:8px 6px 10px;
-  background:var(--panel);
-  border:1.5px solid var(--border);
-  border-radius:16px;
+  margin:0!important;
+  padding:8px 6px 10px!important;
+  background:var(--surface)!important;
+  border:1.5px solid var(--border)!important;
+  border-radius:16px!important;
   display:flex;
   flex-direction:column;
   align-items:center;
   gap:7px;
-  color:#fff;
+  color:#fff!important;
 }
 .game-tile.selected{
-  border-color:var(--gold);
-  background:#1f3858;
-  box-shadow:0 0 18px rgba(239,189,82,.18);
+  border-color:var(--gold)!important;
+  background:var(--surface-2)!important;
+  box-shadow:0 0 18px rgba(245,158,11,0.16);
 }
 .game-icon-box{
   width:100%;
   aspect-ratio:1;
   border-radius:12px;
   overflow:hidden;
-  background:#122640;
-  border:1px solid rgba(255,255,255,.08);
-  position:relative;
+  background:#0b1120;
+  border:1px solid rgba(255,255,255,0.08);
   display:grid;
   place-items:center;
 }
-.game-icon-box img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.game-tile-name{
-  color:#ffffff;
-  font-size:12px;
-  font-weight:bold;
-  line-height:1.3;
-  text-align:center;
-}
-.game-tile-players{
-  color:#dce6f3;
-  font-size:10.5px;
-  font-weight:normal;
-  line-height:1.2;
-  opacity:.9;
-}
+.game-icon-box img{width:100%;height:100%;object-fit:cover;display:block}
+.game-tile-name{color:#fff;font-size:12px;font-weight:800;line-height:1.3}
+.game-tile-players{color:var(--muted);font-size:10.5px;font-weight:400}
 
 .divider{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  margin:12px 0;
-  color:var(--muted);
-  font-size:12px;
+  display:flex;align-items:center;gap:10px;margin:12px 0;color:var(--muted);font-size:12px;
 }
-.divider::before,.divider::after{
-  content:"";
-  flex:1;
-  height:1px;
-  background:var(--border);
-}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:var(--border)}
 
-.join-row{
-  display:grid;
-  grid-template-columns:1fr auto;
-  gap:8px;
-  align-items:center;
-  margin-top:6px;
-}
+.join-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:6px}
 .join-row input{margin:0}
-.join-row button{width:auto;min-width:105px;margin:0;padding:13px 16px}
-
-.row-actions{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:8px;
-  margin:6px 0;
-}
+.join-row button{width:auto!important;min-width:105px;margin:0!important;padding:13px 16px!important}
+.row-actions{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0}
 .row-actions button{margin:0;padding:11px 10px;font-size:13px}
 
-/* لوحة الانتظار داخل الغرفة */
-.players-roster{
-  display:grid;
-  gap:6px;
-  margin:10px 0;
-  text-align:start;
-}
+.players-roster{display:grid;gap:6px;margin:10px 0;text-align:start}
 .roster-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:8px 11px;
-  background:#223a5a;
-  border:1px solid #355275;
-  border-radius:11px;
-  font-size:13px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:8px 11px;background:var(--surface-2);border:1px solid var(--border);
+  border-radius:11px;font-size:13px;
 }
-.roster-dot{
-  display:inline-block;
-  width:10px;
-  height:10px;
-  border-radius:50%;
-  margin-inline-end:8px;
-}
-.early-start-btn{
-  background:linear-gradient(135deg,#34d399,#10b981);
-  color:#052e22;
-}
-.early-start-btn.locked{
-  background:#2c415c;
-  color:#9fb1c7;
-  opacity:.65;
-  cursor:not-allowed;
-}
+.roster-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:8px}
+.early-start-btn{background:linear-gradient(135deg,#34d399,#10b981)!important;color:#052e22!important}
+.early-start-btn.locked{background:#2c415c!important;color:#9fb1c7!important;opacity:.65;cursor:not-allowed}
 
-/* ألعاب 1: XO */
-#boardXO{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:9px;
-  margin:14px 0;
-  direction:ltr;
-}
+/* لوحات اللعب الـ 4 الأصلية */
+#boardXO{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0;direction:ltr}
 .cell{
-  aspect-ratio:1;
-  width:100%;
-  margin:0;
-  padding:0;
-  background:#263e5c;
-  border:1px solid #405a78;
-  border-radius:15px;
-  display:grid;
-  place-items:center;
-  font-size:40px;
-  font-weight:bold;
-  cursor:pointer;
-  user-select:none;
-  color:white;
+  aspect-ratio:1;width:100%;margin:0!important;padding:0!important;
+  background:#223456!important;border:1px solid #3c5478!important;border-radius:15px!important;
+  display:grid;place-items:center;font-size:40px!important;font-weight:800;color:#fff!important;
 }
-.cell:active:not(:disabled){background:#385575}
 .cell:disabled{opacity:1;cursor:default}
-.cell.playable:hover{border-color:var(--gold)}
-.cell.win{
-  border:2px solid var(--gold);
-  background:#2d4a6e;
-  box-shadow:0 0 18px rgba(239,189,82,.25);
-}
+.cell.playable:hover{border-color:var(--gold)!important}
+.cell.win{border:2px solid var(--gold)!important;background:#2b446e!important}
 
-/* لعبة 2: كونكت 4 */
-.c4-wrap{
-  background:#173d7a;
-  border:2px solid #2b5ca8;
-  border-radius:18px;
-  padding:10px;
-  margin:14px 0;
-  direction:ltr;
-}
-.c4-grid{
-  display:grid;
-  grid-template-columns:repeat(7,1fr);
-  gap:6px;
-}
-.c4-slot{
-  aspect-ratio:1;
-  width:100%;
-  margin:0;
-  padding:0;
-  border-radius:50%;
-  background:#0a192f;
-  border:2px solid #284b85;
-  display:grid;
-  place-items:center;
-  cursor:pointer;
-}
-.c4-slot.R{background:radial-gradient(circle at 32% 32%,#ff7b7b,#dc2626 65%,#991b1b);border-color:#fca5a5}
-.c4-slot.Y{background:radial-gradient(circle at 32% 32%,#fef08a,#efbd52 65%,#b45309);border-color:#fde68a}
-.c4-slot.win{box-shadow:0 0 0 3px #ffffff, 0 0 14px var(--gold)}
+.c4-wrap{background:#173d7a;border:2px solid #2b5ca8;border-radius:18px;padding:10px;margin:14px 0;direction:ltr}
+.c4-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.c4-slot{aspect-ratio:1;width:100%;margin:0!important;padding:0!important;border-radius:50%!important;background:#0a192f!important;border:2px solid #284b85!important}
+.c4-slot.R{background:radial-gradient(circle at 32% 32%,#ff7b7b,#dc2626 65%,#991b1b)!important;border-color:#fca5a5!important}
+.c4-slot.Y{background:radial-gradient(circle at 32% 32%,#fef08a,#efbd52 65%,#b45309)!important;border-color:#fde68a!important}
+.c4-slot.win{box-shadow:0 0 0 3px #fff, 0 0 14px var(--gold)}
 .c4-slot:disabled{opacity:1;cursor:default}
 
-/* لعبة 3: السلم والثعبان */
-.snakes-stage{
-  position:relative;
-  margin:12px 0;
-  background:#132b49;
-  border:1px solid #355478;
-  border-radius:16px;
-  padding:8px;
-  direction:ltr;
-}
-.snakes-grid{
-  display:grid;
-  grid-template-columns:repeat(6,1fr);
-  gap:4px;
-  position:relative;
-}
-.snakes-overlay{
-  position:absolute;
-  inset:8px;
-  width:calc(100% - 16px);
-  height:calc(100% - 16px);
-  pointer-events:none;
-  z-index:2;
-}
+.snakes-stage{position:relative;margin:12px 0;background:#132b49;border:1px solid #355478;border-radius:16px;padding:8px;direction:ltr}
+.snakes-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;position:relative}
+.snakes-overlay{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);pointer-events:none;z-index:2}
 .snake-tile{
-  aspect-ratio:1;
-  border-radius:8px;
-  background:#1f3b5f;
-  border:1px solid #304f75;
-  padding:3px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  align-items:flex-start;
-  position:relative;
-  font-size:10px;
-  color:#cbd5e1;
-  font-variant-numeric:tabular-nums;
+  aspect-ratio:1;border-radius:8px;background:#1f3b5f;border:1px solid #304f75;padding:3px;
+  display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;
+  position:relative;font-size:10px;color:#cbd5e1;font-variant-numeric:tabular-nums;
 }
 .snake-tile.even{background:#25456d}
 .snake-tile.goal{background:#523e16;border-color:var(--gold);color:var(--gold);font-weight:bold}
 .snake-tile.ladder-start{border-color:#34d399}
 .snake-tile.snake-head{border-color:#f87171}
-.tokens-cluster{
-  display:flex;
-  flex-wrap:wrap;
-  gap:2px;
-  align-self:center;
-  z-index:3;
-}
-.board-token{
-  width:13px;
-  height:13px;
-  border-radius:50%;
-  border:1.5px solid #fff;
-  box-shadow:0 1px 4px #0008;
-}
+.tokens-cluster{display:flex;flex-wrap:wrap;gap:2px;align-self:center;z-index:3}
+.board-token{width:13px;height:13px;border-radius:50%;border:1.5px solid #fff;box-shadow:0 1px 4px #0008}
 
-/* لعبة 4: لودو الأصلية 15x15 */
-.ludo-panel{
-  background:#132b49;
-  border:1px solid #355478;
-  border-radius:16px;
-  padding:10px;
-  margin:12px 0;
-}
+.ludo-panel{background:#132b49;border:1px solid #355478;border-radius:16px;padding:10px;margin:12px 0}
 .ludo-board-classic{
-  display:grid;
-  grid-template-columns:repeat(15,1fr);
-  grid-template-rows:repeat(15,1fr);
-  width:100%;
-  aspect-ratio:1;
-  background:#e2e8f0;
-  border:3px solid #1e293b;
-  border-radius:10px;
-  overflow:hidden;
-  direction:ltr;
-  margin-bottom:10px;
-  position:relative;
+  display:grid;grid-template-columns:repeat(15,1fr);grid-template-rows:repeat(15,1fr);
+  width:100%;aspect-ratio:1;background:#e2e8f0;border:3px solid #1e293b;border-radius:10px;
+  overflow:hidden;direction:ltr;margin-bottom:10px;position:relative;
 }
-.ludo-sq{
-  border:0.5px solid #94a3b8;
-  background:#f8fafc;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  padding:0;
-  font-size:10px;
-  color:#475569;
-}
+.ludo-sq{border:.5px solid #94a3b8;background:#f8fafc;display:flex;align-items:center;justify-content:center;position:relative;padding:0;font-size:10px;color:#475569}
 .ludo-sq.safe-star{background:#eef2ff;color:#475569;font-size:11px;font-weight:bold}
 .ludo-sq.path-red{background:#ef4444;color:#fff}
 .ludo-sq.path-green{background:#22c55e;color:#fff}
 .ludo-sq.path-yellow{background:#eab308;color:#fff}
 .ludo-sq.path-blue{background:#3b82f6;color:#fff}
-.ludo-yard{
-  border:1px solid #1e293b;
-  padding:11%;
-  display:grid;
-  place-items:center;
-}
+.ludo-yard{border:1px solid #1e293b;padding:11%;display:grid;place-items:center}
 .ludo-yard.red{background:#dc2626}
 .ludo-yard.green{background:#16a34a}
 .ludo-yard.yellow{background:#eab308}
 .ludo-yard.blue{background:#2563eb}
 .ludo-yard-inner{
-  width:100%;
-  height:100%;
-  background:#ffffff;
-  border-radius:12px;
-  border:1.5px solid rgba(15,23,42,.25);
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  grid-template-rows:repeat(2,1fr);
-  gap:10%;
-  padding:12%;
-  place-items:center;
+  width:100%;height:100%;background:#fff;border-radius:12px;border:1.5px solid rgba(15,23,42,.25);
+  display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr);gap:10%;padding:12%;place-items:center;
 }
-.ludo-yard-slot{
-  width:100%;
-  height:100%;
-  border-radius:50%;
-  background:#e2e8f0;
-  border:1.5px solid #cbd5e1;
-  display:grid;
-  place-items:center;
-  position:relative;
-}
-.ludo-center-home{
-  position:relative;
-  border:1px solid #1e293b;
-  background:#fff;
-  overflow:hidden;
-}
-.ludo-center-svg{
-  width:100%;
-  height:100%;
-  display:block;
-}
-.ludo-center-tokens{
-  position:absolute;
-  inset:2px;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:center;
-  gap:2px;
-  pointer-events:none;
-}
-.ludo-tok-cluster{
-  position:absolute;
-  inset:0;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:center;
-  gap:1px;
-  z-index:3;
-}
+.ludo-yard-slot{width:100%;height:100%;border-radius:50%;background:#e2e8f0;border:1.5px solid #cbd5e1;display:grid;place-items:center;position:relative}
+.ludo-center-home{position:relative;border:1px solid #1e293b;background:#fff;overflow:hidden}
+.ludo-center-svg{width:100%;height:100%;display:block}
+.ludo-center-tokens{position:absolute;inset:2px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;pointer-events:none}
+.ludo-tok-cluster{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:1px;z-index:3}
 .ludo-pawn-piece{
-  width:78%;
-  height:78%;
-  min-width:11px;
-  min-height:11px;
-  max-width:22px;
-  max-height:22px;
-  border-radius:50%;
-  border:2px solid #ffffff;
-  box-shadow:0 1.5px 3px rgba(0,0,0,.45);
-  margin:0;
-  padding:0;
-  cursor:default;
+  width:78%;height:78%;min-width:11px;min-height:11px;max-width:22px;max-height:22px;
+  border-radius:50%;border:2px solid #fff;box-shadow:0 1.5px 3px rgba(0,0,0,.45);
+  margin:0!important;padding:0!important;cursor:default;
 }
-.ludo-sq .ludo-pawn-piece{
-  width:72%;
-  height:72%;
-  max-width:17px;
-  max-height:17px;
-}
-.ludo-tok-cluster.multi .ludo-pawn-piece{
-  width:44%;
-  height:44%;
-  min-width:8px;
-  min-height:8px;
-  border-width:1px;
-}
-.ludo-pawn-piece.red{background:#dc2626}
-.ludo-pawn-piece.green{background:#16a34a}
-.ludo-pawn-piece.yellow{background:#eab308}
-.ludo-pawn-piece.blue{background:#2563eb}
-.ludo-pawn-piece.movable{
-  cursor:pointer;
-  box-shadow:0 0 0 2px #0f172a, 0 0 0 4px #ffffff;
-  transform:scale(1.12);
-  z-index:5;
-}
-.ludo-pawns-bar{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:6px;
-  margin-top:8px;
-}
-.ludo-pawn-btn{
-  margin:0;
-  padding:8px 4px;
-  font-size:11px;
-  border-radius:10px;
-  background:#243e5e;
-  color:#fff;
-  border:1px solid #3f5d80;
-}
-.ludo-pawn-btn.movable{
-  border-color:var(--gold);
-  background:#2d4c73;
-  box-shadow:0 0 12px rgba(239,189,82,.24);
-}
-.dice-control{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  margin-top:10px;
-}
-.dice-face{
-  width:48px;
-  height:48px;
-  border-radius:12px;
-  background:#fff;
-  color:#0f172a;
-  font-size:24px;
-  font-weight:900;
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  box-shadow:0 4px 12px #0005;
-}
+.ludo-sq .ludo-pawn-piece{width:72%;height:72%;max-width:17px;max-height:17px}
+.ludo-tok-cluster.multi .ludo-pawn-piece{width:44%;height:44%;min-width:8px;min-height:8px;border-width:1px}
+.ludo-pawn-piece.red{background:#dc2626!important}
+.ludo-pawn-piece.green{background:#16a34a!important}
+.ludo-pawn-piece.yellow{background:#eab308!important}
+.ludo-pawn-piece.blue{background:#2563eb!important}
+.ludo-pawn-piece.movable{cursor:pointer;box-shadow:0 0 0 2px #0f172a, 0 0 0 4px #fff;transform:scale(1.12);z-index:5}
+.ludo-pawns-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.ludo-pawn-btn{margin:0!important;padding:8px 4px!important;font-size:11px!important;border-radius:10px!important;background:#243e5e!important;color:#fff!important;border:1px solid #3f5d80!important}
+.ludo-pawn-btn.movable{border-color:var(--gold)!important;background:#2d4c73!important}
+.dice-control{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
+.dice-face{width:48px;height:48px;border-radius:12px;background:#fff;color:#0f172a;font-size:24px;font-weight:900;display:grid;place-items:center;flex-shrink:0}
 
-#status,#roomInfo{line-height:1.7;margin:8px 0}
-[hidden]{display:none!important}
-
-/* زر APK Coming Soon غير مستجيب حالياً */
-.apk-card{
-  margin-top:14px;
-  padding:13px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:17px;
-}
-.apk-btn{
-  display:block;
-  width:100%;
-  padding:12px 14px;
-  margin-top:8px;
-  border-radius:13px;
-  background:#273d57;
-  color:#cbd5e1;
-  font-weight:bold;
-  font-size:14px;
-  border:1px solid var(--border);
-  cursor:default;
-}
-.apk-btn:active{transform:none}
-.footer{margin-top:16px;color:#8194ad;font-size:11px}
-
-/* زر Google */
+/* زر Google & نوافذ الحوار */
 .gsi-material-button{
-  user-select:none;
-  background-color:#ffffff;
-  color:#1f1f1f;
-  border:1px solid #747775;
-  border-radius:13px;
-  box-sizing:border-box;
-  cursor:pointer;
-  font-family:Arial,sans-serif;
-  font-size:15px;
-  font-weight:500;
-  height:50px;
-  padding:0 16px;
-  width:100%;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  margin:6px 0;
+  user-select:none;background:#fff!important;color:#1f1f1f!important;border:1px solid #747775!important;
+  border-radius:12px!important;font-size:15px!important;font-weight:600!important;height:50px;padding:0 16px!important;
+  width:100%;display:inline-flex!important;align-items:center;justify-content:center;margin:6px 0;
 }
-.gsi-material-button:hover{background-color:#f8f9fa}
-.gsi-material-button-content-wrapper{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-}
+.gsi-material-button:hover{background:#f8f9fa!important}
+.gsi-material-button-content-wrapper{display:flex;align-items:center;justify-content:center;gap:10px}
 .gsi-material-button-icon{width:20px;height:20px;flex-shrink:0}
 
-/* النوافذ المنبثقة (تنبيهات + التقييم والسجل) */
 .modal-backdrop{
-  position:fixed;
-  inset:0;
-  background:rgba(4,10,20,.82);
-  display:grid;
-  place-items:center;
-  padding:16px;
-  z-index:999;
+  position:fixed;inset:0;background:rgba(4,10,20,0.82);backdrop-filter:blur(4px);
+  display:grid;place-items:center;padding:16px;z-index:999;
 }
 .modal-box{
-  width:100%;
-  max-width:440px;
-  max-height:86vh;
-  overflow-y:auto;
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:22px;
-  padding:18px;
-  box-shadow:0 20px 60px #0009;
-  text-align:center;
+  width:100%;max-width:440px;max-height:86vh;overflow-y:auto;
+  background:var(--surface);border:1px solid var(--border-strong);border-radius:20px;padding:18px;
+  box-shadow:0 20px 60px #0009;text-align:center;
 }
 .modal-box h3{margin:0 0 8px;color:var(--gold);font-size:18px}
 .modal-box p{margin:0 0 14px;color:var(--text);font-size:14px;line-height:1.7}
 .modal-actions{display:flex;gap:8px}
 .modal-actions button{margin:0}
 
-/* التقييم والسجل داخل النافذة */
-.xp-bar-track{
-  width:100%;
-  height:10px;
-  background:#1f3552;
-  border-radius:99px;
-  overflow:hidden;
-  margin:8px 0;
-}
-.xp-bar-fill{
-  height:100%;
-  background:linear-gradient(90deg,#cd7f32,#efbd52);
-  border-radius:99px;
-  transition:width .25s ease;
-}
-.tiers-list{
-  display:grid;
-  gap:6px;
-  margin:10px 0 14px;
-  text-align:start;
-}
+.xp-bar-track{width:100%;height:10px;background:#1f3552;border-radius:99px;overflow:hidden;margin:8px 0}
+.xp-bar-fill{height:100%;background:linear-gradient(90deg,#cd7f32,#efbd52);border-radius:99px;transition:width .25s ease}
+.tiers-list{display:grid;gap:6px;margin:10px 0 14px;text-align:start}
 .tier-row{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:8px 11px;
-  background:#192f4b;
-  border:1px solid #2e4866;
-  border-radius:11px;
-  font-size:12px;
+  display:flex;align-items:center;justify-content:space-between;padding:8px 11px;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:11px;font-size:12px;
 }
-.tier-row.current{
-  border-color:var(--gold);
-  background:#223e61;
-}
-.stats-strip{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:6px;
-  margin:10px 0;
-  font-variant-numeric:tabular-nums;
-}
-.stat-cell{
-  background:#192f4b;
-  border:1px solid #2e4866;
-  border-radius:11px;
-  padding:8px 4px;
-}
+.tier-row.current{border-color:var(--gold);background:#223e61}
+.stats-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0;font-variant-numeric:tabular-nums}
+.stat-cell{background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:8px 4px}
 .stat-num{font-size:16px;font-weight:bold;color:var(--gold)}
 .stat-lbl{font-size:11px;color:var(--muted)}
-.history-list{
-  display:grid;
-  gap:7px;
-  text-align:start;
-  margin:10px 0 14px;
-}
+.history-list{display:grid;gap:7px;text-align:start;margin:10px 0 14px}
 .history-item{
-  background:#192f4b;
-  border:1px solid #2e4866;
-  border-radius:11px;
-  padding:9px 11px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  font-size:12px;
+  background:var(--surface-2);border:1px solid var(--border);border-radius:11px;padding:9px 11px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;
 }
 .history-res{font-weight:bold}
-.history-res.win{color:var(--success)}
+.history-res.win{color:var(--emerald)}
 .history-res.loss{color:var(--danger)}
 .history-res.draw{color:var(--gold)}
 
-@media(max-width:420px){
-  body{padding:9px}
-  main{padding:14px;margin:4px auto}
-  .logo{font-size:29px}
-  .top-controls{grid-template-columns:1fr}
-  .join-row{grid-template-columns:1fr}
-  .join-row button{width:100%}
+.apk-btn{
+  display:block;width:100%;padding:11px 14px;background:var(--surface-2);color:#cbd5e1;
+  font-weight:700;font-size:13px;border:1px solid var(--border);border-radius:11px;cursor:default;
+}
+.apk-btn:active{transform:none}
+
+.site-footer{
+  border-top:1px solid var(--border);
+  padding:20px 16px 28px;
+  text-align:center;
+  color:var(--muted);
+  font-size:12.5px;
 }
 </style>
 </head>
 
 <body>
-<main>
 
-<div class="header-wrap">
-  <div class="logo">XO ONLINE</div>
-  <p id="appSubtitle" class="subtitle">العب ألعابًا ثنائية وجماعية مع أصدقائك عبر الإنترنت</p>
-</div>
+<!-- ========= الشريط العلوي: شعار ZUNVORA + القسمين الرئيسيين + التحكم ========= -->
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand-zone">
+      <button id="menuToggleBtn" class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <a href="#online-games" id="brandHomeLink" class="brand-link">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <span class="brand-wordmark">ZUNVORA</span>
+      </a>
+    </div>
 
-<!-- شريط الموسيقى + زر اللغة -->
-<div class="top-controls">
-  <div class="music-bar" aria-label="Music control">
-    <div class="music-meta">
-      <div class="music-badge" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <nav class="top-nav" aria-label="Main sections">
+      <button id="topNavOnlineBtn" class="nav-text-btn active" type="button">ONLINE GAMES</button>
+      <button id="topNavMultiBtn" class="nav-text-btn" type="button">MULTIPLAYER</button>
+    </nav>
+
+    <div class="header-actions">
+      <button id="musicToggleBtn" class="icon-pill-btn" type="button" aria-pressed="false" title="Egzod - Royalty">
+        <svg id="musicIconOn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
           <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
           <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
           <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
         </svg>
-      </div>
-      <div class="music-text">
-        <div class="music-title">Egzod - Royalty</div>
-        <div id="musicStatusText" class="music-sub">موسيقى الخلفية</div>
-      </div>
-    </div>
-    <button id="musicToggleBtn" class="music-toggle-btn" type="button" aria-pressed="false">
-      <svg id="musicIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-        <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
-        <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-      </svg>
-      <svg id="musicIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" hidden>
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <line x1="23" y1="9" x2="17" y2="15"></line>
-        <line x1="17" y1="9" x2="23" y2="15"></line>
-      </svg>
-      <span id="musicBtnLabel">مفتوح</span>
-    </button>
-  </div>
+        <svg id="musicIconOff" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" hidden>
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <span id="musicBtnLabel" class="hide-xs">مفتوح</span>
+      </button>
 
-  <button id="langToggleBtn" class="lang-toggle-btn" type="button">EN / ع</button>
-</div>
+      <button id="langToggleBtn" class="icon-pill-btn" type="button">EN</button>
+      <button id="headerAccountBtn" class="account-cta-btn" type="button">تسجيل الدخول</button>
+    </div>
+  </div>
+</header>
 
 <audio id="bgMusic" loop preload="auto" playsinline>
   <source src="/assets/royalty.mp3" type="audio/mpeg">
   <source src="https://audio.ncs.io/royalty/original-34b6a41e.mp3" type="audio/mpeg">
 </audio>
 
-<div id="connectionBanner" class="notice offline" hidden></div>
-<div id="globalMessage" class="toast-banner" hidden></div>
+<!-- ========= القائمة الجانبية المنزلقة (☰) بقسمين فقط ========= -->
+<div id="drawerBackdrop" class="drawer-backdrop" hidden>
+  <aside class="sidebar-drawer" role="dialog" aria-modal="true" aria-label="ZUNVORA Navigation">
+    <div>
+      <div class="drawer-top">
+        <div>
+          <div class="brand-wordmark" style="font-size:20px">ZUNVORA</div>
+          <div class="drawer-tagline">YOUR WORLD OF GAMES</div>
+        </div>
+        <button id="drawerCloseBtn" class="drawer-close" type="button" aria-label="Close">✕</button>
+      </div>
 
-<!-- شاشة الدخول -->
-<section id="authScreen" hidden>
-  <div class="card featured">
-    <h2 id="authTitle">تسجيل الدخول</h2>
-    <p id="authDesc" class="small">ادخل بحساب Google لحفظ ملفك وتقييمك وسجل مبارياتك، أو ادخل كضيف</p>
+      <!-- القسمان الرئيسيان المطلوبان فقط -->
+      <div class="drawer-nav">
+        <button id="drawerOnlineBtn" class="drawer-nav-item active" type="button">
+          <div class="drawer-nav-main">
+            <div class="drawer-nav-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                <path d="M6 12h4"></path>
+                <path d="M8 10v4"></path>
+                <circle cx="15" cy="11" r="1"></circle>
+                <circle cx="17" cy="13" r="1"></circle>
+              </svg>
+            </div>
+            <div>
+              <div class="drawer-nav-title">ONLINE GAMES</div>
+              <div id="drawerOnlineSub" class="drawer-nav-sub">اكتشف والعب أونلاين فورًا</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
 
-    <button id="googleLoginBtn" class="gsi-material-button" type="button">
+        <button id="drawerMultiBtn" class="drawer-nav-item" type="button">
+          <div class="drawer-nav-main">
+            <div class="drawer-nav-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="drawer-nav-title">MULTIPLAYER</div>
+              <div id="drawerMultiSub" class="drawer-nav-sub">ألعاب جماعية مع الأصدقاء</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <div class="drawer-music-box">
+        <div style="min-width:0;text-align:start">
+          <div style="font-size:12px;font-weight:800;color:#fff;direction:ltr;text-align:left">Egzod - Royalty</div>
+          <div id="musicStatusText" style="font-size:11px;color:var(--muted)">موسيقى الخلفية</div>
+        </div>
+        <button id="drawerMusicBtn" class="icon-pill-btn" type="button">مفتوح</button>
+      </div>
+
+      <div id="apkCard">
+        <button id="apkComingSoonBtn" class="apk-btn" type="button">APK Coming Soon</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ========= المحتوى الرئيسي ========= -->
+<main class="page-shell">
+  <div id="connectionBanner" class="notice offline" hidden></div>
+  <div id="globalMessage" class="toast-banner" hidden></div>
+
+  <!-- 1. قسم ONLINE GAMES (يفتح افتراضيًا عند دخول الموقع) -->
+  <section id="onlineGamesView">
+    <!-- لعبة مميزة في أعلى الصفحة -->
+    <div id="heroSpotlight" class="hero-spotlight"></div>
+
+    <!-- مربع البحث والتصنيفات داخل ONLINE GAMES -->
+    <div class="discovery-toolbar">
+      <div class="search-bar-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </span>
+        <input id="gameSearchInput" class="search-input" type="search" placeholder="ابحث عن لعبة بالاسم أو التصنيف...">
+        <button id="searchClearBtn" class="search-clear-btn" type="button" hidden aria-label="Clear search">✕</button>
+      </div>
+
+      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Game categories"></div>
+    </div>
+
+    <!-- نتائج البحث/التصفية عند تفعيلها -->
+    <div id="searchResultsSection" class="game-section" hidden>
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2 id="searchResultsTitle" class="section-title">نتائج البحث</h2>
+          <span id="searchResultsCount" class="section-count"></span>
+        </div>
+        <button id="resetSearchFilterBtn" class="ghost-action-btn" style="min-height:36px;padding:6px 12px;font-size:12px" type="button">عرض الكل</button>
+      </div>
+      <div id="searchResultsGrid" class="games-results-grid"></div>
+    </div>
+
+    <!-- صفوف الاكتشاف الأفقية القابلة للتمرير -->
+    <div id="discoveryRowsContainer"></div>
+  </section>
+
+  <!-- 2. صفحة تشغيل اللعبة المستقلة داخل الموقع -->
+  <section id="gamePlayerView" class="player-page" hidden>
+    <div class="player-topbar">
+      <div class="player-title-block">
+        <h1 id="playerGameTitle" class="player-title">Game</h1>
+        <div id="playerGameMeta" class="player-subtitle"></div>
+      </div>
+
+      <div class="player-controls">
+        <button id="playerBackBtn" class="player-btn" type="button">← العودة إلى الألعاب</button>
+        <button id="playerStartBtn" class="player-btn play" type="button">▶ PLAY</button>
+        <button id="playerFullscreenBtn" class="player-btn" type="button">⛶ ملء الشاشة</button>
+      </div>
+    </div>
+
+    <div id="playerStageShell" class="player-stage-shell landscape">
+      <button id="playerExitFsBtn" class="player-exit-fs" type="button" hidden>✕ إنهاء ملء الشاشة</button>
+      <iframe
+        id="gameEmbedFrame"
+        class="game-iframe"
+        title="Game Player"
+        allow="autoplay; fullscreen; gamepad; encrypted-media; clipboard-write"
+        allowfullscreen
+        hidden
+      ></iframe>
+
+      <!-- شاشة البداية / التحميل / معالجة تعذر التحميل (تمنع الصفحة الفارغة تمامًا) -->
+      <div id="stageOverlay" class="stage-overlay" hidden>
+        <img id="stageCoverBg" class="stage-cover-bg" alt="" referrerPolicy="no-referrer">
+        <div class="stage-overlay-inner">
+          <div id="stageSpinner" class="spinner" hidden></div>
+          <h3 id="stageOverlayTitle" style="margin:0;color:#fff;font-size:20px"></h3>
+          <p id="stageOverlayMsg" style="margin:0;color:#cbd5e1;font-size:13.5px;line-height:1.65"></p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:4px">
+            <button id="stageOverlayPlayBtn" class="play-primary-btn" type="button">▶ PLAY</button>
+            <a id="stageExternalLink" class="ghost-action-btn" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration:none;display:inline-flex;align-items:center" hidden>فتح صفحة اللعبة الرسمية</a>
+            <button id="stageBackFallbackBtn" class="ghost-action-btn" type="button">العودة إلى الألعاب</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="player-info-grid">
+      <div class="info-panel">
+        <h3 id="aboutGameHeading">عن اللعبة</h3>
+        <p id="playerGameDesc"></p>
+        <p id="playerAttributionNote" class="small" style="margin-top:10px"></p>
+      </div>
+      <div class="info-panel">
+        <h3 id="compatHeading">بيانات التوافق</h3>
+        <div id="playerCompatList" class="compat-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. قسم MULTIPLAYER (يحفظ لعبة XO الأصلية + Connect 4 + Snakes + Classic Ludo + Firebase) -->
+  <section id="multiplayerView" class="mp-shell" hidden>
+    <div id="mpHeaderCard" class="card" style="text-align:start">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+        <div>
+          <h2 id="mpSectionTitle" style="margin:0">MULTIPLAYER — العب مع أصدقائك</h2>
+          <p id="mpSectionDesc" class="small" style="margin:2px 0 0">غرف أونلاين فورية عبر Firebase مع حفظ التقييم والسجل</p>
+        </div>
+        <button id="mpToOnlineBtn" class="ghost-action-btn" style="min-height:38px;padding:7px 12px;font-size:12px" type="button">ONLINE GAMES</button>
+      </div>
+    </div>
+
+    <!-- بطاقة الدخول داخل Multiplayer إذا لم يسجل المستخدم الدخول بعد -->
+    <section id="authScreen" hidden>
+      <div class="card featured">
+        <h2 id="authTitle">تسجيل الدخول للمباريات الجماعية</h2>
+        <p id="authDesc" class="small">ادخل بحساب Google لحفظ الآيدي والتقييم والسجل، أو ادخل كضيف</p>
+
+        <button id="googleLoginBtn" class="gsi-material-button" type="button">
+          <div class="gsi-material-button-content-wrapper">
+            <div class="gsi-material-button-icon">
+              <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display:block;">
+                <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+                <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+                <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+                <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+              </svg>
+            </div>
+            <span id="googleLoginLabel" class="gsi-material-button-contents">الدخول بحساب Google</span>
+          </div>
+        </button>
+
+        <div id="authDivider" class="divider">أو</div>
+        <button id="guestLogin" class="secondary" type="button">الدخول كضيف</button>
+      </div>
+    </section>
+
+    <!-- قائمة اللعب الجماعي (بعد تسجيل الدخول) -->
+    <section id="lobby" hidden>
+      <div class="profile-card">
+        <div class="profile-top">
+          <div class="player-details">
+            <div id="playerNameText" class="player-name">لاعب</div>
+            <div id="playerModeText" class="player-sub"></div>
+            <div class="player-id-line">
+              <span id="playerIdLabel">ID اللاعب:</span>
+              <span id="playerCodeText" class="player-id-code">------</span>
+            </div>
+          </div>
+          <div class="player-actions">
+            <button id="upgradeWithGoogle" class="compact-btn" type="button" hidden>ربط Google</button>
+            <button id="changeAccount" class="compact-btn secondary" type="button">خروج</button>
+          </div>
+        </div>
+
+        <button id="openRankHistoryBtn" class="rank-trigger-btn" type="button">
+          <div class="rank-left">
+            <div id="rankMedalBox" class="rank-medal-wrap"></div>
+            <div>
+              <div id="rankTitleLine" class="rank-title-line">برونزي</div>
+              <div id="rankXpLine" class="rank-xp-line">0 / 100 XP</div>
+            </div>
+          </div>
+          <span id="rankHistoryCta" class="rank-cta">التقييم والسجل</span>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2 id="chooseGameHeading">اختر اللعبة الجماعية</h2>
+        <span id="selectedGameMeta">لعب باثنين</span>
+      </div>
+      <div id="gamesGrid" class="games-grid"></div>
+
+      <div class="card featured">
+        <h2 id="quickMatchHeading">مباراة سريعة عبر الخادم</h2>
+        <p id="quickMatchDesc" class="small">ينشئ الخادم رمز الغرفة تلقائيًا ويبدأ اللعب عند اكتمال العدد</p>
+        <button id="quickMatchBtn" type="button">ابحث عن لاعبين وابدأ</button>
+        <div id="matchmakingBox" class="notice waiting" hidden>
+          <div id="matchmakingText"></div>
+          <button id="cancelMatchBtn" class="danger-btn" type="button">إلغاء البحث</button>
+        </div>
+      </div>
+
+      <div id="rejoinCard" class="card" hidden>
+        <h2 id="rejoinTitle">غرفتك السابقة</h2>
+        <p class="small" id="rejoinHint"></p>
+        <button id="rejoinRoom" type="button"></button>
+      </div>
+
+      <div class="card">
+        <h2 id="privateRoomHeading">غرفة خاصة</h2>
+        <p id="privateRoomDesc" class="small">أنشئ غرفة برمز خاص أو اكتب كود صديقك للدخول</p>
+        <button id="create" class="secondary" type="button">إنشاء غرفة جديدة</button>
+
+        <div id="joinDivider" class="divider">أو الانضمام بكود</div>
+        <div class="join-row">
+          <input id="roomCode" inputmode="numeric" maxlength="12" placeholder="اكتب كود الغرفة" dir="ltr">
+          <button id="join" type="button">دخول</button>
+        </div>
+      </div>
+
+      <!-- مكان منظم لإضافة ألعاب HTML5 جماعية مستقبلًا دون أي ألعاب وهمية -->
+      <div class="card" style="text-align:start">
+        <h2 id="html5MultiHeading">ألعاب HTML5 جماعية إضافية</h2>
+        <div id="html5MultiContainer"></div>
+      </div>
+    </section>
+
+    <!-- شاشة المباراة الحية (XO + Connect 4 + Snakes + Ludo) -->
+    <section id="game" hidden>
+      <div class="card">
+        <h2 id="gameScreenTitle">المباراة</h2>
+        <div id="roomInfo" class="notice"></div>
+
+        <div class="row-actions">
+          <button id="copyRoom" class="secondary" type="button">نسخ كود الغرفة</button>
+          <button id="shareRoom" class="secondary" type="button">مشاركة الكود</button>
+        </div>
+
+        <div id="waitingRoomPanel" class="card" hidden>
+          <div id="playersRoster" class="players-roster"></div>
+          <p id="earlyStartHint" class="small"></p>
+          <button id="earlyStartBtn" class="early-start-btn" type="button" hidden>بدء سريع</button>
+        </div>
+
+        <div id="status" class="notice"></div>
+        <div id="gameArena"></div>
+
+        <button id="rematch" type="button" hidden>إعادة اللعب (مباراة جديدة)</button>
+        <button id="back" class="secondary" type="button">العودة للقائمة</button>
+      </div>
+    </section>
+  </section>
+</main>
+
+<footer id="appFooter" class="site-footer">
+  ZUNVORA • YOUR WORLD OF GAMES
+</footer>
+
+<!-- نافذة تسجيل الدخول السريعة من الشريط العلوي -->
+<div id="authModalBackdrop" class="modal-backdrop" hidden>
+  <div class="modal-box auth-box" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <h3 id="authModalTitle">حسابك في ZUNVORA</h3>
+    <p id="authModalDesc" class="small">ادخل بحساب Google لحفظ الآيدي والتقييم وسجل المباريات، أو ادخل كضيف.</p>
+
+    <button id="modalGoogleLoginBtn" class="gsi-material-button" type="button">
       <div class="gsi-material-button-content-wrapper">
         <div class="gsi-material-button-icon">
           <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display:block;">
@@ -1011,121 +1606,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
             <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
           </svg>
         </div>
-        <span id="googleLoginLabel" class="gsi-material-button-contents">الدخول بحساب Google</span>
+        <span id="modalGoogleLoginLabel" class="gsi-material-button-contents">الدخول بحساب Google</span>
       </div>
     </button>
 
-    <div id="authDivider" class="divider">أو</div>
-
-    <button id="guestLogin" class="secondary" type="button">الدخول كضيف</button>
+    <button id="modalGuestLoginBtn" class="secondary" type="button">الدخول كضيف</button>
+    <button id="closeAuthModalBtn" class="secondary" type="button" style="margin-top:8px">إغلاق</button>
   </div>
-</section>
-
-<!-- قائمة اللعب -->
-<section id="lobby" hidden>
-  <!-- بطاقة الحساب والآيدي العشوائي وخانة التقييم والسجل -->
-  <div class="profile-card">
-    <div class="profile-top">
-      <div class="player-details">
-        <div id="playerNameText" class="player-name">لاعب</div>
-        <div id="playerModeText" class="player-sub"></div>
-        <div class="player-id-line">
-          <span id="playerIdLabel">ID اللاعب:</span>
-          <span id="playerCodeText" class="player-id-code">------</span>
-        </div>
-      </div>
-      <div class="player-actions">
-        <button id="upgradeWithGoogle" class="compact-btn" type="button" hidden>ربط Google</button>
-        <button id="changeAccount" class="compact-btn secondary" type="button">خروج</button>
-      </div>
-    </div>
-
-    <!-- خانة التقييم والسجل القابلة للضغط -->
-    <button id="openRankHistoryBtn" class="rank-trigger-btn" type="button">
-      <div class="rank-left">
-        <div id="rankMedalBox" class="rank-medal-wrap"></div>
-        <div>
-          <div id="rankTitleLine" class="rank-title-line">برونزي</div>
-          <div id="rankXpLine" class="rank-xp-line">0 / 100 XP</div>
-        </div>
-      </div>
-      <span id="rankHistoryCta" class="rank-cta">التقييم والسجل</span>
-    </button>
-  </div>
-
-  <!-- شبكة الألعاب المشهورة بأيقونة مربعة والاسم بالأبيض -->
-  <div class="section-head">
-    <h2 id="chooseGameHeading">اختر اللعبة</h2>
-    <span id="selectedGameMeta">لعب باثنين</span>
-  </div>
-  <div id="gamesGrid" class="games-grid"></div>
-
-  <!-- البحث التلقائي عبر الخادم -->
-  <div class="card featured">
-    <h2 id="quickMatchHeading">مباراة سريعة عبر الخادم</h2>
-    <p id="quickMatchDesc" class="small">ينشئ الخادم رمز الغرفة تلقائيًا ويبدأ اللعب عند اكتمال العدد</p>
-    <button id="quickMatchBtn" type="button">ابحث عن لاعبين وابدأ</button>
-    <div id="matchmakingBox" class="notice waiting" hidden>
-      <div id="matchmakingText"></div>
-      <button id="cancelMatchBtn" class="danger-btn" type="button">إلغاء البحث</button>
-    </div>
-  </div>
-
-  <div id="rejoinCard" class="card" hidden>
-    <h2 id="rejoinTitle">غرفتك السابقة</h2>
-    <p class="small" id="rejoinHint"></p>
-    <button id="rejoinRoom" type="button"></button>
-  </div>
-
-  <!-- الغرفة الخاصة -->
-  <div class="card">
-    <h2 id="privateRoomHeading">غرفة خاصة</h2>
-    <p id="privateRoomDesc" class="small">أنشئ غرفة برمز خاص أو اكتب كود صديقك للدخول</p>
-    <button id="create" class="secondary" type="button">إنشاء غرفة جديدة</button>
-
-    <div id="joinDivider" class="divider">أو الانضمام بكود</div>
-
-    <div class="join-row">
-      <input id="roomCode" inputmode="numeric" maxlength="12" placeholder="اكتب كود الغرفة" dir="ltr">
-      <button id="join" type="button">دخول</button>
-    </div>
-  </div>
-</section>
-
-<!-- شاشة المباراة -->
-<section id="game" hidden>
-  <h2 id="gameScreenTitle">المباراة</h2>
-  <div id="roomInfo" class="notice"></div>
-
-  <div class="row-actions">
-    <button id="copyRoom" class="secondary" type="button">نسخ كود الغرفة</button>
-    <button id="shareRoom" class="secondary" type="button">مشاركة الكود</button>
-  </div>
-
-  <!-- منطقة الانتظار داخل الغرفة + زر البدء السريع للألعاب 3 و 4 لاعبين -->
-  <div id="waitingRoomPanel" class="card" hidden>
-    <div id="playersRoster" class="players-roster"></div>
-    <p id="earlyStartHint" class="small"></p>
-    <button id="earlyStartBtn" class="early-start-btn" type="button" hidden>بدء سريع</button>
-  </div>
-
-  <div id="status" class="notice"></div>
-
-  <!-- مساحة اللعب الديناميكية للألعاب الـ 4 -->
-  <div id="gameArena"></div>
-
-  <button id="rematch" type="button" hidden>إعادة اللعب (مباراة جديدة)</button>
-  <button id="back" class="secondary" type="button">العودة للقائمة</button>
-</section>
-
-<!-- زر التحميل المطلوب: APK Coming Soon غير مستجيب حاليًا -->
-<div id="apkCard" class="apk-card">
-  <div id="apkCardHint" class="small">نسخة تطبيق الأندرويد الرسمية قريبًا</div>
-  <button id="apkComingSoonBtn" class="apk-btn" type="button">APK Coming Soon</button>
 </div>
-
-<div id="appFooter" class="footer">XO ONLINE • منصة ألعاب أونلاين</div>
-</main>
 
 <!-- نافذة التنبيهات والتأكيد -->
 <div id="dialogBackdrop" class="modal-backdrop" hidden>
@@ -1151,7 +1639,6 @@ button:disabled{opacity:.5;cursor:not-allowed}
 </div>
 
 <script type="module">
-
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 
@@ -1203,7 +1690,150 @@ if(IS_ANDROID_APP){
   $("apkCard").hidden = true;
 }
 
-/* تعريف الألعاب الـ 4 المشهورة وسعة اللاعبين */
+/* ============================================================================
+ * قائمة الألعاب الموحدة والقابلة للتوسيع (ZUNVORA CATALOG)
+ * لإضافة لعبة جديدة مستقبلًا: أضف عنصرًا هنا فقط بالبيانات القياسية وستظهر تلقائيًا
+ * في الصفحة الرئيسية، البحث، التصنيفات المناسبة، وصفحة التشغيل المستقلة.
+ * ============================================================================ */
+const CATALOG_GAMES = [
+  {
+    id: "piece-of-cake-merge-bake",
+    title: "Piece of Cake: Merge & Bake",
+    titleAr: "Piece of Cake: Merge & Bake",
+    description: "A merge, puzzle, and café management game where players collect ingredients, discover recipes, renovate the family café, and unlock new locations.",
+    descriptionAr: "لعبة دمج وألغاز وإدارة مقهى. يجمع اللاعب المكونات ويكتشف الوصفات ويعيد ترميم مقهى العائلة ويفتح مناطق ومواقع جديدة.",
+    slug: "piece-of-cake-merge-bake",
+    image: "https://static.playgama.com/p-img/pg/piece-of-cake-merge--bake/big_preview/b772122937124aa6b59d6e130537c8a8?width=448",
+    icon: "https://static.playgama.com/p-img/pg/piece-of-cake-merge--bake/icon/db5eeee7fee34af1984e6c7ff9199283?width=448",
+    gameURL: "https://playgama.com/game/piece-of-cake-merge--bake",
+    embedURL: "https://playgama.com/export/game/piece-of-cake-merge--bake?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
+    category: ["Puzzle", "Cooking", "Casual"],
+    tags: ["Merge", "Puzzle", "Cooking", "Casual", "Cafe", "Bake"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: true,
+    provider: "Playgama",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "xo",
+    title: "Classic XO",
+    titleAr: "إكس أو XO",
+    description: "Classic 3x3 online Tic-Tac-Toe with instant rooms and match history.",
+    descriptionAr: "لعبة إكس أو الكلاسيكية أونلاين للاعبين عبر غرف Firebase الفورية.",
+    slug: "classic-xo",
+    image: "/assets/icons/icon_game_xo_1796138713267.jpg",
+    icon: "/assets/icons/icon_game_xo_1796138713267.jpg",
+    gameURL: "#multiplayer/xo",
+    embedURL: "",
+    category: ["Puzzle", "Casual"],
+    tags: ["XO", "Tic Tac Toe", "Board", "2 Players"],
+    supportedLanguages: ["Arabic", "English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "portrait",
+    gameType: "multiplayer",
+    requiresInternet: true,
+    inAppPurchases: false,
+    provider: "ZUNVORA",
+    isFeatured: false,
+    isNew: false,
+    isPopular: true,
+    internalGameId: "xo",
+    maxPlayers: 2
+  },
+  {
+    id: "connect4",
+    title: "Connect 4",
+    titleAr: "كونكت 4",
+    description: "Drop colored discs to connect four in a row against a live opponent.",
+    descriptionAr: "لعبة كونكت 4 الاستراتيجية لشخصين: صفّ أربع قطع متتالية قبل خصمك.",
+    slug: "connect-4",
+    image: "/assets/icons/icon_game_connect4_1796138714197.jpg",
+    icon: "/assets/icons/icon_game_connect4_1796138714197.jpg",
+    gameURL: "#multiplayer/connect4",
+    embedURL: "",
+    category: ["Puzzle", "Casual"],
+    tags: ["Connect 4", "Strategy", "Board", "2 Players"],
+    supportedLanguages: ["Arabic", "English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "portrait",
+    gameType: "multiplayer",
+    requiresInternet: true,
+    inAppPurchases: false,
+    provider: "ZUNVORA",
+    isFeatured: false,
+    isNew: false,
+    isPopular: true,
+    internalGameId: "connect4",
+    maxPlayers: 2
+  },
+  {
+    id: "snakes",
+    title: "Snakes & Ladders",
+    titleAr: "السلم والثعبان",
+    description: "Roll the dice, climb ladders, and race up to tile 36 with 2 to 3 players.",
+    descriptionAr: "لعبة السلم والثعبان الكلاسيكية أونلاين من 2 إلى 3 لاعبين.",
+    slug: "snakes-and-ladders",
+    image: "/assets/icons/icon_game_snakes_1796138715321.jpg",
+    icon: "/assets/icons/icon_game_snakes_1796138715321.jpg",
+    gameURL: "#multiplayer/snakes",
+    embedURL: "",
+    category: ["Casual"],
+    tags: ["Snakes", "Ladders", "Dice", "Board"],
+    supportedLanguages: ["Arabic", "English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "portrait",
+    gameType: "multiplayer",
+    requiresInternet: true,
+    inAppPurchases: false,
+    provider: "ZUNVORA",
+    isFeatured: false,
+    isNew: false,
+    isPopular: true,
+    internalGameId: "snakes",
+    maxPlayers: 3
+  },
+  {
+    id: "ludo",
+    title: "Classic Ludo",
+    titleAr: "لودو الأصلية",
+    description: "Authentic 15x15 classic Ludo board for 2 to 4 players online.",
+    descriptionAr: "لعبة لودو الأصلية باللوحة الكلاسيكية 15×15 و4 أحجار لكل لاعب أونلاين.",
+    slug: "classic-ludo",
+    image: "/assets/icons/icon_game_ludo_1796138715950.jpg",
+    icon: "/assets/icons/icon_game_ludo_1796138715950.jpg",
+    gameURL: "#multiplayer/ludo",
+    embedURL: "",
+    category: ["Casual", "Puzzle"],
+    tags: ["Ludo", "Board", "Classic", "Dice"],
+    supportedLanguages: ["Arabic", "English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "portrait",
+    gameType: "multiplayer",
+    requiresInternet: true,
+    inAppPurchases: false,
+    provider: "ZUNVORA",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    internalGameId: "ludo",
+    maxPlayers: 4
+  }
+];
+
+/* الألعاب الجماعية الداخلية (تغذي غرفة Firebase الحالية) */
 const GAMES = [
   {
     id: "xo",
@@ -1245,7 +1875,16 @@ const GAMES = [
 
 const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
-/* نظام التقييم والمستويات: برونزي -> فضي (100 XP) -> ذهبي (250 XP) -> بلاتيني (500 XP) -> ماسي (900 XP) */
+const CATEGORY_DEFS = [
+  { id: "all", ar: "جميع الألعاب", en: "All" },
+  { id: "Puzzle", ar: "ألغاز", en: "Puzzle" },
+  { id: "Cooking", ar: "طبخ", en: "Cooking" },
+  { id: "Casual", ar: "خفيفة", en: "Casual" },
+  { id: "Adventure", ar: "مغامرات", en: "Adventure" },
+  { id: "Multiplayer", ar: "جماعية", en: "Multiplayer" }
+];
+
+/* نظام التقييم والمستويات */
 const RANK_TIERS = [
   { id: "bronze",   minXp: 0,   color: "#cd7f32", ar: "برونزي",  en: "Bronze" },
   { id: "silver",   minXp: 100, color: "#cbd5e1", ar: "فضي",     en: "Silver" },
@@ -1255,24 +1894,63 @@ const RANK_TIERS = [
 ];
 
 const PLAYER_COLORS = ["#60a5fa", "#efbd52", "#34d399", "#f87171"];
-
-/* السلم والثعبان (خريطة 1..36) */
 const SNAKE_LADDERS = { 4: 14, 9: 21, 17: 29, 22: 33 };
 const SNAKE_HEADS   = { 16: 6, 24: 12, 31: 19, 34: 20 };
 
-/* القاموس الكامل: العربية والإنجليزية */
 const I18N = {
   ar: {
-    subtitle: "العب ألعابًا ثنائية وجماعية مع أصدقائك عبر الإنترنت",
     musicSubPlaying: "متكرر تلقائيًا • شغّال",
     musicSubMuted: "مكتوم • اضغط السماعة",
     musicSubReady: "متكرر تلقائيًا",
     musicOpen: "مفتوح",
     musicClosed: "مكتوم",
     langBtn: "EN",
+    signInHeader: "تسجيل الدخول",
+    drawerOnlineSub: "اكتشف والعب أونلاين فورًا",
+    drawerMultiSub: "ألعاب جماعية مع الأصدقاء",
+    searchPlaceholder: "ابحث عن لعبة بالاسم أو التصنيف (مثال: Cake، ألغاز، طبخ، XO)...",
+    searchResultsTitle: "نتائج البحث والتصنيف",
+    resetFilter: "عرض الكل",
+    noSearchMatches: "لا توجد ألعاب مطابقة لبحثك حاليًا.",
+    upcomingInCategory: "لا توجد ألعاب مضافة في هذا التصنيف بعد — ستظهر هنا فور إضافتها إلى القائمة.",
+    playBtn: "PLAY",
+    playNowBtn: "PLAY الآن",
+    detailsBtn: "التفاصيل",
+    backToGames: "← العودة إلى الألعاب",
+    fullscreenBtn: "⛶ ملء الشاشة",
+    exitFsBtn: "✕ إنهاء ملء الشاشة",
+    aboutGame: "عن اللعبة",
+    compatTitle: "بيانات التوافق",
+    loadingGameTitle: "جارٍ تجهيز اللعبة...",
+    loadingGameMsg: "يتم تحميل اللعبة من رابط التضمين الرسمي، يرجى الانتظار لحظات.",
+    embedErrorTitle: "تعذر تحميل اللعبة حاليًا",
+    embedErrorOffline: "لا يوجد اتصال بالإنترنت حاليًا. تحقق من الشبكة ثم أعد المحاولة.",
+    embedErrorBlocked: "قد يكون رابط التضمين محجوبًا في المتصفح أو الشبكة الحالية. يمكنك إعادة المحاولة أو فتح صفحة اللعبة الرسمية.",
+    retryBtn: "إعادة المحاولة",
+    openOfficialBtn: "فتح صفحة اللعبة الرسمية",
+    playgamaCredit: "تُشغَّل هذه اللعبة عبر تضمين Playgama الرسمي ولا تدّعي منصة ZUNVORA ملكيتها.",
+    singlePlayerLabel: "فردية",
+    multiPlayerLabel: "جماعية",
+    landscapeLabel: "أفقي",
+    portraitLabel: "عمودي / متجاوب",
+    platformsKey: "الأجهزة المدعومة",
+    orientationKey: "اتجاه الشاشة",
+    languageKey: "اللغة المتاحة",
+    typeKey: "نوع اللعبة",
+    internetKey: "الاتصال بالإنترنت",
+    iapKey: "مشتريات داخل اللعبة",
+    yesLabel: "نعم",
+    noLabel: "لا",
+    requiredLabel: "مطلوب",
+    mpTitle: "MULTIPLAYER — اللعب الجماعي المباشر",
+    mpDesc: "العب لعبة XO الأصلية والألعاب الجماعية مع أصدقائك عبر غرف Firebase الفورية.",
+    html5MultiTitle: "ألعاب HTML5 جماعية إضافية",
+    html5MultiEmpty: "هذا القسم مهيأ لاستقبال ألعاب HTML5 الجماعية الجديدة التي ستضيفها لاحقًا دون التأثير على لعبة XO الأصلية.",
     offlineBanner: "انقطع الاتصال بالإنترنت. جارٍ محاولة إعادة الاتصال...",
-    authTitle: "تسجيل الدخول",
+    authTitle: "تسجيل الدخول للمباريات الجماعية",
     authDesc: "ادخل بحساب Google لحفظ الآيدي والتقييم والسجل، أو ادخل كضيف",
+    authModalTitle: "حسابك في ZUNVORA",
+    authModalDesc: "ادخل بحساب Google لحفظ الآيدي والتقييم وسجل المباريات، أو ادخل كضيف.",
     googleBtn: "الدخول بحساب Google",
     or: "أو",
     guestBtn: "الدخول كضيف",
@@ -1282,10 +1960,10 @@ const I18N = {
     linkGoogle: "ربط Google",
     signOut: "خروج",
     rankHistoryCta: "التقييم والسجل",
-    chooseGame: "اختر اللعبة",
+    chooseGame: "اختر اللعبة الجماعية",
     quickMatch: "مباراة سريعة عبر الخادم",
     quickMatchDesc2: "ينشئ الخادم رمز غرفة ويبدأ اللعب فور دخول اللاعب الثاني",
-    quickMatchDescMulti: "ينشئ الخادم الغرفة: دخول السريع يظهر مع لاعبين فأكثر، وتبدأ تلقائيًا عند اكتمال العدد",
+    quickMatchDescMulti: "ينشئ الخادم الغرفة: البدء السريع يظهر مع لاعبين فأكثر، وتبدأ تلقائيًا عند اكتمال العدد",
     findPlayers: "ابحث عن لاعبين وابدأ",
     cancelSearch: "إلغاء البحث",
     rejoinTitle: "غرفتك السابقة",
@@ -1305,8 +1983,7 @@ const I18N = {
     earlyStartReady: "دخل لاعبان! يمكنك الضغط على بدء سريع أو انتظار اكتمال العدد.",
     rematch: "إعادة اللعب (مباراة جديدة)",
     backToLobby: "العودة للقائمة",
-    apkHint: "نسخة تطبيق الأندرويد الرسمية قريبًا",
-    footer: "XO ONLINE • منصة ألعاب أونلاين",
+    footer: "ZUNVORA • YOUR WORLD OF GAMES",
     profileModalTitle: "التقييم وسجل المباريات",
     close: "إغلاق",
     ok: "موافق",
@@ -1340,22 +2017,61 @@ const I18N = {
     leaveConfirm: "المباراة ما زالت جارية. هل تريد مغادرة الغرفة؟",
     signOutGuestConfirm: "أنت تستخدم حساب ضيف. تسجيل الخروج سينشئ حساب ضيف جديد عند الدخول لاحقًا. هل تريد المتابعة؟",
     signOutConfirm: "هل تريد تسجيل الخروج؟",
-    choosePawnHint: "اختر أحد بيادقك للتحرك خطوات النرد:",
-    inBase: "في القاعدة",
-    homeDone: "وصل للهدف",
-    stepPos: "خطوة"
+    choosePawnHint: "اختر أحد بيادقك للتحرك خطوات النرد:"
   },
   en: {
-    subtitle: "Play classic 2 to 4 player games online with friends",
     musicSubPlaying: "Looping • Playing",
     musicSubMuted: "Muted • Tap speaker",
     musicSubReady: "Looping • Ready",
     musicOpen: "Sound On",
     musicClosed: "Muted",
     langBtn: "عربي",
+    signInHeader: "Sign In",
+    drawerOnlineSub: "Browse & play games instantly",
+    drawerMultiSub: "Real-time rooms with friends",
+    searchPlaceholder: "Search games by title or category (e.g. Cake, Puzzle, Cooking, XO)...",
+    searchResultsTitle: "Filtered Results",
+    resetFilter: "Show All",
+    noSearchMatches: "No games match your search right now.",
+    upcomingInCategory: "No games added to this category yet — any game added to CATALOG_GAMES will appear here automatically.",
+    playBtn: "PLAY",
+    playNowBtn: "PLAY NOW",
+    detailsBtn: "Details",
+    backToGames: "← Back to Games",
+    fullscreenBtn: "⛶ Fullscreen",
+    exitFsBtn: "✕ Exit Fullscreen",
+    aboutGame: "About This Game",
+    compatTitle: "Compatibility & Info",
+    loadingGameTitle: "Loading game...",
+    loadingGameMsg: "Connecting to the official game embed, please wait.",
+    embedErrorTitle: "Unable to load game right now",
+    embedErrorOffline: "You appear to be offline. Check your connection and retry.",
+    embedErrorBlocked: "The game embed could not load in this frame. You can retry or open the official game page.",
+    retryBtn: "Retry",
+    openOfficialBtn: "Open Official Game Page",
+    playgamaCredit: "Embedded via official Playgama link. ZUNVORA does not claim ownership of this title.",
+    singlePlayerLabel: "Single Player",
+    multiPlayerLabel: "Multiplayer",
+    landscapeLabel: "Landscape",
+    portraitLabel: "Portrait / Responsive",
+    platformsKey: "Platforms",
+    orientationKey: "Orientation",
+    languageKey: "Languages",
+    typeKey: "Game Type",
+    internetKey: "Internet",
+    iapKey: "In-App Purchases",
+    yesLabel: "Yes",
+    noLabel: "No",
+    requiredLabel: "Required",
+    mpTitle: "MULTIPLAYER — Play Together",
+    mpDesc: "Play Classic XO and multiplayer games with friends via live Firebase rooms.",
+    html5MultiTitle: "Additional HTML5 Multiplayer Games",
+    html5MultiEmpty: "Ready for new HTML5 multiplayer games you design later without touching Classic XO or Firebase rooms.",
     offlineBanner: "Internet disconnected. Trying to reconnect...",
-    authTitle: "Sign In",
+    authTitle: "Sign In for Multiplayer",
     authDesc: "Sign in with Google to save your fixed ID, Rank & Match History, or join as Guest",
+    authModalTitle: "ZUNVORA Account",
+    authModalDesc: "Sign in with Google to keep your Player ID, Rank, and Match History, or continue as Guest.",
     googleBtn: "Sign in with Google",
     or: "OR",
     guestBtn: "Continue as Guest",
@@ -1365,7 +2081,7 @@ const I18N = {
     linkGoogle: "Link Google",
     signOut: "Sign Out",
     rankHistoryCta: "Rank & History",
-    chooseGame: "Choose Game",
+    chooseGame: "Choose Multiplayer Game",
     quickMatch: "Server Quick Match",
     quickMatchDesc2: "Server assigns a room code and starts as soon as 2 players join",
     quickMatchDescMulti: "Quick Start activates at 2+ players, and auto-starts when the room fills up",
@@ -1388,8 +2104,7 @@ const I18N = {
     earlyStartReady: "2+ players ready! Tap Quick Start or wait for full room.",
     rematch: "Rematch (New Round)",
     backToLobby: "Back to Lobby",
-    apkHint: "Official Android APK coming soon",
-    footer: "XO ONLINE • Multiplayer Game Hub",
+    footer: "ZUNVORA • YOUR WORLD OF GAMES",
     profileModalTitle: "Rank Tiers & Match History",
     close: "Close",
     ok: "OK",
@@ -1423,10 +2138,7 @@ const I18N = {
     leaveConfirm: "Match is still active. Leave this room?",
     signOutGuestConfirm: "You are signed in as a Guest. Signing out will create a new guest ID next time. Continue?",
     signOutConfirm: "Do you want to sign out?",
-    choosePawnHint: "Select one of your pawns to move:",
-    inBase: "In Base",
-    homeDone: "Home",
-    stepPos: "Step"
+    choosePawnHint: "Select one of your pawns to move:"
   }
 };
 
@@ -1438,6 +2150,15 @@ try{
 
 const t = key => (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
 
+/* حالة التنقل في المنصة */
+let activeSection = "online"; // "online" | "multiplayer" | "player"
+let activeCategory = "all";
+let searchQuery = "";
+let activePortalGame = null;
+let embedLoadTimer = null;
+let isPseudoFullscreen = false;
+
+/* حالة Firebase والغرف */
 let app, db, auth, googleProvider;
 let uid = null;
 let myDisplayName = "Player";
@@ -1446,7 +2167,7 @@ let historyItems = [];
 let selectedGameId = "xo";
 
 let isSigningIn = false;
-let currentScreen = "auth";
+let currentScreen = "auth"; // داخل multiplayer: "auth" | "lobby" | "game"
 let currentRoom = null;
 let unsubscribeRoom = null;
 let unsubscribeMatchmaking = null;
@@ -1460,8 +2181,7 @@ let toastTimer = null;
 let pendingLoginToast = "";
 const awardedRounds = new Set();
 
-/* إشعار علوي 3 ثوانٍ */
-
+/* ========= إشعارات 3 ثوانٍ ========= */
 function showToast(message, durationMs = 3000, isError = false){
   const el = $("globalMessage");
   if(toastTimer){
@@ -1487,9 +2207,22 @@ function hideToast(){
   $("globalMessage").hidden = true;
 }
 
-/* مؤثرات صوتية خفيفة متزامنة مع كتم الصوت */
-
+/* ========= مؤثرات صوتية وموسيقى الخلفية Egzod - Royalty ========= */
 let audioCtx = null;
+const bgMusic = $("bgMusic");
+let isMusicMuted = false;
+
+try{
+  isMusicMuted = localStorage.getItem(MUSIC_MUTED_KEY) === "1";
+}catch(_){
+  isMusicMuted = false;
+}
+
+if(bgMusic){
+  bgMusic.volume = 0.4;
+  bgMusic.muted = isMusicMuted;
+}
+
 function playSfx(kind){
   if(isMusicMuted) return;
   try{
@@ -1526,24 +2259,9 @@ function playSfx(kind){
   }catch(_){}
 }
 
-/* موسيقى الخلفية Egzod - Royalty مع زر السماعة العلوي */
-
-const bgMusic = $("bgMusic");
-let isMusicMuted = false;
-
-try{
-  isMusicMuted = localStorage.getItem(MUSIC_MUTED_KEY) === "1";
-}catch(_){
-  isMusicMuted = false;
-}
-
-if(bgMusic){
-  bgMusic.volume = 0.42;
-  bgMusic.muted = isMusicMuted;
-}
-
 function updateMusicUi(){
   const btn = $("musicToggleBtn");
+  const drawerBtn = $("drawerMusicBtn");
   const iconOn = $("musicIconOn");
   const iconOff = $("musicIconOff");
   const label = $("musicBtnLabel");
@@ -1555,16 +2273,12 @@ function updateMusicUi(){
   iconOn.hidden = isMusicMuted;
   iconOff.hidden = !isMusicMuted;
 
-  if(isMusicMuted){
-    label.textContent = t("musicClosed");
-    sub.textContent = t("musicSubMuted");
-  }else if(activePlaying){
-    label.textContent = t("musicOpen");
-    sub.textContent = t("musicSubPlaying");
-  }else{
-    label.textContent = t("musicOpen");
-    sub.textContent = t("musicSubReady");
-  }
+  const stateTxt = isMusicMuted ? t("musicClosed") : t("musicOpen");
+  label.textContent = stateTxt;
+  drawerBtn.textContent = stateTxt;
+  sub.textContent = isMusicMuted
+    ? t("musicSubMuted")
+    : (activePlaying ? t("musicSubPlaying") : t("musicSubReady"));
 }
 
 async function startMusicIfAllowed(){
@@ -1612,9 +2326,13 @@ $("musicToggleBtn").addEventListener("click", e => {
   e.stopPropagation();
   toggleMusic();
 });
+$("drawerMusicBtn").addEventListener("click", e => {
+  e.stopPropagation();
+  toggleMusic();
+});
 
 const unlockMusicOnGesture = e => {
-  if(e.target && e.target.closest && e.target.closest("#musicToggleBtn")){
+  if(e.target && e.target.closest && (e.target.closest("#musicToggleBtn") || e.target.closest("#drawerMusicBtn"))){
     return;
   }
   if(!isMusicMuted && bgMusic && bgMusic.paused){
@@ -1624,8 +2342,615 @@ const unlockMusicOnGesture = e => {
 window.addEventListener("pointerdown", unlockMusicOnGesture, { passive: true });
 window.addEventListener("keydown", unlockMusicOnGesture, { passive: true });
 
-/* نظام التقييم والأوسمة */
+/* ========= القائمة الجانبية المنزلقة (☰) والتنقل بين الأقسام ========= */
+function openDrawer(){
+  $("drawerBackdrop").hidden = false;
+  $("menuToggleBtn").setAttribute("aria-expanded", "true");
+}
 
+function closeDrawer(){
+  $("drawerBackdrop").hidden = true;
+  $("menuToggleBtn").setAttribute("aria-expanded", "false");
+}
+
+$("menuToggleBtn").onclick = () => {
+  if($("drawerBackdrop").hidden) openDrawer();
+  else closeDrawer();
+};
+$("drawerCloseBtn").onclick = closeDrawer;
+$("drawerBackdrop").onclick = e => {
+  if(e.target === $("drawerBackdrop")) closeDrawer();
+};
+
+function setActivePortalSection(section, options = {}){
+  if(section !== "player"){
+    teardownEmbeddedPlayer();
+  }
+  activeSection = section;
+
+  $("onlineGamesView").hidden = section !== "online";
+  $("gamePlayerView").hidden = section !== "player";
+  $("multiplayerView").hidden = section !== "multiplayer";
+
+  const onlineHighlighted = section === "online" || section === "player";
+  $("topNavOnlineBtn").classList.toggle("active", onlineHighlighted);
+  $("topNavMultiBtn").classList.toggle("active", section === "multiplayer");
+  $("drawerOnlineBtn").classList.toggle("active", onlineHighlighted);
+  $("drawerMultiBtn").classList.toggle("active", section === "multiplayer");
+
+  if(!options.skipHash){
+    if(section === "online"){
+      history.replaceState(null, "", "#online-games");
+    }else if(section === "multiplayer"){
+      history.replaceState(null, "", "#multiplayer");
+    }
+  }
+  window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+$("brandHomeLink").onclick = e => {
+  e.preventDefault();
+  closeDrawer();
+  setActivePortalSection("online");
+};
+$("topNavOnlineBtn").onclick = () => setActivePortalSection("online");
+$("topNavMultiBtn").onclick = () => setActivePortalSection("multiplayer");
+$("drawerOnlineBtn").onclick = () => {
+  closeDrawer();
+  setActivePortalSection("online");
+};
+$("drawerMultiBtn").onclick = () => {
+  closeDrawer();
+  setActivePortalSection("multiplayer");
+};
+$("mpToOnlineBtn").onclick = () => setActivePortalSection("online");
+
+/* ========= عرض بوابة ONLINE GAMES والصفوف الأفقية والبحث ========= */
+function gameDisplayTitle(g){
+  return currentLang === "ar" ? (g.titleAr || g.title) : g.title;
+}
+
+function gameDisplayDesc(g){
+  return currentLang === "ar" ? (g.descriptionAr || g.description) : (g.description || g.descriptionAr);
+}
+
+function gameTypeLabel(g){
+  return g.gameType === "multiplayer" ? t("multiPlayerLabel") : t("singlePlayerLabel");
+}
+
+function createThumbFallbackEl(label){
+  const fb = document.createElement("div");
+  fb.className = "thumb-fallback";
+  fb.textContent = label;
+  return fb;
+}
+
+function createPortalGameCard(game){
+  const card = document.createElement("article");
+  card.className = "portal-card";
+
+  const thumb = document.createElement("div");
+  thumb.className = "portal-thumb";
+  thumb.onclick = () => launchPortalGame(game);
+
+  const img = document.createElement("img");
+  img.src = game.image || game.icon;
+  img.alt = gameDisplayTitle(game);
+  img.loading = "lazy";
+  img.referrerPolicy = "no-referrer";
+  img.onerror = () => {
+    if(game.icon && img.src !== game.icon){
+      img.src = game.icon;
+      return;
+    }
+    img.remove();
+    thumb.appendChild(createThumbFallbackEl(gameDisplayTitle(game)));
+  };
+  thumb.appendChild(img);
+
+  const body = document.createElement("div");
+  body.className = "portal-card-body";
+
+  const title = document.createElement("h3");
+  title.className = "portal-card-title";
+  title.textContent = gameDisplayTitle(game);
+  title.onclick = () => launchPortalGame(game);
+
+  const meta = document.createElement("div");
+  meta.className = "portal-card-meta";
+  meta.textContent = [...(game.category || []), gameTypeLabel(game)].join(" · ");
+
+  const playBtn = document.createElement("button");
+  playBtn.type = "button";
+  playBtn.className = "card-play-btn";
+  playBtn.textContent = t("playBtn");
+  playBtn.onclick = () => launchPortalGame(game);
+
+  body.appendChild(title);
+  body.appendChild(meta);
+  body.appendChild(playBtn);
+  card.appendChild(thumb);
+  card.appendChild(body);
+  return card;
+}
+
+function renderHeroSpotlight(){
+  const host = $("heroSpotlight");
+  host.innerHTML = "";
+  const featured = CATALOG_GAMES.find(g => g.isFeatured) || CATALOG_GAMES[0];
+  if(!featured) return;
+
+  const content = document.createElement("div");
+  content.className = "hero-content";
+
+  const kicker = document.createElement("div");
+  kicker.className = "hero-kicker";
+  kicker.textContent = "ZUNVORA · YOUR WORLD OF GAMES";
+
+  const h1 = document.createElement("h1");
+  h1.className = "hero-title";
+  h1.textContent = gameDisplayTitle(featured);
+
+  const desc = document.createElement("p");
+  desc.className = "hero-desc";
+  desc.textContent = gameDisplayDesc(featured);
+
+  const meta = document.createElement("div");
+  meta.className = "hero-meta";
+  meta.textContent = [
+    ...(featured.category || []),
+    gameTypeLabel(featured),
+    featured.screenOrientation === "landscape" ? t("landscapeLabel") : t("portraitLabel"),
+    (featured.platforms || []).join(" / ")
+  ].join(" · ");
+
+  const actions = document.createElement("div");
+  actions.className = "hero-actions";
+
+  const playBtn = document.createElement("button");
+  playBtn.type = "button";
+  playBtn.className = "play-primary-btn";
+  playBtn.textContent = "▶ " + t("playNowBtn");
+  playBtn.onclick = () => launchPortalGame(featured);
+
+  const mpJumpBtn = document.createElement("button");
+  mpJumpBtn.type = "button";
+  mpJumpBtn.className = "ghost-action-btn";
+  mpJumpBtn.textContent = "MULTIPLAYER";
+  mpJumpBtn.onclick = () => setActivePortalSection("multiplayer");
+
+  actions.appendChild(playBtn);
+  actions.appendChild(mpJumpBtn);
+
+  content.appendChild(kicker);
+  content.appendChild(h1);
+  content.appendChild(desc);
+  content.appendChild(meta);
+  content.appendChild(actions);
+
+  const media = document.createElement("div");
+  media.className = "hero-media";
+  const img = document.createElement("img");
+  img.src = featured.image || featured.icon;
+  img.alt = gameDisplayTitle(featured);
+  img.referrerPolicy = "no-referrer";
+  img.onerror = () => {
+    img.remove();
+    media.appendChild(createThumbFallbackEl(gameDisplayTitle(featured)));
+  };
+  media.appendChild(img);
+
+  host.appendChild(content);
+  host.appendChild(media);
+}
+
+function renderCategoryTabs(){
+  const wrap = $("categoryTabs");
+  wrap.innerHTML = "";
+  CATEGORY_DEFS.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cat-tab" + (activeCategory === cat.id ? " active" : "");
+    btn.textContent = currentLang === "ar" ? cat.ar : cat.en;
+    btn.onclick = () => {
+      activeCategory = cat.id;
+      renderCategoryTabs();
+      renderOnlineGamesCatalog();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function matchesSearchAndCategory(game){
+  if(activeCategory !== "all"){
+    if(activeCategory === "Multiplayer"){
+      if(game.gameType !== "multiplayer") return false;
+    }else{
+      const cats = [...(game.category || []), ...(game.tags || [])].map(s => s.toLowerCase());
+      if(!cats.includes(activeCategory.toLowerCase())) return false;
+    }
+  }
+
+  const q = searchQuery.trim().toLowerCase();
+  if(!q) return true;
+
+  const haystack = [
+    game.title,
+    game.titleAr,
+    game.description,
+    game.descriptionAr,
+    game.provider,
+    game.gameType === "multiplayer" ? "multiplayer جماعية" : "single فردية",
+    ...(game.category || []),
+    ...(game.tags || [])
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+
+  // دعم مصطلحات عربية شائعة للتصنيفات
+  const arCategoryMap = {
+    "ألغاز": "puzzle",
+    "الغاز": "puzzle",
+    "طبخ": "cooking",
+    "مغامرات": "adventure",
+    "خفيفة": "casual",
+    "جماعية": "multiplayer"
+  };
+  const mapped = arCategoryMap[q] || q;
+  return haystack.includes(q) || haystack.includes(mapped);
+}
+
+function buildCarouselSection(titleAr, titleEn, games, allowEmptyNotice = false){
+  const sec = document.createElement("section");
+  sec.className = "game-section";
+
+  const head = document.createElement("div");
+  head.className = "section-header";
+
+  const titleWrap = document.createElement("div");
+  titleWrap.className = "section-title-wrap";
+  const h2 = document.createElement("h2");
+  h2.className = "section-title";
+  h2.textContent = currentLang === "ar" ? titleAr : titleEn;
+  const cnt = document.createElement("span");
+  cnt.className = "section-count";
+  cnt.textContent = "(" + games.length + ")";
+  titleWrap.appendChild(h2);
+  titleWrap.appendChild(cnt);
+
+  head.appendChild(titleWrap);
+
+  const track = document.createElement("div");
+  track.className = "games-carousel";
+
+  if(games.length > 0){
+    const controls = document.createElement("div");
+    controls.className = "carousel-controls";
+    const prevBtn = document.createElement("button");
+    prevBtn.type = "button";
+    prevBtn.className = "scroll-arrow-btn";
+    prevBtn.setAttribute("aria-label", "Scroll back");
+    prevBtn.textContent = currentLang === "ar" ? "›" : "‹";
+    prevBtn.onclick = () => track.scrollBy({ left: currentLang === "ar" ? 280 : -280, behavior: "smooth" });
+
+    const nextBtn = document.createElement("button");
+    nextBtn.type = "button";
+    nextBtn.className = "scroll-arrow-btn";
+    nextBtn.setAttribute("aria-label", "Scroll forward");
+    nextBtn.textContent = currentLang === "ar" ? "‹" : "›";
+    nextBtn.onclick = () => track.scrollBy({ left: currentLang === "ar" ? -280 : 280, behavior: "smooth" });
+
+    controls.appendChild(prevBtn);
+    controls.appendChild(nextBtn);
+    head.appendChild(controls);
+
+    games.forEach(g => track.appendChild(createPortalGameCard(g)));
+  }else if(allowEmptyNotice){
+    const note = document.createElement("div");
+    note.className = "section-empty-note";
+    note.textContent = t("upcomingInCategory");
+    track.appendChild(note);
+  }
+
+  sec.appendChild(head);
+  sec.appendChild(track);
+  return sec;
+}
+
+function renderOnlineGamesCatalog(){
+  const hasFilter = activeCategory !== "all" || searchQuery.trim().length > 0;
+  const resultsWrap = $("searchResultsSection");
+  const rowsWrap = $("discoveryRowsContainer");
+
+  $("searchClearBtn").hidden = searchQuery.trim().length === 0;
+
+  if(hasFilter){
+    const filtered = CATALOG_GAMES.filter(matchesSearchAndCategory);
+    resultsWrap.hidden = false;
+    $("searchResultsTitle").textContent = t("searchResultsTitle");
+    $("searchResultsCount").textContent = "(" + filtered.length + ")";
+    $("resetSearchFilterBtn").textContent = t("resetFilter");
+
+    const grid = $("searchResultsGrid");
+    grid.innerHTML = "";
+    if(filtered.length){
+      filtered.forEach(g => grid.appendChild(createPortalGameCard(g)));
+    }else{
+      const empty = document.createElement("div");
+      empty.className = "section-empty-note";
+      empty.style.gridColumn = "1 / -1";
+      empty.textContent = t("noSearchMatches");
+      grid.appendChild(empty);
+    }
+  }else{
+    resultsWrap.hidden = true;
+  }
+
+  rowsWrap.innerHTML = "";
+  const byCategory = catName =>
+    CATALOG_GAMES.filter(g => (g.category || []).some(c => c.toLowerCase() === catName.toLowerCase()));
+
+  const sections = [
+    { ar: "الألعاب الشائعة", en: "Popular Games", list: CATALOG_GAMES.filter(g => g.isPopular), emptyNote: false },
+    { ar: "الألعاب الجديدة", en: "New Games", list: CATALOG_GAMES.filter(g => g.isNew), emptyNote: false },
+    { ar: "الألعاب المميزة", en: "Featured Games", list: CATALOG_GAMES.filter(g => g.isFeatured), emptyNote: false },
+    { ar: "ألعاب الألغاز", en: "Puzzle Games", list: byCategory("Puzzle"), emptyNote: true },
+    { ar: "المغامرات", en: "Adventure Games", list: byCategory("Adventure"), emptyNote: true },
+    { ar: "الألعاب الخفيفة", en: "Casual Games", list: byCategory("Casual"), emptyNote: true },
+    { ar: "الطبخ", en: "Cooking Games", list: byCategory("Cooking"), emptyNote: true },
+    { ar: "جميع الألعاب", en: "All Games", list: CATALOG_GAMES, emptyNote: false }
+  ];
+
+  sections.forEach(s => {
+    if(s.list.length > 0 || s.emptyNote){
+      rowsWrap.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.emptyNote));
+    }
+  });
+}
+
+$("gameSearchInput").addEventListener("input", e => {
+  searchQuery = e.target.value || "";
+  renderOnlineGamesCatalog();
+});
+$("searchClearBtn").onclick = () => {
+  searchQuery = "";
+  $("gameSearchInput").value = "";
+  renderOnlineGamesCatalog();
+};
+$("resetSearchFilterBtn").onclick = () => {
+  searchQuery = "";
+  activeCategory = "all";
+  $("gameSearchInput").value = "";
+  renderCategoryTabs();
+  renderOnlineGamesCatalog();
+};
+
+/* ========= صفحة تشغيل الألعاب المستقلة (Playgama & HTML5 Embeds) ========= */
+function clearEmbedTimer(){
+  if(embedLoadTimer){
+    clearTimeout(embedLoadTimer);
+    embedLoadTimer = null;
+  }
+}
+
+function exitFullscreenMode(){
+  if(document.fullscreenElement && document.exitFullscreen){
+    document.exitFullscreen().catch(() => {});
+  }
+  isPseudoFullscreen = false;
+  $("playerStageShell").classList.remove("pseudo-fullscreen");
+  $("playerExitFsBtn").hidden = true;
+}
+
+function teardownEmbeddedPlayer(){
+  clearEmbedTimer();
+  exitFullscreenMode();
+  const frame = $("gameEmbedFrame");
+  frame.onload = null;
+  frame.onerror = null;
+  frame.removeAttribute("src");
+  frame.hidden = true;
+  $("stageOverlay").hidden = true;
+}
+
+function showStageOverlay({ loading = false, title = "", msg = "", showPlay = false, showExternal = false }){
+  const game = activePortalGame;
+  $("stageCoverBg").src = game?.image || game?.icon || "";
+  $("stageSpinner").hidden = !loading;
+  $("stageOverlayTitle").textContent = title;
+  $("stageOverlayMsg").textContent = msg;
+  $("stageOverlayPlayBtn").hidden = !showPlay;
+  $("stageOverlayPlayBtn").textContent = loading ? "" : "▶ " + (showExternal ? t("retryBtn") : t("playBtn"));
+  const ext = $("stageExternalLink");
+  if(showExternal && game?.gameURL && game.gameURL.startsWith("http")){
+    ext.href = game.gameURL;
+    ext.textContent = t("openOfficialBtn");
+    ext.hidden = false;
+  }else{
+    ext.hidden = true;
+  }
+  $("stageBackFallbackBtn").textContent = t("backToGames");
+  $("stageOverlay").hidden = false;
+}
+
+function startEmbeddedIframe(){
+  const game = activePortalGame;
+  if(!game || !game.embedURL) return;
+
+  if(!navigator.onLine){
+    $("gameEmbedFrame").hidden = true;
+    showStageOverlay({
+      loading: false,
+      title: t("embedErrorTitle"),
+      msg: t("embedErrorOffline"),
+      showPlay: true,
+      showExternal: true
+    });
+    return;
+  }
+
+  clearEmbedTimer();
+  const frame = $("gameEmbedFrame");
+  frame.hidden = false;
+
+  showStageOverlay({
+    loading: true,
+    title: t("loadingGameTitle"),
+    msg: t("loadingGameMsg"),
+    showPlay: false,
+    showExternal: false
+  });
+
+  let settled = false;
+  frame.onload = () => {
+    settled = true;
+    clearEmbedTimer();
+    $("stageOverlay").hidden = true;
+  };
+  frame.onerror = () => {
+    settled = true;
+    clearEmbedTimer();
+    frame.hidden = true;
+    showStageOverlay({
+      loading: false,
+      title: t("embedErrorTitle"),
+      msg: t("embedErrorBlocked"),
+      showPlay: true,
+      showExternal: true
+    });
+  };
+
+  embedLoadTimer = setTimeout(() => {
+    if(!settled){
+      showStageOverlay({
+        loading: false,
+        title: t("embedErrorTitle"),
+        msg: t("embedErrorBlocked"),
+        showPlay: true,
+        showExternal: true
+      });
+    }
+  }, 15000);
+
+  frame.src = game.embedURL;
+}
+
+function renderPlayerMetadata(game){
+  $("playerGameTitle").textContent = gameDisplayTitle(game);
+  $("playerGameMeta").textContent = [
+    game.provider || "ZUNVORA",
+    ...(game.category || []),
+    gameTypeLabel(game)
+  ].join(" · ");
+
+  $("aboutGameHeading").textContent = t("aboutGame");
+  $("playerGameDesc").textContent = gameDisplayDesc(game);
+  $("playerAttributionNote").textContent = game.provider === "Playgama" ? t("playgamaCredit") : "";
+
+  $("compatHeading").textContent = t("compatTitle");
+  const list = $("playerCompatList");
+  list.innerHTML = "";
+  const rows = [
+    [t("platformsKey"), (game.platforms || ["Android", "iOS", "Desktop"]).join(" · ")],
+    [t("orientationKey"), game.screenOrientation === "landscape" ? t("landscapeLabel") : t("portraitLabel")],
+    [t("languageKey"), (game.supportedLanguages || ["English"]).join(", ")],
+    [t("typeKey"), gameTypeLabel(game)],
+    [t("internetKey"), game.requiresInternet ? t("requiredLabel") : t("noLabel")],
+    [t("iapKey"), game.inAppPurchases ? t("yesLabel") : t("noLabel")]
+  ];
+  rows.forEach(([k, v]) => {
+    const r = document.createElement("div");
+    r.className = "compat-row";
+    const keyEl = document.createElement("span");
+    keyEl.className = "compat-key";
+    keyEl.textContent = k;
+    const valEl = document.createElement("span");
+    valEl.className = "compat-val";
+    valEl.textContent = v;
+    r.appendChild(keyEl);
+    r.appendChild(valEl);
+    list.appendChild(r);
+  });
+}
+
+function launchPortalGame(game){
+  if(!game) return;
+
+  // الألعاب الجماعية الداخلية (XO / Connect 4 / Snakes / Ludo) تفتح في قسم MULTIPLAYER
+  if(game.internalGameId && !game.embedURL){
+    selectedGameId = game.internalGameId;
+    renderGamesGrid();
+    setActivePortalSection("multiplayer");
+    return;
+  }
+
+  activePortalGame = game;
+  setActivePortalSection("player", { skipHash: true });
+  history.replaceState(null, "", "#game/" + game.slug);
+
+  const stage = $("playerStageShell");
+  stage.classList.toggle("landscape", game.screenOrientation !== "portrait");
+  stage.classList.toggle("portrait", game.screenOrientation === "portrait");
+
+  renderPlayerMetadata(game);
+  startEmbeddedIframe();
+}
+
+$("playerBackBtn").onclick = () => {
+  setActivePortalSection(activePortalGame?.gameType === "multiplayer" ? "multiplayer" : "online");
+};
+$("stageBackFallbackBtn").onclick = () => {
+  setActivePortalSection("online");
+};
+$("playerStartBtn").onclick = startEmbeddedIframe;
+$("stageOverlayPlayBtn").onclick = startEmbeddedIframe;
+
+$("playerFullscreenBtn").onclick = async () => {
+  const stage = $("playerStageShell");
+  if(document.fullscreenElement){
+    exitFullscreenMode();
+    return;
+  }
+  try{
+    if(stage.requestFullscreen){
+      await stage.requestFullscreen();
+      $("playerExitFsBtn").hidden = false;
+      return;
+    }
+  }catch(_){}
+  // بديل ملء الشاشة المضمون على الهواتف وiOS وWebView
+  isPseudoFullscreen = !isPseudoFullscreen;
+  stage.classList.toggle("pseudo-fullscreen", isPseudoFullscreen);
+  $("playerExitFsBtn").hidden = !isPseudoFullscreen;
+};
+$("playerExitFsBtn").onclick = exitFullscreenMode;
+document.addEventListener("fullscreenchange", () => {
+  if(!document.fullscreenElement && !isPseudoFullscreen){
+    $("playerExitFsBtn").hidden = true;
+  }
+});
+
+/* ألعاب HTML5 الجماعية المستقبلية داخل MULTIPLAYER */
+function renderHtml5MultiplayerSlot(){
+  const host = $("html5MultiContainer");
+  host.innerHTML = "";
+  const externalMultiGames = CATALOG_GAMES.filter(g => g.gameType === "multiplayer" && Boolean(g.embedURL));
+  if(!externalMultiGames.length){
+    const p = document.createElement("p");
+    p.className = "small";
+    p.style.margin = "0";
+    p.textContent = t("html5MultiEmpty");
+    host.appendChild(p);
+    return;
+  }
+  const grid = document.createElement("div");
+  grid.className = "games-results-grid";
+  externalMultiGames.forEach(g => grid.appendChild(createPortalGameCard(g)));
+  host.appendChild(grid);
+}
+
+/* ========= نظام التقييم والأوسمة ========= */
 function getRankInfo(xp){
   const safeXp = Math.max(0, Number(xp) || 0);
   let idx = 0;
@@ -1648,14 +2973,22 @@ function rankMedalSvg(color, size = 22){
   svg.setAttribute("height", String(size));
   svg.innerHTML =
     '<path fill="' + color + '" d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8 6.2 19.9l1.1-6.5L2.6 8.8l6.5-.9z"/>' +
-    '<circle cx="12" cy="12" r="3" fill="#081426" opacity="0.45"/>';
+    '<circle cx="12" cy="12" r="3" fill="#0b1120" opacity="0.45"/>';
   return svg;
 }
 
 function renderProfileBadge(){
-  if(!auth?.currentUser) return;
+  const hdrBtn = $("headerAccountBtn");
+  if(!auth?.currentUser){
+    hdrBtn.textContent = t("signInHeader");
+    hdrBtn.classList.remove("signed-in");
+    return;
+  }
   const user = auth.currentUser;
   const name = myDisplayName;
+  hdrBtn.textContent = name;
+  hdrBtn.classList.add("signed-in");
+
   $("playerNameText").textContent = name;
   $("playerModeText").textContent = user.isAnonymous
     ? t("guestMode")
@@ -1674,15 +3007,13 @@ function renderProfileBadge(){
 
   if(rank.next){
     const nextName = currentLang === "ar" ? rank.next.ar : rank.next.en;
-    $("rankXpLine").textContent =
-      rank.xp + " / " + rank.next.minXp + " XP (" + nextName + ")";
+    $("rankXpLine").textContent = rank.xp + " / " + rank.next.minXp + " XP (" + nextName + ")";
   }else{
     $("rankXpLine").textContent = rank.xp + " XP";
   }
 }
 
-/* شبكة الألعاب المربعة */
-
+/* شبكة ألعاب MULTIPLAYER الداخلية */
 function renderGamesGrid(){
   const grid = $("gamesGrid");
   grid.innerHTML = "";
@@ -1708,14 +3039,11 @@ function renderGamesGrid(){
 
     const box = document.createElement("div");
     box.className = "game-icon-box";
-
     const img = document.createElement("img");
     img.src = game.icon;
     img.alt = currentLang === "ar" ? game.nameAr : game.nameEn;
     img.referrerPolicy = "no-referrer";
-    img.onerror = () => {
-      img.style.display = "none";
-    };
+    img.onerror = () => { img.style.display = "none"; };
     box.appendChild(img);
 
     const title = document.createElement("div");
@@ -1733,21 +3061,37 @@ function renderGamesGrid(){
   });
 }
 
-/* تطبيق اللغة العربية / الإنجليزية على الواجهة كلها */
-
+/* تطبيق اللغة العربية / الإنجليزية */
 function applyLanguage(){
   document.documentElement.lang = currentLang;
   document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
 
-  $("appSubtitle").textContent = t("subtitle");
   $("langToggleBtn").textContent = t("langBtn");
   $("connectionBanner").textContent = t("offlineBanner");
+  $("drawerOnlineSub").textContent = t("drawerOnlineSub");
+  $("drawerMultiSub").textContent = t("drawerMultiSub");
+
+  $("gameSearchInput").placeholder = t("searchPlaceholder");
+  $("mpSectionTitle").textContent = t("mpTitle");
+  $("mpSectionDesc").textContent = t("mpDesc");
+  $("html5MultiHeading").textContent = t("html5MultiTitle");
+
+  $("playerBackBtn").textContent = t("backToGames");
+  $("playerStartBtn").textContent = "▶ " + t("playBtn");
+  $("playerFullscreenBtn").textContent = t("fullscreenBtn");
+  $("playerExitFsBtn").textContent = t("exitFsBtn");
 
   $("authTitle").textContent = t("authTitle");
   $("authDesc").textContent = t("authDesc");
   $("googleLoginLabel").textContent = t("googleBtn");
   $("authDivider").textContent = t("or");
   $("guestLogin").textContent = t("guestBtn");
+
+  $("authModalTitle").textContent = t("authModalTitle");
+  $("authModalDesc").textContent = t("authModalDesc");
+  $("modalGoogleLoginLabel").textContent = t("googleBtn");
+  $("modalGuestLoginBtn").textContent = t("guestBtn");
+  $("closeAuthModalBtn").textContent = t("close");
 
   $("playerIdLabel").textContent = t("playerIdLabel");
   $("upgradeWithGoogle").textContent = t("linkGoogle");
@@ -1774,14 +3118,20 @@ function applyLanguage(){
   $("rematch").textContent = t("rematch");
   $("back").textContent = t("backToLobby");
 
-  $("apkCardHint").textContent = t("apkHint");
   $("appFooter").textContent = t("footer");
   $("profileModalTitle").textContent = t("profileModalTitle");
   $("closeProfileModalBtn").textContent = t("close");
 
   updateMusicUi();
+  renderHeroSpotlight();
+  renderCategoryTabs();
+  renderOnlineGamesCatalog();
+  renderHtml5MultiplayerSlot();
   renderGamesGrid();
   renderProfileBadge();
+  if(activePortalGame){
+    renderPlayerMetadata(activePortalGame);
+  }
   if(currentScreen === "game" && roomData){
     drawRoom();
   }
@@ -1798,8 +3148,7 @@ $("langToggleBtn").addEventListener("click", () => {
   }
 });
 
-/* الاتصال والشاشات */
-
+/* الشاشات والاتصال */
 function updateConnectionBanner(){
   $("connectionBanner").hidden = navigator.onLine;
 }
@@ -1812,7 +3161,6 @@ function showScreen(name){
 }
 
 /* نوافذ التنبيه والتأكيد */
-
 function showNoticeDialog(message, title){
   return new Promise(resolve => {
     dialogResolve = resolve;
@@ -1848,13 +3196,10 @@ function closeDialog(result){
 $("dialogConfirm").onclick = () => closeDialog(true);
 $("dialogCancel").onclick = () => closeDialog(false);
 $("dialogBackdrop").onclick = e => {
-  if(e.target === $("dialogBackdrop")){
-    closeDialog(false);
-  }
+  if(e.target === $("dialogBackdrop")) closeDialog(false);
 };
 
 /* معالجة أخطاء Firestore */
-
 function handleFirestoreError(error, operationType, path){
   const errInfo = {
     error: error instanceof Error ? error.message : String(error),
@@ -1901,7 +3246,6 @@ function errorText(error){
 }
 
 /* ملف اللاعب الثابت + السجل في Firestore */
-
 function generateRandomPlayerCode(){
   return String(Math.floor(100000 + Math.random() * 900000));
 }
@@ -1937,11 +3281,7 @@ async function loadOrCreateUserProfile(targetUid){
         updatedAt: serverTimestamp()
       };
       tx.set(userRef, fresh);
-      return {
-        ...fresh,
-        createdAt: null,
-        updatedAt: null
-      };
+      return { ...fresh, createdAt: null, updatedAt: null };
     });
 
     if(uid === targetUid){
@@ -1960,11 +3300,7 @@ async function loadMatchHistory(targetUid){
     const snap = await getDocs(q);
     const items = [];
     snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-    items.sort((a, b) => {
-      const ta = a.createdAt?.seconds || 0;
-      const tb = b.createdAt?.seconds || 0;
-      return tb - ta;
-    });
+    items.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
     if(uid === targetUid){
       historyItems = items;
     }
@@ -2013,11 +3349,7 @@ async function recordFinishedRound(room, roomCode){
           uid,
           playerCode: userProfile?.playerCode || generateRandomPlayerCode(),
           displayName: myDisplayName.slice(0, 60) || "Player",
-          xp: 0,
-          wins: 0,
-          losses: 0,
-          draws: 0,
-          totalMatches: 0,
+          xp: 0, wins: 0, losses: 0, draws: 0, totalMatches: 0,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp()
         };
@@ -2036,11 +3368,8 @@ async function recordFinishedRound(room, roomCode){
         updatedAt: serverTimestamp()
       };
 
-      if(uSnap.exists()){
-        tx.update(userRef, nextStats);
-      }else{
-        tx.set(userRef, { ...baseProfile, ...nextStats });
-      }
+      if(uSnap.exists()) tx.update(userRef, nextStats);
+      else tx.set(userRef, { ...baseProfile, ...nextStats });
 
       const histEntry = {
         uid,
@@ -2072,19 +3401,13 @@ async function recordFinishedRound(room, roomCode){
   }
 }
 
-/* نافذة التقييم والمستويات والسجل */
-
+/* نافذة التقييم والسجل + الحساب */
 function renderProfileModal(){
   const body = $("profileModalBody");
   body.innerHTML = "";
 
   const prof = userProfile || {
-    playerCode: "------",
-    xp: 0,
-    wins: 0,
-    draws: 0,
-    losses: 0,
-    totalMatches: 0
+    playerCode: "------", xp: 0, wins: 0, draws: 0, losses: 0, totalMatches: 0
   };
   const rank = getRankInfo(prof.xp);
   const tierName = currentLang === "ar" ? rank.current.ar : rank.current.en;
@@ -2103,9 +3426,7 @@ function renderProfileModal(){
   const headTxt = document.createElement("strong");
   headTxt.style.fontSize = "17px";
   headTxt.style.color = rank.current.color;
-  headTxt.textContent =
-    tierName + " • " +
-    (currentLang === "ar" ? ("المستوى " + rank.level) : ("Level " + rank.level));
+  headTxt.textContent = tierName + " • " + (currentLang === "ar" ? ("المستوى " + rank.level) : ("Level " + rank.level));
   headRow.appendChild(headTxt);
   summary.appendChild(headRow);
 
@@ -2221,9 +3542,7 @@ function renderProfileModal(){
       right.style.textAlign = "end";
       const resEl = document.createElement("div");
       resEl.className = "history-res " + item.result;
-      resEl.textContent = item.result === "win"
-        ? t("wins")
-        : (item.result === "draw" ? t("draws") : t("losses"));
+      resEl.textContent = item.result === "win" ? t("wins") : (item.result === "draw" ? t("draws") : t("losses"));
       const xpEl = document.createElement("div");
       xpEl.className = "small";
       xpEl.textContent = "+" + item.xpDelta + " XP";
@@ -2238,28 +3557,38 @@ function renderProfileModal(){
   body.appendChild(histList);
 }
 
-$("openRankHistoryBtn").onclick = async () => {
+async function openProfileModal(){
   if(!uid) return;
   renderProfileModal();
   $("profileBackdrop").hidden = false;
   await loadMatchHistory(uid);
   renderProfileModal();
-};
-$("closeProfileModalBtn").onclick = () => {
-  $("profileBackdrop").hidden = true;
-};
+}
+
+$("openRankHistoryBtn").onclick = openProfileModal;
+$("closeProfileModalBtn").onclick = () => { $("profileBackdrop").hidden = true; };
 $("profileBackdrop").onclick = e => {
-  if(e.target === $("profileBackdrop")){
-    $("profileBackdrop").hidden = true;
+  if(e.target === $("profileBackdrop")) $("profileBackdrop").hidden = true;
+};
+
+$("headerAccountBtn").onclick = () => {
+  if(auth?.currentUser){
+    openProfileModal();
+  }else{
+    $("authModalBackdrop").hidden = false;
   }
 };
+$("closeAuthModalBtn").onclick = () => { $("authModalBackdrop").hidden = true; };
+$("authModalBackdrop").onclick = e => {
+  if(e.target === $("authModalBackdrop")) $("authModalBackdrop").hidden = true;
+};
 
-/* مزامنة Auth */
-
+/* ========= مزامنة Auth ========= */
 function syncAuthUi(user){
   uid = user ? user.uid : null;
 
   if(user){
+    $("authModalBackdrop").hidden = true;
     myDisplayName = user.isAnonymous
       ? ((currentLang === "ar" ? "ضيف-" : "Guest-") + user.uid.substring(0, 4))
       : (user.displayName || user.email || ("Player-" + user.uid.substring(0, 4)));
@@ -2299,6 +3628,7 @@ function syncAuthUi(user){
     $("quickMatchBtn").disabled = false;
     $("profileBackdrop").hidden = true;
     showScreen("auth");
+    renderProfileBadge();
   }
 }
 
@@ -2359,8 +3689,7 @@ async function upgradeGuestWithGoogle(){
   }
 }
 
-/* اللوحات الابتدائية لكل لعبة */
-
+/* ========= اللوحات الابتدائية لكل لعبة جماعية ========= */
 function initialBoardForGame(gameType){
   if(gameType === "xo") return Array(9).fill("");
   if(gameType === "connect4") return Array(42).fill("");
@@ -2369,8 +3698,7 @@ function initialBoardForGame(gameType){
   return Array(9).fill("");
 }
 
-/* إنشاء وانضمام الغرف عبر Firestore */
-
+/* ========= إنشاء وانضمام الغرف عبر Firestore ========= */
 async function createRoomDocument(roomCode, mode, gameType){
   const game = GAME_BY_ID[gameType] || GAMES[0];
   const roomPath = "rooms/" + roomCode;
@@ -2379,9 +3707,7 @@ async function createRoomDocument(roomCode, mode, gameType){
   try{
     await runTransaction(db, async tx => {
       const snap = await tx.get(roomRef);
-      if(snap.exists()){
-        throw new Error("ROOM_ALREADY_EXISTS");
-      }
+      if(snap.exists()) throw new Error("ROOM_ALREADY_EXISTS");
       tx.set(roomRef, {
         gameType: game.id,
         mode,
@@ -2420,12 +3746,8 @@ async function joinRoomDocument(roomCode){
 
       const r = snap.data();
       const pids = Array.isArray(r.playerUids) ? r.playerUids : [];
-      if(r.status !== "closed" && pids.includes(uid)){
-        return "REJOIN";
-      }
-      if(r.status !== "waiting" || pids.length >= (r.maxPlayers || 2)){
-        return "UNAVAILABLE";
-      }
+      if(r.status !== "closed" && pids.includes(uid)) return "REJOIN";
+      if(r.status !== "waiting" || pids.length >= (r.maxPlayers || 2)) return "UNAVAILABLE";
 
       const nextUids = [...pids, uid];
       const nextNames = [...(r.playerNames || []), myDisplayName.slice(0, 60) || "Player"];
@@ -2446,8 +3768,7 @@ async function joinRoomDocument(roomCode){
   }
 }
 
-/* خادم المطابقة السريعة */
-
+/* ========= خادم المطابقة السريعة ========= */
 function stopMatchmakingListener(){
   if(unsubscribeMatchmaking){
     unsubscribeMatchmaking();
@@ -2473,9 +3794,7 @@ async function startQuickMatch(){
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ uid, displayName: myDisplayName, gameType: game.id })
       });
-      if(res.ok){
-        serverTicket = await res.json();
-      }
+      if(res.ok) serverTicket = await res.json();
     }catch(_){
       serverTicket = null;
     }
@@ -2502,12 +3821,8 @@ async function startQuickMatch(){
       }
 
       await createRoomDocument(code, "matchmaking", game.id);
-      if(game.maxPlayers > 2){
-        // للألعاب 3 و 4 لاعبين: ندخل لغرفة الانتظار مباشرة لكي يظهر زر "بدء سريع" عند دخول اللاعب الثاني أو يبدأ فور اكتمال العدد
-        enterRoom(code);
-      }else{
-        beginWaitingForOpponent(code, game);
-      }
+      if(game.maxPlayers > 2) enterRoom(code);
+      else beginWaitingForOpponent(code, game);
       return;
     }
 
@@ -2523,11 +3838,8 @@ async function startQuickMatch(){
 async function startQuickMatchFallback(game, forcedCode){
   const code = forcedCode || String(Math.floor(100000 + Math.random() * 900000));
   await createRoomDocument(code, "matchmaking", game.id);
-  if(game.maxPlayers > 2){
-    enterRoom(code);
-  }else{
-    beginWaitingForOpponent(code, game);
-  }
+  if(game.maxPlayers > 2) enterRoom(code);
+  else beginWaitingForOpponent(code, game);
 }
 
 function beginWaitingForOpponent(code, game){
@@ -2579,13 +3891,10 @@ async function cancelQuickMatch(){
     });
   }catch(_){}
 
-  if(code){
-    await closeRoomDocument(code);
-  }
+  if(code) await closeRoomDocument(code);
 }
 
-/* غرفة خاصة */
-
+/* ========= غرفة خاصة ========= */
 async function allocateServerPrivateCode(){
   try{
     const res = await fetch("/api/rooms/allocate", {
@@ -2669,12 +3978,12 @@ async function joinRoom(optionalCode){
   }
 }
 
-/* فتح الغرفة والاستماع الحي */
-
+/* ========= فتح الغرفة والاستماع الحي ========= */
 function enterRoom(code){
   currentRoom = code;
   sessionStorage.setItem(LAST_ROOM_KEY, code);
   $("rejoinCard").hidden = true;
+  setActivePortalSection("multiplayer");
   showScreen("game");
 
   if(unsubscribeRoom) unsubscribeRoom();
@@ -2727,14 +4036,12 @@ async function checkSavedRoom(){
   $("rejoinCard").hidden = true;
 }
 
-/* زر البدء السريع داخل الغرفة (فقط للألعاب 3 و 4 لاعبين، ومقفل إذا كان هناك لاعب واحد فقط) */
-
+/* ========= زر البدء السريع للألعاب 3 و 4 لاعبين ========= */
 async function triggerEarlyStart(){
   if(!roomData || !currentRoom) return;
   const maxP = roomData.maxPlayers || 2;
   const pids = roomData.playerUids || [];
 
-  // لا يستجيب أبدًا لألعاب لاعبين، ولا يستجيب إذا كان لاعبًا واحدًا فقط في الغرفة
   if(maxP <= 2 || pids.length < 2 || roomData.status !== "waiting") return;
   if(!pids.includes(uid)) return;
 
@@ -2766,8 +4073,7 @@ async function triggerEarlyStart(){
 
 $("earlyStartBtn").onclick = triggerEarlyStart;
 
-/* محرك الرسم والتفاعل لجميع الألعاب الـ 4 */
-
+/* ========= محرك الرسم والتفاعل لجميع الألعاب الـ 4 الأصلية ========= */
 function xoWinnerLine(board){
   const lines = [
     [0,1,2],[3,4,5],[6,7,8],
@@ -2815,8 +4121,7 @@ function drawRoom(){
   const myIndex = pids.indexOf(uid);
   const maxP = r.maxPlayers || game.maxPlayers;
 
-  $("roomInfo").textContent =
-    gName + " • #" + currentRoom + " • " + pids.length + "/" + maxP;
+  $("roomInfo").textContent = gName + " • #" + currentRoom + " • " + pids.length + "/" + maxP;
 
   const waitingPanel = $("waitingRoomPanel");
   const arena = $("gameArena");
@@ -2843,7 +4148,6 @@ function drawRoom(){
       roster.appendChild(row);
     });
 
-    // زر البدء السريع: يظهر فقط في الألعاب 3 و 4 لاعبين، ولا يظهر أبدًا في ألعاب اللاعبين!
     const earlyBtn = $("earlyStartBtn");
     const earlyHint = $("earlyStartHint");
     if(maxP > 2){
@@ -2869,19 +4173,14 @@ function drawRoom(){
 
   waitingPanel.hidden = true;
 
-  /* شريط الحالة المشترك */
   if(r.status === "closed"){
-    $("status").textContent = r.leftByUid && r.leftByUid !== uid
-      ? t("roomClosedOther")
-      : t("roomClosedSelf");
+    $("status").textContent = r.leftByUid && r.leftByUid !== uid ? t("roomClosedOther") : t("roomClosedSelf");
   }else if(r.winnerUid === "draw"){
     $("status").textContent = t("drawMsg");
   }else if(r.winnerUid){
     const wIdx = pids.indexOf(r.winnerUid);
     const wName = pnames[wIdx] || "Winner";
-    $("status").textContent = r.winnerUid === uid
-      ? t("youWon")
-      : t("otherWon") + wName;
+    $("status").textContent = r.winnerUid === uid ? t("youWon") : t("otherWon") + wName;
   }else if(r.turnUid === uid){
     $("status").textContent = t("yourTurn") + (r.lastEvent ? " • " + r.lastEvent : "");
   }else{
@@ -2891,20 +4190,14 @@ function drawRoom(){
 
   $("rematch").hidden = !(myIndex !== -1 && r.status === "playing" && !!r.winnerUid && pids.length >= 2);
 
-  /* رسم لوحة اللعبة المختارة */
   arena.innerHTML = "";
-  if(r.gameType === "xo"){
-    renderXOBoard(arena, r, myIndex);
-  }else if(r.gameType === "connect4"){
-    renderConnect4Board(arena, r, myIndex);
-  }else if(r.gameType === "snakes"){
-    renderSnakesBoard(arena, r, myIndex);
-  }else if(r.gameType === "ludo"){
-    renderLudoBoard(arena, r, myIndex);
-  }
+  if(r.gameType === "xo") renderXOBoard(arena, r, myIndex);
+  else if(r.gameType === "connect4") renderConnect4Board(arena, r, myIndex);
+  else if(r.gameType === "snakes") renderSnakesBoard(arena, r, myIndex);
+  else if(r.gameType === "ludo") renderLudoBoard(arena, r, myIndex);
 }
 
-/* 1. لعبة XO */
+/* 1. لعبة XO الأصلية */
 function renderXOBoard(container, r, myIndex){
   const board = Array.from({ length: 9 }, (_, i) => (r.board && r.board[i]) || "");
   const winInfo = xoWinnerLine(board);
@@ -2972,9 +4265,7 @@ function renderConnect4Board(container, r, myIndex){
       slot.className = "c4-slot" + (val ? " " + val : "") + (winSet.has(idx) ? " win" : "");
       const colHasEmpty = !board[col];
       slot.disabled = !(canPlay && colHasEmpty);
-      if(canPlay && colHasEmpty){
-        slot.onclick = () => playConnect4(col);
-      }
+      if(canPlay && colHasEmpty) slot.onclick = () => playConnect4(col);
       grid.appendChild(slot);
     }
   }
@@ -2987,10 +4278,7 @@ async function playConnect4(col){
     const board = Array.from({ length: 42 }, (_, i) => (room.board && room.board[i]) || "");
     let dropRow = -1;
     for(let r = 5; r >= 0; r--){
-      if(!board[r * 7 + col]){
-        dropRow = r;
-        break;
-      }
+      if(!board[r * 7 + col]){ dropRow = r; break; }
     }
     if(dropRow === -1) return null;
 
@@ -3014,9 +4302,8 @@ async function playConnect4(col){
   });
 }
 
-/* 3. لعبة السلم والثعبان (2 إلى 3 لاعبين) */
+/* 3. لعبة السلم والثعبان */
 function tileCoords(num){
-  // أرقام 1..36 بنمط متعرج من أسفل اليسار (1) إلى أعلى اليسار (36)
   const zero = num - 1;
   const rowFromBottom = Math.floor(zero / 6);
   const visualRow = 5 - rowFromBottom;
@@ -3032,11 +4319,9 @@ function renderSnakesBoard(container, r, myIndex){
 
   const stage = document.createElement("div");
   stage.className = "snakes-stage";
-
   const grid = document.createElement("div");
   grid.className = "snakes-grid";
 
-  // ترتيب الخانات بصريًا من الصف العلوي (row=0) حتى السفلي (row=5)
   const tileOrder = [];
   for(let row = 0; row < 6; row++){
     const rowFromBottom = 5 - row;
@@ -3071,7 +4356,6 @@ function renderSnakesBoard(container, r, myIndex){
     grid.appendChild(tile);
   });
 
-  // رسم خطوط السلالم والثعابين بـ SVG
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
   svg.setAttribute("viewBox", "0 0 600 600");
   svg.setAttribute("class", "snakes-overlay");
@@ -3108,7 +4392,6 @@ function renderSnakesBoard(container, r, myIndex){
   stage.appendChild(svg);
   container.appendChild(stage);
 
-  // تحكم النرد واللاعبين
   const ctrl = document.createElement("div");
   ctrl.className = "dice-control";
   const face = document.createElement("div");
@@ -3152,7 +4435,7 @@ async function playSnakesRoll(){
       winnerUid = uid;
       playSfx("win");
     }else if(roll === 6){
-      turnUid = uid; // دور إضافي عند الحصول على 6
+      turnUid = uid;
       eventTxt += " (+1)";
     }else{
       turnUid = room.playerUids[(myIdx + 1) % room.playerUids.length];
@@ -3161,12 +4444,12 @@ async function playSnakesRoll(){
   });
 }
 
-/* 4. لعبة لودو الأصلية (اللوحة الكلاسيكية 15×15، 4 أحجار لكل لاعب، خروج بـ 6، نجوم أمان) */
+/* 4. لعبة لودو الأصلية 15x15 */
 const LUDO_SEAT_META = [
-  { key: "red",    hex: "#dc2626", startOffset: 0,  yardSlots: [[1,1],[1,4],[4,1],[4,4]],     homeCols: [[7,1],[7,2],[7,3],[7,4],[7,5]] },
-  { key: "green",  hex: "#16a34a", startOffset: 13, yardSlots: [[1,10],[1,13],[4,10],[4,13]], homeCols: [[1,7],[2,7],[3,7],[4,7],[5,7]] },
-  { key: "yellow", hex: "#eab308", startOffset: 26, yardSlots: [[10,10],[10,13],[13,10],[13,13]], homeCols: [[7,13],[7,12],[7,11],[7,10],[7,9]] },
-  { key: "blue",   hex: "#2563eb", startOffset: 39, yardSlots: [[10,1],[10,4],[13,1],[13,4]], homeCols: [[13,7],[12,7],[11,7],[10,7],[9,7]] }
+  { key: "red",    hex: "#dc2626", startOffset: 0,  homeCols: [[7,1],[7,2],[7,3],[7,4],[7,5]] },
+  { key: "green",  hex: "#16a34a", startOffset: 13, homeCols: [[1,7],[2,7],[3,7],[4,7],[5,7]] },
+  { key: "yellow", hex: "#eab308", startOffset: 26, homeCols: [[7,13],[7,12],[7,11],[7,10],[7,9]] },
+  { key: "blue",   hex: "#2563eb", startOffset: 39, homeCols: [[13,7],[12,7],[11,7],[10,7],[9,7]] }
 ];
 
 const LUDO_MAIN_PATH = [
@@ -3225,7 +4508,6 @@ function renderLudoBoard(container, r, myIndex){
   const isMyTurn = myIndex !== -1 && r.status === "playing" && r.turnUid === uid && !r.winnerUid && navigator.onLine;
   const myLegal = (isMyTurn && pendingRoll > 0) ? new Set(ludoLegalPawns(board, myIndex, pendingRoll)) : new Set();
 
-  // خريطة المواقع: كل إحداثي "row,col" يحتوي على البيادق الموجودة فيه
   const outerTokens = new Map();
   const homeStretchTokens = new Map();
   const yardTokens = new Map();
@@ -3262,16 +4544,12 @@ function renderLudoBoard(container, r, myIndex){
     btn.className = "ludo-pawn-piece " + tok.colorKey + (tok.movable ? " movable" : "");
     btn.disabled = !tok.movable;
     btn.title = "#" + (tok.pawn + 1);
-    if(tok.movable){
-      btn.onclick = () => moveLudoPawn(tok.pawn);
-    }
+    if(tok.movable) btn.onclick = () => moveLudoPawn(tok.pawn);
     return btn;
   };
 
-  // بناء خريطة البحث السريع عن المسار الرئيسي وخطوط المنزل
   const mainLookup = new Map();
   LUDO_MAIN_PATH.forEach(([rr, cc], idx) => mainLookup.set(rr + "," + cc, idx));
-
   const homeLookup = new Map();
   LUDO_SEAT_META.forEach(meta => {
     meta.homeCols.forEach(([rr, cc]) => homeLookup.set(rr + "," + cc, meta.key));
@@ -3279,18 +4557,15 @@ function renderLudoBoard(container, r, myIndex){
 
   const panel = document.createElement("div");
   panel.className = "ludo-panel";
-
   const boardEl = document.createElement("div");
   boardEl.className = "ludo-board-classic";
 
-  // 1. بناء الـ 4 ساحات (6x6 في كل ركن)
-  const yardCoords = [
+  [
     { seat: 0, rowStart: 1, colStart: 1 },
     { seat: 1, rowStart: 1, colStart: 10 },
     { seat: 2, rowStart: 10, colStart: 10 },
     { seat: 3, rowStart: 10, colStart: 1 }
-  ];
-  yardCoords.forEach(yc => {
+  ].forEach(yc => {
     const meta = LUDO_SEAT_META[yc.seat];
     const yard = document.createElement("div");
     yard.className = "ludo-yard " + meta.key;
@@ -3303,16 +4578,13 @@ function renderLudoBoard(container, r, myIndex){
       const slot = document.createElement("div");
       slot.className = "ludo-yard-slot";
       const tok = yardTokens.get(yc.seat + ":" + s);
-      if(tok){
-        slot.appendChild(makePawnEl(tok));
-      }
+      if(tok) slot.appendChild(makePawnEl(tok));
       inner.appendChild(slot);
     }
     yard.appendChild(inner);
     boardEl.appendChild(yard);
   });
 
-  // 2. المربع المركزي (3x3 في الوسط) بالمثلثات الأربعة الكلاسيكية
   const center = document.createElement("div");
   center.className = "ludo-center-home";
   center.style.gridRow = "7 / span 3";
@@ -3342,14 +4614,9 @@ function renderLudoBoard(container, r, myIndex){
   }
   boardEl.appendChild(center);
 
-  // 3. خلايا المسار الـ 52 وخطوط الوصول الملونة
   for(let row = 0; row < 15; row++){
     for(let col = 0; col < 15; col++){
-      const inYard =
-        (row < 6 && col < 6) ||
-        (row < 6 && col > 8) ||
-        (row > 8 && col > 8) ||
-        (row > 8 && col < 6);
+      const inYard = (row < 6 && col < 6) || (row < 6 && col > 8) || (row > 8 && col > 8) || (row > 8 && col < 6);
       const inCenter = row >= 6 && row <= 8 && col >= 6 && col <= 8;
       if(inYard || inCenter) continue;
 
@@ -3391,7 +4658,6 @@ function renderLudoBoard(container, r, myIndex){
 
   panel.appendChild(boardEl);
 
-  // ملخص اللاعبين والبيادق الأربعة لكل لاعب
   const roster = document.createElement("div");
   roster.className = "players-roster";
   pids.forEach((_, idx) => {
@@ -3415,7 +4681,6 @@ function renderLudoBoard(container, r, myIndex){
   });
   panel.appendChild(roster);
 
-  // أزرار سريعة اختيارية للأحجار المتاحة عند التكدس في نفس الخانة
   if(isMyTurn && pendingRoll > 0){
     const hint = document.createElement("div");
     hint.className = "small";
@@ -3432,9 +4697,7 @@ function renderLudoBoard(container, r, myIndex){
       btn.className = "ludo-pawn-btn" + (canMove ? " movable" : "");
       btn.disabled = !canMove;
       btn.textContent = "#" + (p + 1) + " (" + (val === 0 ? "🏠" : (val >= 57 ? "✓" : val + "/57")) + ")";
-      if(canMove){
-        btn.onclick = () => moveLudoPawn(p);
-      }
+      if(canMove) btn.onclick = () => moveLudoPawn(p);
       pawnsBar.appendChild(btn);
     });
     panel.appendChild(pawnsBar);
@@ -3542,8 +4805,7 @@ async function moveLudoPawn(pawnIndex){
   });
 }
 
-/* تنفيذ معاملة حركة آمنة وموحدة */
-
+/* ========= تنفيذ معاملة حركة آمنة وموحدة ========= */
 async function runTurnMove(computeNext){
   if(!roomData || !currentRoom || roomData.status !== "playing" || roomData.turnUid !== uid || roomData.winnerUid) return;
   if(!navigator.onLine) return showNoticeDialog(t("offlineBanner"));
@@ -3576,8 +4838,7 @@ async function runTurnMove(computeNext){
   }
 }
 
-/* إعادة اللعب */
-
+/* ========= إعادة اللعب والغرفة ========= */
 async function rematch(){
   if(!currentRoom || !roomData || !roomData.winnerUid) return;
   if(!navigator.onLine) return showNoticeDialog(t("offlineBanner"));
@@ -3658,11 +4919,11 @@ async function shareRoomCode(){
     window.XOAndroidBridge.shareRoom(currentRoom);
     return;
   }
-  const shareText = "XO ONLINE • Room: " + currentRoom;
+  const shareText = "ZUNVORA • Room: " + currentRoom;
   if(navigator.share){
     try{
       await navigator.share({
-        title: "XO ONLINE",
+        title: "ZUNVORA",
         text: shareText,
         url: window.location.origin
       });
@@ -3719,17 +4980,38 @@ async function changeAccount(){
   }
 }
 
+/* دعم زر الرجوع في Android WebView والمتصفح */
 window.__xoHandleBack = function(){
+  if(!$("drawerBackdrop").hidden){
+    closeDrawer();
+    return true;
+  }
+  if(isPseudoFullscreen || document.fullscreenElement){
+    exitFullscreenMode();
+    return true;
+  }
   if(!$("profileBackdrop").hidden){
     $("profileBackdrop").hidden = true;
+    return true;
+  }
+  if(!$("authModalBackdrop").hidden){
+    $("authModalBackdrop").hidden = true;
     return true;
   }
   if(!$("dialogBackdrop").hidden){
     closeDialog(false);
     return true;
   }
-  if(currentScreen === "game"){
+  if(activeSection === "player"){
+    setActivePortalSection("online");
+    return true;
+  }
+  if(activeSection === "multiplayer" && currentScreen === "game"){
     backToLobby();
+    return true;
+  }
+  if(activeSection === "multiplayer"){
+    setActivePortalSection("online");
     return true;
   }
   return false;
@@ -3737,6 +5019,8 @@ window.__xoHandleBack = function(){
 
 $("googleLoginBtn").onclick = googleSignIn;
 $("guestLogin").onclick = guestLogin;
+$("modalGoogleLoginBtn").onclick = googleSignIn;
+$("modalGuestLoginBtn").onclick = guestLogin;
 $("upgradeWithGoogle").onclick = upgradeGuestWithGoogle;
 
 $("quickMatchBtn").onclick = startQuickMatch;
@@ -3765,7 +5049,28 @@ $("roomCode").addEventListener("keydown", e => {
 window.addEventListener("online", updateConnectionBanner);
 window.addEventListener("offline", updateConnectionBanner);
 
+/* التهيئة والتوجيه الأولي (يفتح ONLINE GAMES مباشرةً عند دخول الموقع) */
+function routeFromHash(){
+  const h = window.location.hash || "";
+  if(h === "#multiplayer"){
+    setActivePortalSection("multiplayer", { skipHash: true });
+    return;
+  }
+  if(h.startsWith("#game/")){
+    const slug = h.slice("#game/".length);
+    const match = CATALOG_GAMES.find(g => g.slug === slug || g.id === slug);
+    if(match){
+      launchPortalGame(match);
+      return;
+    }
+  }
+  setActivePortalSection("online", { skipHash: true });
+}
+
+window.addEventListener("hashchange", routeFromHash);
+
 applyLanguage();
+routeFromHash();
 startMusicIfAllowed();
 
 async function startApp(){
@@ -3801,7 +5106,6 @@ async function startApp(){
 }
 
 startApp();
-
 </script>
 </body>
 </html>

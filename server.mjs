@@ -1,14 +1,20 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const ROOT_DIR = fs.existsSync(path.join(__dirname, 'index.html')) || fs.existsSync(path.join(__dirname, 'dist', 'index.html'))
+  ? __dirname
+  : path.resolve(process.cwd());
+
+const FALLBACK_PORT = Number(process.env.DEFAULT_APP_PORT || 3000);
 const isDevBehindNginx =
   Boolean(process.env.NGINX_PORT) && process.env.NODE_ENV === 'development';
 const PORT = isDevBehindNginx
-  ? Number(process.env.DEFAULT_APP_PORT || 3000)
+  ? FALLBACK_PORT
   : Number(process.env.PORT || 3000);
-
-const ROOT_DIR = path.resolve(process.cwd());
 
 const STATIC_ROUTES = new Map([
   ['/', { file: 'index.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
@@ -145,7 +151,13 @@ function serveBinaryWithRanges(req, res, filePath, route) {
       res.end();
       return;
     }
-    fs.createReadStream(filePath, { start, end }).pipe(res);
+    const rangeStream = fs.createReadStream(filePath, { start, end });
+    rangeStream.on('error', err => {
+      console.error('Stream error:', err);
+      if (!res.headersSent) res.writeHead(500);
+      res.end();
+    });
+    rangeStream.pipe(res);
     return;
   }
 
@@ -161,14 +173,34 @@ function serveBinaryWithRanges(req, res, filePath, route) {
     res.end();
     return;
   }
-  fs.createReadStream(filePath).pipe(res);
+  const fullStream = fs.createReadStream(filePath);
+  fullStream.on('error', err => {
+    console.error('Stream error:', err);
+    if (!res.headersSent) res.writeHead(500);
+    res.end();
+  });
+  fullStream.pipe(res);
 }
+
+const HEALTH_PATHS = new Set(['/healthz', '/health', '/readyz', '/_ah/health']);
 
 const server = http.createServer(async (req, res) => {
   try {
-    const reqUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+    let reqUrl;
+    try {
+      reqUrl = new URL(req.url || '/', 'http://localhost');
+    } catch {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Bad Request');
+      return;
+    }
 
-    if ((req.method === 'GET' || req.method === 'HEAD') && reqUrl.pathname === '/healthz') {
+    if ((req.method === 'GET' || req.method === 'HEAD') && HEALTH_PATHS.has(reqUrl.pathname)) {
+      if (req.method === 'HEAD') {
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
+        res.end();
+        return;
+      }
       return sendJson(res, 200, { ok: true });
     }
 
@@ -324,6 +356,20 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+let retriedFallbackPort = false;
+server.on('error', err => {
+  if (err && err.code === 'EADDRINUSE' && !retriedFallbackPort && PORT !== FALLBACK_PORT) {
+    retriedFallbackPort = true;
+    console.warn(`Port ${PORT} already in use; falling back to ${FALLBACK_PORT}`);
+    server.listen(FALLBACK_PORT, '0.0.0.0');
+    return;
+  }
+  console.error('Server failed to listen:', err);
+  process.exit(1);
+});
+
 server.listen(PORT, '0.0.0.0', () => {
-  console.log(`XO ONLINE server running at http://0.0.0.0:${PORT}`);
+  const addr = server.address();
+  const actualPort = typeof addr === 'object' && addr ? addr.port : PORT;
+  console.log(`XO ONLINE server running at http://0.0.0.0:${actualPort}`);
 });
