@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#081426">
-<meta name="description" content="XO ONLINE - العب إكس أو مع أصدقائك عبر الإنترنت مباشرة.">
+<meta name="description" content="XO ONLINE - العب ألعاب ثنائية وجماعية أونلاين مع أصدقائك.">
 <title>XO ONLINE</title>
 
 <style>
@@ -12,6 +12,7 @@
   --bg:#081426;
   --card:#122640;
   --panel:#192f4b;
+  --panel-soft:#223a5a;
   --gold:#efbd52;
   --text:#f5f7fb;
   --muted:#aebdd0;
@@ -24,112 +25,132 @@
 body{
   margin:0;
   min-height:100vh;
-  padding:16px;
+  padding:14px;
   background:
-    radial-gradient(circle at 50% 0%,#1b3658 0,transparent 45%),
+    radial-gradient(circle at 50% 0%,#1b3658 0,transparent 48%),
     var(--bg);
   color:var(--text);
-  font-family:Arial,sans-serif;
+  font-family:'Plus Jakarta Sans',Arial,sans-serif;
   text-align:center;
   -webkit-tap-highlight-color:transparent;
 }
 main{
   width:100%;
-  max-width:480px;
-  margin:14px auto;
-  padding:22px;
+  max-width:540px;
+  margin:10px auto;
+  padding:20px;
   background:rgba(18,38,64,.97);
   border:1px solid var(--border);
-  border-radius:25px;
+  border-radius:24px;
   box-shadow:0 20px 60px #0006;
 }
-.header-wrap{
-  margin-bottom:10px;
-}
+.header-wrap{margin-bottom:10px}
 .logo{
   color:var(--gold);
-  font-size:36px;
+  font-size:34px;
   font-weight:900;
   letter-spacing:2px;
   margin:2px 0 4px;
 }
 .subtitle{color:var(--muted);font-size:13px;margin:0}
-h2{color:var(--gold);font-size:19px;margin:4px 0 6px}
-p{line-height:1.7}
+h2{color:var(--gold);font-size:18px;margin:4px 0 6px}
+p{line-height:1.65}
 
-/* شريط الموسيقى العلوي */
+/* شريط التحكم العلوي: الموسيقى + اللغة */
+.top-controls{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:8px;
+  align-items:stretch;
+  margin:12px 0;
+}
 .music-bar{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
+  gap:8px;
   background:var(--panel);
   border:1px solid var(--border);
-  border-radius:15px;
-  padding:8px 12px;
-  margin:12px 0;
+  border-radius:14px;
+  padding:7px 10px;
+  min-width:0;
 }
 .music-meta{
   display:flex;
   align-items:center;
-  gap:9px;
+  gap:8px;
   min-width:0;
-  text-align:right;
+  text-align:start;
 }
 .music-badge{
-  width:34px;
-  height:34px;
-  border-radius:10px;
+  width:32px;
+  height:32px;
+  border-radius:9px;
   background:#263e5c;
   color:var(--gold);
   display:grid;
   place-items:center;
   flex-shrink:0;
 }
-.music-text{
-  min-width:0;
-}
+.music-text{min-width:0}
 .music-title{
-  font-size:13px;
+  font-size:12px;
   font-weight:bold;
-  color:var(--text);
+  color:#fff;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
   direction:ltr;
-  text-align:right;
+  text-align:left;
 }
 .music-sub{
   font-size:11px;
   color:var(--muted);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 .music-toggle-btn{
   width:auto;
-  min-width:104px;
+  min-width:86px;
   margin:0;
-  padding:8px 12px;
-  border-radius:11px;
+  padding:7px 10px;
+  border-radius:10px;
   background:#263e5c;
   color:var(--gold);
   border:1px solid #3f5c80;
-  font-size:13px;
+  font-size:12px;
   font-weight:bold;
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  gap:6px;
+  gap:5px;
   flex-shrink:0;
+  white-space:nowrap;
 }
 .music-toggle-btn.muted{
   background:#202f44;
   color:#94a3b8;
   border-color:#33465e;
 }
-.music-toggle-btn svg{
-  width:18px;
-  height:18px;
-  flex-shrink:0;
+.music-toggle-btn svg{width:16px;height:16px;flex-shrink:0}
+.lang-toggle-btn{
+  width:auto;
+  min-width:68px;
+  margin:0;
+  padding:0 12px;
+  border-radius:14px;
+  background:var(--panel);
+  color:#fff;
+  border:1px solid var(--border);
+  font-size:13px;
+  font-weight:bold;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  white-space:nowrap;
 }
+.lang-toggle-btn:hover{border-color:var(--gold);color:var(--gold)}
 
 /* إشعار علوي مؤقت 3 ثوانٍ */
 .toast-banner{
@@ -137,11 +158,11 @@ p{line-height:1.7}
   border:1px solid rgba(52,211,153,.55);
   color:#ecfdf5;
   border-radius:14px;
-  padding:11px 14px;
+  padding:10px 14px;
   margin:10px 0;
   font-size:13px;
   font-weight:bold;
-  line-height:1.7;
+  line-height:1.65;
   box-shadow:0 8px 24px rgba(0,0,0,.28);
   animation:toastFadeIn .2s ease-out;
 }
@@ -157,7 +178,7 @@ p{line-height:1.7}
 
 input,select,button{
   width:100%;
-  padding:14px;
+  padding:13px;
   margin:6px 0;
   border:0;
   border-radius:13px;
@@ -178,7 +199,7 @@ button{
   cursor:pointer;
   transition:.18s;
 }
-button:active{transform:scale(.98)}
+button:active:not(:disabled){transform:scale(.98)}
 button:disabled{opacity:.5;cursor:not-allowed}
 .secondary{background:#304967;color:white}
 .danger-btn{background:#7f1d1d;color:#fee2e2}
@@ -187,7 +208,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   background:var(--panel);
   border:1px solid var(--border);
   border-radius:18px;
-  padding:16px;
+  padding:15px;
   margin:12px 0;
 }
 .card.featured{
@@ -213,37 +234,49 @@ button:disabled{opacity:.5;cursor:not-allowed}
   border-color:rgba(239,189,82,.6);
   background:rgba(239,189,82,.12);
 }
-.small{font-size:12px;color:var(--muted);line-height:1.7;margin:4px 0}
+.small{font-size:12px;color:var(--muted);line-height:1.65;margin:4px 0}
 
-/* شريط الملف الشخصي في اللوبي */
-.player-bar{
+/* بطاقة الملف الشخصي + الآيدي العشوائي + خانة التقييم والسجل */
+.profile-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:13px 14px;
+  margin:10px 0;
+  text-align:start;
+}
+.profile-top{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:10px;
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:16px;
-  padding:11px 13px;
-  margin:10px 0;
-  text-align:right;
+  gap:8px;
 }
-.player-details{
-  min-width:0;
-  flex:1;
-}
+.player-details{min-width:0;flex:1}
 .player-name{
   font-size:14px;
   font-weight:bold;
-  color:var(--text);
+  color:#fff;
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
 }
-.player-mode{
-  font-size:11px;
+.player-sub{
+  font-size:12px;
   color:var(--muted);
   margin-top:2px;
+  overflow-wrap:anywhere;
+}
+.player-id-line{
+  font-size:12px;
+  color:#e2e8f0;
+  margin-top:3px;
+  font-variant-numeric:tabular-nums;
+}
+.player-id-code{
+  font-family:monospace;
+  color:var(--gold);
+  font-weight:bold;
+  letter-spacing:.5px;
 }
 .player-actions{
   display:flex;
@@ -257,13 +290,130 @@ button:disabled{opacity:.5;cursor:not-allowed}
   padding:8px 11px;
   border-radius:10px;
   font-size:12px;
+  white-space:nowrap;
+}
+.rank-trigger-btn{
+  width:100%;
+  margin:10px 0 0;
+  padding:10px 12px;
+  background:#223a5a;
+  color:#fff;
+  border:1px solid #395578;
+  border-radius:13px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  text-align:start;
+}
+.rank-trigger-btn:hover{border-color:var(--gold)}
+.rank-left{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+.rank-medal-wrap{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+  background:#162840;
+  border:1px solid #355070;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.rank-title-line{
+  font-size:13px;
+  font-weight:bold;
+  color:#fff;
+}
+.rank-xp-line{
+  font-size:11px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.rank-cta{
+  font-size:12px;
+  font-weight:bold;
+  color:var(--gold);
+  white-space:nowrap;
+  flex-shrink:0;
+}
+
+/* شبكة الألعاب المربعة */
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin:14px 2px 8px;
+  text-align:start;
+}
+.section-head h2{margin:0;font-size:16px}
+.section-head span{font-size:12px;color:var(--muted)}
+.games-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-bottom:12px;
+}
+@media(min-width:500px){
+  .games-grid{grid-template-columns:repeat(4,1fr)}
+}
+.game-tile{
+  margin:0;
+  padding:8px 6px 10px;
+  background:var(--panel);
+  border:1.5px solid var(--border);
+  border-radius:16px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:7px;
+  color:#fff;
+}
+.game-tile.selected{
+  border-color:var(--gold);
+  background:#1f3858;
+  box-shadow:0 0 18px rgba(239,189,82,.18);
+}
+.game-icon-box{
+  width:100%;
+  aspect-ratio:1;
+  border-radius:12px;
+  overflow:hidden;
+  background:#122640;
+  border:1px solid rgba(255,255,255,.08);
+  position:relative;
+  display:grid;
+  place-items:center;
+}
+.game-icon-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.game-tile-name{
+  color:#ffffff;
+  font-size:12px;
+  font-weight:bold;
+  line-height:1.3;
+  text-align:center;
+}
+.game-tile-players{
+  color:#dce6f3;
+  font-size:10.5px;
+  font-weight:normal;
+  line-height:1.2;
+  opacity:.9;
 }
 
 .divider{
   display:flex;
   align-items:center;
   gap:10px;
-  margin:13px 0;
+  margin:12px 0;
   color:var(--muted);
   font-size:12px;
 }
@@ -282,7 +432,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   margin-top:6px;
 }
 .join-row input{margin:0}
-.join-row button{width:auto;min-width:110px;margin:0;padding:14px 16px}
+.join-row button{width:auto;min-width:105px;margin:0;padding:13px 16px}
 
 .row-actions{
   display:grid;
@@ -290,16 +440,49 @@ button:disabled{opacity:.5;cursor:not-allowed}
   gap:8px;
   margin:6px 0;
 }
-.row-actions button{
-  margin:0;
-  padding:12px 10px;
-  font-size:14px;
+.row-actions button{margin:0;padding:11px 10px;font-size:13px}
+
+/* لوحة الانتظار داخل الغرفة */
+.players-roster{
+  display:grid;
+  gap:6px;
+  margin:10px 0;
+  text-align:start;
 }
-#board{
+.roster-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 11px;
+  background:#223a5a;
+  border:1px solid #355275;
+  border-radius:11px;
+  font-size:13px;
+}
+.roster-dot{
+  display:inline-block;
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  margin-inline-end:8px;
+}
+.early-start-btn{
+  background:linear-gradient(135deg,#34d399,#10b981);
+  color:#052e22;
+}
+.early-start-btn.locked{
+  background:#2c415c;
+  color:#9fb1c7;
+  opacity:.65;
+  cursor:not-allowed;
+}
+
+/* ألعاب 1: XO */
+#boardXO{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:9px;
-  margin:16px 0;
+  margin:14px 0;
   direction:ltr;
 }
 .cell{
@@ -312,25 +495,185 @@ button:disabled{opacity:.5;cursor:not-allowed}
   border-radius:15px;
   display:grid;
   place-items:center;
-  font-size:43px;
+  font-size:40px;
   font-weight:bold;
   cursor:pointer;
   user-select:none;
   color:white;
 }
 .cell:active:not(:disabled){background:#385575}
-.cell:disabled{
-  opacity:1;
-  cursor:default;
-}
+.cell:disabled{opacity:1;cursor:default}
 .cell.playable:hover{border-color:var(--gold)}
 .cell.win{
   border:2px solid var(--gold);
   background:#2d4a6e;
   box-shadow:0 0 18px rgba(239,189,82,.25);
 }
-#status,#roomInfo{line-height:1.8;margin:10px 0}
+
+/* لعبة 2: كونكت 4 */
+.c4-wrap{
+  background:#173d7a;
+  border:2px solid #2b5ca8;
+  border-radius:18px;
+  padding:10px;
+  margin:14px 0;
+  direction:ltr;
+}
+.c4-grid{
+  display:grid;
+  grid-template-columns:repeat(7,1fr);
+  gap:6px;
+}
+.c4-slot{
+  aspect-ratio:1;
+  width:100%;
+  margin:0;
+  padding:0;
+  border-radius:50%;
+  background:#0a192f;
+  border:2px solid #284b85;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+.c4-slot.R{background:radial-gradient(circle at 32% 32%,#ff7b7b,#dc2626 65%,#991b1b);border-color:#fca5a5}
+.c4-slot.Y{background:radial-gradient(circle at 32% 32%,#fef08a,#efbd52 65%,#b45309);border-color:#fde68a}
+.c4-slot.win{box-shadow:0 0 0 3px #ffffff, 0 0 14px var(--gold)}
+.c4-slot:disabled{opacity:1;cursor:default}
+
+/* لعبة 3: السلم والثعبان */
+.snakes-stage{
+  position:relative;
+  margin:12px 0;
+  background:#132b49;
+  border:1px solid #355478;
+  border-radius:16px;
+  padding:8px;
+  direction:ltr;
+}
+.snakes-grid{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:4px;
+  position:relative;
+}
+.snakes-overlay{
+  position:absolute;
+  inset:8px;
+  width:calc(100% - 16px);
+  height:calc(100% - 16px);
+  pointer-events:none;
+  z-index:2;
+}
+.snake-tile{
+  aspect-ratio:1;
+  border-radius:8px;
+  background:#1f3b5f;
+  border:1px solid #304f75;
+  padding:3px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+  position:relative;
+  font-size:10px;
+  color:#cbd5e1;
+  font-variant-numeric:tabular-nums;
+}
+.snake-tile.even{background:#25456d}
+.snake-tile.goal{background:#523e16;border-color:var(--gold);color:var(--gold);font-weight:bold}
+.snake-tile.ladder-start{border-color:#34d399}
+.snake-tile.snake-head{border-color:#f87171}
+.tokens-cluster{
+  display:flex;
+  flex-wrap:wrap;
+  gap:2px;
+  align-self:center;
+  z-index:3;
+}
+.board-token{
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  border:1.5px solid #fff;
+  box-shadow:0 1px 4px #0008;
+}
+
+/* لعبة 4: لودو السريع */
+.ludo-panel{
+  background:#132b49;
+  border:1px solid #355478;
+  border-radius:16px;
+  padding:12px;
+  margin:12px 0;
+}
+.ludo-track{
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  gap:5px;
+  direction:ltr;
+  margin-bottom:10px;
+}
+.ludo-cell{
+  aspect-ratio:1;
+  border-radius:9px;
+  background:#1f3b5f;
+  border:1px solid #345379;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  font-size:10px;
+  color:#aebdd0;
+  position:relative;
+}
+.ludo-cell.safe{background:#284a6e;border-color:var(--gold)}
+.ludo-pawns-bar{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+  margin-top:8px;
+}
+.ludo-pawn-btn{
+  margin:0;
+  padding:10px 8px;
+  font-size:12px;
+  border-radius:11px;
+  background:#243e5e;
+  color:#fff;
+  border:1px solid #3f5d80;
+}
+.ludo-pawn-btn.movable{
+  border-color:var(--gold);
+  background:#2d4c73;
+  box-shadow:0 0 12px rgba(239,189,82,.24);
+}
+.dice-control{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin-top:10px;
+}
+.dice-face{
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  background:#fff;
+  color:#0f172a;
+  font-size:24px;
+  font-weight:900;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+  box-shadow:0 4px 12px #0005;
+}
+
+#status,#roomInfo{line-height:1.7;margin:8px 0}
 [hidden]{display:none!important}
+
+/* زر APK Coming Soon غير مستجيب حالياً */
 .apk-card{
   margin-top:14px;
   padding:13px;
@@ -344,18 +687,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
   padding:12px 14px;
   margin-top:8px;
   border-radius:13px;
-  background:#304967;
-  color:var(--gold);
+  background:#273d57;
+  color:#cbd5e1;
   font-weight:bold;
   font-size:14px;
-  text-decoration:none;
   border:1px solid var(--border);
-  transition:.2s;
+  cursor:default;
 }
-.apk-btn:active{transform:scale(.98)}
-.footer{margin-top:18px;color:#8194ad;font-size:11px}
+.apk-btn:active{transform:none}
+.footer{margin-top:16px;color:#8194ad;font-size:11px}
 
-/* زر Sign in with Google الرسمي */
+/* زر Google */
 .gsi-material-button{
   user-select:none;
   background-color:#ffffff;
@@ -364,7 +706,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
   border-radius:13px;
   box-sizing:border-box;
   cursor:pointer;
-  font-family:'Roboto',Arial,sans-serif;
+  font-family:Arial,sans-serif;
   font-size:15px;
   font-weight:500;
   height:50px;
@@ -382,53 +724,112 @@ button:disabled{opacity:.5;cursor:not-allowed}
   justify-content:center;
   gap:10px;
 }
-.gsi-material-button-icon{
-  width:20px;
-  height:20px;
-  flex-shrink:0;
-}
+.gsi-material-button-icon{width:20px;height:20px;flex-shrink:0}
 
-/* نافذة التنبيه والتأكيد */
+/* النوافذ المنبثقة (تنبيهات + التقييم والسجل) */
 .modal-backdrop{
   position:fixed;
   inset:0;
-  background:rgba(4,10,20,.78);
+  background:rgba(4,10,20,.82);
   display:grid;
   place-items:center;
-  padding:18px;
+  padding:16px;
   z-index:999;
 }
 .modal-box{
   width:100%;
-  max-width:390px;
+  max-width:440px;
+  max-height:86vh;
+  overflow-y:auto;
   background:var(--card);
   border:1px solid var(--border);
   border-radius:22px;
-  padding:20px;
+  padding:18px;
   box-shadow:0 20px 60px #0009;
   text-align:center;
 }
-.modal-box h3{
-  margin:0 0 8px;
-  color:var(--gold);
-  font-size:19px;
-}
-.modal-box p{
-  margin:0 0 16px;
-  color:var(--text);
-  font-size:14px;
-  line-height:1.8;
-}
-.modal-actions{
-  display:flex;
-  gap:8px;
-}
+.modal-box h3{margin:0 0 8px;color:var(--gold);font-size:18px}
+.modal-box p{margin:0 0 14px;color:var(--text);font-size:14px;line-height:1.7}
+.modal-actions{display:flex;gap:8px}
 .modal-actions button{margin:0}
 
+/* التقييم والسجل داخل النافذة */
+.xp-bar-track{
+  width:100%;
+  height:10px;
+  background:#1f3552;
+  border-radius:99px;
+  overflow:hidden;
+  margin:8px 0;
+}
+.xp-bar-fill{
+  height:100%;
+  background:linear-gradient(90deg,#cd7f32,#efbd52);
+  border-radius:99px;
+  transition:width .25s ease;
+}
+.tiers-list{
+  display:grid;
+  gap:6px;
+  margin:10px 0 14px;
+  text-align:start;
+}
+.tier-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:8px 11px;
+  background:#192f4b;
+  border:1px solid #2e4866;
+  border-radius:11px;
+  font-size:12px;
+}
+.tier-row.current{
+  border-color:var(--gold);
+  background:#223e61;
+}
+.stats-strip{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:6px;
+  margin:10px 0;
+  font-variant-numeric:tabular-nums;
+}
+.stat-cell{
+  background:#192f4b;
+  border:1px solid #2e4866;
+  border-radius:11px;
+  padding:8px 4px;
+}
+.stat-num{font-size:16px;font-weight:bold;color:var(--gold)}
+.stat-lbl{font-size:11px;color:var(--muted)}
+.history-list{
+  display:grid;
+  gap:7px;
+  text-align:start;
+  margin:10px 0 14px;
+}
+.history-item{
+  background:#192f4b;
+  border:1px solid #2e4866;
+  border-radius:11px;
+  padding:9px 11px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12px;
+}
+.history-res{font-weight:bold}
+.history-res.win{color:var(--success)}
+.history-res.loss{color:var(--danger)}
+.history-res.draw{color:var(--gold)}
+
 @media(max-width:420px){
-  body{padding:10px}
-  main{padding:16px;margin:6px auto}
-  .logo{font-size:31px}
+  body{padding:9px}
+  main{padding:14px;margin:4px auto}
+  .logo{font-size:29px}
+  .top-controls{grid-template-columns:1fr}
   .join-row{grid-template-columns:1fr}
   .join-row button{width:100%}
 }
@@ -440,37 +841,41 @@ button:disabled{opacity:.5;cursor:not-allowed}
 
 <div class="header-wrap">
   <div class="logo">XO ONLINE</div>
-  <p class="subtitle">العب إكس أو أونلاين مع أصدقائك أو مع خصوم عشوائيين</p>
+  <p id="appSubtitle" class="subtitle">العب ألعابًا ثنائية وجماعية مع أصدقائك عبر الإنترنت</p>
 </div>
 
-<!-- شريط الموسيقى والتحكم بالصوت (متاح دائمًا في القائمة والانتظار والمباراة) -->
-<div class="music-bar" aria-label="التحكم بالموسيقى">
-  <div class="music-meta">
-    <div class="music-badge" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+<!-- شريط الموسيقى + زر اللغة -->
+<div class="top-controls">
+  <div class="music-bar" aria-label="Music control">
+    <div class="music-meta">
+      <div class="music-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+          <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
+          <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+        </svg>
+      </div>
+      <div class="music-text">
+        <div class="music-title">Egzod - Royalty</div>
+        <div id="musicStatusText" class="music-sub">موسيقى الخلفية</div>
+      </div>
+    </div>
+    <button id="musicToggleBtn" class="music-toggle-btn" type="button" aria-pressed="false">
+      <svg id="musicIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
         <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
         <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
         <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
       </svg>
-    </div>
-    <div class="music-text">
-      <div class="music-title">Egzod - Royalty</div>
-      <div id="musicStatusText" class="music-sub">موسيقى الخلفية • جاهزة</div>
-    </div>
+      <svg id="musicIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" hidden>
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15"></line>
+        <line x1="17" y1="9" x2="23" y2="15"></line>
+      </svg>
+      <span id="musicBtnLabel">مفتوح</span>
+    </button>
   </div>
-  <button id="musicToggleBtn" class="music-toggle-btn" type="button" aria-pressed="false" aria-label="تشغيل أو كتم الموسيقى">
-    <svg id="musicIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
-      <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
-      <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
-    </svg>
-    <svg id="musicIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" hidden>
-      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-      <line x1="23" y1="9" x2="17" y2="15"></line>
-      <line x1="17" y1="9" x2="23" y2="15"></line>
-    </svg>
-    <span id="musicBtnLabel">الصوت مفتوح</span>
-  </button>
+
+  <button id="langToggleBtn" class="lang-toggle-btn" type="button">EN / ع</button>
 </div>
 
 <audio id="bgMusic" loop preload="auto" playsinline>
@@ -478,18 +883,14 @@ button:disabled{opacity:.5;cursor:not-allowed}
   <source src="https://audio.ncs.io/royalty/original-34b6a41e.mp3" type="audio/mpeg">
 </audio>
 
-<div id="connectionBanner" class="notice offline" hidden>
-  انقطع الاتصال بالإنترنت. جارٍ محاولة إعادة الاتصال...
-</div>
-
-<!-- رسالة علوية مؤقتة تختفي تلقائيًا بعد 3 ثوانٍ -->
+<div id="connectionBanner" class="notice offline" hidden></div>
 <div id="globalMessage" class="toast-banner" hidden></div>
 
 <!-- شاشة الدخول -->
 <section id="authScreen" hidden>
   <div class="card featured">
-    <h2>تسجيل الدخول</h2>
-    <p class="small">ادخل مباشرة بحساب Google أو العب فورًا كضيف بدون إنشاء كلمة مرور</p>
+    <h2 id="authTitle">تسجيل الدخول</h2>
+    <p id="authDesc" class="small">ادخل بحساب Google لحفظ ملفك وتقييمك وسجل مبارياتك، أو ادخل كضيف</p>
 
     <button id="googleLoginBtn" class="gsi-material-button" type="button">
       <div class="gsi-material-button-content-wrapper">
@@ -501,53 +902,79 @@ button:disabled{opacity:.5;cursor:not-allowed}
             <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
           </svg>
         </div>
-        <span class="gsi-material-button-contents">الدخول بحساب Google</span>
+        <span id="googleLoginLabel" class="gsi-material-button-contents">الدخول بحساب Google</span>
       </div>
     </button>
 
-    <div class="divider">أو</div>
+    <div id="authDivider" class="divider">أو</div>
 
-    <button id="guestLogin" class="secondary" type="button">👤 الدخول كضيف (مجهول)</button>
+    <button id="guestLogin" class="secondary" type="button">الدخول كضيف</button>
   </div>
 </section>
 
-<!-- قائمة اللعب المرتبة -->
+<!-- قائمة اللعب -->
 <section id="lobby" hidden>
-  <div class="player-bar">
-    <div class="player-details">
-      <div id="playerNameText" class="player-name">لاعب</div>
-      <div id="playerModeText" class="player-mode">حساب نشط</div>
+  <!-- بطاقة الحساب والآيدي العشوائي وخانة التقييم والسجل -->
+  <div class="profile-card">
+    <div class="profile-top">
+      <div class="player-details">
+        <div id="playerNameText" class="player-name">لاعب</div>
+        <div id="playerModeText" class="player-sub"></div>
+        <div class="player-id-line">
+          <span id="playerIdLabel">ID اللاعب:</span>
+          <span id="playerCodeText" class="player-id-code">------</span>
+        </div>
+      </div>
+      <div class="player-actions">
+        <button id="upgradeWithGoogle" class="compact-btn" type="button" hidden>ربط Google</button>
+        <button id="changeAccount" class="compact-btn secondary" type="button">خروج</button>
+      </div>
     </div>
-    <div class="player-actions">
-      <button id="upgradeWithGoogle" class="compact-btn" type="button" hidden>ربط Google</button>
-      <button id="changeAccount" class="compact-btn secondary" type="button">خروج</button>
-    </div>
+
+    <!-- خانة التقييم والسجل القابلة للضغط -->
+    <button id="openRankHistoryBtn" class="rank-trigger-btn" type="button">
+      <div class="rank-left">
+        <div id="rankMedalBox" class="rank-medal-wrap"></div>
+        <div>
+          <div id="rankTitleLine" class="rank-title-line">برونزي</div>
+          <div id="rankXpLine" class="rank-xp-line">0 / 100 XP</div>
+        </div>
+      </div>
+      <span id="rankHistoryCta" class="rank-cta">التقييم والسجل</span>
+    </button>
   </div>
+
+  <!-- شبكة الألعاب المشهورة بأيقونة مربعة والاسم بالأبيض -->
+  <div class="section-head">
+    <h2 id="chooseGameHeading">اختر اللعبة</h2>
+    <span id="selectedGameMeta">لعب باثنين</span>
+  </div>
+  <div id="gamesGrid" class="games-grid"></div>
 
   <!-- البحث التلقائي عبر الخادم -->
   <div class="card featured">
-    <h2>⚡ مباراة سريعة عبر الخادم</h2>
-    <p class="small">ينشئ الخادم رمز الغرفة تلقائيًا ويُدخِل اللاعبين فور اكتمال لاعبين</p>
-    <button id="quickMatchBtn" type="button">ابحث عن خصم وابدأ اللعب</button>
+    <h2 id="quickMatchHeading">مباراة سريعة عبر الخادم</h2>
+    <p id="quickMatchDesc" class="small">ينشئ الخادم رمز الغرفة تلقائيًا ويبدأ اللعب عند اكتمال العدد</p>
+    <button id="quickMatchBtn" type="button">ابحث عن لاعبين وابدأ</button>
     <div id="matchmakingBox" class="notice waiting" hidden>
-      <div id="matchmakingText">جارٍ البحث عن لاعب آخر...</div>
+      <div id="matchmakingText"></div>
       <button id="cancelMatchBtn" class="danger-btn" type="button">إلغاء البحث</button>
     </div>
   </div>
 
   <div id="rejoinCard" class="card" hidden>
-    <h2>🔄 غرفتك السابقة</h2>
-    <p class="small" id="rejoinHint">يمكنك العودة بسرعة إلى آخر غرفة نشطة</p>
-    <button id="rejoinRoom" type="button">العودة للغرفة</button>
+    <h2 id="rejoinTitle">غرفتك السابقة</h2>
+    <p class="small" id="rejoinHint"></p>
+    <button id="rejoinRoom" type="button"></button>
   </div>
 
-  <!-- الغرف الخاصة (منظمة في بطاقة واحدة) -->
+  <!-- الغرفة الخاصة -->
   <div class="card">
-    <h2>🏠 اللعب مع صديق (غرفة خاصة)</h2>
-    <p class="small">أنشئ غرفة برمز خاص من الخادم أو اكتب كود صديقك للدخول مباشرة</p>
+    <h2 id="privateRoomHeading">غرفة خاصة</h2>
+    <p id="privateRoomDesc" class="small">أنشئ غرفة برمز خاص أو اكتب كود صديقك للدخول</p>
     <button id="create" class="secondary" type="button">إنشاء غرفة جديدة</button>
 
-    <div class="divider">أو الانضمام بكود</div>
+    <div id="joinDivider" class="divider">أو الانضمام بكود</div>
 
     <div class="join-row">
       <input id="roomCode" inputmode="numeric" maxlength="12" placeholder="اكتب كود الغرفة" dir="ltr">
@@ -556,9 +983,9 @@ button:disabled{opacity:.5;cursor:not-allowed}
   </div>
 </section>
 
-<!-- المباراة -->
+<!-- شاشة المباراة -->
 <section id="game" hidden>
-  <h2>المباراة</h2>
+  <h2 id="gameScreenTitle">المباراة</h2>
   <div id="roomInfo" class="notice"></div>
 
   <div class="row-actions">
@@ -566,19 +993,29 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <button id="shareRoom" class="secondary" type="button">مشاركة الكود</button>
   </div>
 
-  <div id="status" class="notice">في انتظار اللاعبين...</div>
-  <div id="board"></div>
+  <!-- منطقة الانتظار داخل الغرفة + زر البدء السريع للألعاب 3 و 4 لاعبين -->
+  <div id="waitingRoomPanel" class="card" hidden>
+    <div id="playersRoster" class="players-roster"></div>
+    <p id="earlyStartHint" class="small"></p>
+    <button id="earlyStartBtn" class="early-start-btn" type="button" hidden>بدء سريع</button>
+  </div>
+
+  <div id="status" class="notice"></div>
+
+  <!-- مساحة اللعب الديناميكية للألعاب الـ 4 -->
+  <div id="gameArena"></div>
 
   <button id="rematch" type="button" hidden>إعادة اللعب (مباراة جديدة)</button>
   <button id="back" class="secondary" type="button">العودة للقائمة</button>
 </section>
 
+<!-- زر التحميل المطلوب: APK Coming Soon غير مستجيب حاليًا -->
 <div id="apkCard" class="apk-card">
-  <div class="small">احصل على تطبيق الأندرويد الرسمي المتصل بنفس اللعبة والخادم</div>
-  <a class="apk-btn" href="download-apk.html">📱 تحميل تطبيق Android (APK)</a>
+  <div id="apkCardHint" class="small">نسخة تطبيق الأندرويد الرسمية قريبًا</div>
+  <button id="apkComingSoonBtn" class="apk-btn" type="button">APK Coming Soon</button>
 </div>
 
-<div class="footer">XO ONLINE • لعبة متعددة اللاعبين</div>
+<div id="appFooter" class="footer">XO ONLINE • منصة ألعاب أونلاين</div>
 </main>
 
 <!-- نافذة التنبيهات والتأكيد -->
@@ -589,6 +1026,17 @@ button:disabled{opacity:.5;cursor:not-allowed}
     <div class="modal-actions">
       <button id="dialogConfirm" type="button">موافق</button>
       <button id="dialogCancel" class="secondary" type="button" hidden>إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة التقييم والمستويات وسجل المباريات -->
+<div id="profileBackdrop" class="modal-backdrop" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <h3 id="profileModalTitle">التقييم وسجل المباريات</h3>
+    <div id="profileModalBody"></div>
+    <div class="modal-actions">
+      <button id="closeProfileModalBtn" class="secondary" type="button">إغلاق</button>
     </div>
   </div>
 </div>
@@ -607,7 +1055,6 @@ import {
   onSnapshot,
   collection,
   query,
-  where,
   limit,
   getDocs,
   serverTimestamp
@@ -638,6 +1085,7 @@ const $ = id => document.getElementById(id);
 
 const LAST_ROOM_KEY = "xo_last_room";
 const MUSIC_MUTED_KEY = "xo_music_muted";
+const LANG_KEY = "xo_lang";
 const IS_ANDROID_APP =
   navigator.userAgent.includes("XOOnlineAndroidApp") ||
   typeof window.XOAndroidBridge !== "undefined";
@@ -646,17 +1094,254 @@ if(IS_ANDROID_APP){
   $("apkCard").hidden = true;
 }
 
+/* تعريف الألعاب الـ 4 المشهورة وسعة اللاعبين */
+const GAMES = [
+  {
+    id: "xo",
+    nameAr: "إكس أو XO",
+    nameEn: "Classic XO",
+    playersAr: "لعب باثنين",
+    playersEn: "2 Players",
+    maxPlayers: 2,
+    icon: "/assets/icons/icon_game_xo_1796138713267.jpg"
+  },
+  {
+    id: "connect4",
+    nameAr: "كونكت 4",
+    nameEn: "Connect 4",
+    playersAr: "لعب باثنين",
+    playersEn: "2 Players",
+    maxPlayers: 2,
+    icon: "/assets/icons/icon_game_connect4_1796138714197.jpg"
+  },
+  {
+    id: "snakes",
+    nameAr: "السلم والثعبان",
+    nameEn: "Snakes & Ladders",
+    playersAr: "2 إلى 3 لاعبين",
+    playersEn: "2-3 Players",
+    maxPlayers: 3,
+    icon: "/assets/icons/icon_game_snakes_1796138715321.jpg"
+  },
+  {
+    id: "ludo",
+    nameAr: "لودو السريع",
+    nameEn: "Ludo Sprint",
+    playersAr: "2 إلى 4 لاعبين",
+    playersEn: "2-4 Players",
+    maxPlayers: 4,
+    icon: "/assets/icons/icon_game_ludo_1796138715950.jpg"
+  }
+];
+
+const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
+
+/* نظام التقييم والمستويات: برونزي -> فضي (100 XP) -> ذهبي (250 XP) -> بلاتيني (500 XP) -> ماسي (900 XP) */
+const RANK_TIERS = [
+  { id: "bronze",   minXp: 0,   color: "#cd7f32", ar: "برونزي",  en: "Bronze" },
+  { id: "silver",   minXp: 100, color: "#cbd5e1", ar: "فضي",     en: "Silver" },
+  { id: "gold",     minXp: 250, color: "#efbd52", ar: "ذهبي",    en: "Gold" },
+  { id: "platinum", minXp: 500, color: "#38bdf8", ar: "بلاتيني", en: "Platinum" },
+  { id: "diamond",  minXp: 900, color: "#a78bfa", ar: "ماسي",    en: "Diamond" }
+];
+
+const PLAYER_COLORS = ["#60a5fa", "#efbd52", "#34d399", "#f87171"];
+
+/* السلم والثعبان (خريطة 1..36) */
+const SNAKE_LADDERS = { 4: 14, 9: 21, 17: 29, 22: 33 };
+const SNAKE_HEADS   = { 16: 6, 24: 12, 31: 19, 34: 20 };
+
+/* القاموس الكامل: العربية والإنجليزية */
+const I18N = {
+  ar: {
+    subtitle: "العب ألعابًا ثنائية وجماعية مع أصدقائك عبر الإنترنت",
+    musicSubPlaying: "متكرر تلقائيًا • شغّال",
+    musicSubMuted: "مكتوم • اضغط السماعة",
+    musicSubReady: "متكرر تلقائيًا",
+    musicOpen: "مفتوح",
+    musicClosed: "مكتوم",
+    langBtn: "EN",
+    offlineBanner: "انقطع الاتصال بالإنترنت. جارٍ محاولة إعادة الاتصال...",
+    authTitle: "تسجيل الدخول",
+    authDesc: "ادخل بحساب Google لحفظ الآيدي والتقييم والسجل، أو ادخل كضيف",
+    googleBtn: "الدخول بحساب Google",
+    or: "أو",
+    guestBtn: "الدخول كضيف",
+    guestMode: "حساب ضيف (مجهول)",
+    googleMode: "Google",
+    playerIdLabel: "ID اللاعب:",
+    linkGoogle: "ربط Google",
+    signOut: "خروج",
+    rankHistoryCta: "التقييم والسجل",
+    chooseGame: "اختر اللعبة",
+    quickMatch: "مباراة سريعة عبر الخادم",
+    quickMatchDesc2: "ينشئ الخادم رمز غرفة ويبدأ اللعب فور دخول اللاعب الثاني",
+    quickMatchDescMulti: "ينشئ الخادم الغرفة: دخول السريع يظهر مع لاعبين فأكثر، وتبدأ تلقائيًا عند اكتمال العدد",
+    findPlayers: "ابحث عن لاعبين وابدأ",
+    cancelSearch: "إلغاء البحث",
+    rejoinTitle: "غرفتك السابقة",
+    rejoinHint: "الغرفة ما زالت نشطة",
+    rejoinBtn: "العودة للغرفة",
+    privateRoom: "غرفة خاصة",
+    privateRoomDesc: "أنشئ غرفة برمز خاص أو اكتب كود صديقك للدخول",
+    createRoom: "إنشاء غرفة جديدة",
+    joinOr: "أو الانضمام بكود",
+    roomCodePlaceholder: "اكتب كود الغرفة",
+    joinBtn: "دخول",
+    gameScreenTitle: "المباراة",
+    copyCode: "نسخ كود الغرفة",
+    shareCode: "مشاركة الكود",
+    earlyStart: "بدء سريع الآن",
+    earlyStartNeedTwo: "يحتاج بدء اللعب إلى لاعبين على الأقل داخل الغرفة.",
+    earlyStartReady: "دخل لاعبان! يمكنك الضغط على بدء سريع أو انتظار اكتمال العدد.",
+    rematch: "إعادة اللعب (مباراة جديدة)",
+    backToLobby: "العودة للقائمة",
+    apkHint: "نسخة تطبيق الأندرويد الرسمية قريبًا",
+    footer: "XO ONLINE • منصة ألعاب أونلاين",
+    profileModalTitle: "التقييم وسجل المباريات",
+    close: "إغلاق",
+    ok: "موافق",
+    cancel: "إلغاء",
+    continueBtn: "متابعة",
+    notice: "تنبيه",
+    confirm: "تأكيد",
+    signedInGoogle: "تم تسجيل الدخول بحساب Google بنجاح.",
+    signedInGuest: "تم الدخول كضيف بنجاح.",
+    linkedGoogle: "تم ربط حسابك بحساب Google بنجاح.",
+    signedOutToast: "تم تسجيل الخروج.",
+    copiedToast: "تم نسخ كود الغرفة: ",
+    wins: "فوز",
+    draws: "تعادل",
+    losses: "خسارة",
+    nextTier: "المتبقي للمستوى التالي:",
+    maxTierReached: "وصلت إلى أعلى مستوى تقييم!",
+    xpRules: "المكافآت: الفوز +35 XP • التعادل +20 XP • الخسارة +10 XP",
+    ranksLadderTitle: "مستويات التقييم",
+    historyTitle: "سجل المباريات المحفوظ",
+    historyEmpty: "لا توجد مباريات مكتملة بعد. العب مباراة لتحصل على XP!",
+    rollDice: "ارمِ النرد",
+    yourTurn: "دورك الآن",
+    waitTurn: "انتظر دور اللاعب الآخر",
+    youWon: "مبروك! أنت الفائز 🎉",
+    otherWon: "انتهت المباراة، فاز: ",
+    drawMsg: "تعادل! انتهت المباراة.",
+    waitingRoom: "في انتظار اللاعبين...",
+    roomClosedOther: "غادر أحد اللاعبين الغرفة. يمكنك العودة للقائمة.",
+    roomClosedSelf: "تم إغلاق هذه الغرفة.",
+    leaveConfirm: "المباراة ما زالت جارية. هل تريد مغادرة الغرفة؟",
+    signOutGuestConfirm: "أنت تستخدم حساب ضيف. تسجيل الخروج سينشئ حساب ضيف جديد عند الدخول لاحقًا. هل تريد المتابعة؟",
+    signOutConfirm: "هل تريد تسجيل الخروج؟",
+    choosePawnHint: "اختر أحد بيادقك للتحرك خطوات النرد:",
+    inBase: "في القاعدة",
+    homeDone: "وصل للهدف",
+    stepPos: "خطوة"
+  },
+  en: {
+    subtitle: "Play classic 2 to 4 player games online with friends",
+    musicSubPlaying: "Looping • Playing",
+    musicSubMuted: "Muted • Tap speaker",
+    musicSubReady: "Looping • Ready",
+    musicOpen: "Sound On",
+    musicClosed: "Muted",
+    langBtn: "عربي",
+    offlineBanner: "Internet disconnected. Trying to reconnect...",
+    authTitle: "Sign In",
+    authDesc: "Sign in with Google to save your fixed ID, Rank & Match History, or join as Guest",
+    googleBtn: "Sign in with Google",
+    or: "OR",
+    guestBtn: "Continue as Guest",
+    guestMode: "Guest Account",
+    googleMode: "Google",
+    playerIdLabel: "Player ID:",
+    linkGoogle: "Link Google",
+    signOut: "Sign Out",
+    rankHistoryCta: "Rank & History",
+    chooseGame: "Choose Game",
+    quickMatch: "Server Quick Match",
+    quickMatchDesc2: "Server assigns a room code and starts as soon as 2 players join",
+    quickMatchDescMulti: "Quick Start activates at 2+ players, and auto-starts when the room fills up",
+    findPlayers: "Find Players & Start",
+    cancelSearch: "Cancel Search",
+    rejoinTitle: "Previous Room",
+    rejoinHint: "Room is still active",
+    rejoinBtn: "Rejoin Room",
+    privateRoom: "Private Room",
+    privateRoomDesc: "Create a private room or enter a friend's room code",
+    createRoom: "Create Private Room",
+    joinOr: "Or Join with Code",
+    roomCodePlaceholder: "Enter room code",
+    joinBtn: "Join",
+    gameScreenTitle: "Match",
+    copyCode: "Copy Room Code",
+    shareCode: "Share Code",
+    earlyStart: "Quick Start Now",
+    earlyStartNeedTwo: "At least 2 players are needed in the room to start.",
+    earlyStartReady: "2+ players ready! Tap Quick Start or wait for full room.",
+    rematch: "Rematch (New Round)",
+    backToLobby: "Back to Lobby",
+    apkHint: "Official Android APK coming soon",
+    footer: "XO ONLINE • Multiplayer Game Hub",
+    profileModalTitle: "Rank Tiers & Match History",
+    close: "Close",
+    ok: "OK",
+    cancel: "Cancel",
+    continueBtn: "Continue",
+    notice: "Notice",
+    confirm: "Confirm",
+    signedInGoogle: "Signed in with Google successfully.",
+    signedInGuest: "Signed in as Guest successfully.",
+    linkedGoogle: "Account linked with Google successfully.",
+    signedOutToast: "Signed out.",
+    copiedToast: "Copied room code: ",
+    wins: "Wins",
+    draws: "Draws",
+    losses: "Losses",
+    nextTier: "To next rank:",
+    maxTierReached: "Maximum Rank Achieved!",
+    xpRules: "Rewards: Win +35 XP • Draw +20 XP • Loss +10 XP",
+    ranksLadderTitle: "Rank Progression",
+    historyTitle: "Saved Match History",
+    historyEmpty: "No completed matches yet. Finish a game to earn XP!",
+    rollDice: "Roll Dice",
+    yourTurn: "Your Turn",
+    waitTurn: "Waiting for opponent's turn",
+    youWon: "Congratulations! You Won 🎉",
+    otherWon: "Match over. Winner: ",
+    drawMsg: "Draw! Match finished.",
+    waitingRoom: "Waiting for players...",
+    roomClosedOther: "Another player left the room.",
+    roomClosedSelf: "Room closed.",
+    leaveConfirm: "Match is still active. Leave this room?",
+    signOutGuestConfirm: "You are signed in as a Guest. Signing out will create a new guest ID next time. Continue?",
+    signOutConfirm: "Do you want to sign out?",
+    choosePawnHint: "Select one of your pawns to move:",
+    inBase: "In Base",
+    homeDone: "Home",
+    stepPos: "Step"
+  }
+};
+
+let currentLang = "ar";
+try{
+  const savedLang = localStorage.getItem(LANG_KEY);
+  if(savedLang === "en" || savedLang === "ar") currentLang = savedLang;
+}catch(_){}
+
+const t = key => (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
+
 let app, db, auth, googleProvider;
 let uid = null;
-let myDisplayName = "لاعب";
-let isSigningIn = false;
+let myDisplayName = "Player";
+let userProfile = null;
+let historyItems = [];
+let selectedGameId = "xo";
 
+let isSigningIn = false;
 let currentScreen = "auth";
 let currentRoom = null;
 let unsubscribeRoom = null;
 let unsubscribeMatchmaking = null;
 let waitingMatchCode = null;
-let myMark = null;
 let roomData = null;
 let authBusy = false;
 let roomBusy = false;
@@ -664,8 +1349,9 @@ let dialogResolve = null;
 
 let toastTimer = null;
 let pendingLoginToast = "";
+const awardedRounds = new Set();
 
-/* نظام الإشعار العلوي المؤقت (3 ثوانٍ) */
+/* إشعار علوي 3 ثوانٍ */
 
 function showToast(message, durationMs = 3000, isError = false){
   const el = $("globalMessage");
@@ -676,7 +1362,6 @@ function showToast(message, durationMs = 3000, isError = false){
   el.textContent = message;
   el.classList.toggle("error", !!isError);
   el.hidden = false;
-
   if(durationMs > 0){
     toastTimer = setTimeout(() => {
       el.hidden = true;
@@ -693,7 +1378,46 @@ function hideToast(){
   $("globalMessage").hidden = true;
 }
 
-/* مشغّل موسيقى Egzod - Royalty المتواصل + زر السماعة العلوي */
+/* مؤثرات صوتية خفيفة متزامنة مع كتم الصوت */
+
+let audioCtx = null;
+function playSfx(kind){
+  if(isMusicMuted) return;
+  try{
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if(!Ctx) return;
+    if(!audioCtx) audioCtx = new Ctx();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    const now = audioCtx.currentTime;
+    if(kind === "win"){
+      osc.frequency.setValueAtTime(523, now);
+      osc.frequency.setValueAtTime(659, now + 0.08);
+      osc.frequency.setValueAtTime(784, now + 0.16);
+      gain.gain.setValueAtTime(0.08, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc.start(now);
+      osc.stop(now + 0.36);
+    }else if(kind === "dice"){
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.setValueAtTime(480, now + 0.05);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    }else{
+      osc.frequency.setValueAtTime(440, now);
+      gain.gain.setValueAtTime(0.05, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.start(now);
+      osc.stop(now + 0.11);
+    }
+  }catch(_){}
+}
+
+/* موسيقى الخلفية Egzod - Royalty مع زر السماعة العلوي */
 
 const bgMusic = $("bgMusic");
 let isMusicMuted = false;
@@ -723,14 +1447,14 @@ function updateMusicUi(){
   iconOff.hidden = !isMusicMuted;
 
   if(isMusicMuted){
-    label.textContent = "الصوت مغلق";
-    sub.textContent = "مكتوم • اضغط السماعة للتشغيل";
+    label.textContent = t("musicClosed");
+    sub.textContent = t("musicSubMuted");
   }else if(activePlaying){
-    label.textContent = "الصوت مفتوح";
-    sub.textContent = "يتم التشغيل الآن • متكرر تلقائيًا";
+    label.textContent = t("musicOpen");
+    sub.textContent = t("musicSubPlaying");
   }else{
-    label.textContent = "الصوت مفتوح";
-    sub.textContent = "يبدأ مع أول لمسة • متكرر";
+    label.textContent = t("musicOpen");
+    sub.textContent = t("musicSubReady");
   }
 }
 
@@ -743,9 +1467,7 @@ async function startMusicIfAllowed(){
   }
   try{
     await bgMusic.play();
-  }catch(_){
-    // بعض المتصفحات تمنع التشغيل التلقائي قبل أول نقرة من المستخدم
-  }
+  }catch(_){}
   updateMusicUi();
 }
 
@@ -793,8 +1515,179 @@ const unlockMusicOnGesture = e => {
 window.addEventListener("pointerdown", unlockMusicOnGesture, { passive: true });
 window.addEventListener("keydown", unlockMusicOnGesture, { passive: true });
 
-updateMusicUi();
-startMusicIfAllowed();
+/* نظام التقييم والأوسمة */
+
+function getRankInfo(xp){
+  const safeXp = Math.max(0, Number(xp) || 0);
+  let idx = 0;
+  for(let i = 0; i < RANK_TIERS.length; i++){
+    if(safeXp >= RANK_TIERS[i].minXp) idx = i;
+  }
+  const current = RANK_TIERS[idx];
+  const next = RANK_TIERS[idx + 1] || null;
+  const level = Math.floor(safeXp / 50) + 1;
+  const progressPct = next
+    ? Math.min(100, Math.round(((safeXp - current.minXp) / (next.minXp - current.minXp)) * 100))
+    : 100;
+  return { current, next, idx, level, xp: safeXp, progressPct };
+}
+
+function rankMedalSvg(color, size = 22){
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("width", String(size));
+  svg.setAttribute("height", String(size));
+  svg.innerHTML =
+    '<path fill="' + color + '" d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8 6.2 19.9l1.1-6.5L2.6 8.8l6.5-.9z"/>' +
+    '<circle cx="12" cy="12" r="3" fill="#081426" opacity="0.45"/>';
+  return svg;
+}
+
+function renderProfileBadge(){
+  if(!auth?.currentUser) return;
+  const user = auth.currentUser;
+  const name = myDisplayName;
+  $("playerNameText").textContent = name;
+  $("playerModeText").textContent = user.isAnonymous
+    ? t("guestMode")
+    : (t("googleMode") + (user.email ? ": " + user.email : ""));
+  $("playerCodeText").textContent = userProfile?.playerCode || "...";
+
+  const rank = getRankInfo(userProfile?.xp || 0);
+  const medalBox = $("rankMedalBox");
+  medalBox.innerHTML = "";
+  medalBox.appendChild(rankMedalSvg(rank.current.color, 22));
+
+  const tierName = currentLang === "ar" ? rank.current.ar : rank.current.en;
+  const lvLabel = currentLang === "ar" ? ("مستوى " + rank.level) : ("Lv." + rank.level);
+  $("rankTitleLine").textContent = tierName + " • " + lvLabel;
+  $("rankTitleLine").style.color = rank.current.color;
+
+  if(rank.next){
+    const nextName = currentLang === "ar" ? rank.next.ar : rank.next.en;
+    $("rankXpLine").textContent =
+      rank.xp + " / " + rank.next.minXp + " XP (" + nextName + ")";
+  }else{
+    $("rankXpLine").textContent = rank.xp + " XP";
+  }
+}
+
+/* شبكة الألعاب المربعة */
+
+function renderGamesGrid(){
+  const grid = $("gamesGrid");
+  grid.innerHTML = "";
+
+  const activeGame = GAME_BY_ID[selectedGameId] || GAMES[0];
+  $("selectedGameMeta").textContent =
+    (currentLang === "ar" ? activeGame.nameAr : activeGame.nameEn) +
+    " · " +
+    (currentLang === "ar" ? activeGame.playersAr : activeGame.playersEn);
+
+  $("quickMatchDesc").textContent = activeGame.maxPlayers === 2
+    ? t("quickMatchDesc2")
+    : t("quickMatchDescMulti");
+
+  GAMES.forEach(game => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "game-tile" + (game.id === selectedGameId ? " selected" : "");
+    btn.onclick = () => {
+      selectedGameId = game.id;
+      renderGamesGrid();
+    };
+
+    const box = document.createElement("div");
+    box.className = "game-icon-box";
+
+    const img = document.createElement("img");
+    img.src = game.icon;
+    img.alt = currentLang === "ar" ? game.nameAr : game.nameEn;
+    img.referrerPolicy = "no-referrer";
+    img.onerror = () => {
+      img.style.display = "none";
+    };
+    box.appendChild(img);
+
+    const title = document.createElement("div");
+    title.className = "game-tile-name";
+    title.textContent = currentLang === "ar" ? game.nameAr : game.nameEn;
+
+    const sub = document.createElement("div");
+    sub.className = "game-tile-players";
+    sub.textContent = currentLang === "ar" ? game.playersAr : game.playersEn;
+
+    btn.appendChild(box);
+    btn.appendChild(title);
+    btn.appendChild(sub);
+    grid.appendChild(btn);
+  });
+}
+
+/* تطبيق اللغة العربية / الإنجليزية على الواجهة كلها */
+
+function applyLanguage(){
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
+
+  $("appSubtitle").textContent = t("subtitle");
+  $("langToggleBtn").textContent = t("langBtn");
+  $("connectionBanner").textContent = t("offlineBanner");
+
+  $("authTitle").textContent = t("authTitle");
+  $("authDesc").textContent = t("authDesc");
+  $("googleLoginLabel").textContent = t("googleBtn");
+  $("authDivider").textContent = t("or");
+  $("guestLogin").textContent = t("guestBtn");
+
+  $("playerIdLabel").textContent = t("playerIdLabel");
+  $("upgradeWithGoogle").textContent = t("linkGoogle");
+  $("changeAccount").textContent = t("signOut");
+  $("rankHistoryCta").textContent = t("rankHistoryCta");
+
+  $("chooseGameHeading").textContent = t("chooseGame");
+  $("quickMatchHeading").textContent = t("quickMatch");
+  $("quickMatchBtn").textContent = t("findPlayers");
+  $("cancelMatchBtn").textContent = t("cancelSearch");
+
+  $("rejoinTitle").textContent = t("rejoinTitle");
+  $("privateRoomHeading").textContent = t("privateRoom");
+  $("privateRoomDesc").textContent = t("privateRoomDesc");
+  $("create").textContent = t("createRoom");
+  $("joinDivider").textContent = t("joinOr");
+  $("roomCode").placeholder = t("roomCodePlaceholder");
+  $("join").textContent = t("joinBtn");
+
+  $("gameScreenTitle").textContent = t("gameScreenTitle");
+  $("copyRoom").textContent = t("copyCode");
+  $("shareRoom").textContent = t("shareCode");
+  $("earlyStartBtn").textContent = t("earlyStart");
+  $("rematch").textContent = t("rematch");
+  $("back").textContent = t("backToLobby");
+
+  $("apkCardHint").textContent = t("apkHint");
+  $("appFooter").textContent = t("footer");
+  $("profileModalTitle").textContent = t("profileModalTitle");
+  $("closeProfileModalBtn").textContent = t("close");
+
+  updateMusicUi();
+  renderGamesGrid();
+  renderProfileBadge();
+  if(currentScreen === "game" && roomData){
+    drawRoom();
+  }
+}
+
+$("langToggleBtn").addEventListener("click", () => {
+  currentLang = currentLang === "ar" ? "en" : "ar";
+  try{
+    localStorage.setItem(LANG_KEY, currentLang);
+  }catch(_){}
+  applyLanguage();
+  if(!$("profileBackdrop").hidden){
+    renderProfileModal();
+  }
+});
 
 /* الاتصال والشاشات */
 
@@ -811,25 +1704,25 @@ function showScreen(name){
 
 /* نوافذ التنبيه والتأكيد */
 
-function showNoticeDialog(message, title = "تنبيه"){
+function showNoticeDialog(message, title){
   return new Promise(resolve => {
     dialogResolve = resolve;
-    $("dialogTitle").textContent = title;
+    $("dialogTitle").textContent = title || t("notice");
     $("dialogText").textContent = message;
     $("dialogCancel").hidden = true;
-    $("dialogConfirm").textContent = "حسناً";
+    $("dialogConfirm").textContent = t("ok");
     $("dialogBackdrop").hidden = false;
   });
 }
 
-function showConfirmDialog(message, title = "تأكيد"){
+function showConfirmDialog(message, title){
   return new Promise(resolve => {
     dialogResolve = resolve;
-    $("dialogTitle").textContent = title;
+    $("dialogTitle").textContent = title || t("confirm");
     $("dialogText").textContent = message;
     $("dialogCancel").hidden = false;
-    $("dialogConfirm").textContent = "متابعة";
-    $("dialogCancel").textContent = "إلغاء";
+    $("dialogConfirm").textContent = t("continueBtn");
+    $("dialogCancel").textContent = t("cancel");
     $("dialogBackdrop").hidden = false;
   });
 }
@@ -851,7 +1744,7 @@ $("dialogBackdrop").onclick = e => {
   }
 };
 
-/* معالجة أخطاء Firestore المنظمة */
+/* معالجة أخطاء Firestore */
 
 function handleFirestoreError(error, operationType, path){
   const errInfo = {
@@ -861,11 +1754,7 @@ function handleFirestoreError(error, operationType, path){
       email: auth?.currentUser?.email || null,
       emailVerified: auth?.currentUser?.emailVerified ?? null,
       isAnonymous: auth?.currentUser?.isAnonymous ?? null,
-      tenantId: auth?.currentUser?.tenantId || null,
-      providerInfo: auth?.currentUser?.providerData?.map(p => ({
-        providerId: p.providerId,
-        email: p.email
-      })) || []
+      tenantId: auth?.currentUser?.tenantId || null
     },
     operationType,
     path
@@ -874,74 +1763,407 @@ function handleFirestoreError(error, operationType, path){
   return errInfo;
 }
 
-/* اختبار الاتصال بـ Firestore عند بدء التشغيل */
-
 async function testConnection(){
   try{
     await getDocFromServer(doc(db, "test", "connection"));
   }catch(error){
     if(error instanceof Error && error.message.includes("the client is offline")){
-      console.error("Please check your Firebase configuration.");
-      showToast("تعذر الاتصال بخادم Firestore. تحقق من إعدادات الشبكة.", 5000, true);
+      showToast("تعذر الاتصال بـ Firestore.", 5000, true);
     }
   }
 }
 
-/* رسائل أخطاء Firebase بالعربية */
-
 function errorText(error){
   const code = error?.code || "";
-
   const messages = {
-    "auth/invalid-api-key":
-      "مفتاح Firebase API غير صحيح. راجع إعدادات تطبيق الويب.",
-    "auth/api-key-not-valid":
-      "مفتاح API غير صالح. تأكد من تفعيل تطبيق الويب الصحيح في Firebase.",
-    "auth/operation-not-allowed":
-      "طريقة الدخول هذه غير مفعّلة في Firebase Console → Authentication → Sign-in method.",
-    "auth/admin-restricted-operation":
-      "الدخول المجهول مقيد في إعدادات Firebase. فعّل Anonymous من Firebase Console → Authentication → Sign-in method.",
-    "auth/too-many-requests":
-      "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.",
-    "auth/network-request-failed":
-      "تعذر الاتصال. تحقق من الإنترنت.",
-    "auth/unauthorized-domain":
-      "نطاق الموقع غير مضاف إلى النطاقات المصرح بها في Firebase Authentication → Settings → Authorized domains.",
-    "auth/popup-closed-by-user":
-      "تم إغلاق نافذة تسجيل الدخول بحساب Google قبل الإكمال.",
-    "auth/popup-blocked":
-      "المتصفح منع النافذة المنبثقة. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.",
-    "auth/credential-already-in-use":
-      "حساب Google هذا مرتبط بحساب آخر بالفعل. سجّل الخروج ثم ادخل بحساب Google.",
-    "permission-denied":
-      "لا توجد صلاحية لتنفيذ هذه العملية في Firestore."
+    "auth/invalid-api-key": "Firebase API Key غير صحيح.",
+    "auth/api-key-not-valid": "Firebase API Key غير صالح.",
+    "auth/operation-not-allowed": "طريقة الدخول غير مفعلة في Firebase Console.",
+    "auth/admin-restricted-operation": "الدخول المجهول مقيد في Firebase Console.",
+    "auth/too-many-requests": "محاولات كثيرة، انتظر قليلًا.",
+    "auth/network-request-failed": "تحقق من اتصال الإنترنت.",
+    "auth/unauthorized-domain": "نطاق الموقع غير مضاف إلى Authorized domains في Firebase.",
+    "auth/popup-closed-by-user": "تم إغلاق نافذة تسجيل الدخول قبل الإكمال.",
+    "auth/popup-blocked": "المتصفح منع النافذة المنبثقة.",
+    "auth/credential-already-in-use": "حساب Google مرتبط بحساب آخر بالفعل.",
+    "permission-denied": "لا توجد صلاحية لتنفيذ العملية."
   };
-
-  return messages[code] ||
-    "خطأ Firebase: " + (code || "unknown") +
-    (error?.message ? " - " + error.message : "");
+  return messages[code] || (code ? code + " - " : "") + (error?.message || "Unknown error");
 }
 
-/* مزامنة واجهة المستخدم مع حالة Auth */
+/* ملف اللاعب الثابت + السجل في Firestore */
+
+function generateRandomPlayerCode(){
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+async function loadOrCreateUserProfile(targetUid){
+  const userPath = "users/" + targetUid;
+  const userRef = doc(db, "users", targetUid);
+
+  try{
+    const profile = await runTransaction(db, async tx => {
+      const snap = await tx.get(userRef);
+      if(snap.exists()){
+        const data = snap.data();
+        if(data.displayName !== myDisplayName){
+          tx.update(userRef, {
+            displayName: myDisplayName.slice(0, 60),
+            updatedAt: serverTimestamp()
+          });
+        }
+        return { ...data, displayName: myDisplayName.slice(0, 60) };
+      }
+
+      const fresh = {
+        uid: targetUid,
+        playerCode: generateRandomPlayerCode(),
+        displayName: myDisplayName.slice(0, 60) || "Player",
+        xp: 0,
+        wins: 0,
+        losses: 0,
+        draws: 0,
+        totalMatches: 0,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      tx.set(userRef, fresh);
+      return {
+        ...fresh,
+        createdAt: null,
+        updatedAt: null
+      };
+    });
+
+    if(uid === targetUid){
+      userProfile = profile;
+      renderProfileBadge();
+    }
+  }catch(error){
+    handleFirestoreError(error, OperationType.WRITE, userPath);
+  }
+}
+
+async function loadMatchHistory(targetUid){
+  const path = "users/" + targetUid + "/history";
+  try{
+    const q = query(collection(db, "users", targetUid, "history"), limit(25));
+    const snap = await getDocs(q);
+    const items = [];
+    snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    items.sort((a, b) => {
+      const ta = a.createdAt?.seconds || 0;
+      const tb = b.createdAt?.seconds || 0;
+      return tb - ta;
+    });
+    if(uid === targetUid){
+      historyItems = items;
+    }
+  }catch(error){
+    handleFirestoreError(error, OperationType.LIST, path);
+  }
+}
+
+async function recordFinishedRound(room, roomCode){
+  if(!uid || !room || !room.winnerUid) return;
+  if(!Array.isArray(room.playerUids) || !room.playerUids.includes(uid)) return;
+
+  const seq = room.roundSeq || 1;
+  const matchId = roomCode + "_r" + seq;
+  const dedupKey = uid + ":" + matchId;
+  if(awardedRounds.has(dedupKey)) return;
+  awardedRounds.add(dedupKey);
+
+  let result = "loss";
+  let xpDelta = 10;
+  if(room.winnerUid === "draw"){
+    result = "draw";
+    xpDelta = 20;
+  }else if(room.winnerUid === uid){
+    result = "win";
+    xpDelta = 35;
+  }
+
+  const opponents = (room.playerNames || [])
+    .filter((_, idx) => room.playerUids[idx] !== uid)
+    .join(" · ")
+    .slice(0, 120) || "Players";
+
+  const userRef = doc(db, "users", uid);
+  const histRef = doc(db, "users", uid, "history", matchId);
+
+  try{
+    const updated = await runTransaction(db, async tx => {
+      const hSnap = await tx.get(histRef);
+      if(hSnap.exists()) return null;
+
+      const uSnap = await tx.get(userRef);
+      let baseProfile;
+      if(!uSnap.exists()){
+        baseProfile = {
+          uid,
+          playerCode: userProfile?.playerCode || generateRandomPlayerCode(),
+          displayName: myDisplayName.slice(0, 60) || "Player",
+          xp: 0,
+          wins: 0,
+          losses: 0,
+          draws: 0,
+          totalMatches: 0,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+        tx.set(userRef, baseProfile);
+      }else{
+        baseProfile = uSnap.data();
+      }
+
+      const nextStats = {
+        xp: (baseProfile.xp || 0) + xpDelta,
+        wins: (baseProfile.wins || 0) + (result === "win" ? 1 : 0),
+        losses: (baseProfile.losses || 0) + (result === "loss" ? 1 : 0),
+        draws: (baseProfile.draws || 0) + (result === "draw" ? 1 : 0),
+        totalMatches: (baseProfile.totalMatches || 0) + 1,
+        displayName: myDisplayName.slice(0, 60) || "Player",
+        updatedAt: serverTimestamp()
+      };
+
+      if(uSnap.exists()){
+        tx.update(userRef, nextStats);
+      }else{
+        tx.set(userRef, { ...baseProfile, ...nextStats });
+      }
+
+      const histEntry = {
+        uid,
+        roomCode,
+        gameType: room.gameType || "xo",
+        result,
+        xpDelta,
+        opponentSummary: opponents,
+        playersCount: room.playerUids.length,
+        createdAt: serverTimestamp()
+      };
+      tx.set(histRef, histEntry);
+
+      return {
+        profile: { ...baseProfile, ...nextStats },
+        history: { id: matchId, ...histEntry, createdAt: { seconds: Math.floor(Date.now() / 1000) } }
+      };
+    });
+
+    if(updated){
+      userProfile = updated.profile;
+      historyItems = [updated.history, ...historyItems.filter(h => h.id !== matchId)];
+      renderProfileBadge();
+      const resLabel = result === "win" ? t("wins") : (result === "draw" ? t("draws") : t("losses"));
+      showToast("+" + xpDelta + " XP (" + resLabel + ")", 3000);
+    }
+  }catch(error){
+    handleFirestoreError(error, OperationType.WRITE, "users/" + uid + "/history/" + matchId);
+  }
+}
+
+/* نافذة التقييم والمستويات والسجل */
+
+function renderProfileModal(){
+  const body = $("profileModalBody");
+  body.innerHTML = "";
+
+  const prof = userProfile || {
+    playerCode: "------",
+    xp: 0,
+    wins: 0,
+    draws: 0,
+    losses: 0,
+    totalMatches: 0
+  };
+  const rank = getRankInfo(prof.xp);
+  const tierName = currentLang === "ar" ? rank.current.ar : rank.current.en;
+
+  const summary = document.createElement("div");
+  summary.className = "card";
+  summary.style.marginTop = "4px";
+
+  const headRow = document.createElement("div");
+  headRow.style.display = "flex";
+  headRow.style.alignItems = "center";
+  headRow.style.justifyContent = "center";
+  headRow.style.gap = "8px";
+  headRow.appendChild(rankMedalSvg(rank.current.color, 28));
+
+  const headTxt = document.createElement("strong");
+  headTxt.style.fontSize = "17px";
+  headTxt.style.color = rank.current.color;
+  headTxt.textContent =
+    tierName + " • " +
+    (currentLang === "ar" ? ("المستوى " + rank.level) : ("Level " + rank.level));
+  headRow.appendChild(headTxt);
+  summary.appendChild(headRow);
+
+  const idLine = document.createElement("div");
+  idLine.className = "small";
+  idLine.textContent = t("playerIdLabel") + " " + prof.playerCode + " • " + rank.xp + " XP";
+  summary.appendChild(idLine);
+
+  const barTrack = document.createElement("div");
+  barTrack.className = "xp-bar-track";
+  const barFill = document.createElement("div");
+  barFill.className = "xp-bar-fill";
+  barFill.style.width = rank.progressPct + "%";
+  barTrack.appendChild(barFill);
+  summary.appendChild(barTrack);
+
+  const nextLine = document.createElement("div");
+  nextLine.className = "small";
+  if(rank.next){
+    const nextName = currentLang === "ar" ? rank.next.ar : rank.next.en;
+    nextLine.textContent = t("nextTier") + " " + (rank.next.minXp - rank.xp) + " XP → " + nextName;
+  }else{
+    nextLine.textContent = t("maxTierReached");
+  }
+  summary.appendChild(nextLine);
+
+  const rulesNote = document.createElement("div");
+  rulesNote.className = "small";
+  rulesNote.textContent = t("xpRules");
+  summary.appendChild(rulesNote);
+  body.appendChild(summary);
+
+  const statsStrip = document.createElement("div");
+  statsStrip.className = "stats-strip";
+  [
+    { n: prof.wins || 0, l: t("wins") },
+    { n: prof.draws || 0, l: t("draws") },
+    { n: prof.losses || 0, l: t("losses") }
+  ].forEach(s => {
+    const cell = document.createElement("div");
+    cell.className = "stat-cell";
+    const num = document.createElement("div");
+    num.className = "stat-num";
+    num.textContent = String(s.n);
+    const lbl = document.createElement("div");
+    lbl.className = "stat-lbl";
+    lbl.textContent = s.l;
+    cell.appendChild(num);
+    cell.appendChild(lbl);
+    statsStrip.appendChild(cell);
+  });
+  body.appendChild(statsStrip);
+
+  const tiersHeading = document.createElement("h2");
+  tiersHeading.textContent = t("ranksLadderTitle");
+  tiersHeading.style.fontSize = "15px";
+  body.appendChild(tiersHeading);
+
+  const tiersList = document.createElement("div");
+  tiersList.className = "tiers-list";
+  RANK_TIERS.forEach(tier => {
+    const row = document.createElement("div");
+    row.className = "tier-row" + (tier.id === rank.current.id ? " current" : "");
+    const left = document.createElement("span");
+    left.style.display = "inline-flex";
+    left.style.alignItems = "center";
+    left.style.gap = "7px";
+    left.appendChild(rankMedalSvg(tier.color, 18));
+    const nm = document.createElement("strong");
+    nm.style.color = tier.color;
+    nm.textContent = currentLang === "ar" ? tier.ar : tier.en;
+    left.appendChild(nm);
+
+    const right = document.createElement("span");
+    right.style.fontVariantNumeric = "tabular-nums";
+    right.textContent = tier.minXp + " XP";
+    row.appendChild(left);
+    row.appendChild(right);
+    tiersList.appendChild(row);
+  });
+  body.appendChild(tiersList);
+
+  const histHeading = document.createElement("h2");
+  histHeading.textContent = t("historyTitle");
+  histHeading.style.fontSize = "15px";
+  body.appendChild(histHeading);
+
+  const histList = document.createElement("div");
+  histList.className = "history-list";
+  if(!historyItems.length){
+    const empty = document.createElement("div");
+    empty.className = "small";
+    empty.textContent = t("historyEmpty");
+    histList.appendChild(empty);
+  }else{
+    historyItems.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "history-item";
+      const g = GAME_BY_ID[item.gameType] || GAMES[0];
+      const gTitle = currentLang === "ar" ? g.nameAr : g.nameEn;
+
+      const left = document.createElement("div");
+      const titleEl = document.createElement("div");
+      titleEl.style.fontWeight = "bold";
+      titleEl.textContent = gTitle + " (" + (item.playersCount || 2) + "P)";
+      const oppEl = document.createElement("div");
+      oppEl.className = "small";
+      oppEl.textContent = item.opponentSummary || ("#" + item.roomCode);
+      left.appendChild(titleEl);
+      left.appendChild(oppEl);
+
+      const right = document.createElement("div");
+      right.style.textAlign = "end";
+      const resEl = document.createElement("div");
+      resEl.className = "history-res " + item.result;
+      resEl.textContent = item.result === "win"
+        ? t("wins")
+        : (item.result === "draw" ? t("draws") : t("losses"));
+      const xpEl = document.createElement("div");
+      xpEl.className = "small";
+      xpEl.textContent = "+" + item.xpDelta + " XP";
+      right.appendChild(resEl);
+      right.appendChild(xpEl);
+
+      row.appendChild(left);
+      row.appendChild(right);
+      histList.appendChild(row);
+    });
+  }
+  body.appendChild(histList);
+}
+
+$("openRankHistoryBtn").onclick = async () => {
+  if(!uid) return;
+  renderProfileModal();
+  $("profileBackdrop").hidden = false;
+  await loadMatchHistory(uid);
+  renderProfileModal();
+};
+$("closeProfileModalBtn").onclick = () => {
+  $("profileBackdrop").hidden = true;
+};
+$("profileBackdrop").onclick = e => {
+  if(e.target === $("profileBackdrop")){
+    $("profileBackdrop").hidden = true;
+  }
+};
+
+/* مزامنة Auth */
 
 function syncAuthUi(user){
   uid = user ? user.uid : null;
 
   if(user){
     myDisplayName = user.isAnonymous
-      ? ("ضيف-" + user.uid.substring(0, 4))
-      : (user.displayName || user.email || ("لاعب-" + user.uid.substring(0, 4)));
+      ? ((currentLang === "ar" ? "ضيف-" : "Guest-") + user.uid.substring(0, 4))
+      : (user.displayName || user.email || ("Player-" + user.uid.substring(0, 4)));
 
     if(currentScreen !== "game"){
       showScreen("lobby");
     }
 
-    $("playerNameText").textContent = myDisplayName;
-    $("playerModeText").textContent = user.isAnonymous
-      ? ("حساب ضيف (مجهول) • " + user.uid.substring(0, 6))
-      : ("Google • " + (user.email || user.uid.substring(0, 6)));
-
     $("upgradeWithGoogle").hidden = !user.isAnonymous;
+    renderGamesGrid();
+    renderProfileBadge();
+
+    loadOrCreateUserProfile(user.uid).then(() => loadMatchHistory(user.uid));
 
     if(pendingLoginToast){
       const msg = pendingLoginToast;
@@ -951,6 +2173,8 @@ function syncAuthUi(user){
 
     checkSavedRoom();
   }else{
+    userProfile = null;
+    historyItems = [];
     pendingLoginToast = "";
     stopMatchmakingListener();
     if(unsubscribeRoom){
@@ -959,25 +2183,22 @@ function syncAuthUi(user){
     }
     currentRoom = null;
     roomData = null;
-    myMark = null;
     sessionStorage.removeItem(LAST_ROOM_KEY);
     $("rejoinCard").hidden = true;
     $("upgradeWithGoogle").hidden = true;
     $("matchmakingBox").hidden = true;
     $("quickMatchBtn").disabled = false;
+    $("profileBackdrop").hidden = true;
     showScreen("auth");
   }
 }
-
-/* تسجيل الدخول بحساب Google مباشر (بدون أي نطاقات Gmail حساسة) */
 
 async function googleSignIn(){
   if(authBusy || isSigningIn) return;
   try{
     isSigningIn = true;
     authBusy = true;
-    pendingLoginToast = "تم تسجيل الدخول بحساب Google بنجاح.";
-
+    pendingLoginToast = t("signedInGoogle");
     const result = await signInWithPopup(auth, googleProvider);
     syncAuthUi(result.user);
   }catch(error){
@@ -991,19 +2212,15 @@ async function googleSignIn(){
   }
 }
 
-/* الدخول كضيف (مجهول) */
-
 async function guestLogin(){
   if(authBusy) return;
   try{
     authBusy = true;
-    pendingLoginToast = "تم الدخول كضيف بنجاح.";
-
+    pendingLoginToast = t("signedInGuest");
     if(auth.currentUser){
       syncAuthUi(auth.currentUser);
       return;
     }
-
     const result = await signInAnonymously(auth);
     syncAuthUi(result.user);
   }catch(error){
@@ -1016,14 +2233,12 @@ async function guestLogin(){
   }
 }
 
-/* ترقية حساب الضيف بربطه بحساب Google */
-
 async function upgradeGuestWithGoogle(){
   if(!auth.currentUser?.isAnonymous || authBusy || isSigningIn) return;
   try{
     isSigningIn = true;
     authBusy = true;
-    pendingLoginToast = "تم ربط حسابك بحساب Google بنجاح.";
+    pendingLoginToast = t("linkedGoogle");
     const result = await linkWithPopup(auth.currentUser, googleProvider);
     syncAuthUi(result.user);
   }catch(error){
@@ -1035,9 +2250,20 @@ async function upgradeGuestWithGoogle(){
   }
 }
 
-/* إنشاء وثيقة الغرفة في Firestore */
+/* اللوحات الابتدائية لكل لعبة */
 
-async function createRoomDocument(roomCode, mode){
+function initialBoardForGame(gameType){
+  if(gameType === "xo") return Array(9).fill("");
+  if(gameType === "connect4") return Array(42).fill("");
+  if(gameType === "snakes") return ["1", "1", "1", "1"];
+  if(gameType === "ludo") return ["0", "0", "0", "0", "0", "0", "0", "0", ""];
+  return Array(9).fill("");
+}
+
+/* إنشاء وانضمام الغرف عبر Firestore */
+
+async function createRoomDocument(roomCode, mode, gameType){
+  const game = GAME_BY_ID[gameType] || GAMES[0];
   const roomPath = "rooms/" + roomCode;
   const roomRef = doc(db, "rooms", roomCode);
 
@@ -1048,16 +2274,20 @@ async function createRoomDocument(roomCode, mode){
         throw new Error("ROOM_ALREADY_EXISTS");
       }
       tx.set(roomRef, {
-        hostUid: uid,
-        hostName: myDisplayName,
-        guestUid: "",
-        guestName: "",
+        gameType: game.id,
         mode,
+        maxPlayers: game.maxPlayers,
+        hostUid: uid,
+        playerUids: [uid],
+        playerNames: [myDisplayName.slice(0, 60) || "Player"],
         status: "waiting",
-        turn: uid,
-        board: ["","","","","","","","",""],
-        winner: "",
-        leftBy: "",
+        turnUid: uid,
+        board: initialBoardForGame(game.id),
+        roundSeq: 1,
+        lastRoll: 0,
+        lastEvent: "",
+        winnerUid: "",
+        leftByUid: "",
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp()
       });
@@ -1070,8 +2300,6 @@ async function createRoomDocument(roomCode, mode){
   }
 }
 
-/* الانضمام لوثيقة غرفة في Firestore عبر معاملة آمنة */
-
 async function joinRoomDocument(roomCode){
   const roomPath = "rooms/" + roomCode;
   const roomRef = doc(db, "rooms", roomCode);
@@ -1082,17 +2310,22 @@ async function joinRoomDocument(roomCode){
       if(!snap.exists()) return "NOT_FOUND";
 
       const r = snap.data();
-      if(r.status !== "closed" && (r.hostUid === uid || r.guestUid === uid)){
+      const pids = Array.isArray(r.playerUids) ? r.playerUids : [];
+      if(r.status !== "closed" && pids.includes(uid)){
         return "REJOIN";
       }
-      if(r.status !== "waiting" || r.guestUid){
+      if(r.status !== "waiting" || pids.length >= (r.maxPlayers || 2)){
         return "UNAVAILABLE";
       }
 
+      const nextUids = [...pids, uid];
+      const nextNames = [...(r.playerNames || []), myDisplayName.slice(0, 60) || "Player"];
+      const nextStatus = nextUids.length >= (r.maxPlayers || 2) ? "playing" : "waiting";
+
       tx.update(roomRef, {
-        guestUid: uid,
-        guestName: myDisplayName,
-        status: "playing",
+        playerUids: nextUids,
+        playerNames: nextNames,
+        status: nextStatus,
         updatedAt: serverTimestamp()
       });
       return "JOINED";
@@ -1104,7 +2337,7 @@ async function joinRoomDocument(roomCode){
   }
 }
 
-/* إيقاف مستمع البحث التلقائي */
+/* خادم المطابقة السريعة */
 
 function stopMatchmakingListener(){
   if(unsubscribeMatchmaking){
@@ -1113,12 +2346,12 @@ function stopMatchmakingListener(){
   }
 }
 
-/* البحث التلقائي عن خصم عبر الخادم ثم الدخول للغرفة في Firestore */
-
 async function startQuickMatch(){
-  if(!uid) return showNoticeDialog("سجّل الدخول أولًا.");
-  if(!navigator.onLine) return showNoticeDialog("تحقق من اتصال الإنترنت أولًا.");
+  if(!uid) return;
+  if(!navigator.onLine) return showNoticeDialog(t("offlineBanner"));
   if(roomBusy || waitingMatchCode) return;
+
+  const game = GAME_BY_ID[selectedGameId] || GAMES[0];
 
   try{
     roomBusy = true;
@@ -1129,7 +2362,7 @@ async function startQuickMatch(){
       const res = await fetch("/api/matchmaking/enqueue", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ uid, displayName: myDisplayName })
+        body: JSON.stringify({ uid, displayName: myDisplayName, gameType: game.id })
       });
       if(res.ok){
         serverTicket = await res.json();
@@ -1140,7 +2373,6 @@ async function startQuickMatch(){
 
     if(serverTicket && serverTicket.roomCode){
       const code = serverTicket.roomCode;
-
       if(serverTicket.status === "matched"){
         let joined = false;
         for(let attempt = 0; attempt < 6; attempt++){
@@ -1152,62 +2384,50 @@ async function startQuickMatch(){
           if(outcome === "UNAVAILABLE") break;
           await new Promise(r => setTimeout(r, 250));
         }
-
         if(joined){
           enterRoom(code);
           return;
         }
-        return await startQuickMatchFallback(code);
+        await startQuickMatchFallback(game, code);
+        return;
       }
 
-      await createRoomDocument(code, "matchmaking");
-      beginWaitingForOpponent(code);
+      await createRoomDocument(code, "matchmaking", game.id);
+      if(game.maxPlayers > 2){
+        // للألعاب 3 و 4 لاعبين: ندخل لغرفة الانتظار مباشرة لكي يظهر زر "بدء سريع" عند دخول اللاعب الثاني أو يبدأ فور اكتمال العدد
+        enterRoom(code);
+      }else{
+        beginWaitingForOpponent(code, game);
+      }
       return;
     }
 
-    await startQuickMatchFallback();
+    await startQuickMatchFallback(game);
   }catch(error){
-    showNoticeDialog("تعذر بدء المطابقة: " + errorText(error));
+    showNoticeDialog(errorText(error));
     $("quickMatchBtn").disabled = false;
   }finally{
     roomBusy = false;
   }
 }
 
-async function startQuickMatchFallback(forcedCode){
-  try{
-    const q = query(
-      collection(db, "rooms"),
-      where("mode", "==", "matchmaking"),
-      where("status", "==", "waiting"),
-      limit(5)
-    );
-    const snap = await getDocs(q);
-    for(const docSnap of snap.docs){
-      const data = docSnap.data();
-      if(data.hostUid !== uid && !data.guestUid){
-        const outcome = await joinRoomDocument(docSnap.id);
-        if(outcome === "JOINED" || outcome === "REJOIN"){
-          enterRoom(docSnap.id);
-          return;
-        }
-      }
-    }
-
-    const code = forcedCode || String(Math.floor(100000 + Math.random() * 900000));
-    await createRoomDocument(code, "matchmaking");
-    beginWaitingForOpponent(code);
-  }catch(error){
-    handleFirestoreError(error, OperationType.LIST, "rooms");
-    throw error;
+async function startQuickMatchFallback(game, forcedCode){
+  const code = forcedCode || String(Math.floor(100000 + Math.random() * 900000));
+  await createRoomDocument(code, "matchmaking", game.id);
+  if(game.maxPlayers > 2){
+    enterRoom(code);
+  }else{
+    beginWaitingForOpponent(code, game);
   }
 }
 
-function beginWaitingForOpponent(code){
+function beginWaitingForOpponent(code, game){
   waitingMatchCode = code;
   $("matchmakingBox").hidden = false;
   $("matchmakingText").textContent =
-    "تم تخصيص غرفة الخادم رقم (" + code + ") • في انتظار انضمام اللاعب الثاني للدخول تلقائيًا...";
+    (currentLang === "ar"
+      ? "تم تخصيص غرفة الخادم (" + code + ") • " + game.nameAr + " — في انتظار اللاعب الثاني..."
+      : "Server Room (" + code + ") • " + game.nameEn + " — Waiting for opponent...");
 
   stopMatchmakingListener();
   const roomRef = doc(db, "rooms", code);
@@ -1216,7 +2436,7 @@ function beginWaitingForOpponent(code){
     snap => {
       const r = snap.data();
       if(!r) return;
-      if(r.status === "playing" && r.guestUid){
+      if(r.status === "playing"){
         stopMatchmakingListener();
         waitingMatchCode = null;
         $("matchmakingBox").hidden = true;
@@ -1251,11 +2471,11 @@ async function cancelQuickMatch(){
   }catch(_){}
 
   if(code){
-    await closeRoomDocument(code, "X");
+    await closeRoomDocument(code);
   }
 }
 
-/* إنشاء غرفة خاصة */
+/* غرفة خاصة */
 
 async function allocateServerPrivateCode(){
   try{
@@ -1273,23 +2493,22 @@ async function allocateServerPrivateCode(){
 }
 
 async function createRoom(){
-  if(!uid) return showNoticeDialog("سجّل الدخول أولًا.");
-  if(!navigator.onLine) return showNoticeDialog("تحقق من اتصال الإنترنت أولًا.");
+  if(!uid) return;
+  if(!navigator.onLine) return showNoticeDialog(t("offlineBanner"));
   if(roomBusy) return;
+
+  const game = GAME_BY_ID[selectedGameId] || GAMES[0];
 
   try{
     roomBusy = true;
     $("create").disabled = true;
-
-    if(waitingMatchCode){
-      await cancelQuickMatch();
-    }
+    if(waitingMatchCode) await cancelQuickMatch();
 
     let createdCode = null;
     for(let attempt = 0; attempt < 5; attempt++){
       const code = await allocateServerPrivateCode();
       try{
-        await createRoomDocument(code, "private");
+        await createRoomDocument(code, "private", game.id);
         createdCode = code;
         break;
       }catch(err){
@@ -1297,55 +2516,51 @@ async function createRoom(){
       }
     }
 
-    if(!createdCode){
-      return showNoticeDialog("تعذر إنشاء الغرفة. حاول مرة أخرى.");
-    }
-
+    if(!createdCode) return showNoticeDialog("Try again.");
     enterRoom(createdCode);
   }catch(error){
-    showNoticeDialog("خطأ إنشاء الغرفة: " + errorText(error));
+    showNoticeDialog(errorText(error));
   }finally{
     roomBusy = false;
     $("create").disabled = false;
   }
 }
 
-/* الانضمام إلى غرفة بالكود */
-
 async function joinRoom(optionalCode){
-  if(!uid) return showNoticeDialog("سجّل الدخول أولًا.");
-  if(!navigator.onLine) return showNoticeDialog("تحقق من اتصال الإنترنت أولًا.");
+  if(!uid) return;
+  if(!navigator.onLine) return showNoticeDialog(t("offlineBanner"));
   if(roomBusy) return;
 
   const code = (typeof optionalCode === "string" ? optionalCode : $("roomCode").value).trim();
   if(!/^[a-zA-Z0-9_-]{3,32}$/.test(code)){
-    return showNoticeDialog("اكتب كود الغرفة الصحيح.");
+    return showNoticeDialog(t("roomCodePlaceholder"));
   }
 
   try{
     roomBusy = true;
     $("join").disabled = true;
-
-    if(waitingMatchCode){
-      await cancelQuickMatch();
-    }
+    if(waitingMatchCode) await cancelQuickMatch();
 
     const outcome = await joinRoomDocument(code);
     if(outcome === "NOT_FOUND" || outcome === "UNAVAILABLE"){
-      return showNoticeDialog("الغرفة غير موجودة أو ممتلئة أو تم إغلاقها.");
+      return showNoticeDialog(
+        currentLang === "ar"
+          ? "الغرفة غير موجودة أو ممتلئة أو مغلقة."
+          : "Room not found, full, or closed."
+      );
     }
 
     $("roomCode").value = "";
     enterRoom(code);
   }catch(error){
-    showNoticeDialog("خطأ دخول الغرفة: " + errorText(error));
+    showNoticeDialog(errorText(error));
   }finally{
     roomBusy = false;
     $("join").disabled = false;
   }
 }
 
-/* فتح الغرفة ومتابعتها عبر Firestore */
+/* فتح الغرفة والاستماع الحي */
 
 function enterRoom(code){
   currentRoom = code;
@@ -1361,31 +2576,23 @@ function enterRoom(code){
     snapshot => {
       if(!snapshot.exists()){
         roomData = null;
-        $("roomInfo").textContent = "كود الغرفة: " + currentRoom;
-        $("status").textContent = "الغرفة غير موجودة.";
+        $("roomInfo").textContent = code;
+        $("status").textContent = "Not found";
         $("rematch").hidden = true;
         return;
       }
-
       roomData = snapshot.data();
-      if(roomData.hostUid === uid){
-        myMark = "X";
-      }else if(roomData.guestUid === uid){
-        myMark = "O";
-      }else{
-        myMark = null;
+      drawRoom();
+      if(roomData.winnerUid){
+        recordFinishedRound(roomData, currentRoom);
       }
-
-      draw();
     },
     error => {
       handleFirestoreError(error, OperationType.GET, roomPath);
-      $("status").textContent = "تعذر الاتصال بالغرفة: " + errorText(error);
+      $("status").textContent = errorText(error);
     }
   );
 }
-
-/* فحص آخر غرفة محفوظة */
 
 async function checkSavedRoom(){
   const saved = sessionStorage.getItem(LAST_ROOM_KEY);
@@ -1397,9 +2604,9 @@ async function checkSavedRoom(){
     const snap = await getDoc(doc(db, "rooms", saved));
     if(snap.exists()){
       const r = snap.data();
-      if(r.status !== "closed" && (r.hostUid === uid || r.guestUid === uid)){
-        $("rejoinHint").textContent = "الغرفة رقم " + saved + " ما زالت نشطة";
-        $("rejoinRoom").textContent = "العودة للغرفة (" + saved + ")";
+      if(r.status !== "closed" && Array.isArray(r.playerUids) && r.playerUids.includes(uid)){
+        $("rejoinHint").textContent = t("rejoinHint") + " (" + saved + ")";
+        $("rejoinRoom").textContent = t("rejoinBtn") + " (" + saved + ")";
         $("rejoinCard").hidden = false;
         return;
       }
@@ -1411,16 +2618,48 @@ async function checkSavedRoom(){
   $("rejoinCard").hidden = true;
 }
 
-/* تطبيع اللوحة واكتشاف الفائز */
+/* زر البدء السريع داخل الغرفة (فقط للألعاب 3 و 4 لاعبين، ومقفل إذا كان هناك لاعب واحد فقط) */
 
-function normalizeBoard(raw){
-  return Array.from({length: 9}, (_, i) => {
-    const val = raw && raw[i];
-    return val === "X" || val === "O" ? val : "";
-  });
+async function triggerEarlyStart(){
+  if(!roomData || !currentRoom) return;
+  const maxP = roomData.maxPlayers || 2;
+  const pids = roomData.playerUids || [];
+
+  // لا يستجيب أبدًا لألعاب لاعبين، ولا يستجيب إذا كان لاعبًا واحدًا فقط في الغرفة
+  if(maxP <= 2 || pids.length < 2 || roomData.status !== "waiting") return;
+  if(!pids.includes(uid)) return;
+
+  try{
+    $("earlyStartBtn").disabled = true;
+    await runTransaction(db, async tx => {
+      const ref = doc(db, "rooms", currentRoom);
+      const snap = await tx.get(ref);
+      if(!snap.exists()) return;
+      const r = snap.data();
+      if(r.status !== "waiting" || r.maxPlayers <= 2 || (r.playerUids || []).length < 2) return;
+      tx.update(ref, {
+        status: "playing",
+        updatedAt: serverTimestamp()
+      });
+    });
+
+    fetch("/api/matchmaking/cancel", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ uid, roomCode: currentRoom })
+    }).catch(() => {});
+  }catch(error){
+    handleFirestoreError(error, OperationType.UPDATE, "rooms/" + currentRoom);
+  }finally{
+    $("earlyStartBtn").disabled = false;
+  }
 }
 
-function winnerLineOf(board){
+$("earlyStartBtn").onclick = triggerEarlyStart;
+
+/* محرك الرسم والتفاعل لجميع الألعاب الـ 4 */
+
+function xoWinnerLine(board){
   const lines = [
     [0,1,2],[3,4,5],[6,7,8],
     [0,3,6],[1,4,7],[2,5,8],
@@ -1429,104 +2668,606 @@ function winnerLineOf(board){
   for(const line of lines){
     const [a,b,c] = line;
     if(board[a] && board[a] === board[b] && board[a] === board[c]){
-      return { winner: board[a], line };
+      return { winnerMark: board[a], line };
     }
   }
-  return { winner: "", line: [] };
+  return { winnerMark: "", line: [] };
 }
 
-/* رسم لوحة اللعب */
+function c4WinnerLine(board){
+  const rows = 6, cols = 7;
+  const dirs = [[0,1],[1,0],[1,1],[1,-1]];
+  for(let r = 0; r < rows; r++){
+    for(let c = 0; c < cols; c++){
+      const v = board[r * cols + c];
+      if(!v) continue;
+      for(const [dr, dc] of dirs){
+        const cells = [];
+        for(let k = 0; k < 4; k++){
+          const nr = r + dr * k;
+          const nc = c + dc * k;
+          if(nr >= 0 && nr < rows && nc >= 0 && nc < cols && board[nr * cols + nc] === v){
+            cells.push(nr * cols + nc);
+          }
+        }
+        if(cells.length === 4) return { winnerMark: v, line: cells };
+      }
+    }
+  }
+  return { winnerMark: "", line: [] };
+}
 
-function draw(){
+function drawRoom(){
   const r = roomData;
-  const board = normalizeBoard(r.board);
-  const winInfo = winnerLineOf(board);
-  const winSet = new Set(winInfo.line);
-
-  const opponentName = myMark === "X"
-    ? (r.guestName || "في الانتظار")
-    : (r.hostName || "المضيف");
+  const game = GAME_BY_ID[r.gameType] || GAMES[0];
+  const gName = currentLang === "ar" ? game.nameAr : game.nameEn;
+  const pids = r.playerUids || [];
+  const pnames = r.playerNames || [];
+  const myIndex = pids.indexOf(uid);
+  const maxP = r.maxPlayers || game.maxPlayers;
 
   $("roomInfo").textContent =
-    "كود الغرفة: " + currentRoom +
-    " | علامتك: " + (myMark || "مشاهد") +
-    (r.guestUid ? " | الخصم: " + opponentName : "");
+    gName + " • #" + currentRoom + " • " + pids.length + "/" + maxP;
 
-  const boardEl = $("board");
-  boardEl.innerHTML = "";
+  const waitingPanel = $("waitingRoomPanel");
+  const arena = $("gameArena");
 
-  const canPlayBase =
-    !!myMark &&
-    r.status === "playing" &&
-    r.turn === uid &&
-    !r.winner &&
-    navigator.onLine;
+  if(r.status === "waiting"){
+    waitingPanel.hidden = false;
+    arena.innerHTML = "";
 
-  board.forEach((mark, index) => {
-    const cell = document.createElement("button");
-    cell.type = "button";
-    cell.className = "cell";
-    if(winSet.has(index)) cell.classList.add("win");
+    const roster = $("playersRoster");
+    roster.innerHTML = "";
+    pids.forEach((p, idx) => {
+      const row = document.createElement("div");
+      row.className = "roster-row";
+      const left = document.createElement("span");
+      const dot = document.createElement("span");
+      dot.className = "roster-dot";
+      dot.style.background = PLAYER_COLORS[idx % PLAYER_COLORS.length];
+      left.appendChild(dot);
+      left.appendChild(document.createTextNode((pnames[idx] || "Player") + (p === uid ? (currentLang === "ar" ? " (أنت)" : " (You)") : "")));
+      const right = document.createElement("span");
+      right.textContent = "#" + (idx + 1);
+      row.appendChild(left);
+      row.appendChild(right);
+      roster.appendChild(row);
+    });
 
-    const playable = canPlayBase && !mark;
-    if(playable) cell.classList.add("playable");
-
-    cell.disabled = !playable;
-    cell.textContent = mark;
-    cell.style.color = mark === "X" ? "#60a5fa" : "#efbd52";
-    cell.setAttribute("aria-label", "خانة " + (index + 1) + (mark ? " " + mark : ""));
-
-    if(playable){
-      cell.onclick = () => play(index);
+    // زر البدء السريع: يظهر فقط في الألعاب 3 و 4 لاعبين، ولا يظهر أبدًا في ألعاب اللاعبين!
+    const earlyBtn = $("earlyStartBtn");
+    const earlyHint = $("earlyStartHint");
+    if(maxP > 2){
+      earlyBtn.hidden = false;
+      if(pids.length < 2){
+        earlyBtn.classList.add("locked");
+        earlyBtn.setAttribute("aria-disabled", "true");
+        earlyHint.textContent = t("earlyStartNeedTwo");
+      }else{
+        earlyBtn.classList.remove("locked");
+        earlyBtn.removeAttribute("aria-disabled");
+        earlyHint.textContent = t("earlyStartReady");
+      }
+    }else{
+      earlyBtn.hidden = true;
+      earlyHint.textContent = "";
     }
 
-    boardEl.appendChild(cell);
-  });
+    $("status").textContent = t("waitingRoom");
+    $("rematch").hidden = true;
+    return;
+  }
 
-  const canRematch =
-    !!myMark &&
-    !!r.guestUid &&
-    r.status === "playing" &&
-    !!r.winner;
+  waitingPanel.hidden = true;
 
-  $("rematch").hidden = !canRematch;
-
+  /* شريط الحالة المشترك */
   if(r.status === "closed"){
-    $("status").textContent = r.leftBy && r.leftBy !== myMark
-      ? "غادر اللاعب الآخر الغرفة. يمكنك العودة للقائمة."
-      : "تم إغلاق هذه الغرفة.";
-  }else if(r.status === "waiting"){
-    $("status").textContent = "في انتظار اللاعب الثاني... شارك الكود (" + currentRoom + ") مع صديقك.";
-  }else if(r.winner === "draw"){
-    $("status").textContent = "تعادل! انتهت المباراة.";
-  }else if(r.winner){
-    $("status").textContent =
-      r.winner === myMark
-        ? "مبروك! أنت الفائز 🎉"
-        : "انتهت المباراة، فاز اللاعب الآخر.";
-  }else if(!myMark){
-    $("status").textContent = "أنت لست لاعبًا في هذه الغرفة.";
+    $("status").textContent = r.leftByUid && r.leftByUid !== uid
+      ? t("roomClosedOther")
+      : t("roomClosedSelf");
+  }else if(r.winnerUid === "draw"){
+    $("status").textContent = t("drawMsg");
+  }else if(r.winnerUid){
+    const wIdx = pids.indexOf(r.winnerUid);
+    const wName = pnames[wIdx] || "Winner";
+    $("status").textContent = r.winnerUid === uid
+      ? t("youWon")
+      : t("otherWon") + wName;
+  }else if(r.turnUid === uid){
+    $("status").textContent = t("yourTurn") + (r.lastEvent ? " • " + r.lastEvent : "");
   }else{
-    $("status").textContent =
-      r.turn === uid ? "دورك الآن (" + myMark + ")." : "انتظر دور اللاعب الآخر.";
+    const tIdx = pids.indexOf(r.turnUid);
+    $("status").textContent = t("waitTurn") + " (" + (pnames[tIdx] || "") + ")";
+  }
+
+  $("rematch").hidden = !(myIndex !== -1 && r.status === "playing" && !!r.winnerUid && pids.length >= 2);
+
+  /* رسم لوحة اللعبة المختارة */
+  arena.innerHTML = "";
+  if(r.gameType === "xo"){
+    renderXOBoard(arena, r, myIndex);
+  }else if(r.gameType === "connect4"){
+    renderConnect4Board(arena, r, myIndex);
+  }else if(r.gameType === "snakes"){
+    renderSnakesBoard(arena, r, myIndex);
+  }else if(r.gameType === "ludo"){
+    renderLudoBoard(arena, r, myIndex);
   }
 }
 
-/* تنفيذ حركة */
+/* 1. لعبة XO */
+function renderXOBoard(container, r, myIndex){
+  const board = Array.from({ length: 9 }, (_, i) => (r.board && r.board[i]) || "");
+  const winInfo = xoWinnerLine(board);
+  const winSet = new Set(winInfo.line);
+  const canPlay = myIndex !== -1 && r.status === "playing" && r.turnUid === uid && !r.winnerUid && navigator.onLine;
 
-async function play(index){
-  if(
-    !roomData ||
-    !myMark ||
-    roomData.status !== "playing" ||
-    roomData.turn !== uid ||
-    normalizeBoard(roomData.board)[index] ||
-    roomData.winner
-  ) return;
+  const grid = document.createElement("div");
+  grid.id = "boardXO";
+  board.forEach((mark, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cell" + (winSet.has(idx) ? " win" : "");
+    const playable = canPlay && !mark;
+    if(playable) btn.classList.add("playable");
+    btn.disabled = !playable;
+    btn.textContent = mark;
+    btn.style.color = mark === "X" ? "#60a5fa" : "#efbd52";
+    if(playable) btn.onclick = () => playXO(idx);
+    grid.appendChild(btn);
+  });
+  container.appendChild(grid);
+}
 
-  if(!navigator.onLine){
-    return showNoticeDialog("لا يوجد اتصال بالإنترنت حاليًا.");
+async function playXO(index){
+  await runTurnMove(room => {
+    const board = Array.from({ length: 9 }, (_, i) => (room.board && room.board[i]) || "");
+    if(board[index]) return null;
+    const myIdx = room.playerUids.indexOf(uid);
+    const mark = myIdx === 0 ? "X" : "O";
+    board[index] = mark;
+    const { winnerMark } = xoWinnerLine(board);
+    let winnerUid = "";
+    let turnUid = room.turnUid;
+    if(winnerMark){
+      winnerUid = uid;
+      playSfx("win");
+    }else if(board.every(Boolean)){
+      winnerUid = "draw";
+    }else{
+      turnUid = room.playerUids[(myIdx + 1) % room.playerUids.length];
+      playSfx("move");
+    }
+    return { board, turnUid, winnerUid, lastRoll: 0, lastEvent: "" };
+  });
+}
+
+/* 2. لعبة Connect 4 */
+function renderConnect4Board(container, r, myIndex){
+  const board = Array.from({ length: 42 }, (_, i) => (r.board && r.board[i]) || "");
+  const winInfo = c4WinnerLine(board);
+  const winSet = new Set(winInfo.line);
+  const canPlay = myIndex !== -1 && r.status === "playing" && r.turnUid === uid && !r.winnerUid && navigator.onLine;
+
+  const wrap = document.createElement("div");
+  wrap.className = "c4-wrap";
+  const grid = document.createElement("div");
+  grid.className = "c4-grid";
+
+  for(let row = 0; row < 6; row++){
+    for(let col = 0; col < 7; col++){
+      const idx = row * 7 + col;
+      const val = board[idx];
+      const slot = document.createElement("button");
+      slot.type = "button";
+      slot.className = "c4-slot" + (val ? " " + val : "") + (winSet.has(idx) ? " win" : "");
+      const colHasEmpty = !board[col];
+      slot.disabled = !(canPlay && colHasEmpty);
+      if(canPlay && colHasEmpty){
+        slot.onclick = () => playConnect4(col);
+      }
+      grid.appendChild(slot);
+    }
   }
+  wrap.appendChild(grid);
+  container.appendChild(wrap);
+}
+
+async function playConnect4(col){
+  await runTurnMove(room => {
+    const board = Array.from({ length: 42 }, (_, i) => (room.board && room.board[i]) || "");
+    let dropRow = -1;
+    for(let r = 5; r >= 0; r--){
+      if(!board[r * 7 + col]){
+        dropRow = r;
+        break;
+      }
+    }
+    if(dropRow === -1) return null;
+
+    const myIdx = room.playerUids.indexOf(uid);
+    const mark = myIdx === 0 ? "R" : "Y";
+    board[dropRow * 7 + col] = mark;
+
+    const { winnerMark } = c4WinnerLine(board);
+    let winnerUid = "";
+    let turnUid = room.turnUid;
+    if(winnerMark){
+      winnerUid = uid;
+      playSfx("win");
+    }else if(board.every(Boolean)){
+      winnerUid = "draw";
+    }else{
+      turnUid = room.playerUids[(myIdx + 1) % room.playerUids.length];
+      playSfx("move");
+    }
+    return { board, turnUid, winnerUid, lastRoll: 0, lastEvent: "" };
+  });
+}
+
+/* 3. لعبة السلم والثعبان (2 إلى 3 لاعبين) */
+function tileCoords(num){
+  // أرقام 1..36 بنمط متعرج من أسفل اليسار (1) إلى أعلى اليسار (36)
+  const zero = num - 1;
+  const rowFromBottom = Math.floor(zero / 6);
+  const visualRow = 5 - rowFromBottom;
+  const rawCol = zero % 6;
+  const visualCol = rowFromBottom % 2 === 0 ? rawCol : 5 - rawCol;
+  return { row: visualRow, col: visualCol };
+}
+
+function renderSnakesBoard(container, r, myIndex){
+  const pids = r.playerUids || [];
+  const pnames = r.playerNames || [];
+  const positions = pids.map((_, i) => Number((r.board && r.board[i]) || "1") || 1);
+
+  const stage = document.createElement("div");
+  stage.className = "snakes-stage";
+
+  const grid = document.createElement("div");
+  grid.className = "snakes-grid";
+
+  // ترتيب الخانات بصريًا من الصف العلوي (row=0) حتى السفلي (row=5)
+  const tileOrder = [];
+  for(let row = 0; row < 6; row++){
+    const rowFromBottom = 5 - row;
+    for(let col = 0; col < 6; col++){
+      const inRow = rowFromBottom % 2 === 0 ? col : 5 - col;
+      tileOrder.push(rowFromBottom * 6 + inRow + 1);
+    }
+  }
+
+  tileOrder.forEach(num => {
+    const tile = document.createElement("div");
+    tile.className = "snake-tile" + (num % 2 === 0 ? " even" : "") + (num === 36 ? " goal" : "");
+    if(SNAKE_LADDERS[num]) tile.classList.add("ladder-start");
+    if(SNAKE_HEADS[num]) tile.classList.add("snake-head");
+
+    const numEl = document.createElement("span");
+    numEl.textContent = String(num);
+    tile.appendChild(numEl);
+
+    const cluster = document.createElement("div");
+    cluster.className = "tokens-cluster";
+    positions.forEach((pos, idx) => {
+      if(pos === num){
+        const tok = document.createElement("span");
+        tok.className = "board-token";
+        tok.style.background = PLAYER_COLORS[idx % PLAYER_COLORS.length];
+        tok.title = pnames[idx] || ("P" + (idx + 1));
+        cluster.appendChild(tok);
+      }
+    });
+    tile.appendChild(cluster);
+    grid.appendChild(tile);
+  });
+
+  // رسم خطوط السلالم والثعابين بـ SVG
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "0 0 600 600");
+  svg.setAttribute("class", "snakes-overlay");
+  Object.entries(SNAKE_LADDERS).forEach(([from, to]) => {
+    const a = tileCoords(Number(from));
+    const b = tileCoords(Number(to));
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", String(a.col * 100 + 50));
+    line.setAttribute("y1", String(a.row * 100 + 50));
+    line.setAttribute("x2", String(b.col * 100 + 50));
+    line.setAttribute("y2", String(b.row * 100 + 50));
+    line.setAttribute("stroke", "#34d399");
+    line.setAttribute("stroke-width", "12");
+    line.setAttribute("stroke-dasharray", "12 10");
+    line.setAttribute("opacity", "0.7");
+    svg.appendChild(line);
+  });
+  Object.entries(SNAKE_HEADS).forEach(([from, to]) => {
+    const a = tileCoords(Number(from));
+    const b = tileCoords(Number(to));
+    const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    const x1 = a.col * 100 + 50, y1 = a.row * 100 + 50;
+    const x2 = b.col * 100 + 50, y2 = b.row * 100 + 50;
+    path.setAttribute("d", `M ${x1} ${y1} Q ${(x1 + x2) / 2 + 45} ${(y1 + y2) / 2} ${x2} ${y2}`);
+    path.setAttribute("fill", "none");
+    path.setAttribute("stroke", "#f87171");
+    path.setAttribute("stroke-width", "10");
+    path.setAttribute("stroke-linecap", "round");
+    path.setAttribute("opacity", "0.75");
+    svg.appendChild(path);
+  });
+
+  stage.appendChild(grid);
+  stage.appendChild(svg);
+  container.appendChild(stage);
+
+  // تحكم النرد واللاعبين
+  const ctrl = document.createElement("div");
+  ctrl.className = "dice-control";
+  const face = document.createElement("div");
+  face.className = "dice-face";
+  face.textContent = r.lastRoll ? String(r.lastRoll) : "🎲";
+  ctrl.appendChild(face);
+
+  const canRoll = myIndex !== -1 && r.status === "playing" && r.turnUid === uid && !r.winnerUid && navigator.onLine;
+  const rollBtn = document.createElement("button");
+  rollBtn.type = "button";
+  rollBtn.textContent = "🎲 " + t("rollDice");
+  rollBtn.disabled = !canRoll;
+  rollBtn.onclick = playSnakesRoll;
+  ctrl.appendChild(rollBtn);
+  container.appendChild(ctrl);
+}
+
+async function playSnakesRoll(){
+  const roll = Math.floor(1 + Math.random() * 6);
+  playSfx("dice");
+  await runTurnMove(room => {
+    const myIdx = room.playerUids.indexOf(uid);
+    const board = [0, 1, 2, 3].map(i => (room.board && room.board[i]) || "1");
+    let pos = Number(board[myIdx] || "1") || 1;
+    let nextPos = Math.min(36, pos + roll);
+    let eventTxt = (room.playerNames[myIdx] || "P") + " 🎲 " + roll;
+
+    if(SNAKE_LADDERS[nextPos]){
+      nextPos = SNAKE_LADDERS[nextPos];
+      eventTxt += " 🪜↑" + nextPos;
+    }else if(SNAKE_HEADS[nextPos]){
+      nextPos = SNAKE_HEADS[nextPos];
+      eventTxt += " 🐍↓" + nextPos;
+    }
+
+    board[myIdx] = String(nextPos);
+    let winnerUid = "";
+    let turnUid = room.turnUid;
+
+    if(nextPos >= 36){
+      winnerUid = uid;
+      playSfx("win");
+    }else if(roll === 6){
+      turnUid = uid; // دور إضافي عند الحصول على 6
+      eventTxt += " (+1)";
+    }else{
+      turnUid = room.playerUids[(myIdx + 1) % room.playerUids.length];
+    }
+    return { board, turnUid, winnerUid, lastRoll: roll, lastEvent: eventTxt.slice(0, 140) };
+  });
+}
+
+/* 4. لعبة لودو السريع (2 إلى 4 لاعبين، بيدقين لكل لاعب على مسار دائري مشترك من 24 خانة + 30 للوصول للهدف) */
+const LUDO_SAFE_TILES = new Set([0, 6, 12, 18]);
+
+function ludoGlobalTile(playerIdx, progress){
+  if(progress <= 0 || progress > 24) return -1;
+  return (playerIdx * 6 + progress - 1) % 24;
+}
+
+function ludoLegalPawns(board, playerIdx, roll){
+  const legal = [];
+  for(let p = 0; p < 2; p++){
+    const val = Number(board[playerIdx * 2 + p] || "0") || 0;
+    if(val === 30) continue;
+    if(val === 0){
+      if(roll === 6 || roll === 1) legal.push(p);
+    }else if(val + roll <= 30){
+      legal.push(p);
+    }
+  }
+  return legal;
+}
+
+function renderLudoBoard(container, r, myIndex){
+  const pids = r.playerUids || [];
+  const pnames = r.playerNames || [];
+  const board = Array.from({ length: 9 }, (_, i) => (r.board && r.board[i]) || (i < 8 ? "0" : ""));
+  const rolledStr = board[8] || "";
+  const pendingRoll = rolledStr.startsWith("r:") ? Number(rolledStr.slice(2)) : 0;
+
+  const panel = document.createElement("div");
+  panel.className = "ludo-panel";
+
+  // رسم المسار الدائري 24 خانة
+  const track = document.createElement("div");
+  track.className = "ludo-track";
+  for(let tIdx = 0; tIdx < 24; tIdx++){
+    const cell = document.createElement("div");
+    cell.className = "ludo-cell" + (LUDO_SAFE_TILES.has(tIdx) ? " safe" : "");
+    const lbl = document.createElement("span");
+    lbl.textContent = LUDO_SAFE_TILES.has(tIdx) ? "★" : String(tIdx + 1);
+    cell.appendChild(lbl);
+
+    const cluster = document.createElement("div");
+    cluster.className = "tokens-cluster";
+    for(let pIdx = 0; pIdx < pids.length; pIdx++){
+      for(let pawn = 0; pawn < 2; pawn++){
+        const prog = Number(board[pIdx * 2 + pawn] || "0") || 0;
+        if(ludoGlobalTile(pIdx, prog) === tIdx){
+          const dot = document.createElement("span");
+          dot.className = "board-token";
+          dot.style.background = PLAYER_COLORS[pIdx % PLAYER_COLORS.length];
+          cluster.appendChild(dot);
+        }
+      }
+    }
+    cell.appendChild(cluster);
+    track.appendChild(cell);
+  }
+  panel.appendChild(track);
+
+  // ملخص مواقع كل لاعب
+  const roster = document.createElement("div");
+  roster.className = "players-roster";
+  pids.forEach((_, idx) => {
+    const a = Number(board[idx * 2] || "0");
+    const b = Number(board[idx * 2 + 1] || "0");
+    const row = document.createElement("div");
+    row.className = "roster-row";
+    const left = document.createElement("span");
+    const dot = document.createElement("span");
+    dot.className = "roster-dot";
+    dot.style.background = PLAYER_COLORS[idx % PLAYER_COLORS.length];
+    left.appendChild(dot);
+    left.appendChild(document.createTextNode(pnames[idx] || "Player"));
+
+    const right = document.createElement("span");
+    const fmt = v => (v === 0 ? t("inBase") : (v >= 30 ? t("homeDone") : v + "/30"));
+    right.textContent = fmt(a) + " | " + fmt(b);
+    row.appendChild(left);
+    row.appendChild(right);
+    roster.appendChild(row);
+  });
+  panel.appendChild(roster);
+
+  const isMyTurn = myIndex !== -1 && r.status === "playing" && r.turnUid === uid && !r.winnerUid && navigator.onLine;
+
+  if(isMyTurn && pendingRoll > 0){
+    const hint = document.createElement("div");
+    hint.className = "small";
+    hint.textContent = t("choosePawnHint") + " (" + pendingRoll + ")";
+    panel.appendChild(hint);
+
+    const legal = ludoLegalPawns(board, myIndex, pendingRoll);
+    const pawnsBar = document.createElement("div");
+    pawnsBar.className = "ludo-pawns-bar";
+    [0, 1].forEach(p => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const val = Number(board[myIndex * 2 + p] || "0");
+      const canMove = legal.includes(p);
+      btn.className = "ludo-pawn-btn" + (canMove ? " movable" : "");
+      btn.disabled = !canMove;
+      btn.textContent = "#" + (p + 1) + " (" + (val === 0 ? t("inBase") : val + "/30") + ")";
+      if(canMove){
+        btn.onclick = () => moveLudoPawn(p);
+      }
+      pawnsBar.appendChild(btn);
+    });
+    panel.appendChild(pawnsBar);
+  }
+
+  const ctrl = document.createElement("div");
+  ctrl.className = "dice-control";
+  const face = document.createElement("div");
+  face.className = "dice-face";
+  face.textContent = (pendingRoll || r.lastRoll) ? String(pendingRoll || r.lastRoll) : "🎲";
+  ctrl.appendChild(face);
+
+  const rollBtn = document.createElement("button");
+  rollBtn.type = "button";
+  rollBtn.textContent = "🎲 " + t("rollDice");
+  rollBtn.disabled = !(isMyTurn && pendingRoll === 0);
+  rollBtn.onclick = rollLudoDice;
+  ctrl.appendChild(rollBtn);
+  panel.appendChild(ctrl);
+
+  container.appendChild(panel);
+}
+
+async function rollLudoDice(){
+  const roll = Math.floor(1 + Math.random() * 6);
+  playSfx("dice");
+  await runTurnMove(room => {
+    const board = Array.from({ length: 9 }, (_, i) => (room.board && room.board[i]) || (i < 8 ? "0" : ""));
+    if((board[8] || "").startsWith("r:")) return null;
+    const myIdx = room.playerUids.indexOf(uid);
+    const legal = ludoLegalPawns(board, myIdx, roll);
+    const name = room.playerNames[myIdx] || "P";
+
+    if(legal.length === 0){
+      return {
+        board: [...board.slice(0, 8), ""],
+        turnUid: room.playerUids[(myIdx + 1) % room.playerUids.length],
+        winnerUid: "",
+        lastRoll: roll,
+        lastEvent: (name + " 🎲 " + roll + " (—)").slice(0, 140)
+      };
+    }
+
+    board[8] = "r:" + roll;
+    return {
+      board,
+      turnUid: uid,
+      winnerUid: "",
+      lastRoll: roll,
+      lastEvent: (name + " 🎲 " + roll).slice(0, 140)
+    };
+  });
+}
+
+async function moveLudoPawn(pawnIndex){
+  playSfx("move");
+  await runTurnMove(room => {
+    const board = Array.from({ length: 9 }, (_, i) => (room.board && room.board[i]) || (i < 8 ? "0" : ""));
+    const rolledStr = board[8] || "";
+    if(!rolledStr.startsWith("r:")) return null;
+    const roll = Number(rolledStr.slice(2)) || 0;
+    const myIdx = room.playerUids.indexOf(uid);
+    const legal = ludoLegalPawns(board, myIdx, roll);
+    if(!legal.includes(pawnIndex)) return null;
+
+    const cur = Number(board[myIdx * 2 + pawnIndex] || "0") || 0;
+    const nextVal = cur === 0 ? 1 : Math.min(30, cur + roll);
+    board[myIdx * 2 + pawnIndex] = String(nextVal);
+    board[8] = "";
+
+    let captured = false;
+    const landedTile = ludoGlobalTile(myIdx, nextVal);
+    if(landedTile !== -1 && !LUDO_SAFE_TILES.has(landedTile)){
+      for(let opp = 0; opp < room.playerUids.length; opp++){
+        if(opp === myIdx) continue;
+        for(let opPawn = 0; opPawn < 2; opPawn++){
+          const opVal = Number(board[opp * 2 + opPawn] || "0") || 0;
+          if(ludoGlobalTile(opp, opVal) === landedTile){
+            board[opp * 2 + opPawn] = "0";
+            captured = true;
+          }
+        }
+      }
+    }
+
+    const pA = Number(board[myIdx * 2] || "0");
+    const pB = Number(board[myIdx * 2 + 1] || "0");
+    let winnerUid = "";
+    let turnUid = room.turnUid;
+    let eventTxt = (room.playerNames[myIdx] || "P") + " → " + nextVal + "/30";
+
+    if(pA >= 30 && pB >= 30){
+      winnerUid = uid;
+      playSfx("win");
+    }else if(roll === 6 || captured){
+      turnUid = uid;
+      if(captured) eventTxt += " 💥";
+    }else{
+      turnUid = room.playerUids[(myIdx + 1) % room.playerUids.length];
+    }
+
+    return { board, turnUid, winnerUid, lastRoll: roll, lastEvent: eventTxt.slice(0, 140) };
+  });
+}
+
+/* تنفيذ معاملة حركة آمنة وموحدة */
+
+async function runTurnMove(computeNext){
+  if(!roomData || !currentRoom || roomData.status !== "playing" || roomData.turnUid !== uid || roomData.winnerUid) return;
+  if(!navigator.onLine) return showNoticeDialog(t("offlineBanner"));
 
   const roomPath = "rooms/" + currentRoom;
   const roomRef = doc(db, "rooms", currentRoom);
@@ -1536,44 +3277,31 @@ async function play(index){
       const snap = await tx.get(roomRef);
       if(!snap.exists()) return;
       const room = snap.data();
-      if(room.status !== "playing" || room.turn !== uid || room.winner) return;
+      if(room.status !== "playing" || room.turnUid !== uid || room.winnerUid) return;
 
-      const board = normalizeBoard(room.board);
-      if(board[index]) return;
-
-      const mark = room.hostUid === uid ? "X" : "O";
-      board[index] = mark;
-
-      const { winner } = winnerLineOf(board);
-      let nextWinner = "";
-      let nextTurn = room.turn;
-
-      if(winner){
-        nextWinner = winner;
-      }else if(board.every(Boolean)){
-        nextWinner = "draw";
-      }else{
-        nextTurn = room.hostUid === uid ? room.guestUid : room.hostUid;
-      }
+      const patch = computeNext(room);
+      if(!patch) return;
 
       tx.update(roomRef, {
-        board,
-        turn: nextTurn,
-        winner: nextWinner,
+        board: patch.board,
+        turnUid: patch.turnUid,
+        winnerUid: patch.winnerUid,
+        lastRoll: patch.lastRoll,
+        lastEvent: patch.lastEvent,
         updatedAt: serverTimestamp()
       });
     });
   }catch(error){
     handleFirestoreError(error, OperationType.UPDATE, roomPath);
-    showNoticeDialog("تعذر تنفيذ الحركة: " + errorText(error));
+    showNoticeDialog(errorText(error));
   }
 }
 
-/* إعادة اللعب في نفس الغرفة */
+/* إعادة اللعب */
 
 async function rematch(){
-  if(!currentRoom || !roomData || !myMark || !roomData.winner) return;
-  if(!navigator.onLine) return showNoticeDialog("لا يوجد اتصال بالإنترنت.");
+  if(!currentRoom || !roomData || !roomData.winnerUid) return;
+  if(!navigator.onLine) return showNoticeDialog(t("offlineBanner"));
 
   const roomPath = "rooms/" + currentRoom;
   const roomRef = doc(db, "rooms", currentRoom);
@@ -1584,28 +3312,31 @@ async function rematch(){
       const snap = await tx.get(roomRef);
       if(!snap.exists()) return;
       const room = snap.data();
-      if(room.status !== "playing" || !room.winner || !room.guestUid) return;
-      if(room.hostUid !== uid && room.guestUid !== uid) return;
+      const pids = room.playerUids || [];
+      if(room.status !== "playing" || !room.winnerUid || pids.length < 2) return;
+      if(!pids.includes(uid)) return;
 
-      const nextStarter = room.winner === "X" ? room.guestUid : room.hostUid;
+      const curWinnerIdx = pids.indexOf(room.winnerUid);
+      const nextStarter = pids[(Math.max(0, curWinnerIdx) + 1) % pids.length];
       tx.update(roomRef, {
-        board: ["","","","","","","","",""],
-        winner: "",
-        turn: nextStarter,
+        board: initialBoardForGame(room.gameType),
+        turnUid: nextStarter,
+        winnerUid: "",
+        lastRoll: 0,
+        lastEvent: "",
+        roundSeq: (room.roundSeq || 1) + 1,
         updatedAt: serverTimestamp()
       });
     });
   }catch(error){
     handleFirestoreError(error, OperationType.UPDATE, roomPath);
-    showNoticeDialog("تعذر بدء جولة جديدة: " + errorText(error));
+    showNoticeDialog(errorText(error));
   }finally{
     $("rematch").disabled = false;
   }
 }
 
-/* إغلاق غرفة عند المغادرة */
-
-async function closeRoomDocument(roomCode, leftMark){
+async function closeRoomDocument(roomCode){
   const roomPath = "rooms/" + roomCode;
   const roomRef = doc(db, "rooms", roomCode);
   try{
@@ -1613,12 +3344,12 @@ async function closeRoomDocument(roomCode, leftMark){
       const snap = await tx.get(roomRef);
       if(!snap.exists()) return;
       const room = snap.data();
-      if(room.hostUid !== uid && room.guestUid !== uid) return;
+      if(!(room.playerUids || []).includes(uid)) return;
       if(room.status === "closed") return;
-      if(room.status === "waiting" || (room.status === "playing" && !room.winner)){
+      if(room.status === "waiting" || (room.status === "playing" && !room.winnerUid)){
         tx.update(roomRef, {
           status: "closed",
-          leftBy: leftMark || (room.hostUid === uid ? "X" : "O"),
+          leftByUid: uid,
           updatedAt: serverTimestamp()
         });
       }
@@ -1628,8 +3359,6 @@ async function closeRoomDocument(roomCode, leftMark){
   }
 }
 
-/* نسخ ومشاركة الكود */
-
 async function copyRoomCode(){
   if(!currentRoom) return;
   if(window.XOAndroidBridge?.copyText){
@@ -1638,9 +3367,9 @@ async function copyRoomCode(){
   }
   try{
     await navigator.clipboard.writeText(currentRoom);
-    showToast("تم نسخ كود الغرفة: " + currentRoom, 3000);
+    showToast(t("copiedToast") + currentRoom, 3000);
   }catch(_){
-    showNoticeDialog("كود الغرفة هو: " + currentRoom);
+    showNoticeDialog(currentRoom);
   }
 }
 
@@ -1650,7 +3379,7 @@ async function shareRoomCode(){
     window.XOAndroidBridge.shareRoom(currentRoom);
     return;
   }
-  const shareText = "انضم معي في لعبة XO ONLINE! كود الغرفة: " + currentRoom;
+  const shareText = "XO ONLINE • Room: " + currentRoom;
   if(navigator.share){
     try{
       await navigator.share({
@@ -1664,75 +3393,58 @@ async function shareRoomCode(){
   await copyRoomCode();
 }
 
-/* العودة للقائمة */
-
 async function backToLobby(){
-  if(
-    currentRoom &&
-    roomData &&
-    myMark &&
-    roomData.status === "playing" &&
-    !roomData.winner
-  ){
-    const ok = await showConfirmDialog("المباراة ما زالت جارية. هل تريد مغادرة الغرفة؟");
+  if(roomData && roomData.status === "playing" && !roomData.winnerUid){
+    const ok = await showConfirmDialog(t("leaveConfirm"));
     if(!ok) return;
   }
 
   const roomToLeave = currentRoom;
-  const markToLeave = myMark;
-
   if(unsubscribeRoom){
     unsubscribeRoom();
     unsubscribeRoom = null;
   }
   currentRoom = null;
   roomData = null;
-  myMark = null;
   sessionStorage.removeItem(LAST_ROOM_KEY);
 
   showScreen("lobby");
   checkSavedRoom();
 
-  if(roomToLeave && markToLeave){
-    await closeRoomDocument(roomToLeave, markToLeave);
+  if(roomToLeave){
+    await closeRoomDocument(roomToLeave);
   }
 }
 
-/* تسجيل الخروج */
-
 async function changeAccount(){
   const user = auth.currentUser;
-  const msg = user?.isAnonymous
-    ? "أنت تستخدم حساب ضيف. تسجيل الخروج قد يفقدك هذا الحساب. هل تريد المتابعة؟"
-    : "هل تريد تسجيل الخروج؟";
-
+  const msg = user?.isAnonymous ? t("signOutGuestConfirm") : t("signOutConfirm");
   const ok = await showConfirmDialog(msg);
   if(!ok) return;
 
   try{
-    if(waitingMatchCode){
-      await cancelQuickMatch();
-    }
+    if(waitingMatchCode) await cancelQuickMatch();
     if(unsubscribeRoom){
       unsubscribeRoom();
       unsubscribeRoom = null;
     }
     currentRoom = null;
     roomData = null;
-    myMark = null;
     sessionStorage.removeItem(LAST_ROOM_KEY);
 
     await signOut(auth);
     showScreen("auth");
-    showToast("تم تسجيل الخروج.", 3000);
+    showToast(t("signedOutToast"), 3000);
   }catch(error){
     showToast(errorText(error), 4000, true);
   }
 }
 
-/* زر الرجوع في Android */
-
 window.__xoHandleBack = function(){
+  if(!$("profileBackdrop").hidden){
+    $("profileBackdrop").hidden = true;
+    return true;
+  }
   if(!$("dialogBackdrop").hidden){
     closeDialog(false);
     return true;
@@ -1743,8 +3455,6 @@ window.__xoHandleBack = function(){
   }
   return false;
 };
-
-/* ربط الأزرار */
 
 $("googleLoginBtn").onclick = googleSignIn;
 $("guestLogin").onclick = guestLogin;
@@ -1764,6 +3474,11 @@ $("rematch").onclick = rematch;
 $("changeAccount").onclick = changeAccount;
 $("back").onclick = backToLobby;
 
+// زر APK Coming Soon لا يستجيب عمدًا في الوقت الحالي
+$("apkComingSoonBtn").onclick = e => {
+  e.preventDefault();
+};
+
 $("roomCode").addEventListener("keydown", e => {
   if(e.key === "Enter") joinRoom();
 });
@@ -1771,20 +3486,21 @@ $("roomCode").addEventListener("keydown", e => {
 window.addEventListener("online", updateConnectionBanner);
 window.addEventListener("offline", updateConnectionBanner);
 
-/* تشغيل التطبيق من firebase-applet-config.json */
+applyLanguage();
+startMusicIfAllowed();
 
 async function startApp(){
   try{
     const res = await fetch("/firebase-applet-config.json", { cache: "no-store" });
     if(!res.ok){
-      throw new Error("ملف firebase-applet-config.json غير متاح.");
+      throw new Error("firebase-applet-config.json unavailable.");
     }
     const firebaseConfig = await res.json();
 
     app = initializeApp(firebaseConfig);
     db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
     auth = getAuth(app);
-    auth.languageCode = "ar";
+    auth.languageCode = currentLang;
 
     googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: "select_account" });
@@ -1800,7 +3516,7 @@ async function startApp(){
       showToast(errorText(error), 4000, true);
     });
   }catch(error){
-    showToast("تعذر تشغيل Firebase: " + errorText(error), 0, true);
+    showToast(errorText(error), 0, true);
     console.error("Firebase startup error:", error);
   }
 }

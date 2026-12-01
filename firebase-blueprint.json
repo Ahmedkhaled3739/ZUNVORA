@@ -1,91 +1,251 @@
 {
   "entities": {
-    "Room": {
-      "title": "Room",
-      "description": "An online XO (Tic-Tac-Toe) game room synchronized between two players.",
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Persistent player profile storing immutable random player code, XP rank progress, and match counters without exposing PII.",
       "type": "object",
       "properties": {
-        "hostUid": {
+        "uid": {
           "type": "string",
-          "description": "Firebase Auth UID of the room creator (plays X).",
+          "description": "Firebase Auth UID of the account owner.",
           "minLength": 1,
           "maxLength": 128
         },
-        "hostName": {
+        "playerCode": {
           "type": "string",
-          "description": "Display label of the host player.",
+          "description": "Permanent 6-digit random player ID generated once on account creation.",
+          "minLength": 6,
+          "maxLength": 12,
+          "pattern": "^[0-9]{6,12}$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Player nickname.",
+          "minLength": 1,
           "maxLength": 60
         },
-        "guestUid": {
+        "xp": {
+          "type": "integer",
+          "description": "Total accumulated rank experience points."
+        },
+        "wins": {
+          "type": "integer",
+          "description": "Total matches won."
+        },
+        "losses": {
+          "type": "integer",
+          "description": "Total matches lost."
+        },
+        "draws": {
+          "type": "integer",
+          "description": "Total matches drawn."
+        },
+        "totalMatches": {
+          "type": "integer",
+          "description": "Total matches finished."
+        },
+        "createdAt": {
           "type": "string",
-          "description": "Firebase Auth UID of the joining player (plays O), or empty string while waiting.",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last update timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "playerCode",
+        "displayName",
+        "xp",
+        "wins",
+        "losses",
+        "draws",
+        "totalMatches",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MatchHistoryItem": {
+      "title": "MatchHistoryItem",
+      "description": "Immutable record of a completed match for a player's personal history log.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID.",
+          "minLength": 1,
           "maxLength": 128
         },
-        "guestName": {
+        "roomCode": {
           "type": "string",
-          "description": "Display label of the guest player.",
-          "maxLength": 60
+          "description": "Room code where the round took place.",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "gameType": {
+          "type": "string",
+          "description": "Game identifier.",
+          "enum": ["xo", "connect4", "snakes", "ludo"]
+        },
+        "result": {
+          "type": "string",
+          "description": "Match outcome for this player.",
+          "enum": ["win", "loss", "draw"]
+        },
+        "xpDelta": {
+          "type": "integer",
+          "description": "XP points awarded for this round."
+        },
+        "opponentSummary": {
+          "type": "string",
+          "description": "Readable opponent names summary.",
+          "maxLength": 120
+        },
+        "playersCount": {
+          "type": "integer",
+          "description": "Number of players in the match."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when recorded."
+        }
+      },
+      "required": [
+        "uid",
+        "roomCode",
+        "gameType",
+        "result",
+        "xpDelta",
+        "opponentSummary",
+        "playersCount",
+        "createdAt"
+      ]
+    },
+    "Room": {
+      "title": "Room",
+      "description": "Synchronized 2-to-4 player room for XO, Connect 4, Snakes & Ladders, and Ludo Sprint.",
+      "type": "object",
+      "properties": {
+        "gameType": {
+          "type": "string",
+          "description": "Selected multiplayer game.",
+          "enum": ["xo", "connect4", "snakes", "ludo"]
         },
         "mode": {
           "type": "string",
-          "description": "Room creation mode: server matchmaking or private room.",
+          "description": "Matchmaking or private room.",
           "enum": ["matchmaking", "private"]
+        },
+        "maxPlayers": {
+          "type": "integer",
+          "description": "Maximum capacity before auto-start (2, 3, or 4)."
+        },
+        "hostUid": {
+          "type": "string",
+          "description": "Creator Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "playerUids": {
+          "type": "array",
+          "description": "Ordered list of joined player UIDs (1 to 4)."
+        },
+        "playerNames": {
+          "type": "array",
+          "description": "Ordered list of joined player display names matching playerUids."
         },
         "status": {
           "type": "string",
-          "description": "Current lifecycle status of the room.",
+          "description": "Current room lifecycle state.",
           "enum": ["waiting", "playing", "closed"]
         },
-        "turn": {
+        "turnUid": {
           "type": "string",
-          "description": "UID of the player allowed to make the next move.",
+          "description": "UID of the player whose turn is active.",
           "minLength": 1,
           "maxLength": 128
         },
         "board": {
           "type": "array",
-          "description": "9-cell XO board array containing '', 'X', or 'O'."
+          "description": "Bounded state array for the active game board/positions (max 42 cells)."
         },
-        "winner": {
-          "type": "string",
-          "description": "Outcome of the current round.",
-          "enum": ["", "X", "O", "draw"]
+        "roundSeq": {
+          "type": "integer",
+          "description": "Round counter starting at 1 and incrementing on rematch."
         },
-        "leftBy": {
+        "lastRoll": {
+          "type": "integer",
+          "description": "Last die value rolled (0-6)."
+        },
+        "lastEvent": {
           "type": "string",
-          "description": "Mark of the player who closed or left the room.",
-          "enum": ["", "X", "O"]
+          "description": "Compact event code/description from the latest turn.",
+          "maxLength": 140
+        },
+        "winnerUid": {
+          "type": "string",
+          "description": "Empty while ongoing, 'draw', or winning UID.",
+          "maxLength": 128
+        },
+        "leftByUid": {
+          "type": "string",
+          "description": "UID of the player who closed or left the room.",
+          "maxLength": 128
         },
         "createdAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Server timestamp when the room was created."
+          "description": "Server creation timestamp."
         },
         "updatedAt": {
           "type": "string",
           "format": "date-time",
-          "description": "Server timestamp of the last room mutation."
+          "description": "Server update timestamp."
         }
       },
       "required": [
-        "hostUid",
-        "guestUid",
+        "gameType",
         "mode",
+        "maxPlayers",
+        "hostUid",
+        "playerUids",
+        "playerNames",
         "status",
-        "turn",
+        "turnUid",
         "board",
-        "winner",
+        "roundSeq",
+        "lastRoll",
+        "lastEvent",
+        "winnerUid",
+        "leftByUid",
         "createdAt",
         "updatedAt"
       ]
     }
   },
   "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Owner-only player profile with immutable random player ID, XP rank, and match stats."
+    },
+    "/users/{userId}/history/{matchId}": {
+      "schema": {
+        "$ref": "#/entities/MatchHistoryItem"
+      },
+      "description": "Immutable match history records per player account."
+    },
     "/rooms/{roomId}": {
       "schema": {
         "$ref": "#/entities/Room"
       },
-      "description": "Active and closed XO ONLINE game rooms indexed by server-issued or private room code."
+      "description": "Multiplayer game rooms across all supported games."
     }
   }
 }

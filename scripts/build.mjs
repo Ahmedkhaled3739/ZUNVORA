@@ -26,4 +26,15 @@ if (fs.existsSync(royaltySrc)) {
   fs.copyFileSync(royaltySrc, path.join(distAssetsDir, 'royalty.mp3'));
 }
 
+const iconsSrcDir = path.join(root, 'assets', 'icons');
+if (fs.existsSync(iconsSrcDir)) {
+  const distIconsDir = path.join(distDir, 'assets', 'icons');
+  fs.mkdirSync(distIconsDir, { recursive: true });
+  for (const file of fs.readdirSync(iconsSrcDir)) {
+    if (file.endsWith('.jpg') || file.endsWith('.png') || file.endsWith('.webp')) {
+      fs.copyFileSync(path.join(iconsSrcDir, file), path.join(distIconsDir, file));
+    }
+  }
+}
+
 console.log('Built XO ONLINE static files into dist/');

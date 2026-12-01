@@ -1,27 +1,30 @@
 # XO ONLINE Firestore Security Specification
 
 ## 1. Data Invariants
-1. **Authenticated Access Only**: Every read and write on `/rooms/{roomId}` requires `request.auth != null` (supports both Google Sign-In and Anonymous Guest Sign-In as explicitly requested).
-2. **Valid Room Identifiers**: `roomId` must match `^[a-zA-Z0-9_-]+$` with length `3..32`.
-3. **Immutable Host & Creation Timestamp**: `hostUid`, `mode`, and `createdAt` can never change after creation; `createdAt` and `updatedAt` must equal `request.time`.
-4. **Strict Turn & Join Transitions**:
-   - Joining is only allowed when `status == 'waiting'`, `guestUid == ''`, and `request.auth.uid != hostUid`.
-   - Playing moves is only allowed when `status == 'playing'`, `winner == ''`, and `request.auth.uid == turn`.
-   - Rematch is only allowed when `status == 'playing'`, `winner != ''`, and caller is `hostUid` or `guestUid`.
-   - Closing is only allowed when `status != 'closed'` and caller is `hostUid` or `guestUid`.
-5. **Terminal State Locking**: Once `status == 'closed'`, no further updates are permitted.
-6. **Bounded Board Array**: `board` must always be a 9-element list containing only `""`, `"X"`, or `"O"`.
+1. **Authenticated Access Only**: Every read and write requires `request.auth != null` (supports Google Sign-In and Anonymous Guest Auth).
+2. **Owner-Isolated Profiles & Match History**:
+   - `/users/{userId}` can only be read, created, or updated by `request.auth.uid == userId`. No listing or deletion is allowed, and no email/PII is stored in the document.
+   - `playerCode` (fixed random player ID) and `createdAt` are immutable after profile creation.
+   - `xp` increments are strictly bounded (`0 <= delta <= 50`) and synced with `totalMatches == existing().totalMatches + 1`.
+   - `/users/{userId}/history/{matchId}` requires the parent `/users/{userId}` document to exist (Master Gate), is strictly owner-only, and cannot be updated or deleted once created (preventing duplicate XP farming).
+3. **Strict Multi-Game Room Transitions**:
+   - `gameType` (`xo`, `connect4`, `snakes`, `ludo`), `mode`, `maxPlayers` (`2`, `3`, `4`), `hostUid`, and `createdAt` are immutable after creation.
+   - Joining appends exactly one unique player (`playerUids.size() <= maxPlayers`); rooms auto-transition to `playing` when `playerUids.size() == maxPlayers`.
+   - Early Quick Start (`status: 'waiting' -> 'playing'`) is strictly forbidden unless `maxPlayers > 2` AND `playerUids.size() >= 2` (1-player solo Quick Start and 2-player Early Start are rejected at the rule layer).
+   - Moves are strictly gated to `request.auth.uid == existing().turnUid`.
+   - Rematch increments `roundSeq` by 1 and resets `winnerUid` to `''`.
+   - Closed rooms are terminally locked (`existing().status != 'closed'`).
 
 ## 2. Adversarial "Dirty Dozen" Payloads (Expected: PERMISSION_DENIED)
-1. Unauthenticated read/write to `/rooms/100001`.
-2. Creating a room with `hostUid` spoofed to another user's UID.
-3. Creating a room with `status: 'playing'` or `guestUid` pre-filled.
-4. Creating a room with a client-forged `createdAt` timestamp instead of `request.time`.
-5. Creating a room with a shadow/ghost field (`isAdmin: true` or `rating: 9999`).
-6. Creating a room with an oversized `roomId` (e.g. 200 chars) or invalid characters.
-7. Joining a room that is already `playing` or `closed`, or joining your own waiting room.
-8. Making a move when `request.auth.uid != existing().turn`.
-9. Modifying `hostUid` or `guestUid` during a move update.
-10. Sending a `board` list with 10 elements or invalid values like `"HACK"`.
-11. Updating a room after `status == 'closed'`.
-12. Listing private rooms belonging to other users (`mode == 'private'`).
+1. Unauthenticated read or write to `/users/{uid}`, `/users/{uid}/history/{matchId}`, or `/rooms/{roomId}`.
+2. Reading or writing another user's `/users/{otherUid}` profile or `/users/{otherUid}/history`.
+3. Changing `playerCode` or `uid` on `/users/{uid}` update.
+4. Inflating `xp` by `+500` in a single `/users/{uid}` update or changing `xp` without incrementing `totalMatches`.
+5. Creating a `/users/{uid}/history/{matchId}` doc when parent `/users/{uid}` does not exist or updating an existing history entry.
+6. Creating a room with `hostUid` spoofed or `status: 'playing'`.
+7. Calling Quick Start on a 2-player room (`maxPlayers == 2`) or when only 1 player is inside a 3–4 player room (`playerUids.size() < 2`).
+8. Joining a room that is already `playing` or `closed`, or joining twice.
+9. Making a move when `request.auth.uid != existing().turnUid`.
+10. Injecting a ghost field (e.g., `isAdmin: true`) into `/users` or `/rooms`.
+11. Forging `createdAt` or `updatedAt` timestamps instead of `request.time`.
+12. Updating a room after `status == 'closed'`.

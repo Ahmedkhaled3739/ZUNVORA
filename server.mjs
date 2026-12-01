@@ -17,19 +17,30 @@ const STATIC_ROUTES = new Map([
   ['/download-apk.html', { file: 'download-apk.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
   ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8', cache: 'no-cache' }],
   ['/assets/royalty.mp3', { file: 'assets/royalty.mp3', type: 'audio/mpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/icons/icon_game_xo_1796138713267.jpg', { file: 'assets/icons/icon_game_xo_1796138713267.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/icons/icon_game_connect4_1796138714197.jpg', { file: 'assets/icons/icon_game_connect4_1796138714197.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/icons/icon_game_snakes_1796138715321.jpg', { file: 'assets/icons/icon_game_snakes_1796138715321.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/icons/icon_game_ludo_1796138715950.jpg', { file: 'assets/icons/icon_game_ludo_1796138715950.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
 ]);
 
-// Server-side sequential room allocator & matchmaking queue
+const GAME_CAPACITY = new Map([
+  ['xo', 2],
+  ['connect4', 2],
+  ['snakes', 3],
+  ['ludo', 4],
+]);
+
+// Server-side sequential room allocator & multi-game matchmaking queue
 let nextMatchCode = 100001;
 let nextPrivateCode = 200001;
-const MATCH_TTL_MS = 120_000;
-const waitingQueue = [];
+const MATCH_TTL_MS = 180_000;
+const waitingRooms = [];
 
 function pruneQueue() {
   const now = Date.now();
-  for (let i = waitingQueue.length - 1; i >= 0; i--) {
-    if (now - waitingQueue[i].createdAt > MATCH_TTL_MS) {
-      waitingQueue.splice(i, 1);
+  for (let i = waitingRooms.length - 1; i >= 0; i--) {
+    if (now - waitingRooms[i].createdAt > MATCH_TTL_MS) {
+      waitingRooms.splice(i, 1);
     }
   }
 }
@@ -50,9 +61,13 @@ function isValidUid(uid) {
   return typeof uid === 'string' && /^[a-zA-Z0-9_:-]{4,128}$/.test(uid);
 }
 
+function normalizeGameType(gameType) {
+  return GAME_CAPACITY.has(gameType) ? gameType : 'xo';
+}
+
 function sanitizeName(name) {
-  if (typeof name !== 'string') return 'لاعب';
-  return name.trim().slice(0, 40) || 'لاعب';
+  if (typeof name !== 'string') return 'Player';
+  return name.trim().slice(0, 40) || 'Player';
 }
 
 function readJsonBody(req) {
@@ -160,61 +175,102 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && reqUrl.pathname === '/api/matchmaking/enqueue') {
       const body = await readJsonBody(req).catch(() => null);
       if (!body || !isValidUid(body.uid)) {
-        return sendJson(res, 400, { error: 'معرّف اللاعب غير صالح.' });
+        return sendJson(res, 400, { error: 'Invalid player ID.' });
       }
 
       pruneQueue();
       const uid = body.uid;
+      const gameType = normalizeGameType(body.gameType);
+      const maxPlayers = GAME_CAPACITY.get(gameType) || 2;
       const displayName = sanitizeName(body.displayName);
 
-      // Return existing waiting ticket if the same player retries
-      const existingSelf = waitingQueue.find(entry => entry.hostUid === uid);
+      // Return existing room if the same player retries for the same game
+      const existingSelf = waitingRooms.find(
+        entry => entry.gameType === gameType && entry.players.includes(uid)
+      );
       if (existingSelf) {
         existingSelf.createdAt = Date.now();
         return sendJson(res, 200, {
-          status: 'waiting',
-          role: 'X',
+          status: existingSelf.players.length > 1 ? 'matched' : 'waiting',
           roomCode: existingSelf.roomCode,
+          gameType,
+          maxPlayers: existingSelf.maxPlayers,
+          playersCount: existingSelf.players.length,
         });
       }
 
-      // Pair with another waiting player if one is queued
-      const opponentIdx = waitingQueue.findIndex(entry => entry.hostUid !== uid);
-      if (opponentIdx !== -1) {
-        const matched = waitingQueue.splice(opponentIdx, 1)[0];
+      // Remove player from other stale queues before queueing here
+      for (let i = waitingRooms.length - 1; i >= 0; i--) {
+        const entry = waitingRooms[i];
+        const idx = entry.players.indexOf(uid);
+        if (idx !== -1) {
+          entry.players.splice(idx, 1);
+          if (entry.players.length === 0) {
+            waitingRooms.splice(i, 1);
+          }
+        }
+      }
+
+      // Join an existing open room for this gameType
+      const roomIdx = waitingRooms.findIndex(
+        entry => entry.gameType === gameType && entry.players.length < entry.maxPlayers
+      );
+      if (roomIdx !== -1) {
+        const room = waitingRooms[roomIdx];
+        room.players.push(uid);
+        room.createdAt = Date.now();
+        const currentCount = room.players.length;
+        if (currentCount >= room.maxPlayers) {
+          waitingRooms.splice(roomIdx, 1);
+        }
         return sendJson(res, 200, {
           status: 'matched',
-          role: 'O',
-          roomCode: matched.roomCode,
-          hostName: matched.hostName,
+          roomCode: room.roomCode,
+          gameType,
+          maxPlayers: room.maxPlayers,
+          playersCount: currentCount,
+          hostName: room.hostName,
         });
       }
 
-      // Allocate a new server-assigned room code and queue player
+      // Otherwise allocate a fresh server room code
       const roomCode = allocateMatchCode();
-      waitingQueue.push({
+      waitingRooms.push({
         roomCode,
-        hostUid: uid,
+        gameType,
+        maxPlayers,
         hostName: displayName,
+        players: [uid],
         createdAt: Date.now(),
       });
 
       return sendJson(res, 200, {
         status: 'waiting',
-        role: 'X',
         roomCode,
+        gameType,
+        maxPlayers,
+        playersCount: 1,
       });
     }
 
     if (req.method === 'POST' && reqUrl.pathname === '/api/matchmaking/cancel') {
       const body = await readJsonBody(req).catch(() => null);
       if (!body || !isValidUid(body.uid)) {
-        return sendJson(res, 400, { error: 'معرّف اللاعب غير صالح.' });
+        return sendJson(res, 400, { error: 'Invalid player ID.' });
       }
 
-      for (let i = waitingQueue.length - 1; i >= 0; i--) {
-        if (waitingQueue[i].hostUid === body.uid) {
-          waitingQueue.splice(i, 1);
+      for (let i = waitingRooms.length - 1; i >= 0; i--) {
+        const entry = waitingRooms[i];
+        if (body.roomCode && entry.roomCode === body.roomCode) {
+          waitingRooms.splice(i, 1);
+          continue;
+        }
+        const idx = entry.players.indexOf(body.uid);
+        if (idx !== -1) {
+          entry.players.splice(idx, 1);
+          if (entry.players.length === 0) {
+            waitingRooms.splice(i, 1);
+          }
         }
       }
       return sendJson(res, 200, { cancelled: true });
@@ -223,7 +279,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'POST' && reqUrl.pathname === '/api/rooms/allocate') {
       const body = await readJsonBody(req).catch(() => null);
       if (!body || !isValidUid(body.uid)) {
-        return sendJson(res, 400, { error: 'معرّف اللاعب غير صالح.' });
+        return sendJson(res, 400, { error: 'Invalid player ID.' });
       }
       return sendJson(res, 200, { roomCode: allocatePrivateCode() });
     }
