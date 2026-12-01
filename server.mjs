@@ -2,15 +2,21 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 
-const PORT = 3000;
+const isDevBehindNginx =
+  Boolean(process.env.NGINX_PORT) && process.env.NODE_ENV === 'development';
+const PORT = isDevBehindNginx
+  ? Number(process.env.DEFAULT_APP_PORT || 3000)
+  : Number(process.env.PORT || 3000);
+
 const ROOT_DIR = path.resolve(process.cwd());
 
 const STATIC_ROUTES = new Map([
-  ['/', { file: 'index.html', type: 'text/html; charset=utf-8' }],
-  ['/index.html', { file: 'index.html', type: 'text/html; charset=utf-8' }],
-  ['/download-apk', { file: 'download-apk.html', type: 'text/html; charset=utf-8' }],
-  ['/download-apk.html', { file: 'download-apk.html', type: 'text/html; charset=utf-8' }],
-  ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8' }],
+  ['/', { file: 'index.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
+  ['/index.html', { file: 'index.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
+  ['/download-apk', { file: 'download-apk.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
+  ['/download-apk.html', { file: 'download-apk.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
+  ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8', cache: 'no-cache' }],
+  ['/assets/royalty.mp3', { file: 'assets/royalty.mp3', type: 'audio/mpeg', cache: 'public, max-age=86400', binary: true }],
 ]);
 
 // Server-side sequential room allocator & matchmaking queue
@@ -79,9 +85,77 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
+function resolveStaticPath(relativeFile) {
+  const primary = path.resolve(ROOT_DIR, relativeFile);
+  if (primary.startsWith(ROOT_DIR + path.sep) && fs.existsSync(primary)) {
+    return primary;
+  }
+  const distFallback = path.resolve(ROOT_DIR, 'dist', relativeFile);
+  if (distFallback.startsWith(ROOT_DIR + path.sep) && fs.existsSync(distFallback)) {
+    return distFallback;
+  }
+  return null;
+}
+
+function serveBinaryWithRanges(req, res, filePath, route) {
+  const stat = fs.statSync(filePath);
+  const totalSize = stat.size;
+  const rangeHeader = req.headers.range;
+
+  if (rangeHeader && typeof rangeHeader === 'string' && rangeHeader.startsWith('bytes=')) {
+    const [startStr, endStr] = rangeHeader.replace('bytes=', '').split('-');
+    let start = startStr ? Number.parseInt(startStr, 10) : 0;
+    let end = endStr ? Number.parseInt(endStr, 10) : totalSize - 1;
+
+    if (Number.isNaN(start)) start = 0;
+    if (Number.isNaN(end) || end >= totalSize) end = totalSize - 1;
+
+    if (start < 0 || start > end || start >= totalSize) {
+      res.writeHead(416, { 'Content-Range': `bytes */${totalSize}` });
+      res.end();
+      return;
+    }
+
+    const chunkSize = end - start + 1;
+    res.writeHead(206, {
+      'Content-Range': `bytes ${start}-${end}/${totalSize}`,
+      'Accept-Ranges': 'bytes',
+      'Content-Length': chunkSize,
+      'Content-Type': route.type,
+      'Cache-Control': route.cache || 'public, max-age=86400',
+      'X-Content-Type-Options': 'nosniff',
+    });
+
+    if (req.method === 'HEAD') {
+      res.end();
+      return;
+    }
+    fs.createReadStream(filePath, { start, end }).pipe(res);
+    return;
+  }
+
+  res.writeHead(200, {
+    'Accept-Ranges': 'bytes',
+    'Content-Length': totalSize,
+    'Content-Type': route.type,
+    'Cache-Control': route.cache || 'public, max-age=86400',
+    'X-Content-Type-Options': 'nosniff',
+  });
+
+  if (req.method === 'HEAD') {
+    res.end();
+    return;
+  }
+  fs.createReadStream(filePath).pipe(res);
+}
+
 const server = http.createServer(async (req, res) => {
   try {
     const reqUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+
+    if ((req.method === 'GET' || req.method === 'HEAD') && reqUrl.pathname === '/healthz') {
+      return sendJson(res, 200, { ok: true });
+    }
 
     if (req.method === 'POST' && reqUrl.pathname === '/api/matchmaking/enqueue') {
       const body = await readJsonBody(req).catch(() => null);
@@ -167,24 +241,30 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const filePath = path.resolve(ROOT_DIR, route.file);
-    if (!filePath.startsWith(ROOT_DIR + path.sep) || !fs.existsSync(filePath)) {
+    const filePath = resolveStaticPath(route.file);
+    if (!filePath) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('404 Not Found');
       return;
     }
 
+    if (route.binary) {
+      return serveBinaryWithRanges(req, res, filePath, route);
+    }
+
     const content = fs.readFileSync(filePath, 'utf8');
     res.writeHead(200, {
       'Content-Type': route.type,
-      'Cache-Control': 'no-cache',
+      'Cache-Control': route.cache || 'no-cache',
       'X-Content-Type-Options': 'nosniff',
     });
     res.end(req.method === 'HEAD' ? undefined : content);
   } catch (err) {
     console.error('Server error:', err);
-    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-    res.end('Internal Server Error');
+    if (!res.headersSent) {
+      res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Internal Server Error');
+    }
   }
 });
 

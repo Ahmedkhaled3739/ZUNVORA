@@ -19,4 +19,11 @@ if (fs.existsSync(fbConfigSrc)) {
   fs.copyFileSync(fbConfigSrc, path.join(distDir, 'firebase-applet-config.json'));
 }
 
+const royaltySrc = path.join(root, 'assets', 'royalty.mp3');
+if (fs.existsSync(royaltySrc)) {
+  const distAssetsDir = path.join(distDir, 'assets');
+  fs.mkdirSync(distAssetsDir, { recursive: true });
+  fs.copyFileSync(royaltySrc, path.join(distAssetsDir, 'royalty.mp3'));
+}
+
 console.log('Built XO ONLINE static files into dist/');
