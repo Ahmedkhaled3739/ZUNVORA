@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">XO ONLINE</string>
+    <string name="app_subtitle">العب مع أصدقائك في أي مكان</string>
+    <string name="loading_text">جارٍ تحميل اللعبة...</string>
+    <string name="offline_title">لا يوجد اتصال بالإنترنت</string>
+    <string name="offline_message">تأكد من اتصالك بالشبكة ثم أعد المحاولة للاتصال بالغرف وحسابك.</string>
+    <string name="error_title">تعذر تحميل اللعبة</string>
+    <string name="error_message">حدث خطأ مؤقت أثناء الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.</string>
+    <string name="retry_button">إعادة المحاولة</string>
+    <string name="exit_title">الخروج من XO ONLINE</string>
+    <string name="exit_message">هل تريد إغلاق التطبيق؟</string>
+    <string name="exit_confirm">خروج</string>
+    <string name="exit_cancel">البقاء</string>
+    <string name="share_room_chooser">مشاركة كود الغرفة</string>
+</resources>

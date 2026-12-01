@@ -1,0 +1,6 @@
+{
+  "name": "XO ONLINE",
+  "description": "لعبة XO ONLINE متعددة اللاعبين عبر الإنترنت وتطبيق أندرويد متصل بـ Firebase Realtime Database.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

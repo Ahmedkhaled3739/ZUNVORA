@@ -1,0 +1,26 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      ".read": false,
+      ".write": false,
+      "$roomCode": {
+        ".read": "auth != null && $roomCode.matches(/^[0-9]{6}$/)",
+        ".write": "auth != null && $roomCode.matches(/^[0-9]{6}$/) && newData.exists() && ((!data.exists() && newData.child('hostUid').val() === auth.uid && newData.child('guestUid').val() === '' && newData.child('status').val() === 'waiting' && newData.child('turn').val() === auth.uid && newData.child('winner').val() === '') || (data.exists() && data.child('status').val() === 'waiting' && data.child('guestUid').val() === '' && auth.uid !== data.child('hostUid').val() && newData.child('hostUid').val() === data.child('hostUid').val() && newData.child('guestUid').val() === auth.uid && newData.child('status').val() === 'playing') || (data.exists() && (auth.uid === data.child('hostUid').val() || auth.uid === data.child('guestUid').val()) && newData.child('hostUid').val() === data.child('hostUid').val() && newData.child('guestUid').val() === data.child('guestUid').val()))",
+        ".validate": "newData.hasChildren(['hostUid', 'guestUid', 'status', 'turn', 'board', 'winner']) && newData.child('hostUid').isString() && newData.child('guestUid').isString() && newData.child('status').isString() && (newData.child('status').val() === 'waiting' || newData.child('status').val() === 'playing' || newData.child('status').val() === 'closed') && newData.child('turn').isString() && newData.child('winner').isString() && (newData.child('winner').val() === '' || newData.child('winner').val() === 'X' || newData.child('winner').val() === 'O' || newData.child('winner').val() === 'draw') && newData.child('board').hasChildren(['0','1','2','3','4','5','6','7','8'])",
+        "board": {
+          "$cell": {
+            ".validate": "$cell.matches(/^[0-8]$/) && newData.isString() && (newData.val() === '' || newData.val() === 'X' || newData.val() === 'O')"
+          }
+        },
+        "leftBy": {
+          ".validate": "newData.isString() && (newData.val() === 'X' || newData.val() === 'O')"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        }
+      }
+    }
+  }
+}

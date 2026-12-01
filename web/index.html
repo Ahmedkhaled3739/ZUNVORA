@@ -1,0 +1,1676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081426">
+<meta name="description" content="XO ONLINE - العب إكس أو مع أصدقائك عبر الإنترنت مباشرة.">
+<title>XO ONLINE</title>
+
+<style>
+:root{
+  --bg:#081426;
+  --card:#122640;
+  --panel:#192f4b;
+  --gold:#efbd52;
+  --text:#f5f7fb;
+  --muted:#aebdd0;
+  --border:#304966;
+  --blue:#60a5fa;
+  --danger:#f87171;
+  --success:#34d399;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  padding:18px;
+  background:
+    radial-gradient(circle at 50% 0%,#1b3658 0,transparent 45%),
+    var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  text-align:center;
+  -webkit-tap-highlight-color:transparent;
+}
+main{
+  width:100%;
+  max-width:480px;
+  margin:20px auto;
+  padding:24px;
+  background:rgba(18,38,64,.97);
+  border:1px solid var(--border);
+  border-radius:25px;
+  box-shadow:0 20px 60px #0006;
+}
+.logo{
+  color:var(--gold);
+  font-size:38px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin:5px;
+}
+.subtitle{color:var(--muted);font-size:13px;margin-top:0}
+h2{color:var(--gold);font-size:21px;margin:8px 0}
+p{line-height:1.8}
+input,select,button{
+  width:100%;
+  padding:15px;
+  margin:7px 0;
+  border:0;
+  border-radius:13px;
+  font-size:16px;
+  font-family:inherit;
+}
+input,select{
+  color:white;
+  background:#263e5c;
+  outline:1px solid transparent;
+}
+input:focus{outline:1px solid var(--gold)}
+input::placeholder{color:#aebdd0}
+button{
+  background:var(--gold);
+  color:#142238;
+  font-weight:bold;
+  cursor:pointer;
+  transition:.2s;
+}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#304967;color:white}
+.danger-btn{background:#7f1d1d;color:#fee2e2}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:16px;
+  margin:13px 0;
+}
+.card.featured{
+  border-color:rgba(239,189,82,.55);
+  box-shadow:0 0 24px rgba(239,189,82,.08);
+}
+.notice{
+  background:#263e5c;
+  border:1px solid #3a5471;
+  border-radius:13px;
+  padding:12px;
+  margin:12px 0;
+  font-size:13px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+.notice.offline{
+  border-color:rgba(248,113,113,.65);
+  background:rgba(127,29,29,.35);
+  color:#fecaca;
+}
+.notice.waiting{
+  border-color:rgba(239,189,82,.6);
+  background:rgba(239,189,82,.12);
+}
+.small{font-size:12px;color:var(--muted);line-height:1.8}
+.row-actions{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:8px;
+  margin:6px 0;
+}
+.row-actions button{
+  margin:0;
+  padding:12px 10px;
+  font-size:14px;
+}
+#board{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:18px 0;
+  direction:ltr;
+}
+.cell{
+  aspect-ratio:1;
+  width:100%;
+  margin:0;
+  padding:0;
+  background:#263e5c;
+  border:1px solid #405a78;
+  border-radius:15px;
+  display:grid;
+  place-items:center;
+  font-size:43px;
+  font-weight:bold;
+  cursor:pointer;
+  user-select:none;
+  color:white;
+}
+.cell:active:not(:disabled){background:#385575}
+.cell:disabled{
+  opacity:1;
+  cursor:default;
+}
+.cell.playable:hover{border-color:var(--gold)}
+.cell.win{
+  border:2px solid var(--gold);
+  background:#2d4a6e;
+  box-shadow:0 0 18px rgba(239,189,82,.25);
+}
+#status,#roomInfo{line-height:1.9;margin:12px 0}
+[hidden]{display:none!important}
+.apk-card{
+  margin-top:16px;
+  padding:14px;
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+}
+.apk-btn{
+  display:block;
+  width:100%;
+  padding:13px 15px;
+  margin-top:8px;
+  border-radius:13px;
+  background:#304967;
+  color:var(--gold);
+  font-weight:bold;
+  font-size:15px;
+  text-decoration:none;
+  border:1px solid var(--border);
+  transition:.2s;
+}
+.apk-btn:active{transform:scale(.98)}
+.footer{margin-top:22px;color:#8194ad;font-size:11px}
+
+/* زر Sign in with Google الرسمي */
+.gsi-material-button{
+  user-select:none;
+  background-color:#ffffff;
+  color:#1f1f1f;
+  border:1px solid #747775;
+  border-radius:13px;
+  box-sizing:border-box;
+  cursor:pointer;
+  font-family:'Roboto',Arial,sans-serif;
+  font-size:15px;
+  font-weight:500;
+  height:50px;
+  padding:0 16px;
+  width:100%;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:7px 0;
+}
+.gsi-material-button:hover{background-color:#f8f9fa}
+.gsi-material-button-content-wrapper{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.gsi-material-button-icon{
+  width:20px;
+  height:20px;
+  flex-shrink:0;
+}
+.gmail-list{
+  text-align:right;
+  margin-top:10px;
+  display:grid;
+  gap:8px;
+}
+.gmail-item{
+  background:#263e5c;
+  border:1px solid #3a5471;
+  border-radius:12px;
+  padding:10px 12px;
+  font-size:12px;
+  line-height:1.6;
+}
+.gmail-item strong{
+  display:block;
+  color:var(--gold);
+  font-size:13px;
+}
+
+/* نافذة التنبيه والتأكيد */
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:rgba(4,10,20,.78);
+  display:grid;
+  place-items:center;
+  padding:18px;
+  z-index:999;
+}
+.modal-box{
+  width:100%;
+  max-width:390px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:22px;
+  padding:20px;
+  box-shadow:0 20px 60px #0009;
+  text-align:center;
+}
+.modal-box h3{
+  margin:0 0 8px;
+  color:var(--gold);
+  font-size:19px;
+}
+.modal-box p{
+  margin:0 0 16px;
+  color:var(--text);
+  font-size:14px;
+  line-height:1.8;
+}
+.modal-actions{
+  display:flex;
+  gap:8px;
+}
+.modal-actions button{margin:0}
+
+@media(max-width:420px){
+  body{padding:9px}
+  main{padding:17px;margin:8px auto}
+  .logo{font-size:32px}
+}
+</style>
+</head>
+
+<body>
+<main>
+
+<div class="logo">XO ONLINE</div>
+<p class="subtitle">العب مع أصدقائك أو مع لاعبين عبر الإنترنت</p>
+
+<div id="connectionBanner" class="notice offline" hidden>
+  انقطع الاتصال بالإنترنت. جارٍ محاولة إعادة الاتصال...
+</div>
+
+<div id="globalMessage" class="notice">
+جارٍ الاتصال بخدمة Firebase...
+</div>
+
+<!-- شاشة الدخول: Google مباشر + دخول مجهول/ضيف -->
+<section id="authScreen" hidden>
+  <h2>مرحبًا بك في XO ONLINE</h2>
+  <p class="small">سجّل الدخول مباشرة بحساب Google أو ادخل فورًا كضيف للبدء في اللعب</p>
+
+  <div class="card featured">
+    <h2>🎮 الدخول بحساب Google</h2>
+    <p class="small">دخول فوري وآمن بحساب Google بدون كلمات مرور</p>
+    <button id="googleLoginBtn" class="gsi-material-button" type="button">
+      <div class="gsi-material-button-content-wrapper">
+        <div class="gsi-material-button-icon">
+          <svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" style="display:block;">
+            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"></path>
+            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"></path>
+            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"></path>
+            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"></path>
+          </svg>
+        </div>
+        <span class="gsi-material-button-contents">Sign in with Google</span>
+      </div>
+    </button>
+  </div>
+
+  <div class="card">
+    <h2>👤 الدخول كضيف (مجهول)</h2>
+    <p class="small">ادخل مباشرة للعب بدون حساب</p>
+    <button id="guestLogin" type="button">الدخول كضيف الآن</button>
+  </div>
+</section>
+
+<!-- قائمة اللعب -->
+<section id="lobby" hidden>
+  <h2>قائمة اللعب</h2>
+  <div id="playerInfo" class="notice"></div>
+
+  <!-- البحث التلقائي عبر الخادم -->
+  <div class="card featured">
+    <h2>⚡ مباراة مباشرة (خادم المطابقة)</h2>
+    <p class="small">ينشئ الخادم رمز غرفة تلقائيًا ويُدخِل اللاعبين معًا فور توفر خصم</p>
+    <button id="quickMatchBtn" type="button">ابحث عن خصم وابدأ اللعب</button>
+    <div id="matchmakingBox" class="notice waiting" hidden>
+      <div id="matchmakingText">جارٍ البحث عن لاعب آخر...</div>
+      <button id="cancelMatchBtn" class="danger-btn" type="button">إلغاء البحث</button>
+    </div>
+  </div>
+
+  <div id="rejoinCard" class="card" hidden>
+    <h2>غرفتك السابقة</h2>
+    <p class="small" id="rejoinHint">يمكنك العودة بسرعة إلى آخر غرفة نشطة</p>
+    <button id="rejoinRoom" type="button">العودة للغرفة</button>
+  </div>
+
+  <div class="card">
+    <h2>إنشاء غرفة خاصة</h2>
+    <p class="small">أنشئ غرفة برمز من الخادم وشاركه مع صديقك</p>
+    <button id="create" class="secondary" type="button">إنشاء غرفة جديدة</button>
+  </div>
+
+  <div class="card">
+    <h2>الانضمام إلى غرفة</h2>
+    <input id="roomCode" inputmode="numeric"
+      maxlength="12" placeholder="اكتب كود الغرفة" dir="ltr">
+    <button id="join" class="secondary" type="button">دخول الغرفة</button>
+  </div>
+
+  <!-- ربط Gmail الاختياري عند الدخول بحساب Google -->
+  <div id="gmailCard" class="card" hidden>
+    <h2>📧 دعوة الأصدقاء عبر Gmail</h2>
+    <p class="small">أرسل دعوة مباشرة لصديقك أو اعرض أحدث رسائل البريد</p>
+    <input id="gmailInviteTo" type="email" placeholder="بريد صديقك لإرسال دعوة" dir="ltr">
+    <input id="gmailInviteCode" inputmode="numeric" maxlength="12" placeholder="كود الغرفة (اختياري)" dir="ltr">
+    <div class="row-actions">
+      <button id="gmailSendInviteBtn" type="button">إرسال دعوة</button>
+      <button id="gmailRefreshBtn" class="secondary" type="button">أحدث الرسائل</button>
+    </div>
+    <div id="gmailMessagesList" class="gmail-list"></div>
+  </div>
+
+  <button id="upgradeWithGoogle" class="secondary" type="button" hidden>
+    ربط حساب الضيف بحساب Google
+  </button>
+
+  <button id="changeAccount" class="secondary" type="button">
+    تسجيل الخروج وتغيير الحساب
+  </button>
+</section>
+
+<!-- المباراة -->
+<section id="game" hidden>
+  <h2>المباراة</h2>
+  <div id="roomInfo" class="notice"></div>
+
+  <div class="row-actions">
+    <button id="copyRoom" class="secondary" type="button">نسخ كود الغرفة</button>
+    <button id="shareRoom" class="secondary" type="button">مشاركة الكود</button>
+  </div>
+
+  <div id="status" class="notice">في انتظار اللاعبين...</div>
+  <div id="board"></div>
+
+  <button id="rematch" type="button" hidden>إعادة اللعب (مباراة جديدة)</button>
+  <button id="back" class="secondary" type="button">العودة للقائمة</button>
+</section>
+
+<div id="apkCard" class="apk-card">
+  <div class="small">احصل على تطبيق الأندرويد الرسمي المتصل بنفس اللعبة والخادم</div>
+  <a class="apk-btn" href="download-apk.html">📱 تحميل تطبيق Android (APK)</a>
+</div>
+
+<div class="footer">XO ONLINE • لعبة متعددة اللاعبين</div>
+</main>
+
+<!-- نافذة التنبيهات والتأكيد -->
+<div id="dialogBackdrop" class="modal-backdrop" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+    <h3 id="dialogTitle">تنبيه</h3>
+    <p id="dialogText"></p>
+    <div class="modal-actions">
+      <button id="dialogConfirm" type="button">موافق</button>
+      <button id="dialogCancel" class="secondary" type="button" hidden>إلغاء</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  getDocFromServer,
+  setDoc,
+  runTransaction,
+  onSnapshot,
+  collection,
+  query,
+  where,
+  limit,
+  getDocs,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+import {
+  getAuth,
+  onAuthStateChanged,
+  signInAnonymously,
+  GoogleAuthProvider,
+  signInWithPopup,
+  linkWithPopup,
+  signOut,
+  setPersistence,
+  browserLocalPersistence
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+/* نطاقات Gmail المفعّلة */
+const SCOPES = [
+  "https://mail.google.com/",
+  "https://www.googleapis.com/auth/gmail.addons.current.action.compose",
+  "https://www.googleapis.com/auth/gmail.addons.current.message.action",
+  "https://www.googleapis.com/auth/gmail.addons.current.message.metadata",
+  "https://www.googleapis.com/auth/gmail.addons.current.message.readonly",
+  "https://www.googleapis.com/auth/gmail.compose",
+  "https://www.googleapis.com/auth/gmail.insert",
+  "https://www.googleapis.com/auth/gmail.labels",
+  "https://www.googleapis.com/auth/gmail.metadata",
+  "https://www.googleapis.com/auth/gmail.modify",
+  "https://www.googleapis.com/auth/gmail.readonly",
+  "https://www.googleapis.com/auth/gmail.send",
+  "https://www.googleapis.com/auth/gmail.settings.basic",
+  "https://www.googleapis.com/auth/gmail.settings.sharing"
+];
+
+const OperationType = {
+  CREATE: "create",
+  UPDATE: "update",
+  DELETE: "delete",
+  LIST: "list",
+  GET: "get",
+  WRITE: "write"
+};
+
+const $ = id => document.getElementById(id);
+
+const LAST_ROOM_KEY = "xo_last_room";
+const IS_ANDROID_APP =
+  navigator.userAgent.includes("XOOnlineAndroidApp") ||
+  typeof window.XOAndroidBridge !== "undefined";
+
+if(IS_ANDROID_APP){
+  $("apkCard").hidden = true;
+}
+
+let app, db, auth, googleProvider;
+let uid = null;
+let myDisplayName = "لاعب";
+let cachedAccessToken = null;
+let isSigningIn = false;
+
+let currentScreen = "auth";
+let currentRoom = null;
+let unsubscribeRoom = null;
+let unsubscribeMatchmaking = null;
+let waitingMatchCode = null;
+let myMark = null;
+let roomData = null;
+let authBusy = false;
+let roomBusy = false;
+let dialogResolve = null;
+
+function globalMessage(message){
+  $("globalMessage").textContent = message;
+}
+
+function updateConnectionBanner(){
+  $("connectionBanner").hidden = navigator.onLine;
+}
+
+function showScreen(name){
+  currentScreen = name;
+  $("authScreen").hidden = name !== "auth";
+  $("lobby").hidden = name !== "lobby";
+  $("game").hidden = name !== "game";
+}
+
+/* نوافذ التنبيه والتأكيد */
+
+function showNoticeDialog(message, title = "تنبيه"){
+  return new Promise(resolve => {
+    dialogResolve = resolve;
+    $("dialogTitle").textContent = title;
+    $("dialogText").textContent = message;
+    $("dialogCancel").hidden = true;
+    $("dialogConfirm").textContent = "حسناً";
+    $("dialogBackdrop").hidden = false;
+  });
+}
+
+function showConfirmDialog(message, title = "تأكيد"){
+  return new Promise(resolve => {
+    dialogResolve = resolve;
+    $("dialogTitle").textContent = title;
+    $("dialogText").textContent = message;
+    $("dialogCancel").hidden = false;
+    $("dialogConfirm").textContent = "متابعة";
+    $("dialogCancel").textContent = "إلغاء";
+    $("dialogBackdrop").hidden = false;
+  });
+}
+
+function closeDialog(result){
+  $("dialogBackdrop").hidden = true;
+  if(dialogResolve){
+    const fn = dialogResolve;
+    dialogResolve = null;
+    fn(result);
+  }
+}
+
+$("dialogConfirm").onclick = () => closeDialog(true);
+$("dialogCancel").onclick = () => closeDialog(false);
+$("dialogBackdrop").onclick = e => {
+  if(e.target === $("dialogBackdrop")){
+    closeDialog(false);
+  }
+};
+
+/* معالجة أخطاء Firestore المنظمة */
+
+function handleFirestoreError(error, operationType, path){
+  const errInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth?.currentUser?.uid || null,
+      email: auth?.currentUser?.email || null,
+      emailVerified: auth?.currentUser?.emailVerified ?? null,
+      isAnonymous: auth?.currentUser?.isAnonymous ?? null,
+      tenantId: auth?.currentUser?.tenantId || null,
+      providerInfo: auth?.currentUser?.providerData?.map(p => ({
+        providerId: p.providerId,
+        email: p.email
+      })) || []
+    },
+    operationType,
+    path
+  };
+  console.error("Firestore Error: ", JSON.stringify(errInfo));
+  return errInfo;
+}
+
+/* اختبار الاتصال بـ Firestore عند بدء التشغيل */
+
+async function testConnection(){
+  try{
+    await getDocFromServer(doc(db, "test", "connection"));
+  }catch(error){
+    if(error instanceof Error && error.message.includes("the client is offline")){
+      console.error("Please check your Firebase configuration.");
+      globalMessage("تعذر الاتصال بخادم Firestore. تحقق من إعدادات الشبكة.");
+    }
+  }
+}
+
+/* رسائل أخطاء Firebase بالعربية */
+
+function errorText(error){
+  const code = error?.code || "";
+
+  const messages = {
+    "auth/invalid-api-key":
+      "مفتاح Firebase API غير صحيح. راجع إعدادات تطبيق الويب.",
+    "auth/api-key-not-valid":
+      "مفتاح API غير صالح. تأكد من تفعيل تطبيق الويب الصحيح في Firebase.",
+    "auth/operation-not-allowed":
+      "الدخول كضيف (Anonymous) غير مفعّل بعد في Firebase Console → Authentication → Sign-in method → Anonymous.",
+    "auth/admin-restricted-operation":
+      "الدخول المجهول مقيد في إعدادات Firebase. فعّل Anonymous من Firebase Console → Authentication → Sign-in method.",
+    "auth/too-many-requests":
+      "محاولات كثيرة. انتظر قليلًا ثم حاول مرة أخرى.",
+    "auth/network-request-failed":
+      "تعذر الاتصال. تحقق من الإنترنت.",
+    "auth/unauthorized-domain":
+      "نطاق الموقع غير مضاف إلى النطاقات المصرح بها في Firebase Authentication → Settings → Authorized domains.",
+    "auth/popup-closed-by-user":
+      "تم إغلاق نافذة تسجيل الدخول بحساب Google قبل الإكمال.",
+    "auth/popup-blocked":
+      "المتصفح منع النافذة المنبثقة. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.",
+    "auth/credential-already-in-use":
+      "حساب Google هذا مرتبط بحساب آخر بالفعل. سجّل الخروج ثم ادخل بحساب Google.",
+    "permission-denied":
+      "لا توجد صلاحية لتنفيذ هذه العملية في Firestore."
+  };
+
+  return messages[code] ||
+    "خطأ Firebase: " + (code || "unknown") +
+    (error?.message ? " - " + error.message : "");
+}
+
+/* مزامنة واجهة المستخدم مع حالة Auth */
+
+function syncAuthUi(user){
+  uid = user ? user.uid : null;
+
+  if(user){
+    myDisplayName = user.isAnonymous
+      ? ("ضيف-" + user.uid.substring(0, 4))
+      : (user.displayName || user.email || ("لاعب-" + user.uid.substring(0, 4)));
+
+    if(currentScreen !== "game"){
+      showScreen("lobby");
+    }
+
+    const modeLabel = user.isAnonymous
+      ? "حساب ضيف (مجهول)"
+      : ("حساب Google: " + (user.email || user.displayName || ""));
+
+    $("playerInfo").textContent =
+      modeLabel + " • UID: " + user.uid.substring(0, 8);
+
+    $("upgradeWithGoogle").hidden = !user.isAnonymous;
+    $("gmailCard").hidden = !( !user.isAnonymous && cachedAccessToken );
+
+    if(user.isAnonymous){
+      globalMessage("تم الدخول كضيف بنجاح. اضغط «ابحث عن خصم» للعب فورًا.");
+    }else{
+      globalMessage("تم تسجيل الدخول بحساب Google بنجاح.");
+    }
+
+    checkSavedRoom();
+  }else{
+    cachedAccessToken = null;
+    stopMatchmakingListener();
+    if(unsubscribeRoom){
+      unsubscribeRoom();
+      unsubscribeRoom = null;
+    }
+    currentRoom = null;
+    roomData = null;
+    myMark = null;
+    sessionStorage.removeItem(LAST_ROOM_KEY);
+    $("rejoinCard").hidden = true;
+    $("upgradeWithGoogle").hidden = true;
+    $("gmailCard").hidden = true;
+    $("matchmakingBox").hidden = true;
+    $("quickMatchBtn").disabled = false;
+    showScreen("auth");
+    globalMessage("اختر طريقة الدخول للبدء في لعبة XO ONLINE.");
+  }
+}
+
+/* تسجيل الدخول بحساب Google مباشر */
+
+async function googleSignIn(){
+  if(authBusy || isSigningIn) return;
+  try{
+    isSigningIn = true;
+    authBusy = true;
+    globalMessage("جارٍ تسجيل الدخول بحساب Google...");
+
+    const result = await signInWithPopup(auth, googleProvider);
+    const credential = GoogleAuthProvider.credentialFromResult(result);
+    cachedAccessToken = credential?.accessToken || null;
+    syncAuthUi(result.user);
+  }catch(error){
+    const msg = errorText(error);
+    globalMessage(msg);
+    showNoticeDialog(msg);
+  }finally{
+    isSigningIn = false;
+    authBusy = false;
+  }
+}
+
+/* الدخول كضيف (مجهول) */
+
+async function guestLogin(){
+  if(authBusy) return;
+  try{
+    authBusy = true;
+    globalMessage("جارٍ تسجيل الدخول كضيف...");
+
+    if(auth.currentUser){
+      syncAuthUi(auth.currentUser);
+      return;
+    }
+
+    const result = await signInAnonymously(auth);
+    syncAuthUi(result.user);
+  }catch(error){
+    const msg = errorText(error);
+    globalMessage(msg);
+    showNoticeDialog(msg);
+  }finally{
+    authBusy = false;
+  }
+}
+
+/* ترقية حساب الضيف بربطه بحساب Google */
+
+async function upgradeGuestWithGoogle(){
+  if(!auth.currentUser?.isAnonymous || authBusy || isSigningIn) return;
+  try{
+    isSigningIn = true;
+    authBusy = true;
+    const result = await linkWithPopup(auth.currentUser, googleProvider);
+    const credential = GoogleAuthProvider.credentialFromResult(result);
+    cachedAccessToken = credential?.accessToken || null;
+    syncAuthUi(result.user);
+    showNoticeDialog("تم ربط حسابك بحساب Google بنجاح!");
+  }catch(error){
+    showNoticeDialog(errorText(error));
+  }finally{
+    isSigningIn = false;
+    authBusy = false;
+  }
+}
+
+/* إنشاء وثيقة الغرفة في Firestore */
+
+async function createRoomDocument(roomCode, mode){
+  const roomPath = "rooms/" + roomCode;
+  const roomRef = doc(db, "rooms", roomCode);
+
+  try{
+    await runTransaction(db, async tx => {
+      const snap = await tx.get(roomRef);
+      if(snap.exists()){
+        throw new Error("ROOM_ALREADY_EXISTS");
+      }
+      tx.set(roomRef, {
+        hostUid: uid,
+        hostName: myDisplayName,
+        guestUid: "",
+        guestName: "",
+        mode,
+        status: "waiting",
+        turn: uid,
+        board: ["","","","","","","","",""],
+        winner: "",
+        leftBy: "",
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+    });
+  }catch(error){
+    if(error?.message !== "ROOM_ALREADY_EXISTS"){
+      handleFirestoreError(error, OperationType.CREATE, roomPath);
+    }
+    throw error;
+  }
+}
+
+/* الانضمام لوثيقة غرفة في Firestore عبر معاملة آمنة */
+
+async function joinRoomDocument(roomCode){
+  const roomPath = "rooms/" + roomCode;
+  const roomRef = doc(db, "rooms", roomCode);
+
+  try{
+    const status = await runTransaction(db, async tx => {
+      const snap = await tx.get(roomRef);
+      if(!snap.exists()) return "NOT_FOUND";
+
+      const r = snap.data();
+      if(r.status !== "closed" && (r.hostUid === uid || r.guestUid === uid)){
+        return "REJOIN";
+      }
+      if(r.status !== "waiting" || r.guestUid){
+        return "UNAVAILABLE";
+      }
+
+      tx.update(roomRef, {
+        guestUid: uid,
+        guestName: myDisplayName,
+        status: "playing",
+        updatedAt: serverTimestamp()
+      });
+      return "JOINED";
+    });
+    return status;
+  }catch(error){
+    handleFirestoreError(error, OperationType.UPDATE, roomPath);
+    throw error;
+  }
+}
+
+/* إيقاف مستمع البحث التلقائي */
+
+function stopMatchmakingListener(){
+  if(unsubscribeMatchmaking){
+    unsubscribeMatchmaking();
+    unsubscribeMatchmaking = null;
+  }
+}
+
+/* البحث التلقائي عن خصم عبر الخادم ثم الدخول للغرفة في Firestore */
+
+async function startQuickMatch(){
+  if(!uid) return showNoticeDialog("سجّل الدخول أولًا.");
+  if(!navigator.onLine) return showNoticeDialog("تحقق من اتصال الإنترنت أولًا.");
+  if(roomBusy || waitingMatchCode) return;
+
+  try{
+    roomBusy = true;
+    $("quickMatchBtn").disabled = true;
+
+    let serverTicket = null;
+    try{
+      const res = await fetch("/api/matchmaking/enqueue", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ uid, displayName: myDisplayName })
+      });
+      if(res.ok){
+        serverTicket = await res.json();
+      }
+    }catch(_){
+      serverTicket = null;
+    }
+
+    // المسار 1: الخادم خصص كود غرفة أو وجد خصمًا مباشرة
+    if(serverTicket && serverTicket.roomCode){
+      const code = serverTicket.roomCode;
+
+      if(serverTicket.status === "matched"){
+        // محاولة الانضمام فورًا مع مهلة بسيطة لضمان إتمام كتابة الغرفة من المنشئ
+        let joined = false;
+        for(let attempt = 0; attempt < 6; attempt++){
+          const outcome = await joinRoomDocument(code);
+          if(outcome === "JOINED" || outcome === "REJOIN"){
+            joined = true;
+            break;
+          }
+          if(outcome === "UNAVAILABLE") break;
+          await new Promise(r => setTimeout(r, 250));
+        }
+
+        if(joined){
+          enterRoom(code);
+          return;
+        }
+        // إذا تعذر الانضمام للغرفة القديمة، نُنشئ غرفة مطابقة جديدة من الخادم
+        return await startQuickMatchFallback(code);
+      }
+
+      // أنا اللاعب الأول (X): أنشئ الغرفة برقم الخادم وانتظر اكتمال اللاعب الثاني
+      await createRoomDocument(code, "matchmaking");
+      beginWaitingForOpponent(code);
+      return;
+    }
+
+    // المسار 2 (احتياطي للاستضافة الثابتة): المطابقة عبر Firestore مباشرة
+    await startQuickMatchFallback();
+
+  }catch(error){
+    showNoticeDialog("تعذر بدء المطابقة: " + errorText(error));
+    $("quickMatchBtn").disabled = false;
+  }finally{
+    roomBusy = false;
+  }
+}
+
+async function startQuickMatchFallback(forcedCode){
+  try{
+    const q = query(
+      collection(db, "rooms"),
+      where("mode", "==", "matchmaking"),
+      where("status", "==", "waiting"),
+      limit(5)
+    );
+    const snap = await getDocs(q);
+    for(const docSnap of snap.docs){
+      const data = docSnap.data();
+      if(data.hostUid !== uid && !data.guestUid){
+        const outcome = await joinRoomDocument(docSnap.id);
+        if(outcome === "JOINED" || outcome === "REJOIN"){
+          enterRoom(docSnap.id);
+          return;
+        }
+      }
+    }
+
+    const code = forcedCode || String(Math.floor(100000 + Math.random() * 900000));
+    await createRoomDocument(code, "matchmaking");
+    beginWaitingForOpponent(code);
+  }catch(error){
+    handleFirestoreError(error, OperationType.LIST, "rooms");
+    throw error;
+  }
+}
+
+function beginWaitingForOpponent(code){
+  waitingMatchCode = code;
+  $("matchmakingBox").hidden = false;
+  $("matchmakingText").textContent =
+    "تم تخصيص غرفة الخادم رقم (" + code + ") • في انتظار انضمام اللاعب الثاني للدخول تلقائيًا...";
+
+  stopMatchmakingListener();
+  const roomRef = doc(db, "rooms", code);
+  unsubscribeMatchmaking = onSnapshot(
+    roomRef,
+    snap => {
+      const r = snap.data();
+      if(!r) return;
+      if(r.status === "playing" && r.guestUid){
+        stopMatchmakingListener();
+        waitingMatchCode = null;
+        $("matchmakingBox").hidden = true;
+        $("quickMatchBtn").disabled = false;
+        enterRoom(code);
+      }else if(r.status === "closed"){
+        stopMatchmakingListener();
+        waitingMatchCode = null;
+        $("matchmakingBox").hidden = true;
+        $("quickMatchBtn").disabled = false;
+      }
+    },
+    error => {
+      handleFirestoreError(error, OperationType.GET, "rooms/" + code);
+    }
+  );
+}
+
+async function cancelQuickMatch(){
+  const code = waitingMatchCode;
+  stopMatchmakingListener();
+  waitingMatchCode = null;
+  $("matchmakingBox").hidden = true;
+  $("quickMatchBtn").disabled = false;
+
+  try{
+    await fetch("/api/matchmaking/cancel", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ uid, roomCode: code })
+    });
+  }catch(_){}
+
+  if(code){
+    await closeRoomDocument(code, "X");
+  }
+}
+
+/* إنشاء غرفة خاصة */
+
+async function allocateServerPrivateCode(){
+  try{
+    const res = await fetch("/api/rooms/allocate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ uid })
+    });
+    if(res.ok){
+      const data = await res.json();
+      if(data?.roomCode) return String(data.roomCode);
+    }
+  }catch(_){}
+  return String(Math.floor(200000 + Math.random() * 799999));
+}
+
+async function createRoom(){
+  if(!uid) return showNoticeDialog("سجّل الدخول أولًا.");
+  if(!navigator.onLine) return showNoticeDialog("تحقق من اتصال الإنترنت أولًا.");
+  if(roomBusy) return;
+
+  try{
+    roomBusy = true;
+    $("create").disabled = true;
+
+    if(waitingMatchCode){
+      await cancelQuickMatch();
+    }
+
+    let createdCode = null;
+    for(let attempt = 0; attempt < 5; attempt++){
+      const code = await allocateServerPrivateCode();
+      try{
+        await createRoomDocument(code, "private");
+        createdCode = code;
+        break;
+      }catch(err){
+        if(err?.message !== "ROOM_ALREADY_EXISTS") throw err;
+      }
+    }
+
+    if(!createdCode){
+      return showNoticeDialog("تعذر إنشاء الغرفة. حاول مرة أخرى.");
+    }
+
+    enterRoom(createdCode);
+  }catch(error){
+    showNoticeDialog("خطأ إنشاء الغرفة: " + errorText(error));
+  }finally{
+    roomBusy = false;
+    $("create").disabled = false;
+  }
+}
+
+/* الانضمام إلى غرفة بالكود */
+
+async function joinRoom(optionalCode){
+  if(!uid) return showNoticeDialog("سجّل الدخول أولًا.");
+  if(!navigator.onLine) return showNoticeDialog("تحقق من اتصال الإنترنت أولًا.");
+  if(roomBusy) return;
+
+  const code = (typeof optionalCode === "string" ? optionalCode : $("roomCode").value).trim();
+  if(!/^[a-zA-Z0-9_-]{3,32}$/.test(code)){
+    return showNoticeDialog("اكتب كود الغرفة الصحيح.");
+  }
+
+  try{
+    roomBusy = true;
+    $("join").disabled = true;
+
+    if(waitingMatchCode){
+      await cancelQuickMatch();
+    }
+
+    const outcome = await joinRoomDocument(code);
+    if(outcome === "NOT_FOUND" || outcome === "UNAVAILABLE"){
+      return showNoticeDialog("الغرفة غير موجودة أو ممتلئة أو تم إغلاقها.");
+    }
+
+    $("roomCode").value = "";
+    enterRoom(code);
+  }catch(error){
+    showNoticeDialog("خطأ دخول الغرفة: " + errorText(error));
+  }finally{
+    roomBusy = false;
+    $("join").disabled = false;
+  }
+}
+
+/* فتح الغرفة ومتابعتها عبر Firestore */
+
+function enterRoom(code){
+  currentRoom = code;
+  sessionStorage.setItem(LAST_ROOM_KEY, code);
+  $("rejoinCard").hidden = true;
+  if($("gmailInviteCode")){
+    $("gmailInviteCode").value = code;
+  }
+  showScreen("game");
+
+  if(unsubscribeRoom) unsubscribeRoom();
+
+  const roomPath = "rooms/" + code;
+  unsubscribeRoom = onSnapshot(
+    doc(db, "rooms", code),
+    snapshot => {
+      if(!snapshot.exists()){
+        roomData = null;
+        $("roomInfo").textContent = "كود الغرفة: " + currentRoom;
+        $("status").textContent = "الغرفة غير موجودة.";
+        $("rematch").hidden = true;
+        return;
+      }
+
+      roomData = snapshot.data();
+      if(roomData.hostUid === uid){
+        myMark = "X";
+      }else if(roomData.guestUid === uid){
+        myMark = "O";
+      }else{
+        myMark = null;
+      }
+
+      draw();
+    },
+    error => {
+      handleFirestoreError(error, OperationType.GET, roomPath);
+      $("status").textContent = "تعذر الاتصال بالغرفة: " + errorText(error);
+    }
+  );
+}
+
+/* فحص آخر غرفة محفوظة */
+
+async function checkSavedRoom(){
+  const saved = sessionStorage.getItem(LAST_ROOM_KEY);
+  if(!saved || !/^[a-zA-Z0-9_-]{3,32}$/.test(saved) || !uid || currentRoom){
+    $("rejoinCard").hidden = true;
+    return;
+  }
+  try{
+    const snap = await getDoc(doc(db, "rooms", saved));
+    if(snap.exists()){
+      const r = snap.data();
+      if(r.status !== "closed" && (r.hostUid === uid || r.guestUid === uid)){
+        $("rejoinHint").textContent = "الغرفة رقم " + saved + " ما زالت نشطة";
+        $("rejoinRoom").textContent = "العودة للغرفة (" + saved + ")";
+        $("rejoinCard").hidden = false;
+        return;
+      }
+    }
+  }catch(error){
+    handleFirestoreError(error, OperationType.GET, "rooms/" + saved);
+  }
+  sessionStorage.removeItem(LAST_ROOM_KEY);
+  $("rejoinCard").hidden = true;
+}
+
+/* تطبيع اللوحة واكتشاف الفائز */
+
+function normalizeBoard(raw){
+  return Array.from({length: 9}, (_, i) => {
+    const val = raw && raw[i];
+    return val === "X" || val === "O" ? val : "";
+  });
+}
+
+function winnerLineOf(board){
+  const lines = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+  ];
+  for(const line of lines){
+    const [a,b,c] = line;
+    if(board[a] && board[a] === board[b] && board[a] === board[c]){
+      return { winner: board[a], line };
+    }
+  }
+  return { winner: "", line: [] };
+}
+
+/* رسم لوحة اللعب */
+
+function draw(){
+  const r = roomData;
+  const board = normalizeBoard(r.board);
+  const winInfo = winnerLineOf(board);
+  const winSet = new Set(winInfo.line);
+
+  const opponentName = myMark === "X"
+    ? (r.guestName || "في الانتظار")
+    : (r.hostName || "المضيف");
+
+  $("roomInfo").textContent =
+    "كود الغرفة: " + currentRoom +
+    " | علامتك: " + (myMark || "مشاهد") +
+    (r.guestUid ? " | الخصم: " + opponentName : "");
+
+  const boardEl = $("board");
+  boardEl.innerHTML = "";
+
+  const canPlayBase =
+    !!myMark &&
+    r.status === "playing" &&
+    r.turn === uid &&
+    !r.winner &&
+    navigator.onLine;
+
+  board.forEach((mark, index) => {
+    const cell = document.createElement("button");
+    cell.type = "button";
+    cell.className = "cell";
+    if(winSet.has(index)) cell.classList.add("win");
+
+    const playable = canPlayBase && !mark;
+    if(playable) cell.classList.add("playable");
+
+    cell.disabled = !playable;
+    cell.textContent = mark;
+    cell.style.color = mark === "X" ? "#60a5fa" : "#efbd52";
+    cell.setAttribute("aria-label", "خانة " + (index + 1) + (mark ? " " + mark : ""));
+
+    if(playable){
+      cell.onclick = () => play(index);
+    }
+
+    boardEl.appendChild(cell);
+  });
+
+  const canRematch =
+    !!myMark &&
+    !!r.guestUid &&
+    r.status === "playing" &&
+    !!r.winner;
+
+  $("rematch").hidden = !canRematch;
+
+  if(r.status === "closed"){
+    $("status").textContent = r.leftBy && r.leftBy !== myMark
+      ? "غادر اللاعب الآخر الغرفة. يمكنك العودة للقائمة."
+      : "تم إغلاق هذه الغرفة.";
+  }else if(r.status === "waiting"){
+    $("status").textContent = "في انتظار اللاعب الثاني... شارك الكود (" + currentRoom + ") مع صديقك.";
+  }else if(r.winner === "draw"){
+    $("status").textContent = "تعادل! انتهت المباراة.";
+  }else if(r.winner){
+    $("status").textContent =
+      r.winner === myMark
+        ? "مبروك! أنت الفائز 🎉"
+        : "انتهت المباراة، فاز اللاعب الآخر.";
+  }else if(!myMark){
+    $("status").textContent = "أنت لست لاعبًا في هذه الغرفة.";
+  }else{
+    $("status").textContent =
+      r.turn === uid ? "دورك الآن (" + myMark + ")." : "انتظر دور اللاعب الآخر.";
+  }
+}
+
+/* تنفيذ حركة */
+
+async function play(index){
+  if(
+    !roomData ||
+    !myMark ||
+    roomData.status !== "playing" ||
+    roomData.turn !== uid ||
+    normalizeBoard(roomData.board)[index] ||
+    roomData.winner
+  ) return;
+
+  if(!navigator.onLine){
+    return showNoticeDialog("لا يوجد اتصال بالإنترنت حاليًا.");
+  }
+
+  const roomPath = "rooms/" + currentRoom;
+  const roomRef = doc(db, "rooms", currentRoom);
+
+  try{
+    await runTransaction(db, async tx => {
+      const snap = await tx.get(roomRef);
+      if(!snap.exists()) return;
+      const room = snap.data();
+      if(room.status !== "playing" || room.turn !== uid || room.winner) return;
+
+      const board = normalizeBoard(room.board);
+      if(board[index]) return;
+
+      const mark = room.hostUid === uid ? "X" : "O";
+      board[index] = mark;
+
+      const { winner } = winnerLineOf(board);
+      let nextWinner = "";
+      let nextTurn = room.turn;
+
+      if(winner){
+        nextWinner = winner;
+      }else if(board.every(Boolean)){
+        nextWinner = "draw";
+      }else{
+        nextTurn = room.hostUid === uid ? room.guestUid : room.hostUid;
+      }
+
+      tx.update(roomRef, {
+        board,
+        turn: nextTurn,
+        winner: nextWinner,
+        updatedAt: serverTimestamp()
+      });
+    });
+  }catch(error){
+    handleFirestoreError(error, OperationType.UPDATE, roomPath);
+    showNoticeDialog("تعذر تنفيذ الحركة: " + errorText(error));
+  }
+}
+
+/* إعادة اللعب في نفس الغرفة */
+
+async function rematch(){
+  if(!currentRoom || !roomData || !myMark || !roomData.winner) return;
+  if(!navigator.onLine) return showNoticeDialog("لا يوجد اتصال بالإنترنت.");
+
+  const roomPath = "rooms/" + currentRoom;
+  const roomRef = doc(db, "rooms", currentRoom);
+
+  try{
+    $("rematch").disabled = true;
+    await runTransaction(db, async tx => {
+      const snap = await tx.get(roomRef);
+      if(!snap.exists()) return;
+      const room = snap.data();
+      if(room.status !== "playing" || !room.winner || !room.guestUid) return;
+      if(room.hostUid !== uid && room.guestUid !== uid) return;
+
+      const nextStarter = room.winner === "X" ? room.guestUid : room.hostUid;
+      tx.update(roomRef, {
+        board: ["","","","","","","","",""],
+        winner: "",
+        turn: nextStarter,
+        updatedAt: serverTimestamp()
+      });
+    });
+  }catch(error){
+    handleFirestoreError(error, OperationType.UPDATE, roomPath);
+    showNoticeDialog("تعذر بدء جولة جديدة: " + errorText(error));
+  }finally{
+    $("rematch").disabled = false;
+  }
+}
+
+/* إغلاق غرفة عند المغادرة */
+
+async function closeRoomDocument(roomCode, leftMark){
+  const roomPath = "rooms/" + roomCode;
+  const roomRef = doc(db, "rooms", roomCode);
+  try{
+    await runTransaction(db, async tx => {
+      const snap = await tx.get(roomRef);
+      if(!snap.exists()) return;
+      const room = snap.data();
+      if(room.hostUid !== uid && room.guestUid !== uid) return;
+      if(room.status === "closed") return;
+      if(room.status === "waiting" || (room.status === "playing" && !room.winner)){
+        tx.update(roomRef, {
+          status: "closed",
+          leftBy: leftMark || (room.hostUid === uid ? "X" : "O"),
+          updatedAt: serverTimestamp()
+        });
+      }
+    });
+  }catch(error){
+    handleFirestoreError(error, OperationType.UPDATE, roomPath);
+  }
+}
+
+/* نسخ ومشاركة الكود */
+
+async function copyRoomCode(){
+  if(!currentRoom) return;
+  if(window.XOAndroidBridge?.copyText){
+    window.XOAndroidBridge.copyText(currentRoom);
+    return;
+  }
+  try{
+    await navigator.clipboard.writeText(currentRoom);
+    globalMessage("تم نسخ كود الغرفة: " + currentRoom);
+  }catch(_){
+    showNoticeDialog("كود الغرفة هو: " + currentRoom);
+  }
+}
+
+async function shareRoomCode(){
+  if(!currentRoom) return;
+  if(window.XOAndroidBridge?.shareRoom){
+    window.XOAndroidBridge.shareRoom(currentRoom);
+    return;
+  }
+  const shareText = "انضم معي في لعبة XO ONLINE! كود الغرفة: " + currentRoom;
+  if(navigator.share){
+    try{
+      await navigator.share({
+        title: "XO ONLINE",
+        text: shareText,
+        url: window.location.origin
+      });
+      return;
+    }catch(_){}
+  }
+  await copyRoomCode();
+}
+
+/* العودة للقائمة */
+
+async function backToLobby(){
+  if(
+    currentRoom &&
+    roomData &&
+    myMark &&
+    roomData.status === "playing" &&
+    !roomData.winner
+  ){
+    const ok = await showConfirmDialog("المباراة ما زالت جارية. هل تريد مغادرة الغرفة؟");
+    if(!ok) return;
+  }
+
+  const roomToLeave = currentRoom;
+  const markToLeave = myMark;
+
+  if(unsubscribeRoom){
+    unsubscribeRoom();
+    unsubscribeRoom = null;
+  }
+  currentRoom = null;
+  roomData = null;
+  myMark = null;
+  sessionStorage.removeItem(LAST_ROOM_KEY);
+
+  showScreen("lobby");
+  checkSavedRoom();
+
+  if(roomToLeave && markToLeave){
+    await closeRoomDocument(roomToLeave, markToLeave);
+  }
+}
+
+/* تسجيل الخروج */
+
+async function changeAccount(){
+  const user = auth.currentUser;
+  const msg = user?.isAnonymous
+    ? "أنت تستخدم حساب ضيف. تسجيل الخروج قد يفقدك هذا الحساب. هل تريد المتابعة؟"
+    : "هل تريد تسجيل الخروج؟";
+
+  const ok = await showConfirmDialog(msg);
+  if(!ok) return;
+
+  try{
+    if(waitingMatchCode){
+      await cancelQuickMatch();
+    }
+    if(unsubscribeRoom){
+      unsubscribeRoom();
+      unsubscribeRoom = null;
+    }
+    cachedAccessToken = null;
+    currentRoom = null;
+    roomData = null;
+    myMark = null;
+    sessionStorage.removeItem(LAST_ROOM_KEY);
+
+    await signOut(auth);
+    showScreen("auth");
+  }catch(error){
+    globalMessage(errorText(error));
+  }
+}
+
+/* ميزات Gmail لحساب Google */
+
+async function loadRecentGmailMessages(){
+  if(!cachedAccessToken) return;
+  const listEl = $("gmailMessagesList");
+  listEl.innerHTML = "";
+  const loadingNotice = document.createElement("div");
+  loadingNotice.className = "small";
+  loadingNotice.textContent = "جارٍ تحميل أحدث الرسائل...";
+  listEl.appendChild(loadingNotice);
+
+  try{
+    const listRes = await fetch(
+      "https://gmail.googleapis.com/gmail/v1/users/me/messages?maxResults=5",
+      { headers: { Authorization: "Bearer " + cachedAccessToken } }
+    );
+    if(listRes.status === 401){
+      cachedAccessToken = null;
+      $("gmailCard").hidden = true;
+      return showNoticeDialog("انتهت صلاحية جلسة Google. أعد تسجيل الدخول بحساب Google لاستخدام Gmail.");
+    }
+    const listData = await listRes.json();
+    const msgs = Array.isArray(listData.messages) ? listData.messages : [];
+    listEl.innerHTML = "";
+
+    if(msgs.length === 0){
+      const emptyEl = document.createElement("div");
+      emptyEl.className = "small";
+      emptyEl.textContent = "لا توجد رسائل حديثة.";
+      listEl.appendChild(emptyEl);
+      return;
+    }
+
+    for(const item of msgs){
+      const msgRes = await fetch(
+        "https://gmail.googleapis.com/gmail/v1/users/me/messages/" +
+        encodeURIComponent(item.id) +
+        "?format=metadata&metadataHeaders=Subject&metadataHeaders=From",
+        { headers: { Authorization: "Bearer " + cachedAccessToken } }
+      );
+      if(!msgRes.ok) continue;
+      const msg = await msgRes.json();
+      const headers = msg.payload?.headers || [];
+      const subject = headers.find(h => h.name === "Subject")?.value || "(بدون عنوان)";
+      const from = headers.find(h => h.name === "From")?.value || "";
+
+      const card = document.createElement("div");
+      card.className = "gmail-item";
+      const strongEl = document.createElement("strong");
+      strongEl.textContent = subject;
+      const fromEl = document.createElement("div");
+      fromEl.textContent = from;
+      const snippetEl = document.createElement("div");
+      snippetEl.className = "small";
+      snippetEl.textContent = msg.snippet || "";
+      card.appendChild(strongEl);
+      card.appendChild(fromEl);
+      card.appendChild(snippetEl);
+      listEl.appendChild(card);
+    }
+  }catch(_){
+    listEl.innerHTML = "";
+    const errEl = document.createElement("div");
+    errEl.className = "small";
+    errEl.textContent = "تعذر قراءة رسائل Gmail حاليًا.";
+    listEl.appendChild(errEl);
+  }
+}
+
+function encodeBase64UrlUtf8(str){
+  const bytes = new TextEncoder().encode(str);
+  let binary = "";
+  for(const b of bytes) binary += String.fromCharCode(b);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+
+async function sendGmailInvite(){
+  if(!cachedAccessToken){
+    return showNoticeDialog("سجّل الدخول بحساب Google أولًا.");
+  }
+
+  const toEmail = $("gmailInviteTo").value.trim().replace(/[\r\n]+/g, "");
+  const codeInput = $("gmailInviteCode").value.trim().replace(/[\r\n]+/g, "");
+  const inviteCode = codeInput || currentRoom || "";
+
+  if(!toEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toEmail)){
+    return showNoticeDialog("اكتب بريدًا إلكترونيًا صحيحًا للمستلم.");
+  }
+
+  const confirmMsg = inviteCode
+    ? "هل تريد إرسال دعوة للانضمام إلى غرفة XO ONLINE رقم (" + inviteCode + ") إلى " + toEmail + "؟"
+    : "هل تريد إرسال دعوة لعب XO ONLINE إلى " + toEmail + "؟";
+
+  const confirmed = await showConfirmDialog(confirmMsg, "تأكيد إرسال البريد");
+  if(!confirmed) return;
+
+  const subject = inviteCode
+    ? "دعوة للعب XO ONLINE - غرفة " + inviteCode
+    : "دعوة للعب XO ONLINE";
+
+  const body = inviteCode
+    ? "مرحبًا! أدعوك للانضمام معي في لعبة XO ONLINE.\nكود الغرفة: " + inviteCode + "\nرابط اللعبة: " + window.location.origin
+    : "مرحبًا! أدعوك للعب XO ONLINE معي عبر الرابط:\n" + window.location.origin;
+
+  const rawEmail = [
+    "To: " + toEmail,
+    "Subject: =?UTF-8?B?" + btoa(unescape(encodeURIComponent(subject))) + "?=",
+    "Content-Type: text/plain; charset=UTF-8",
+    "",
+    body
+  ].join("\r\n");
+
+  try{
+    $("gmailSendInviteBtn").disabled = true;
+    const res = await fetch(
+      "https://gmail.googleapis.com/gmail/v1/users/me/messages/send",
+      {
+        method: "POST",
+        headers: {
+          Authorization: "Bearer " + cachedAccessToken,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ raw: encodeBase64UrlUtf8(rawEmail) })
+      }
+    );
+    if(!res.ok){
+      return showNoticeDialog("تعذر إرسال الرسالة عبر Gmail.");
+    }
+    $("gmailInviteTo").value = "";
+    await showNoticeDialog("تم إرسال الدعوة عبر Gmail بنجاح إلى " + toEmail + ".");
+  }catch(_){
+    showNoticeDialog("حدث خطأ أثناء إرسال البريد.");
+  }finally{
+    $("gmailSendInviteBtn").disabled = false;
+  }
+}
+
+/* زر الرجوع في Android */
+
+window.__xoHandleBack = function(){
+  if(!$("dialogBackdrop").hidden){
+    closeDialog(false);
+    return true;
+  }
+  if(currentScreen === "game"){
+    backToLobby();
+    return true;
+  }
+  return false;
+};
+
+/* ربط الأزرار */
+
+$("googleLoginBtn").onclick = googleSignIn;
+$("guestLogin").onclick = guestLogin;
+$("upgradeWithGoogle").onclick = upgradeGuestWithGoogle;
+
+$("quickMatchBtn").onclick = startQuickMatch;
+$("cancelMatchBtn").onclick = cancelQuickMatch;
+$("create").onclick = createRoom;
+$("join").onclick = () => joinRoom();
+$("rejoinRoom").onclick = () => {
+  const saved = sessionStorage.getItem(LAST_ROOM_KEY);
+  if(saved) enterRoom(saved);
+};
+$("copyRoom").onclick = copyRoomCode;
+$("shareRoom").onclick = shareRoomCode;
+$("rematch").onclick = rematch;
+$("changeAccount").onclick = changeAccount;
+$("back").onclick = backToLobby;
+
+$("gmailRefreshBtn").onclick = loadRecentGmailMessages;
+$("gmailSendInviteBtn").onclick = sendGmailInvite;
+
+$("roomCode").addEventListener("keydown", e => {
+  if(e.key === "Enter") joinRoom();
+});
+
+window.addEventListener("online", updateConnectionBanner);
+window.addEventListener("offline", updateConnectionBanner);
+
+/* تشغيل التطبيق من firebase-applet-config.json */
+
+async function startApp(){
+  try{
+    const res = await fetch("/firebase-applet-config.json", { cache: "no-store" });
+    if(!res.ok){
+      throw new Error("ملف firebase-applet-config.json غير متاح.");
+    }
+    const firebaseConfig = await res.json();
+
+    app = initializeApp(firebaseConfig);
+    db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    auth = getAuth(app);
+    auth.languageCode = "ar";
+
+    googleProvider = new GoogleAuthProvider();
+    SCOPES.forEach(scope => googleProvider.addScope(scope));
+
+    await setPersistence(auth, browserLocalPersistence);
+    await testConnection();
+
+    onAuthStateChanged(auth, user => {
+      syncAuthUi(user);
+    }, error => {
+      globalMessage(errorText(error));
+    });
+  }catch(error){
+    globalMessage("تعذر تشغيل Firebase: " + errorText(error));
+    console.error("Firebase startup error:", error);
+  }
+}
+
+startApp();
+
+</script>
+</body>
+</html>

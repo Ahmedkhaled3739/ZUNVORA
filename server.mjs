@@ -1,0 +1,193 @@
+import fs from 'node:fs';
+import http from 'node:http';
+import path from 'node:path';
+
+const PORT = 3000;
+const ROOT_DIR = path.resolve(process.cwd());
+
+const STATIC_ROUTES = new Map([
+  ['/', { file: 'index.html', type: 'text/html; charset=utf-8' }],
+  ['/index.html', { file: 'index.html', type: 'text/html; charset=utf-8' }],
+  ['/download-apk', { file: 'download-apk.html', type: 'text/html; charset=utf-8' }],
+  ['/download-apk.html', { file: 'download-apk.html', type: 'text/html; charset=utf-8' }],
+  ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8' }],
+]);
+
+// Server-side sequential room allocator & matchmaking queue
+let nextMatchCode = 100001;
+let nextPrivateCode = 200001;
+const MATCH_TTL_MS = 120_000;
+const waitingQueue = [];
+
+function pruneQueue() {
+  const now = Date.now();
+  for (let i = waitingQueue.length - 1; i >= 0; i--) {
+    if (now - waitingQueue[i].createdAt > MATCH_TTL_MS) {
+      waitingQueue.splice(i, 1);
+    }
+  }
+}
+
+function allocateMatchCode() {
+  const code = String(nextMatchCode++);
+  if (nextMatchCode > 199999) nextMatchCode = 100001;
+  return code;
+}
+
+function allocatePrivateCode() {
+  const code = String(nextPrivateCode++);
+  if (nextPrivateCode > 999999) nextPrivateCode = 200001;
+  return code;
+}
+
+function isValidUid(uid) {
+  return typeof uid === 'string' && /^[a-zA-Z0-9_:-]{4,128}$/.test(uid);
+}
+
+function sanitizeName(name) {
+  if (typeof name !== 'string') return 'لاعب';
+  return name.trim().slice(0, 40) || 'لاعب';
+}
+
+function readJsonBody(req) {
+  return new Promise((resolve, reject) => {
+    let raw = '';
+    req.on('data', chunk => {
+      raw += chunk;
+      if (raw.length > 8192) {
+        reject(new Error('PAYLOAD_TOO_LARGE'));
+        req.destroy();
+      }
+    });
+    req.on('end', () => {
+      try {
+        resolve(raw ? JSON.parse(raw) : {});
+      } catch {
+        reject(new Error('INVALID_JSON'));
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function sendJson(res, status, data) {
+  res.writeHead(status, {
+    'Content-Type': 'application/json; charset=utf-8',
+    'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff',
+  });
+  res.end(JSON.stringify(data));
+}
+
+const server = http.createServer(async (req, res) => {
+  try {
+    const reqUrl = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+
+    if (req.method === 'POST' && reqUrl.pathname === '/api/matchmaking/enqueue') {
+      const body = await readJsonBody(req).catch(() => null);
+      if (!body || !isValidUid(body.uid)) {
+        return sendJson(res, 400, { error: 'معرّف اللاعب غير صالح.' });
+      }
+
+      pruneQueue();
+      const uid = body.uid;
+      const displayName = sanitizeName(body.displayName);
+
+      // Return existing waiting ticket if the same player retries
+      const existingSelf = waitingQueue.find(entry => entry.hostUid === uid);
+      if (existingSelf) {
+        existingSelf.createdAt = Date.now();
+        return sendJson(res, 200, {
+          status: 'waiting',
+          role: 'X',
+          roomCode: existingSelf.roomCode,
+        });
+      }
+
+      // Pair with another waiting player if one is queued
+      const opponentIdx = waitingQueue.findIndex(entry => entry.hostUid !== uid);
+      if (opponentIdx !== -1) {
+        const matched = waitingQueue.splice(opponentIdx, 1)[0];
+        return sendJson(res, 200, {
+          status: 'matched',
+          role: 'O',
+          roomCode: matched.roomCode,
+          hostName: matched.hostName,
+        });
+      }
+
+      // Allocate a new server-assigned room code and queue player
+      const roomCode = allocateMatchCode();
+      waitingQueue.push({
+        roomCode,
+        hostUid: uid,
+        hostName: displayName,
+        createdAt: Date.now(),
+      });
+
+      return sendJson(res, 200, {
+        status: 'waiting',
+        role: 'X',
+        roomCode,
+      });
+    }
+
+    if (req.method === 'POST' && reqUrl.pathname === '/api/matchmaking/cancel') {
+      const body = await readJsonBody(req).catch(() => null);
+      if (!body || !isValidUid(body.uid)) {
+        return sendJson(res, 400, { error: 'معرّف اللاعب غير صالح.' });
+      }
+
+      for (let i = waitingQueue.length - 1; i >= 0; i--) {
+        if (waitingQueue[i].hostUid === body.uid) {
+          waitingQueue.splice(i, 1);
+        }
+      }
+      return sendJson(res, 200, { cancelled: true });
+    }
+
+    if (req.method === 'POST' && reqUrl.pathname === '/api/rooms/allocate') {
+      const body = await readJsonBody(req).catch(() => null);
+      if (!body || !isValidUid(body.uid)) {
+        return sendJson(res, 400, { error: 'معرّف اللاعب غير صالح.' });
+      }
+      return sendJson(res, 200, { roomCode: allocatePrivateCode() });
+    }
+
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Method Not Allowed');
+      return;
+    }
+
+    const route = STATIC_ROUTES.get(reqUrl.pathname);
+    if (!route) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('404 Not Found');
+      return;
+    }
+
+    const filePath = path.resolve(ROOT_DIR, route.file);
+    if (!filePath.startsWith(ROOT_DIR + path.sep) || !fs.existsSync(filePath)) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('404 Not Found');
+      return;
+    }
+
+    const content = fs.readFileSync(filePath, 'utf8');
+    res.writeHead(200, {
+      'Content-Type': route.type,
+      'Cache-Control': 'no-cache',
+      'X-Content-Type-Options': 'nosniff',
+    });
+    res.end(req.method === 'HEAD' ? undefined : content);
+  } catch (err) {
+    console.error('Server error:', err);
+    res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
+    res.end('Internal Server Error');
+  }
+});
+
+server.listen(PORT, '0.0.0.0', () => {
+  console.log(`XO ONLINE server running at http://0.0.0.0:${PORT}`);
+});

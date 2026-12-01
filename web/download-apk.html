@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081426">
+<title>تحميل تطبيق XO ONLINE لنظام Android</title>
+
+<style>
+:root{
+  --bg:#081426;
+  --card:#122640;
+  --panel:#192f4b;
+  --gold:#efbd52;
+  --text:#f5f7fb;
+  --muted:#aebdd0;
+  --border:#304966;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  padding:18px;
+  background:
+    radial-gradient(circle at 50% 0%,#1b3658 0,transparent 45%),
+    var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  text-align:center;
+}
+main{
+  width:100%;
+  max-width:480px;
+  margin:20px auto;
+  padding:24px;
+  background:rgba(18,38,64,.97);
+  border:1px solid var(--border);
+  border-radius:25px;
+  box-shadow:0 20px 60px #0006;
+}
+.logo{
+  color:var(--gold);
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:2px;
+  margin:5px;
+}
+.subtitle{color:var(--muted);font-size:13px;margin-top:0}
+h2{color:var(--gold);font-size:20px;margin:8px 0}
+.card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:17px;
+  padding:16px;
+  margin:14px 0;
+  text-align:right;
+}
+.card h2{text-align:center}
+.notice{
+  background:#263e5c;
+  border:1px solid #3a5471;
+  border-radius:13px;
+  padding:12px;
+  margin:12px 0;
+  font-size:13px;
+  line-height:1.8;
+  text-align:center;
+}
+.btn{
+  display:block;
+  width:100%;
+  padding:15px;
+  margin:8px 0;
+  border:0;
+  border-radius:13px;
+  font-size:16px;
+  font-weight:bold;
+  text-decoration:none;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
+  background:var(--gold);
+  color:#142238;
+}
+.btn:active{transform:scale(.98)}
+.btn.secondary{
+  background:#304967;
+  color:white;
+}
+.btn.disabled{
+  opacity:.55;
+  pointer-events:none;
+}
+ol{
+  margin:8px 0 0;
+  padding-right:20px;
+  line-height:1.9;
+  font-size:13px;
+  color:var(--muted);
+}
+.meta{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12px;
+  color:var(--muted);
+  margin:8px 0;
+  padding:8px 10px;
+  background:#263e5c;
+  border-radius:10px;
+}
+.footer{margin-top:20px;color:#8194ad;font-size:11px}
+@media(max-width:420px){
+  body{padding:9px}
+  main{padding:17px;margin:8px auto}
+  .logo{font-size:30px}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">XO ONLINE</div>
+  <p class="subtitle">تطبيق Android الرسمي المتصل بنفس الموقع وقاعدة البيانات</p>
+
+  <div id="releaseStatus" class="notice">
+    جارٍ التحقق من أحدث إصدار APK متاح...
+  </div>
+
+  <div class="card">
+    <h2>📱 تنزيل التطبيق (APK)</h2>
+    <div id="releaseMeta" class="meta" hidden>
+      <span id="releaseVersion">-</span>
+      <span id="releaseSize">-</span>
+    </div>
+    <a id="downloadApkBtn" class="btn disabled" href="#" aria-disabled="true">
+      تحميل app-release.apk
+    </a>
+    <a class="btn secondary" href="https://github.com/Ahmedkhaled3739/xo-online-game/releases" target="_blank" rel="noopener noreferrer">
+      عرض جميع الإصدارات على GitHub
+    </a>
+  </div>
+
+  <div class="card">
+    <h2>خطوات التثبيت على هاتف Android</h2>
+    <ol>
+      <li>اضغط على زر <strong>تحميل app-release.apk</strong> بعد توفر الإصدار.</li>
+      <li>افتح الملف بعد اكتمال التنزيل.</li>
+      <li>إذا ظهرت رسالة أمان، فعّل <strong>السماح بتثبيت التطبيقات من هذا المصدر</strong>.</li>
+      <li>اضغط <strong>تثبيت</strong> ثم سجّل الدخول بنفس حسابك في الموقع.</li>
+    </ol>
+  </div>
+
+  <a class="btn secondary" href="./">← العودة إلى لعبة XO ONLINE</a>
+
+  <div class="footer">XO ONLINE • نفس الحسابات • نفس الغرف</div>
+</main>
+
+<script>
+const GITHUB_RELEASE_API =
+  "https://api.github.com/repos/Ahmedkhaled3739/xo-online-game/releases/latest";
+
+async function loadLatestApkRelease(){
+  const statusEl = document.getElementById("releaseStatus");
+  const btnEl = document.getElementById("downloadApkBtn");
+  const metaEl = document.getElementById("releaseMeta");
+  const versionEl = document.getElementById("releaseVersion");
+  const sizeEl = document.getElementById("releaseSize");
+
+  try{
+    const res = await fetch(GITHUB_RELEASE_API, {
+      headers: { "Accept": "application/vnd.github+json" }
+    });
+
+    if(!res.ok){
+      statusEl.textContent =
+        "لم يتم نشر ملف APK في GitHub Releases بعد. شغّل Workflow بناء APK في GitHub أولًا ليظهر رابط التنزيل الحقيقي هنا تلقائيًا.";
+      return;
+    }
+
+    const release = await res.json();
+    const assets = Array.isArray(release.assets) ? release.assets : [];
+    const apkAsset =
+      assets.find(a => a.name === "app-release.apk") ||
+      assets.find(a => typeof a.name === "string" && a.name.endsWith(".apk"));
+
+    if(!apkAsset || !apkAsset.browser_download_url){
+      statusEl.textContent =
+        "يوجد إصدار منشور لكن لا يحتوي على ملف APK حاليًا. تحقق من صفحة الإصدارات على GitHub.";
+      return;
+    }
+
+    const sizeMb = apkAsset.size
+      ? (apkAsset.size / (1024 * 1024)).toFixed(2) + " MB"
+      : "APK";
+
+    versionEl.textContent = "الإصدار: " + (release.tag_name || release.name || "v1.1.0");
+    sizeEl.textContent = "الحجم: " + sizeMb;
+    metaEl.hidden = false;
+
+    btnEl.href = apkAsset.browser_download_url;
+    btnEl.setAttribute("download", apkAsset.name || "app-release.apk");
+    btnEl.classList.remove("disabled");
+    btnEl.removeAttribute("aria-disabled");
+    btnEl.textContent = "تحميل " + (apkAsset.name || "app-release.apk") + " (" + sizeMb + ")";
+    statusEl.textContent = "الإصدار الرسمي جاهز للتحميل والتثبيت على Android.";
+  }catch(_){
+    statusEl.textContent =
+      "تعذر التحقق من GitHub Releases حاليًا. يمكنك التحقق مباشرة من صفحة الإصدارات على GitHub.";
+  }
+}
+
+loadLatestApkRelease();
+</script>
+</body>
+</html>

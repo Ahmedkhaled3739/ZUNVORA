@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "Room": {
+      "title": "Room",
+      "description": "An online XO (Tic-Tac-Toe) game room synchronized between two players.",
+      "type": "object",
+      "properties": {
+        "hostUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the room creator (plays X).",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "hostName": {
+          "type": "string",
+          "description": "Display label of the host player.",
+          "maxLength": 60
+        },
+        "guestUid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the joining player (plays O), or empty string while waiting.",
+          "maxLength": 128
+        },
+        "guestName": {
+          "type": "string",
+          "description": "Display label of the guest player.",
+          "maxLength": 60
+        },
+        "mode": {
+          "type": "string",
+          "description": "Room creation mode: server matchmaking or private room.",
+          "enum": ["matchmaking", "private"]
+        },
+        "status": {
+          "type": "string",
+          "description": "Current lifecycle status of the room.",
+          "enum": ["waiting", "playing", "closed"]
+        },
+        "turn": {
+          "type": "string",
+          "description": "UID of the player allowed to make the next move.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "board": {
+          "type": "array",
+          "description": "9-cell XO board array containing '', 'X', or 'O'."
+        },
+        "winner": {
+          "type": "string",
+          "description": "Outcome of the current round.",
+          "enum": ["", "X", "O", "draw"]
+        },
+        "leftBy": {
+          "type": "string",
+          "description": "Mark of the player who closed or left the room.",
+          "enum": ["", "X", "O"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the room was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last room mutation."
+        }
+      },
+      "required": [
+        "hostUid",
+        "guestUid",
+        "mode",
+        "status",
+        "turn",
+        "board",
+        "winner",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/rooms/{roomId}": {
+      "schema": {
+        "$ref": "#/entities/Room"
+      },
+      "description": "Active and closed XO ONLINE game rooms indexed by server-issued or private room code."
+    }
+  }
+}

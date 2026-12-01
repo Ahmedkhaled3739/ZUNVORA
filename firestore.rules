@@ -1,0 +1,160 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global safety net: deny everything by default.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 3 && id.size() <= 32 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidRoom(data) {
+      return data.keys().hasAll([
+        'hostUid',
+        'guestUid',
+        'mode',
+        'status',
+        'turn',
+        'board',
+        'winner',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'hostUid',
+        'hostName',
+        'guestUid',
+        'guestName',
+        'mode',
+        'status',
+        'turn',
+        'board',
+        'winner',
+        'leftBy',
+        'createdAt',
+        'updatedAt'
+      ])
+      && data.hostUid is string
+      && data.hostUid.size() >= 1
+      && data.hostUid.size() <= 128
+      && data.guestUid is string
+      && data.guestUid.size() <= 128
+      && (!('hostName' in data) || (data.hostName is string && data.hostName.size() <= 60))
+      && (!('guestName' in data) || (data.guestName is string && data.guestName.size() <= 60))
+      && data.mode is string
+      && data.mode in ['matchmaking', 'private']
+      && data.status is string
+      && data.status in ['waiting', 'playing', 'closed']
+      && data.turn is string
+      && data.turn.size() >= 1
+      && data.turn.size() <= 128
+      && data.board is list
+      && data.board.size() == 9
+      && data.board[0] is string
+      && data.board[0].size() <= 1
+      && data.board.hasOnly(['', 'X', 'O'])
+      && data.winner is string
+      && data.winner in ['', 'X', 'O', 'draw']
+      && (!('leftBy' in data) || (data.leftBy is string && data.leftBy in ['', 'X', 'O']))
+      && data.createdAt is timestamp
+      && data.updatedAt is timestamp;
+    }
+
+    match /test/{docId} {
+      allow get: if isSignedIn() && docId == 'connection';
+      allow list, create, update, delete: if false;
+    }
+
+    match /rooms/{roomId} {
+      allow get: if isSignedIn() && isValidId(roomId);
+
+      allow list: if isSignedIn() && (
+        resource.data.hostUid == request.auth.uid ||
+        resource.data.guestUid == request.auth.uid ||
+        (resource.data.mode == 'matchmaking' && resource.data.status == 'waiting')
+      );
+
+      allow create: if isSignedIn()
+        && isValidId(roomId)
+        && isValidRoom(incoming())
+        && incoming().hostUid == request.auth.uid
+        && incoming().guestUid == ''
+        && incoming().status == 'waiting'
+        && incoming().turn == request.auth.uid
+        && incoming().winner == ''
+        && (!('leftBy' in incoming()) || incoming().leftBy == '')
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isSignedIn()
+        && isValidId(roomId)
+        && isValidRoom(incoming())
+        && existing().status != 'closed'
+        && incoming().hostUid == existing().hostUid
+        && incoming().mode == existing().mode
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          // Action 1: Join waiting room as guest (O)
+          (
+            existing().status == 'waiting'
+            && existing().guestUid == ''
+            && request.auth.uid != existing().hostUid
+            && incoming().guestUid == request.auth.uid
+            && incoming().status == 'playing'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['guestUid', 'guestName', 'status', 'updatedAt'])
+          )
+          ||
+          // Action 2: Play move on current turn
+          (
+            existing().status == 'playing'
+            && existing().winner == ''
+            && request.auth.uid == existing().turn
+            && (request.auth.uid == existing().hostUid || request.auth.uid == existing().guestUid)
+            && incoming().guestUid == existing().guestUid
+            && incoming().status == 'playing'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['board', 'turn', 'winner', 'updatedAt'])
+          )
+          ||
+          // Action 3: Start rematch in active room after round ends
+          (
+            existing().status == 'playing'
+            && existing().winner != ''
+            && existing().guestUid != ''
+            && (request.auth.uid == existing().hostUid || request.auth.uid == existing().guestUid)
+            && incoming().guestUid == existing().guestUid
+            && incoming().status == 'playing'
+            && incoming().winner == ''
+            && (incoming().turn == existing().hostUid || incoming().turn == existing().guestUid)
+            && incoming().diff(existing()).affectedKeys().hasOnly(['board', 'turn', 'winner', 'updatedAt'])
+          )
+          ||
+          // Action 4: Close / leave room by host or guest
+          (
+            (request.auth.uid == existing().hostUid || request.auth.uid == existing().guestUid)
+            && incoming().guestUid == existing().guestUid
+            && incoming().status == 'closed'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'leftBy', 'updatedAt'])
+          )
+        );
+
+      allow delete: if false;
+    }
+  }
+}
