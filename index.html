@@ -3724,8 +3724,9 @@ const ADSTERRA_300X250_CONFIG = Object.freeze({
   verifiedSafeSource: false,
   adultAdsExcluded: false,
   gamblingAdsExcluded: false,
-  key: "",
-  scriptSrc: "",
+  key: "536bf7891c423675b889d69f8876884b",
+  scriptSrc: "https://bauval.org/22/536bf7891c423675b889d69f8876884b",
+  cfAsync: "false",
   width: 300,
   height: 250
 });
@@ -3801,12 +3802,13 @@ function mountHomeAdSlotOnce(cfg = ADSTERRA_300X250_CONFIG){
   const safeKeyJson = JSON.stringify(cfg.key.trim());
   const safeSrcJson = JSON.stringify(cfg.scriptSrc.trim());
   const closeScript = "<" + "/script>";
+  const cfAsyncAttr = cfg.cfAsync !== undefined ? (' data-cfasync=' + JSON.stringify(String(cfg.cfAsync))) : '';
   adSandbox.srcdoc =
     '<!DOCTYPE html><html><head><meta charset="utf-8">' +
     '<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;width:100%;height:100%;}</style>' +
     '</head><body>' +
-    '<script>window.atOptions={key:' + safeKeyJson + ',format:"iframe",height:' + Number(cfg.height || 250) + ',width:' + Number(cfg.width || 300) + ',params:{}};'+ closeScript +
-    '<script async src=' + safeSrcJson + '>' + closeScript +
+    '<script>atOptions={key:' + safeKeyJson + ',format:"iframe",height:' + Number(cfg.height || 250) + ',width:' + Number(cfg.width || 300) + ',params:{}};'+ closeScript +
+    '<script' + cfAsyncAttr + ' src=' + safeSrcJson + '>' + closeScript +
     '</body></html>';
 
   frameHost.appendChild(adSandbox);
