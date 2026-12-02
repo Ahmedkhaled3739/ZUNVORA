@@ -1730,6 +1730,9 @@ const PROVIDERS = {
     status: "active",
     adsPolicy: "no_ads",
     embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
     homepage: "https://xo-online-game.pages.dev/",
     notes: "First-party ZUNVORA multiplayer titles without third-party ads."
   },
@@ -1739,8 +1742,11 @@ const PROVIDERS = {
     status: "active",
     adsPolicy: "no_ads",
     embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
     homepage: "https://tibogames.com/",
-    notes: "Free embed without in-game ads; keep game attribution visible."
+    notes: "Free embed without in-game ads; provider bar and attribution link must remain visible."
   },
   playgama: {
     id: "playgama",
@@ -1748,8 +1754,23 @@ const PROVIDERS = {
     status: "active",
     adsPolicy: "contains_ads",
     embeddingPermission: "allowed_partner_clid",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
     homepage: "https://playgama.com/",
     notes: "Official partner export links with clid; Playgama Bridge SDK handles monetization."
+  },
+  white_label_partner: {
+    id: "white_label_partner",
+    name: "White Label Licensed Partner",
+    status: "ready",
+    adsPolicy: "pending_review",
+    embeddingPermission: "white_label_licensed",
+    licenseType: "white_label",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    homepage: "",
+    notes: "Connector template for licensed White-Label games: uses ZUNVORA logo/header when allowed while preserving developer, license, and required IP notices."
   },
   game_lake: {
     id: "game_lake",
@@ -1757,6 +1778,9 @@ const PROVIDERS = {
     status: "ready",
     adsPolicy: "pending_review",
     embeddingPermission: "requires_partner_verification",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
     homepage: "",
     notes: "Connector ready for verified GameLake embed URLs."
   },
@@ -1766,6 +1790,9 @@ const PROVIDERS = {
     status: "ready",
     adsPolicy: "pending_review",
     embeddingPermission: "requires_partner_verification",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
     homepage: "",
     notes: "Connector ready for verified OGH Network embed URLs."
   },
@@ -1775,6 +1802,9 @@ const PROVIDERS = {
     status: "ready",
     adsPolicy: "pending_review",
     embeddingPermission: "requires_partner_verification",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
     homepage: "",
     notes: "Connector ready for verified PlayKovo embed URLs."
   },
@@ -1784,6 +1814,9 @@ const PROVIDERS = {
     status: "ready",
     adsPolicy: "pending_review",
     embeddingPermission: "creator_permission_required",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
     homepage: "https://itch.io/",
     notes: "Connector ready for creator-approved HTML5 embeds."
   },
@@ -1793,6 +1826,9 @@ const PROVIDERS = {
     status: "ready",
     adsPolicy: "contains_ads",
     embeddingPermission: "requires_publisher_account",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
     homepage: "https://gamedistribution.com/",
     notes: "Connector ready for approved publisher accounts."
   }
@@ -1800,10 +1836,125 @@ const PROVIDERS = {
 
 /* ============================================================================
  * قائمة الألعاب الموحدة والقابلة للتوسيع (ZUNVORA CATALOG)
- * لإضافة لعبة جديدة مستقبلًا: أضف عنصرًا هنا فقط بالبيانات القياسية وستظهر تلقائيًا
+ * لإضافة لعبة جديدة مستقبلًا (أو لعبة بترخيص White Label):
+ * أضف عنصرًا هنا فقط بالبيانات القياسية وبيانات الترخيص والمطور وستظهر تلقائيًا
  * في الصفحة الرئيسية، البحث، التصنيفات المناسبة، وصفحة التشغيل المستقلة.
  * ============================================================================ */
 const CATALOG_GAMES = [
+  {
+    id: "tibo-tic-tac-toe",
+    title: "Tic Tac Toe",
+    titleAr: "Tic Tac Toe",
+    description: "Classic 3x3 Tic Tac Toe with solo AI difficulty modes and local 2-player pass-and-play on the same device. Clean, responsive, and ad-free.",
+    descriptionAr: "لعبة إكس أو الكلاسيكية (3×3) للعب الفردي ضد الكمبيوتر أو اللعب الثنائي المحلي على نفس الجهاز بسرعة وخفة وبدون إعلانات.",
+    slug: "tic-tac-toe",
+    image: "/assets/icons/game_tictactoe_tibo_1796226470562.jpg",
+    icon: "/assets/icons/game_tictactoe_tibo_1796226470562.jpg",
+    providerId: "tibo_games",
+    provider: "Tibo Games",
+    developerName: "Tibo Games",
+    providerGameId: "tic-tac-toe",
+    gameURL: "https://tibogames.com/embed/tic-tac-toe/",
+    embedURL: "https://tibogames.com/embed/tic-tac-toe/",
+    category: ["Puzzle"],
+    tags: ["Tic Tac Toe", "XO", "Puzzle", "Single Player", "Local Multiplayer", "No Ads", "Tibo Games"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "square",
+    gameType: "single_or_local",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: "Tic Tac Toe – free game by Tibo Games",
+    attributionUrl: "https://tibogames.com/embed/tic-tac-toe/",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    internalGameId: null,
+    maxPlayers: 2
+  },
+  {
+    id: "tibo-snake",
+    title: "Snake",
+    titleAr: "Snake",
+    description: "Retro arcade Snake built for touchscreens and desktop keyboards. Collect food, grow longer, and chase a high score with zero ads.",
+    descriptionAr: "لعبة الثعبان الكلاسيكية بنمط الأركيد متوافقة مع شاشات اللمس ولوحة المفاتيح للّعب الفردي المباشر بدون إعلانات.",
+    slug: "snake",
+    image: "/assets/icons/game_snake_tibo_1796226470760.jpg",
+    icon: "/assets/icons/game_snake_tibo_1796226470760.jpg",
+    providerId: "tibo_games",
+    provider: "Tibo Games",
+    developerName: "Tibo Games",
+    providerGameId: "snake",
+    gameURL: "https://tibogames.com/embed/snake/",
+    embedURL: "https://tibogames.com/embed/snake/",
+    category: ["Arcade"],
+    tags: ["Snake", "Arcade", "Retro", "Single Player", "No Ads", "Tibo Games"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "square",
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: "Snake – free game by Tibo Games",
+    attributionUrl: "https://tibogames.com/embed/snake/",
+    isFeatured: false,
+    isNew: true,
+    isPopular: true,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "tibo-bubblenado",
+    title: "Bubblenado",
+    titleAr: "Bubblenado",
+    description: "Dynamic bubble shooter set inside a swirling storm—aim your shots carefully before missed bubbles push the ceiling down.",
+    descriptionAr: "لعبة تصويب فقاعات سريعة الإيقاع وسط عاصفة دوّارة؛ صوّب بدقة قبل انخفاض السقف عند كل رمية ضائعة وبدون إعلانات.",
+    slug: "bubblenado",
+    image: "/assets/icons/game_bubblenado_tibo_1796226470418.jpg",
+    icon: "/assets/icons/game_bubblenado_tibo_1796226470418.jpg",
+    providerId: "tibo_games",
+    provider: "Tibo Games",
+    developerName: "Tibo Games",
+    providerGameId: "bubblenado",
+    gameURL: "https://tibogames.com/embed/bubblenado/",
+    embedURL: "https://tibogames.com/embed/bubblenado/",
+    category: ["Arcade"],
+    tags: ["Bubblenado", "Bubble Shooter", "Arcade", "Single Player", "No Ads", "Tibo Games"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "square",
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: "Bubblenado – free game by Tibo Games",
+    attributionUrl: "https://tibogames.com/embed/bubblenado/",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    internalGameId: null,
+    maxPlayers: 1
+  },
   {
     id: "2048",
     title: "2048",
@@ -1815,6 +1966,7 @@ const CATALOG_GAMES = [
     icon: "/assets/icons/game_2048_puzzle_1796225658824.jpg",
     providerId: "tibo_games",
     provider: "Tibo Games",
+    developerName: "Tibo Games",
     providerGameId: "2048",
     gameURL: "https://tibogames.com/embed/2048/",
     embedURL: "https://tibogames.com/embed/2048/",
@@ -1829,6 +1981,10 @@ const CATALOG_GAMES = [
     inAppPurchases: false,
     adsStatus: "no_ads",
     embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
     attributionText: "2048 – free game by Tibo Games",
     attributionUrl: "https://tibogames.com/embed/2048/",
     isFeatured: true,
@@ -1848,6 +2004,7 @@ const CATALOG_GAMES = [
     icon: "https://static.playgama.com/p-img/pg/piece-of-cake-merge--bake/icon/db5eeee7fee34af1984e6c7ff9199283?width=448",
     providerId: "playgama",
     provider: "Playgama",
+    developerName: "Playgama Partner Studio",
     providerGameId: "piece-of-cake-merge--bake",
     gameURL: "https://playgama.com/game/piece-of-cake-merge--bake",
     embedURL: "https://playgama.com/export/game/piece-of-cake-merge--bake?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
@@ -1862,6 +2019,10 @@ const CATALOG_GAMES = [
     inAppPurchases: true,
     adsStatus: "contains_ads",
     embeddingPermission: "allowed_partner_clid",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
     attributionText: "",
     attributionUrl: "https://playgama.com/game/piece-of-cake-merge--bake",
     isFeatured: true,
@@ -1881,6 +2042,7 @@ const CATALOG_GAMES = [
     icon: "/assets/icons/icon_game_xo_1796138713267.jpg",
     providerId: "zunvora",
     provider: "ZUNVORA",
+    developerName: "ZUNVORA",
     providerGameId: "xo",
     gameURL: "#multiplayer/xo",
     embedURL: "",
@@ -1895,6 +2057,10 @@ const CATALOG_GAMES = [
     inAppPurchases: false,
     adsStatus: "no_ads",
     embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    requiredLegalNotice: "",
     attributionText: "",
     attributionUrl: "",
     isFeatured: false,
@@ -1914,6 +2080,7 @@ const CATALOG_GAMES = [
     icon: "/assets/icons/icon_game_connect4_1796138714197.jpg",
     providerId: "zunvora",
     provider: "ZUNVORA",
+    developerName: "ZUNVORA",
     providerGameId: "connect4",
     gameURL: "#multiplayer/connect4",
     embedURL: "",
@@ -1928,6 +2095,10 @@ const CATALOG_GAMES = [
     inAppPurchases: false,
     adsStatus: "no_ads",
     embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    requiredLegalNotice: "",
     attributionText: "",
     attributionUrl: "",
     isFeatured: false,
@@ -1947,6 +2118,7 @@ const CATALOG_GAMES = [
     icon: "/assets/icons/icon_game_snakes_1796138715321.jpg",
     providerId: "zunvora",
     provider: "ZUNVORA",
+    developerName: "ZUNVORA",
     providerGameId: "snakes",
     gameURL: "#multiplayer/snakes",
     embedURL: "",
@@ -1961,6 +2133,10 @@ const CATALOG_GAMES = [
     inAppPurchases: false,
     adsStatus: "no_ads",
     embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    requiredLegalNotice: "",
     attributionText: "",
     attributionUrl: "",
     isFeatured: false,
@@ -1980,6 +2156,7 @@ const CATALOG_GAMES = [
     icon: "/assets/icons/icon_game_ludo_1796138715950.jpg",
     providerId: "zunvora",
     provider: "ZUNVORA",
+    developerName: "ZUNVORA",
     providerGameId: "ludo",
     gameURL: "#multiplayer/ludo",
     embedURL: "",
@@ -1994,6 +2171,10 @@ const CATALOG_GAMES = [
     inAppPurchases: false,
     adsStatus: "no_ads",
     embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    requiredLegalNotice: "",
     attributionText: "",
     attributionUrl: "",
     isFeatured: true,
@@ -2126,7 +2307,14 @@ const I18N = {
     adsContainsAdsLabel: "قد تتضمن إعلانات المزوّد",
     adsPendingLabel: "قيد المراجعة",
     providerKey: "المزوّد",
+    developerKey: "المطور",
+    licenseKey: "الترخيص",
+    licenseFirstParty: "حصري على ZUNVORA",
+    licenseAttribution: "تضمين مجاني مع إسناد المصدر",
+    licensePartner: "شراكة مزوّد رسمية",
+    licenseWhiteLabel: "ترخيص White Label (بشعار ZUNVORA)",
     singlePlayerLabel: "فردية",
+    singleOrLocalLabel: "فردية / لاعبان محليًا",
     multiPlayerLabel: "جماعية",
     landscapeLabel: "أفقي",
     squareLabel: "متجاوب 4:3",
@@ -2254,7 +2442,14 @@ const I18N = {
     adsContainsAdsLabel: "Contains Provider Ads",
     adsPendingLabel: "Pending Review",
     providerKey: "Provider",
+    developerKey: "Developer",
+    licenseKey: "License",
+    licenseFirstParty: "ZUNVORA Original",
+    licenseAttribution: "Free Embed with Attribution",
+    licensePartner: "Official Partner Embed",
+    licenseWhiteLabel: "White Label Licensed (ZUNVORA Brand)",
     singlePlayerLabel: "Single Player",
+    singleOrLocalLabel: "Single / Local 2P",
     multiPlayerLabel: "Multiplayer",
     landscapeLabel: "Landscape",
     squareLabel: "Responsive 4:3",
@@ -2620,7 +2815,9 @@ function gameDisplayDesc(g){
 }
 
 function gameTypeLabel(g){
-  return g.gameType === "multiplayer" ? t("multiPlayerLabel") : t("singlePlayerLabel");
+  if(g.gameType === "multiplayer") return t("multiPlayerLabel");
+  if(g.gameType === "single_or_local") return t("singleOrLocalLabel");
+  return t("singlePlayerLabel");
 }
 
 function createThumbFallbackEl(label){
@@ -2642,7 +2839,38 @@ function gameOrientationLabel(g){
   return t("portraitLabel");
 }
 
+function resolveGameLicensing(game){
+  const providerObj = PROVIDERS[game.providerId] || {};
+  const licenseType = game.licenseType || providerObj.licenseType || "attribution_required";
+  const whiteLabelBrandAllowed =
+    licenseType === "white_label" &&
+    Boolean(game.whiteLabelBrandAllowed ?? providerObj.whiteLabelBrandAllowed);
+  const hideProviderLinkAllowed =
+    licenseType === "white_label" &&
+    Boolean(game.hideProviderLinkAllowed ?? providerObj.hideProviderLinkAllowed);
+  const displayProvider = whiteLabelBrandAllowed
+    ? "ZUNVORA"
+    : (game.provider || providerObj.name || "ZUNVORA");
+  const developerName = game.developerName || game.provider || providerObj.name || "ZUNVORA";
+
+  let licenseLabel = t("licenseAttribution");
+  if(licenseType === "first_party") licenseLabel = t("licenseFirstParty");
+  else if(licenseType === "partner_revenue_share") licenseLabel = t("licensePartner");
+  else if(licenseType === "white_label") licenseLabel = t("licenseWhiteLabel");
+
+  return {
+    licenseType,
+    licenseLabel,
+    whiteLabelBrandAllowed,
+    hideProviderLinkAllowed,
+    displayProvider,
+    developerName,
+    requiredLegalNotice: game.requiredLegalNotice || ""
+  };
+}
+
 function createPortalGameCard(game){
+  const licensing = resolveGameLicensing(game);
   const card = document.createElement("article");
   card.className = "portal-card";
 
@@ -2675,7 +2903,7 @@ function createPortalGameCard(game){
 
   const metaParts = [
     (game.category || []).slice(0, 2).join(" / "),
-    game.provider || "ZUNVORA"
+    licensing.displayProvider
   ].filter(Boolean);
   if(game.adsStatus === "no_ads"){
     metaParts.push(t("adsNoAdsLabel"));
@@ -2719,10 +2947,11 @@ function renderHeroSpotlight(){
   desc.className = "hero-desc";
   desc.textContent = gameDisplayDesc(featured);
 
+  const licensing = resolveGameLicensing(featured);
   const meta = document.createElement("div");
   meta.className = "hero-meta";
   meta.textContent = [
-    featured.provider || "ZUNVORA",
+    licensing.displayProvider,
     ...(featured.category || []),
     gameTypeLabel(featured),
     gameAdsStatusLabel(featured),
@@ -3070,12 +3299,16 @@ function startEmbeddedIframe(){
     }
   }, 15000);
 
+  frame.title = game.attributionText || gameDisplayTitle(game);
   frame.src = game.embedURL;
 }
 
 function renderPlayerMetadata(game){
+  const licensing = resolveGameLicensing(game);
   const iconEl = $("playerGameIcon");
-  const iconUrl = game.icon || game.image || "";
+  const iconUrl = licensing.whiteLabelBrandAllowed
+    ? (game.whiteLabelLogo || game.icon || game.image || "")
+    : (game.icon || game.image || "");
   if(iconUrl){
     iconEl.src = iconUrl;
     iconEl.alt = gameDisplayTitle(game);
@@ -3093,7 +3326,7 @@ function renderPlayerMetadata(game){
 
   $("playerGameTitle").textContent = gameDisplayTitle(game);
   $("playerGameMeta").textContent = [
-    game.provider || "ZUNVORA",
+    licensing.displayProvider,
     ...(game.category || []),
     gameTypeLabel(game),
     gameAdsStatusLabel(game)
@@ -3104,7 +3337,7 @@ function renderPlayerMetadata(game){
 
   const noteEl = $("playerAttributionNote");
   noteEl.textContent = "";
-  if(game.attributionText && game.attributionUrl && game.attributionUrl.startsWith("http")){
+  if(!licensing.hideProviderLinkAllowed && game.attributionText && game.attributionUrl && game.attributionUrl.startsWith("http")){
     const prefix = document.createTextNode(t("tiboAttributionPrefix"));
     const link = document.createElement("a");
     link.href = game.attributionUrl;
@@ -3115,15 +3348,21 @@ function renderPlayerMetadata(game){
     link.textContent = game.attributionText;
     noteEl.appendChild(prefix);
     noteEl.appendChild(link);
-  }else if(game.provider === "Playgama"){
+  }else if(!licensing.hideProviderLinkAllowed && game.provider === "Playgama"){
     noteEl.textContent = t("playgamaCredit");
+  }
+  if(licensing.requiredLegalNotice){
+    if(noteEl.textContent) noteEl.appendChild(document.createTextNode(" · "));
+    noteEl.appendChild(document.createTextNode(licensing.requiredLegalNotice));
   }
 
   $("compatHeading").textContent = t("compatTitle");
   const list = $("playerCompatList");
   list.innerHTML = "";
   const rows = [
-    [t("providerKey"), game.provider || "ZUNVORA"],
+    [t("providerKey"), licensing.displayProvider],
+    [t("developerKey"), licensing.developerName],
+    [t("licenseKey"), licensing.licenseLabel],
     [t("adsStatusKey"), gameAdsStatusLabel(game)],
     [t("platformsKey"), (game.platforms || ["Android", "iOS", "Desktop"]).join(" · ")],
     [t("orientationKey"), gameOrientationLabel(game)],
