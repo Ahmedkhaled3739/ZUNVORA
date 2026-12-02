@@ -27,6 +27,7 @@ const STATIC_ROUTES = new Map([
   ['/assets/icons/icon_game_connect4_1796138714197.jpg', { file: 'assets/icons/icon_game_connect4_1796138714197.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/icon_game_snakes_1796138715321.jpg', { file: 'assets/icons/icon_game_snakes_1796138715321.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/icon_game_ludo_1796138715950.jpg', { file: 'assets/icons/icon_game_ludo_1796138715950.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/icons/game_2048_puzzle_1796225658824.jpg', { file: 'assets/icons/game_2048_puzzle_1796225658824.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
 ]);
 
 const GAME_CAPACITY = new Map([

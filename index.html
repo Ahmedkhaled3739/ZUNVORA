@@ -762,6 +762,22 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   border-radius:16px;
   padding:12px 14px;
 }
+.player-identity{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
+  flex:1;
+}
+.player-game-icon{
+  width:46px;
+  height:46px;
+  border-radius:12px;
+  object-fit:cover;
+  border:1px solid var(--border-strong);
+  background:#0e172b;
+  flex-shrink:0;
+}
 .player-title-block{
   display:flex;
   flex-direction:column;
@@ -776,6 +792,9 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   font-size:18px;
   font-weight:800;
   color:#fff;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
 }
 .player-subtitle{
   font-size:12px;
@@ -821,6 +840,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 .player-stage-shell.landscape{
   aspect-ratio:16/9;
   min-height:300px;
+  max-height:76vh;
+}
+.player-stage-shell.square{
+  aspect-ratio:4/3;
+  max-width:960px;
+  margin:0 auto;
+  min-height:320px;
   max-height:76vh;
 }
 .player-stage-shell.portrait{
@@ -1399,9 +1425,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   <!-- 2. صفحة تشغيل اللعبة المستقلة داخل الموقع -->
   <section id="gamePlayerView" class="player-page" hidden>
     <div class="player-topbar">
-      <div class="player-title-block">
-        <h1 id="playerGameTitle" class="player-title">Game</h1>
-        <div id="playerGameMeta" class="player-subtitle"></div>
+      <div class="player-identity">
+        <img id="playerGameIcon" class="player-game-icon" alt="" referrerPolicy="no-referrer" hidden>
+        <div class="player-title-block">
+          <h1 id="playerGameTitle" class="player-title">Game</h1>
+          <div id="playerGameMeta" class="player-subtitle"></div>
+        </div>
       </div>
 
       <div class="player-controls">
@@ -1691,11 +1720,123 @@ if(IS_ANDROID_APP){
 }
 
 /* ============================================================================
+ * سجل الشركات والمزوّدين متعددي المصادر (ZUNVORA MULTI-PROVIDER REGISTRY)
+ * يتيح إضافة ألعاب من أي مزود لاحقًا دون إعادة بناء الواجهة أو المشغّل.
+ * ============================================================================ */
+const PROVIDERS = {
+  zunvora: {
+    id: "zunvora",
+    name: "ZUNVORA",
+    status: "active",
+    adsPolicy: "no_ads",
+    embeddingPermission: "first_party",
+    homepage: "https://xo-online-game.pages.dev/",
+    notes: "First-party ZUNVORA multiplayer titles without third-party ads."
+  },
+  tibo_games: {
+    id: "tibo_games",
+    name: "Tibo Games",
+    status: "active",
+    adsPolicy: "no_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    homepage: "https://tibogames.com/",
+    notes: "Free embed without in-game ads; keep game attribution visible."
+  },
+  playgama: {
+    id: "playgama",
+    name: "Playgama",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_partner_clid",
+    homepage: "https://playgama.com/",
+    notes: "Official partner export links with clid; Playgama Bridge SDK handles monetization."
+  },
+  game_lake: {
+    id: "game_lake",
+    name: "GameLake",
+    status: "ready",
+    adsPolicy: "pending_review",
+    embeddingPermission: "requires_partner_verification",
+    homepage: "",
+    notes: "Connector ready for verified GameLake embed URLs."
+  },
+  ogh_network: {
+    id: "ogh_network",
+    name: "OGH Network",
+    status: "ready",
+    adsPolicy: "pending_review",
+    embeddingPermission: "requires_partner_verification",
+    homepage: "",
+    notes: "Connector ready for verified OGH Network embed URLs."
+  },
+  playkovo: {
+    id: "playkovo",
+    name: "PlayKovo",
+    status: "ready",
+    adsPolicy: "pending_review",
+    embeddingPermission: "requires_partner_verification",
+    homepage: "",
+    notes: "Connector ready for verified PlayKovo embed URLs."
+  },
+  itch_io: {
+    id: "itch_io",
+    name: "itch.io HTML5",
+    status: "ready",
+    adsPolicy: "pending_review",
+    embeddingPermission: "creator_permission_required",
+    homepage: "https://itch.io/",
+    notes: "Connector ready for creator-approved HTML5 embeds."
+  },
+  game_distribution: {
+    id: "game_distribution",
+    name: "GameDistribution",
+    status: "ready",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "requires_publisher_account",
+    homepage: "https://gamedistribution.com/",
+    notes: "Connector ready for approved publisher accounts."
+  }
+};
+
+/* ============================================================================
  * قائمة الألعاب الموحدة والقابلة للتوسيع (ZUNVORA CATALOG)
  * لإضافة لعبة جديدة مستقبلًا: أضف عنصرًا هنا فقط بالبيانات القياسية وستظهر تلقائيًا
  * في الصفحة الرئيسية، البحث، التصنيفات المناسبة، وصفحة التشغيل المستقلة.
  * ============================================================================ */
 const CATALOG_GAMES = [
+  {
+    id: "2048",
+    title: "2048",
+    titleAr: "2048",
+    description: "Slide numbered tiles on a 4x4 grid to combine matching numbers and reach the 2048 tile. Lightweight, responsive, and ad-free.",
+    descriptionAr: "لعبة الأرقام والألغاز الشهيرة 2048: حرّك المربعات وادمج الأرقام المتشابهة للوصول إلى الرقم 2048 بسرعة وخفة وبدون إعلانات.",
+    slug: "2048",
+    image: "/assets/icons/game_2048_puzzle_1796225658824.jpg",
+    icon: "/assets/icons/game_2048_puzzle_1796225658824.jpg",
+    providerId: "tibo_games",
+    provider: "Tibo Games",
+    providerGameId: "2048",
+    gameURL: "https://tibogames.com/embed/2048/",
+    embedURL: "https://tibogames.com/embed/2048/",
+    category: ["Puzzle"],
+    tags: ["2048", "Puzzle", "Numbers", "Logic", "No Ads", "Single Player", "Tibo Games"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "square",
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    attributionText: "2048 – free game by Tibo Games",
+    attributionUrl: "https://tibogames.com/embed/2048/",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    internalGameId: null,
+    maxPlayers: 1
+  },
   {
     id: "piece-of-cake-merge-bake",
     title: "Piece of Cake: Merge & Bake",
@@ -1705,10 +1846,13 @@ const CATALOG_GAMES = [
     slug: "piece-of-cake-merge-bake",
     image: "https://static.playgama.com/p-img/pg/piece-of-cake-merge--bake/big_preview/b772122937124aa6b59d6e130537c8a8?width=448",
     icon: "https://static.playgama.com/p-img/pg/piece-of-cake-merge--bake/icon/db5eeee7fee34af1984e6c7ff9199283?width=448",
+    providerId: "playgama",
+    provider: "Playgama",
+    providerGameId: "piece-of-cake-merge--bake",
     gameURL: "https://playgama.com/game/piece-of-cake-merge--bake",
     embedURL: "https://playgama.com/export/game/piece-of-cake-merge--bake?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
     category: ["Puzzle", "Cooking", "Casual"],
-    tags: ["Merge", "Puzzle", "Cooking", "Casual", "Cafe", "Bake"],
+    tags: ["Merge", "Puzzle", "Cooking", "Casual", "Cafe", "Bake", "Playgama"],
     supportedLanguages: ["English"],
     mobileReady: true,
     platforms: ["Android", "iOS", "Desktop"],
@@ -1716,7 +1860,10 @@ const CATALOG_GAMES = [
     gameType: "single",
     requiresInternet: true,
     inAppPurchases: true,
-    provider: "Playgama",
+    adsStatus: "contains_ads",
+    embeddingPermission: "allowed_partner_clid",
+    attributionText: "",
+    attributionUrl: "https://playgama.com/game/piece-of-cake-merge--bake",
     isFeatured: true,
     isNew: true,
     isPopular: true,
@@ -1732,10 +1879,13 @@ const CATALOG_GAMES = [
     slug: "classic-xo",
     image: "/assets/icons/icon_game_xo_1796138713267.jpg",
     icon: "/assets/icons/icon_game_xo_1796138713267.jpg",
+    providerId: "zunvora",
+    provider: "ZUNVORA",
+    providerGameId: "xo",
     gameURL: "#multiplayer/xo",
     embedURL: "",
     category: ["Puzzle", "Casual"],
-    tags: ["XO", "Tic Tac Toe", "Board", "2 Players"],
+    tags: ["XO", "Tic Tac Toe", "Board", "2 Players", "No Ads"],
     supportedLanguages: ["Arabic", "English"],
     mobileReady: true,
     platforms: ["Android", "iOS", "Desktop"],
@@ -1743,7 +1893,10 @@ const CATALOG_GAMES = [
     gameType: "multiplayer",
     requiresInternet: true,
     inAppPurchases: false,
-    provider: "ZUNVORA",
+    adsStatus: "no_ads",
+    embeddingPermission: "first_party",
+    attributionText: "",
+    attributionUrl: "",
     isFeatured: false,
     isNew: false,
     isPopular: true,
@@ -1759,10 +1912,13 @@ const CATALOG_GAMES = [
     slug: "connect-4",
     image: "/assets/icons/icon_game_connect4_1796138714197.jpg",
     icon: "/assets/icons/icon_game_connect4_1796138714197.jpg",
+    providerId: "zunvora",
+    provider: "ZUNVORA",
+    providerGameId: "connect4",
     gameURL: "#multiplayer/connect4",
     embedURL: "",
     category: ["Puzzle", "Casual"],
-    tags: ["Connect 4", "Strategy", "Board", "2 Players"],
+    tags: ["Connect 4", "Strategy", "Board", "2 Players", "No Ads"],
     supportedLanguages: ["Arabic", "English"],
     mobileReady: true,
     platforms: ["Android", "iOS", "Desktop"],
@@ -1770,7 +1926,10 @@ const CATALOG_GAMES = [
     gameType: "multiplayer",
     requiresInternet: true,
     inAppPurchases: false,
-    provider: "ZUNVORA",
+    adsStatus: "no_ads",
+    embeddingPermission: "first_party",
+    attributionText: "",
+    attributionUrl: "",
     isFeatured: false,
     isNew: false,
     isPopular: true,
@@ -1786,10 +1945,13 @@ const CATALOG_GAMES = [
     slug: "snakes-and-ladders",
     image: "/assets/icons/icon_game_snakes_1796138715321.jpg",
     icon: "/assets/icons/icon_game_snakes_1796138715321.jpg",
+    providerId: "zunvora",
+    provider: "ZUNVORA",
+    providerGameId: "snakes",
     gameURL: "#multiplayer/snakes",
     embedURL: "",
     category: ["Casual"],
-    tags: ["Snakes", "Ladders", "Dice", "Board"],
+    tags: ["Snakes", "Ladders", "Dice", "Board", "No Ads"],
     supportedLanguages: ["Arabic", "English"],
     mobileReady: true,
     platforms: ["Android", "iOS", "Desktop"],
@@ -1797,7 +1959,10 @@ const CATALOG_GAMES = [
     gameType: "multiplayer",
     requiresInternet: true,
     inAppPurchases: false,
-    provider: "ZUNVORA",
+    adsStatus: "no_ads",
+    embeddingPermission: "first_party",
+    attributionText: "",
+    attributionUrl: "",
     isFeatured: false,
     isNew: false,
     isPopular: true,
@@ -1813,10 +1978,13 @@ const CATALOG_GAMES = [
     slug: "classic-ludo",
     image: "/assets/icons/icon_game_ludo_1796138715950.jpg",
     icon: "/assets/icons/icon_game_ludo_1796138715950.jpg",
+    providerId: "zunvora",
+    provider: "ZUNVORA",
+    providerGameId: "ludo",
     gameURL: "#multiplayer/ludo",
     embedURL: "",
     category: ["Casual", "Puzzle"],
-    tags: ["Ludo", "Board", "Classic", "Dice"],
+    tags: ["Ludo", "Board", "Classic", "Dice", "No Ads"],
     supportedLanguages: ["Arabic", "English"],
     mobileReady: true,
     platforms: ["Android", "iOS", "Desktop"],
@@ -1824,7 +1992,10 @@ const CATALOG_GAMES = [
     gameType: "multiplayer",
     requiresInternet: true,
     inAppPurchases: false,
-    provider: "ZUNVORA",
+    adsStatus: "no_ads",
+    embeddingPermission: "first_party",
+    attributionText: "",
+    attributionUrl: "",
     isFeatured: true,
     isNew: true,
     isPopular: true,
@@ -1875,14 +2046,34 @@ const GAMES = [
 
 const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
-const CATEGORY_DEFS = [
-  { id: "all", ar: "جميع الألعاب", en: "All" },
-  { id: "Puzzle", ar: "ألغاز", en: "Puzzle" },
-  { id: "Cooking", ar: "طبخ", en: "Cooking" },
-  { id: "Casual", ar: "خفيفة", en: "Casual" },
-  { id: "Adventure", ar: "مغامرات", en: "Adventure" },
-  { id: "Multiplayer", ar: "جماعية", en: "Multiplayer" }
-];
+const CATEGORY_LABELS = {
+  all: { ar: "جميع الألعاب", en: "All" },
+  NoAds: { ar: "بدون إعلانات", en: "No Ads" },
+  Puzzle: { ar: "ألغاز", en: "Puzzle" },
+  Cooking: { ar: "طبخ", en: "Cooking" },
+  Casual: { ar: "خفيفة", en: "Casual" },
+  Adventure: { ar: "مغامرات", en: "Adventure" },
+  Racing: { ar: "سباقات", en: "Racing" },
+  Arcade: { ar: "أركيد", en: "Arcade" },
+  Multiplayer: { ar: "جماعية", en: "Multiplayer" }
+};
+
+function getDynamicCategoryDefs(){
+  const orderedIds = ["all", "NoAds", "Puzzle", "Cooking", "Casual", "Adventure", "Racing", "Arcade"];
+  CATALOG_GAMES.forEach(g => {
+    (g.category || []).forEach(cat => {
+      if(cat && !orderedIds.some(existing => existing.toLowerCase() === cat.toLowerCase())){
+        orderedIds.push(cat);
+      }
+    });
+  });
+  orderedIds.push("Multiplayer");
+  return orderedIds.map(id => ({
+    id,
+    ar: CATEGORY_LABELS[id]?.ar || id,
+    en: CATEGORY_LABELS[id]?.en || id
+  }));
+}
 
 /* نظام التقييم والمستويات */
 const RANK_TIERS = [
@@ -1908,7 +2099,7 @@ const I18N = {
     signInHeader: "تسجيل الدخول",
     drawerOnlineSub: "اكتشف والعب أونلاين فورًا",
     drawerMultiSub: "ألعاب جماعية مع الأصدقاء",
-    searchPlaceholder: "ابحث عن لعبة بالاسم أو التصنيف (مثال: Cake، ألغاز، طبخ، XO)...",
+    searchPlaceholder: "ابحث بالاسم أو المزود أو التصنيف (مثال: 2048، Tibo Games، Cake، طبخ، بدون إعلانات)...",
     searchResultsTitle: "نتائج البحث والتصنيف",
     resetFilter: "عرض الكل",
     noSearchMatches: "لا توجد ألعاب مطابقة لبحثك حاليًا.",
@@ -1920,7 +2111,7 @@ const I18N = {
     fullscreenBtn: "⛶ ملء الشاشة",
     exitFsBtn: "✕ إنهاء ملء الشاشة",
     aboutGame: "عن اللعبة",
-    compatTitle: "بيانات التوافق",
+    compatTitle: "بيانات التوافق والترخيص",
     loadingGameTitle: "جارٍ تجهيز اللعبة...",
     loadingGameMsg: "يتم تحميل اللعبة من رابط التضمين الرسمي، يرجى الانتظار لحظات.",
     embedErrorTitle: "تعذر تحميل اللعبة حاليًا",
@@ -1929,9 +2120,16 @@ const I18N = {
     retryBtn: "إعادة المحاولة",
     openOfficialBtn: "فتح صفحة اللعبة الرسمية",
     playgamaCredit: "تُشغَّل هذه اللعبة عبر تضمين Playgama الرسمي ولا تدّعي منصة ZUNVORA ملكيتها.",
+    tiboAttributionPrefix: "رابط المزوّد الرسمي: ",
+    adsStatusKey: "حالة الإعلانات",
+    adsNoAdsLabel: "بدون إعلانات",
+    adsContainsAdsLabel: "قد تتضمن إعلانات المزوّد",
+    adsPendingLabel: "قيد المراجعة",
+    providerKey: "المزوّد",
     singlePlayerLabel: "فردية",
     multiPlayerLabel: "جماعية",
     landscapeLabel: "أفقي",
+    squareLabel: "متجاوب 4:3",
     portraitLabel: "عمودي / متجاوب",
     platformsKey: "الأجهزة المدعومة",
     orientationKey: "اتجاه الشاشة",
@@ -2029,7 +2227,7 @@ const I18N = {
     signInHeader: "Sign In",
     drawerOnlineSub: "Browse & play games instantly",
     drawerMultiSub: "Real-time rooms with friends",
-    searchPlaceholder: "Search games by title or category (e.g. Cake, Puzzle, Cooking, XO)...",
+    searchPlaceholder: "Search by title, provider, category, or tags (e.g. 2048, Tibo Games, Cake, No Ads)...",
     searchResultsTitle: "Filtered Results",
     resetFilter: "Show All",
     noSearchMatches: "No games match your search right now.",
@@ -2041,7 +2239,7 @@ const I18N = {
     fullscreenBtn: "⛶ Fullscreen",
     exitFsBtn: "✕ Exit Fullscreen",
     aboutGame: "About This Game",
-    compatTitle: "Compatibility & Info",
+    compatTitle: "Compatibility & Licensing",
     loadingGameTitle: "Loading game...",
     loadingGameMsg: "Connecting to the official game embed, please wait.",
     embedErrorTitle: "Unable to load game right now",
@@ -2050,9 +2248,16 @@ const I18N = {
     retryBtn: "Retry",
     openOfficialBtn: "Open Official Game Page",
     playgamaCredit: "Embedded via official Playgama link. ZUNVORA does not claim ownership of this title.",
+    tiboAttributionPrefix: "Official attribution: ",
+    adsStatusKey: "Ad Status",
+    adsNoAdsLabel: "No Ads",
+    adsContainsAdsLabel: "Contains Provider Ads",
+    adsPendingLabel: "Pending Review",
+    providerKey: "Provider",
     singlePlayerLabel: "Single Player",
     multiPlayerLabel: "Multiplayer",
     landscapeLabel: "Landscape",
+    squareLabel: "Responsive 4:3",
     portraitLabel: "Portrait / Responsive",
     platformsKey: "Platforms",
     orientationKey: "Orientation",
@@ -2425,6 +2630,18 @@ function createThumbFallbackEl(label){
   return fb;
 }
 
+function gameAdsStatusLabel(g){
+  if(g.adsStatus === "no_ads") return t("adsNoAdsLabel");
+  if(g.adsStatus === "contains_ads") return t("adsContainsAdsLabel");
+  return t("adsPendingLabel");
+}
+
+function gameOrientationLabel(g){
+  if(g.screenOrientation === "landscape") return t("landscapeLabel");
+  if(g.screenOrientation === "square") return t("squareLabel");
+  return t("portraitLabel");
+}
+
 function createPortalGameCard(game){
   const card = document.createElement("article");
   card.className = "portal-card";
@@ -2456,9 +2673,16 @@ function createPortalGameCard(game){
   title.textContent = gameDisplayTitle(game);
   title.onclick = () => launchPortalGame(game);
 
+  const metaParts = [
+    (game.category || []).slice(0, 2).join(" / "),
+    game.provider || "ZUNVORA"
+  ].filter(Boolean);
+  if(game.adsStatus === "no_ads"){
+    metaParts.push(t("adsNoAdsLabel"));
+  }
   const meta = document.createElement("div");
   meta.className = "portal-card-meta";
-  meta.textContent = [...(game.category || []), gameTypeLabel(game)].join(" · ");
+  meta.textContent = metaParts.join(" · ");
 
   const playBtn = document.createElement("button");
   playBtn.type = "button";
@@ -2498,10 +2722,11 @@ function renderHeroSpotlight(){
   const meta = document.createElement("div");
   meta.className = "hero-meta";
   meta.textContent = [
+    featured.provider || "ZUNVORA",
     ...(featured.category || []),
     gameTypeLabel(featured),
-    featured.screenOrientation === "landscape" ? t("landscapeLabel") : t("portraitLabel"),
-    (featured.platforms || []).join(" / ")
+    gameAdsStatusLabel(featured),
+    gameOrientationLabel(featured)
   ].join(" · ");
 
   const actions = document.createElement("div");
@@ -2547,7 +2772,7 @@ function renderHeroSpotlight(){
 function renderCategoryTabs(){
   const wrap = $("categoryTabs");
   wrap.innerHTML = "";
-  CATEGORY_DEFS.forEach(cat => {
+  getDynamicCategoryDefs().forEach(cat => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "cat-tab" + (activeCategory === cat.id ? " active" : "");
@@ -2565,6 +2790,8 @@ function matchesSearchAndCategory(game){
   if(activeCategory !== "all"){
     if(activeCategory === "Multiplayer"){
       if(game.gameType !== "multiplayer") return false;
+    }else if(activeCategory === "NoAds"){
+      if(game.adsStatus !== "no_ads") return false;
     }else{
       const cats = [...(game.category || []), ...(game.tags || [])].map(s => s.toLowerCase());
       if(!cats.includes(activeCategory.toLowerCase())) return false;
@@ -2580,6 +2807,8 @@ function matchesSearchAndCategory(game){
     game.description,
     game.descriptionAr,
     game.provider,
+    game.providerId,
+    game.adsStatus === "no_ads" ? "no ads بدون إعلانات خالية" : "ads إعلانات",
     game.gameType === "multiplayer" ? "multiplayer جماعية" : "single فردية",
     ...(game.category || []),
     ...(game.tags || [])
@@ -2588,14 +2817,19 @@ function matchesSearchAndCategory(game){
     .join(" ")
     .toLowerCase();
 
-  // دعم مصطلحات عربية شائعة للتصنيفات
   const arCategoryMap = {
     "ألغاز": "puzzle",
     "الغاز": "puzzle",
     "طبخ": "cooking",
     "مغامرات": "adventure",
     "خفيفة": "casual",
-    "جماعية": "multiplayer"
+    "سباق": "racing",
+    "سباقات": "racing",
+    "اركيد": "arcade",
+    "أركيد": "arcade",
+    "بدون إعلانات": "no ads",
+    "جماعية": "multiplayer",
+    "فردية": "single"
   };
   const mapped = arCategoryMap[q] || q;
   return haystack.includes(q) || haystack.includes(mapped);
@@ -2695,10 +2929,13 @@ function renderOnlineGamesCatalog(){
     { ar: "الألعاب الشائعة", en: "Popular Games", list: CATALOG_GAMES.filter(g => g.isPopular), emptyNote: false },
     { ar: "الألعاب الجديدة", en: "New Games", list: CATALOG_GAMES.filter(g => g.isNew), emptyNote: false },
     { ar: "الألعاب المميزة", en: "Featured Games", list: CATALOG_GAMES.filter(g => g.isFeatured), emptyNote: false },
+    { ar: "ألعاب بدون إعلانات", en: "Ad-Free Games", list: CATALOG_GAMES.filter(g => g.adsStatus === "no_ads"), emptyNote: false },
     { ar: "ألعاب الألغاز", en: "Puzzle Games", list: byCategory("Puzzle"), emptyNote: true },
     { ar: "المغامرات", en: "Adventure Games", list: byCategory("Adventure"), emptyNote: true },
     { ar: "الألعاب الخفيفة", en: "Casual Games", list: byCategory("Casual"), emptyNote: true },
     { ar: "الطبخ", en: "Cooking Games", list: byCategory("Cooking"), emptyNote: true },
+    { ar: "السباقات", en: "Racing Games", list: byCategory("Racing"), emptyNote: true },
+    { ar: "الأركيد", en: "Arcade Games", list: byCategory("Arcade"), emptyNote: true },
     { ar: "جميع الألعاب", en: "All Games", list: CATALOG_GAMES, emptyNote: false }
   ];
 
@@ -2837,23 +3074,59 @@ function startEmbeddedIframe(){
 }
 
 function renderPlayerMetadata(game){
+  const iconEl = $("playerGameIcon");
+  const iconUrl = game.icon || game.image || "";
+  if(iconUrl){
+    iconEl.src = iconUrl;
+    iconEl.alt = gameDisplayTitle(game);
+    iconEl.hidden = false;
+    iconEl.onerror = () => {
+      if(game.image && iconEl.src !== game.image){
+        iconEl.src = game.image;
+      }else{
+        iconEl.hidden = true;
+      }
+    };
+  }else{
+    iconEl.hidden = true;
+  }
+
   $("playerGameTitle").textContent = gameDisplayTitle(game);
   $("playerGameMeta").textContent = [
     game.provider || "ZUNVORA",
     ...(game.category || []),
-    gameTypeLabel(game)
+    gameTypeLabel(game),
+    gameAdsStatusLabel(game)
   ].join(" · ");
 
   $("aboutGameHeading").textContent = t("aboutGame");
   $("playerGameDesc").textContent = gameDisplayDesc(game);
-  $("playerAttributionNote").textContent = game.provider === "Playgama" ? t("playgamaCredit") : "";
+
+  const noteEl = $("playerAttributionNote");
+  noteEl.textContent = "";
+  if(game.attributionText && game.attributionUrl && game.attributionUrl.startsWith("http")){
+    const prefix = document.createTextNode(t("tiboAttributionPrefix"));
+    const link = document.createElement("a");
+    link.href = game.attributionUrl;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.style.color = "var(--gold)";
+    link.style.textDecoration = "underline";
+    link.textContent = game.attributionText;
+    noteEl.appendChild(prefix);
+    noteEl.appendChild(link);
+  }else if(game.provider === "Playgama"){
+    noteEl.textContent = t("playgamaCredit");
+  }
 
   $("compatHeading").textContent = t("compatTitle");
   const list = $("playerCompatList");
   list.innerHTML = "";
   const rows = [
+    [t("providerKey"), game.provider || "ZUNVORA"],
+    [t("adsStatusKey"), gameAdsStatusLabel(game)],
     [t("platformsKey"), (game.platforms || ["Android", "iOS", "Desktop"]).join(" · ")],
-    [t("orientationKey"), game.screenOrientation === "landscape" ? t("landscapeLabel") : t("portraitLabel")],
+    [t("orientationKey"), gameOrientationLabel(game)],
     [t("languageKey"), (game.supportedLanguages || ["English"]).join(", ")],
     [t("typeKey"), gameTypeLabel(game)],
     [t("internetKey"), game.requiresInternet ? t("requiredLabel") : t("noLabel")],
@@ -2890,8 +3163,10 @@ function launchPortalGame(game){
   history.replaceState(null, "", "#game/" + game.slug);
 
   const stage = $("playerStageShell");
-  stage.classList.toggle("landscape", game.screenOrientation !== "portrait");
-  stage.classList.toggle("portrait", game.screenOrientation === "portrait");
+  const ori = game.screenOrientation || "landscape";
+  stage.classList.toggle("landscape", ori === "landscape");
+  stage.classList.toggle("square", ori === "square");
+  stage.classList.toggle("portrait", ori === "portrait");
 
   renderPlayerMetadata(game);
   startEmbeddedIframe();
