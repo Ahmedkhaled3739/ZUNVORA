@@ -913,6 +913,63 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 }
 .load-more-btn:hover{filter:brightness(1.07)}
 
+/* ========= مساحة الإعلان الرئيسية (300×250 متجاوبة ومستقلة عن شاشة اللعب) ========= */
+.home-ad-slot-section{
+  width:100%;
+  margin:4px auto 24px;
+  display:flex;
+  justify-content:center;
+  position:relative;
+  z-index:1;
+}
+.home-ad-card{
+  width:100%;
+  max-width:332px;
+  padding:10px 14px 14px;
+  background:var(--glass-bg-soft);
+  border:1px solid var(--border);
+  border-radius:16px;
+  box-shadow:var(--glass-highlight);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+}
+.home-ad-label{
+  margin:0;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.6px;
+  color:var(--muted);
+  text-align:center;
+  line-height:1.2;
+}
+.home-ad-frame{
+  width:300px;
+  max-width:100%;
+  height:250px;
+  min-height:250px;
+  margin:0 auto;
+  border-radius:10px;
+  overflow:hidden;
+  background:rgba(6,9,19,0.55);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+.home-ad-frame iframe,
+.home-ad-frame > div,
+.home-ad-frame > ins{
+  max-width:100%!important;
+}
+@media(max-width:360px){
+  .home-ad-card{
+    padding:8px 4px 10px;
+    border-radius:14px;
+  }
+}
+
 /* ========= صفحة تشغيل اللعبة المستقلة ========= */
 .player-page{
   display:grid;
@@ -1708,6 +1765,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{
       <div id="searchResultsGrid" class="games-results-grid"></div>
       <div id="searchPaginationBar" class="pagination-bar" hidden></div>
     </div>
+
+    <!-- مساحة إعلانية مخصصة بمقاس 300×250 داخل الصفحة الرئيسية فقط (مفعّلة فقط بعد تزويد الكود والتحقق من الأمان) -->
+    <section id="homeAdSlotSection" class="home-ad-slot-section" aria-labelledby="homeAdLabel" hidden>
+      <div class="home-ad-card">
+        <p id="homeAdLabel" class="home-ad-label">إعلان</p>
+        <div id="homeAdFrame" class="home-ad-frame" data-ad-width="300" data-ad-height="250"></div>
+      </div>
+    </section>
 
     <!-- صفوف الاكتشاف الأفقية القابلة للتمرير -->
     <div id="discoveryRowsContainer"></div>
@@ -3014,6 +3079,7 @@ const I18N = {
     newLabel: "جديد",
     playsCountSuffix: "مرات لعب",
     similarGamesTitle: "ألعاب مشابهة",
+    adCaption: "إعلان",
     resetFilter: "عرض الكل",
     noSearchMatches: "لا توجد ألعاب مطابقة لبحثك حاليًا.",
     upcomingInCategory: "لا توجد ألعاب مضافة في هذا التصنيف بعد — ستظهر هنا فور إضافتها إلى القائمة.",
@@ -3186,6 +3252,7 @@ const I18N = {
     newLabel: "New",
     playsCountSuffix: "plays",
     similarGamesTitle: "Similar Games",
+    adCaption: "Advertisement",
     resetFilter: "Show All",
     noSearchMatches: "No games match your search right now.",
     upcomingInCategory: "No games added to this category yet — any game added to CATALOG_GAMES will appear here automatically.",
@@ -3624,6 +3691,8 @@ function setActivePortalSection(section, options = {}){
   $("gamePlayerView").hidden = section !== "player";
   $("multiplayerView").hidden = section !== "multiplayer";
 
+  syncHomeAdSlot(section);
+
   const onlineHighlighted = section === "online" || (section === "player" && lastCatalogReturnSection === "online");
   const allHighlighted = section === "all" || (section === "player" && lastCatalogReturnSection === "all");
   $("topNavOnlineBtn").classList.toggle("active", onlineHighlighted);
@@ -3647,6 +3716,111 @@ function setActivePortalSection(section, options = {}){
     }
   }
   window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+/* ========= وحدة الإعلان الرئيسية 300×250 (تعمل فقط بعد تزويد الكود والتحقق من الأمان) ========= */
+const ADSTERRA_300X250_CONFIG = Object.freeze({
+  enabled: false,
+  verifiedSafeSource: false,
+  adultAdsExcluded: false,
+  gamblingAdsExcluded: false,
+  key: "",
+  scriptSrc: "",
+  width: 300,
+  height: 250
+});
+
+let homeAdMountState = "idle";
+
+function isTrustedAdsterraUrl(rawUrl){
+  if(typeof rawUrl !== "string" || !rawUrl.startsWith("https://")) return false;
+  try{
+    const parsed = new URL(rawUrl);
+    if(parsed.protocol !== "https:") return false;
+    const host = parsed.hostname.toLowerCase();
+    return Boolean(host) && !host.includes("localhost") && !/^\d+\.\d+\.\d+\.\d+$/.test(host);
+  }catch(_){
+    return false;
+  }
+}
+
+function isAdsterraConfigSafeAndReady(cfg = ADSTERRA_300X250_CONFIG){
+  if(!cfg || cfg.enabled !== true) return false;
+  if(cfg.verifiedSafeSource !== true) return false;
+  if(cfg.adultAdsExcluded !== true || cfg.gamblingAdsExcluded !== true) return false;
+  if(typeof cfg.key !== "string" || !cfg.key.trim()) return false;
+  if(!isTrustedAdsterraUrl(cfg.scriptSrc)) return false;
+  return true;
+}
+
+function mountHomeAdSlotOnce(cfg = ADSTERRA_300X250_CONFIG){
+  const slotSection = $("homeAdSlotSection");
+  const frameHost = $("homeAdFrame");
+  if(!slotSection || !frameHost) return "missing_slot";
+
+  if(activeSection !== "online" || $("onlineGamesView")?.hidden || !$("gamePlayerView")?.hidden){
+    slotSection.hidden = true;
+    return "blocked_non_home";
+  }
+
+  if(!isAdsterraConfigSafeAndReady(cfg)){
+    slotSection.hidden = true;
+    return "blocked_unverified";
+  }
+
+  slotSection.hidden = false;
+
+  if(homeAdMountState !== "idle" || frameHost.dataset.adLoaded === "1"){
+    return "already_loaded";
+  }
+  if(frameHost.querySelector('script[data-zunvora-ad="home-300x250"], iframe[data-zunvora-ad="home-300x250"]')){
+    homeAdMountState = "loaded";
+    frameHost.dataset.adLoaded = "1";
+    return "already_loaded";
+  }
+
+  homeAdMountState = "loaded";
+  frameHost.dataset.adLoaded = "1";
+
+  const adSandbox = document.createElement("iframe");
+  adSandbox.setAttribute("data-zunvora-ad", "home-300x250");
+  adSandbox.setAttribute("title", t("adCaption"));
+  adSandbox.setAttribute("width", String(cfg.width || 300));
+  adSandbox.setAttribute("height", String(cfg.height || 250));
+  adSandbox.setAttribute("scrolling", "no");
+  adSandbox.setAttribute("frameborder", "0");
+  adSandbox.setAttribute("loading", "lazy");
+  adSandbox.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+  adSandbox.style.width = (cfg.width || 300) + "px";
+  adSandbox.style.maxWidth = "100%";
+  adSandbox.style.height = (cfg.height || 250) + "px";
+  adSandbox.style.border = "0";
+  adSandbox.style.display = "block";
+  adSandbox.style.overflow = "hidden";
+
+  const safeKeyJson = JSON.stringify(cfg.key.trim());
+  const safeSrcJson = JSON.stringify(cfg.scriptSrc.trim());
+  const closeScript = "<" + "/script>";
+  adSandbox.srcdoc =
+    '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+    '<style>html,body{margin:0;padding:0;overflow:hidden;background:transparent;display:flex;align-items:center;justify-content:center;width:100%;height:100%;}</style>' +
+    '</head><body>' +
+    '<script>window.atOptions={key:' + safeKeyJson + ',format:"iframe",height:' + Number(cfg.height || 250) + ',width:' + Number(cfg.width || 300) + ',params:{}};'+ closeScript +
+    '<script async src=' + safeSrcJson + '>' + closeScript +
+    '</body></html>';
+
+  frameHost.appendChild(adSandbox);
+  return "mounted";
+}
+
+function syncHomeAdSlot(section = activeSection){
+  const slotSection = $("homeAdSlotSection");
+  if(!slotSection) return;
+  if(section !== "online"){
+    slotSection.hidden = true;
+    return;
+  }
+  mountHomeAdSlotOnce(ADSTERRA_300X250_CONFIG);
 }
 
 function goToAllGamesWithCategory(catId = "all"){
@@ -4658,6 +4832,8 @@ function applyLanguage(){
     sortSel.options[3].textContent = t("sortMostPlayed");
   }
   $("similarGamesTitle").textContent = t("similarGamesTitle");
+  const adLabelEl = $("homeAdLabel");
+  if(adLabelEl) adLabelEl.textContent = t("adCaption");
   $("mpSectionTitle").textContent = t("mpTitle");
   $("mpSectionDesc").textContent = t("mpDesc");
   $("html5MultiHeading").textContent = t("html5MultiTitle");
