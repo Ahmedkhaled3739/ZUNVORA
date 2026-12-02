@@ -31,6 +31,12 @@ const STATIC_ROUTES = new Map([
   ['/assets/icons/game_tictactoe_tibo_1796226470562.jpg', { file: 'assets/icons/game_tictactoe_tibo_1796226470562.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/game_snake_tibo_1796226470760.jpg', { file: 'assets/icons/game_snake_tibo_1796226470760.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/game_bubblenado_tibo_1796226470418.jpg', { file: 'assets/icons/game_bubblenado_tibo_1796226470418.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/icons/game_solitaire_tibo_1796227517697.jpg', { file: 'assets/icons/game_solitaire_tibo_1796227517697.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/icons/game_minesweeper_tibo_1796227516284.jpg', { file: 'assets/icons/game_minesweeper_tibo_1796227516284.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/icons/game_sudoku_tibo_1796227516248.jpg', { file: 'assets/icons/game_sudoku_tibo_1796227516248.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/icons/game_mahjong_tibo_1796227515297.jpg', { file: 'assets/icons/game_mahjong_tibo_1796227515297.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', { file: 'assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/icons/game_brickbreaker_tibo_1796227516650.jpg', { file: 'assets/icons/game_brickbreaker_tibo_1796227516650.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
 ]);
 
 const GAME_CAPACITY = new Map([

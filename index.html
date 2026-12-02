@@ -9,23 +9,28 @@
 <meta property="og:description" content="العب ألعاب المتصفح الأونلاين والألعاب الجماعية مع أصدقائك على ZUNVORA.">
 <meta property="og:type" content="website">
 <title>ZUNVORA — YOUR WORLD OF GAMES</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='55%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M18 20h28L24 44h22' fill='none' stroke='url(%23g)' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#0b1120;
-  --surface:#131c31;
-  --surface-2:#1a2642;
-  --surface-3:#223154;
-  --border:rgba(255,255,255,0.09);
-  --border-strong:rgba(255,255,255,0.16);
+  --bg:#060913;
+  --surface:#0f172a;
+  --surface-2:#162038;
+  --surface-3:#1f2c4a;
+  --glass-bg:rgba(15,23,42,0.86);
+  --glass-bg-soft:rgba(22,32,56,0.78);
+  --border:rgba(255,255,255,0.1);
+  --border-strong:rgba(255,255,255,0.18);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.12);
   --gold:#f59e0b;
-  --gold-soft:#efbd52;
+  --gold-soft:#fbbf24;
   --emerald:#10b981;
   --emerald-dark:#059669;
   --sky:#38bdf8;
+  --purple:#8b5cf6;
   --danger:#f87171;
   --text:#f8fafc;
   --muted:#94a3b8;
@@ -37,13 +42,14 @@
 
 *{box-sizing:border-box}
 
-html,body{margin:0;padding:0;background:var(--bg);color:var(--text)}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);overflow-x:hidden}
 
 body{
   min-height:100vh;
   background:
-    radial-gradient(ellipse 80% 420px at 50% -80px, rgba(56,189,248,0.11), transparent 70%),
-    radial-gradient(ellipse 60% 340px at 85% 0%, rgba(245,158,11,0.08), transparent 65%),
+    radial-gradient(ellipse 80% 420px at 20% -80px, rgba(139,92,246,0.16), transparent 70%),
+    radial-gradient(ellipse 75% 420px at 55% -60px, rgba(56,189,248,0.13), transparent 70%),
+    radial-gradient(ellipse 55% 320px at 88% 0%, rgba(245,158,11,0.11), transparent 65%),
     var(--bg);
   font-family:'Cairo','Outfit',system-ui,-apple-system,sans-serif;
   line-height:1.55;
@@ -74,9 +80,18 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   position:sticky;
   top:0;
   z-index:120;
-  background:rgba(11,17,32,0.92);
-  backdrop-filter:blur(12px);
+  background:var(--glass-bg);
   border-bottom:1px solid var(--border);
+  box-shadow:var(--glass-highlight), 0 8px 32px rgba(0,0,0,0.35);
+}
+@supports ((-webkit-backdrop-filter:blur(12px)) or (backdrop-filter:blur(12px))){
+  .site-header,.sidebar-drawer,.hero-spotlight,.player-topbar,.info-panel,.modal-box,.search-input,.sort-select,.drawer-backdrop,.modal-backdrop{
+    -webkit-backdrop-filter:blur(14px);
+    backdrop-filter:blur(14px);
+  }
+  .site-header{background:rgba(10,16,32,0.74)}
+  .hero-spotlight,.player-topbar,.info-panel,.modal-box{background:rgba(15,23,42,0.68)}
+  .sidebar-drawer{background:rgba(12,19,36,0.82)}
 }
 .header-inner{
   max-width:1320px;
@@ -98,7 +113,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   width:42px;
   height:42px;
   padding:0;
-  background:var(--surface);
+  background:var(--glass-bg-soft);
   border:1px solid var(--border-strong);
   border-radius:11px;
   color:var(--text);
@@ -108,6 +123,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 }
 .menu-btn:hover{border-color:var(--gold);color:var(--gold)}
 
+/* ========= شعار ZUNVORA الحصري المتحرك ========= */
 .brand-link{
   display:inline-flex;
   align-items:center;
@@ -118,28 +134,71 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   text-decoration:none;
   white-space:nowrap;
   flex-shrink:0;
+  animation:zunvoraEntrance .7s var(--ease) both;
 }
-.brand-mark{
-  width:34px;
-  height:34px;
-  border-radius:10px;
-  background:linear-gradient(135deg,#f59e0b,#d97706);
-  color:#0b1120;
-  display:grid;
-  place-items:center;
-  font-family:'Outfit',sans-serif;
-  font-weight:800;
-  font-size:19px;
-  box-shadow:0 4px 14px rgba(245,158,11,0.28);
+.brand-svg-emblem{
+  width:38px;
+  height:38px;
   flex-shrink:0;
+  filter:drop-shadow(0 0 10px rgba(56,189,248,0.28));
+  transition:transform .28s var(--ease), filter .28s ease;
+  animation:zunvoraBreathe 4.8s ease-in-out infinite;
+}
+.brand-link:hover .brand-svg-emblem{
+  transform:scale(1.06) rotate(-3deg);
+  filter:drop-shadow(0 0 14px rgba(245,158,11,0.45));
+}
+.brand-text-stack{
+  display:flex;
+  flex-direction:column;
+  line-height:1;
 }
 .brand-wordmark{
+  position:relative;
+  display:inline-block;
   font-family:'Outfit',sans-serif;
   font-weight:800;
   font-size:21px;
-  letter-spacing:1.4px;
-  color:#ffffff;
+  letter-spacing:1.6px;
+  background:linear-gradient(110deg,#ffffff 0%,#e2e8f0 35%,#38bdf8 52%,#fbbf24 72%,#ffffff 100%);
+  background-size:240% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
   white-space:nowrap;
+  animation:zunvoraSheen 6.5s ease-in-out infinite;
+}
+.brand-sub-tagline{
+  font-family:'Outfit',sans-serif;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:1.8px;
+  color:var(--muted);
+  margin-top:3px;
+}
+@keyframes zunvoraEntrance{
+  from{opacity:0;transform:translateY(-4px) scale(0.96)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes zunvoraBreathe{
+  0%,100%{filter:drop-shadow(0 0 8px rgba(56,189,248,0.25))}
+  50%{filter:drop-shadow(0 0 14px rgba(245,158,11,0.38))}
+}
+@keyframes zunvoraSheen{
+  0%,100%{background-position:100% 50%}
+  50%{background-position:0% 50%}
+}
+@media(max-width:460px){
+  .brand-svg-emblem{width:32px;height:32px}
+  .brand-sub-tagline{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:0.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:0.01ms!important;
+  }
+  .brand-wordmark{color:#fff;-webkit-text-fill-color:#fff;background:none}
 }
 
 .top-nav{
@@ -507,6 +566,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   gap:12px;
   margin-bottom:22px;
 }
+.search-sort-row{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+}
+@media(min-width:680px){
+  .search-sort-row{
+    grid-template-columns:1fr auto;
+    align-items:center;
+  }
+}
 .search-bar-wrap{
   position:relative;
   display:flex;
@@ -525,11 +595,12 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   height:48px;
   padding-inline-start:44px;
   padding-inline-end:44px;
-  background:var(--surface);
+  background:var(--glass-bg);
   border:1px solid var(--border-strong);
   border-radius:14px;
   color:#fff;
   font-size:14.5px;
+  box-shadow:var(--glass-highlight);
 }
 .search-input::placeholder{color:var(--muted)}
 .search-clear-btn{
@@ -544,6 +615,29 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   display:grid;
   place-items:center;
 }
+.sort-wrap{
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.sort-label{
+  font-size:12.5px;
+  font-weight:700;
+  color:var(--muted);
+  white-space:nowrap;
+}
+.sort-select{
+  height:48px;
+  padding:0 14px;
+  background:var(--glass-bg);
+  border:1px solid var(--border-strong);
+  border-radius:14px;
+  color:#fff;
+  font-size:13.5px;
+  font-weight:700;
+  cursor:pointer;
+  box-shadow:var(--glass-highlight);
+}
 .category-tabs{
   display:flex;
   align-items:center;
@@ -555,7 +649,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 .category-tabs::-webkit-scrollbar{display:none}
 .cat-tab{
   padding:8px 15px;
-  background:var(--surface);
+  background:var(--glass-bg-soft);
   border:1px solid var(--border);
   border-radius:10px;
   color:var(--muted);
@@ -567,8 +661,8 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 }
 .cat-tab:hover{color:#fff;border-color:var(--border-strong)}
 .cat-tab.active{
-  background:var(--gold);
-  color:#0b1120;
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  color:#060913;
   border-color:var(--gold);
 }
 
@@ -648,13 +742,14 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 .portal-card{
   flex:0 0 228px;
   scroll-snap-align:start;
-  background:var(--surface);
+  background:linear-gradient(160deg,rgba(26,38,66,0.88),rgba(13,20,38,0.94));
   border:1px solid var(--border);
   border-radius:16px;
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  transition:transform .18s var(--ease), border-color .18s ease;
+  box-shadow:var(--glass-highlight), 0 10px 26px rgba(0,0,0,0.32);
+  transition:transform .2s var(--ease), border-color .2s ease, box-shadow .2s ease;
 }
 @media(max-width:480px){
   .portal-card{flex:0 0 185px}
@@ -664,18 +759,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   width:100%;
 }
 .portal-card:hover{
-  transform:translateY(-3px);
-  border-color:rgba(245,158,11,0.55);
+  transform:translateY(-4px);
+  border-color:rgba(245,158,11,0.58);
+  box-shadow:var(--glass-highlight), 0 16px 34px rgba(0,0,0,0.44), 0 0 18px rgba(56,189,248,0.12);
 }
 .portal-thumb{
   position:relative;
   width:100%;
   aspect-ratio:16/10;
-  background:#0e172b;
+  background:#091122;
   overflow:hidden;
   cursor:pointer;
 }
-.portal-thumb img{
+.portal-thumb img,.portal-thumb svg{
   width:100%;
   height:100%;
   object-fit:cover;
@@ -719,6 +815,10 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   white-space:nowrap;
   overflow:hidden;
   text-overflow:ellipsis;
+}
+.meta-new-accent{
+  color:var(--gold-soft);
+  font-weight:700;
 }
 .card-play-btn{
   margin-top:auto;
@@ -960,6 +1060,73 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 .compat-row:last-child{border-bottom:0;padding-bottom:0}
 .compat-key{color:var(--muted)}
 .compat-val{color:#fff;font-weight:700}
+
+/* نماذج تسجيل الدخول بالبريد الإلكتروني وكلمة المرور */
+.email-auth-box{
+  text-align:start;
+  display:grid;
+  gap:8px;
+  margin-top:6px;
+}
+.auth-mode-switch{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:6px;
+  margin-bottom:4px;
+}
+.auth-mode-btn{
+  padding:9px 10px!important;
+  margin:0!important;
+  font-size:12.5px!important;
+  background:var(--surface-2)!important;
+  color:var(--muted)!important;
+  border:1px solid var(--border)!important;
+}
+.auth-mode-btn.active{
+  background:linear-gradient(135deg,rgba(245,158,11,0.22),rgba(56,189,248,0.14))!important;
+  color:#fff!important;
+  border-color:var(--gold)!important;
+}
+.auth-field{
+  width:100%;
+  padding:12px 13px;
+  background:rgba(10,16,32,0.85);
+  border:1px solid var(--border-strong);
+  border-radius:12px;
+  color:#fff;
+  font-size:14px;
+}
+.auth-inline-link{
+  background:transparent!important;
+  color:var(--sky)!important;
+  padding:4px 0!important;
+  margin:0!important;
+  font-size:12.5px!important;
+  font-weight:600!important;
+  width:auto!important;
+  text-align:start;
+  justify-self:start;
+}
+.auth-inline-link:hover{text-decoration:underline}
+.verify-banner{
+  background:linear-gradient(135deg,rgba(245,158,11,0.16),rgba(56,189,248,0.1));
+  border:1px solid rgba(245,158,11,0.5);
+  border-radius:14px;
+  padding:12px 14px;
+  margin-bottom:12px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  text-align:start;
+  font-size:13px;
+}
+.verify-banner-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
 
 /* ========= قسم MULTIPLAYER + ألعاب XO الأصلية ========= */
 .mp-shell{
@@ -1274,9 +1441,28 @@ button:focus-visible,input:focus-visible,a:focus-visible{
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
-      <a href="#online-games" id="brandHomeLink" class="brand-link">
-        <span class="brand-mark" aria-hidden="true">Z</span>
-        <span class="brand-wordmark">ZUNVORA</span>
+      <a href="#online-games" id="brandHomeLink" class="brand-link" aria-label="ZUNVORA Home">
+        <svg class="brand-svg-emblem" viewBox="0 0 64 64" aria-hidden="true">
+          <defs>
+            <linearGradient id="zvGradPrimary" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#f59e0b"/>
+              <stop offset="50%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#38bdf8"/>
+            </linearGradient>
+            <linearGradient id="zvGradGlass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#1e293b"/>
+              <stop offset="100%" stop-color="#090e1c"/>
+            </linearGradient>
+          </defs>
+          <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="url(#zvGradGlass)" stroke="url(#zvGradPrimary)" stroke-width="2.5"/>
+          <polygon points="32,9 53,20.5 53,43.5 32,55 11,43.5 11,20.5" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>
+          <path d="M20 22h24L22 42h22" fill="none" stroke="url(#zvGradPrimary)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="46" cy="22" r="2.6" fill="#38bdf8"/>
+        </svg>
+        <span class="brand-text-stack">
+          <span class="brand-wordmark">ZUNVORA</span>
+          <span class="brand-sub-tagline">YOUR WORLD OF GAMES</span>
+        </span>
       </a>
     </div>
 
@@ -1316,9 +1502,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   <aside class="sidebar-drawer" role="dialog" aria-modal="true" aria-label="ZUNVORA Navigation">
     <div>
       <div class="drawer-top">
-        <div>
-          <div class="brand-wordmark" style="font-size:20px">ZUNVORA</div>
-          <div class="drawer-tagline">YOUR WORLD OF GAMES</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <svg class="brand-svg-emblem" style="width:32px;height:32px" viewBox="0 0 64 64" aria-hidden="true">
+            <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+            <path d="M20 22h24L22 42h22" fill="none" stroke="#fbbf24" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div>
+            <div class="brand-wordmark" style="font-size:20px">ZUNVORA</div>
+            <div class="drawer-tagline">YOUR WORLD OF GAMES</div>
+          </div>
         </div>
         <button id="drawerCloseBtn" class="drawer-close" type="button" aria-label="Close">✕</button>
       </div>
@@ -1390,17 +1582,28 @@ button:focus-visible,input:focus-visible,a:focus-visible{
     <!-- لعبة مميزة في أعلى الصفحة -->
     <div id="heroSpotlight" class="hero-spotlight"></div>
 
-    <!-- مربع البحث والتصنيفات داخل ONLINE GAMES -->
+    <!-- مربع البحث والفرز والتصنيفات داخل ONLINE GAMES -->
     <div class="discovery-toolbar">
-      <div class="search-bar-wrap">
-        <span class="search-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-        </span>
-        <input id="gameSearchInput" class="search-input" type="search" placeholder="ابحث عن لعبة بالاسم أو التصنيف...">
-        <button id="searchClearBtn" class="search-clear-btn" type="button" hidden aria-label="Clear search">✕</button>
+      <div class="search-sort-row">
+        <div class="search-bar-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="gameSearchInput" class="search-input" type="search" placeholder="ابحث عن لعبة بالاسم أو التصنيف...">
+          <button id="searchClearBtn" class="search-clear-btn" type="button" hidden aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="sort-wrap">
+          <label id="sortLabel" class="sort-label" for="sortSelect">الترتيب:</label>
+          <select id="sortSelect" class="sort-select" aria-label="Sort games">
+            <option value="featured">المميزة</option>
+            <option value="newest">الأحدث</option>
+            <option value="most_played">الأكثر لعبًا</option>
+          </select>
+        </div>
       </div>
 
       <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Game categories"></div>
@@ -1478,6 +1681,15 @@ button:focus-visible,input:focus-visible,a:focus-visible{
         <div id="playerCompatList" class="compat-list"></div>
       </div>
     </div>
+
+    <div id="similarGamesSection" class="game-section" hidden>
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <h2 id="similarGamesTitle" class="section-title">ألعاب مشابهة</h2>
+        </div>
+      </div>
+      <div id="similarGamesGrid" class="games-results-grid"></div>
+    </div>
   </section>
 
   <!-- 3. قسم MULTIPLAYER (يحفظ لعبة XO الأصلية + Connect 4 + Snakes + Classic Ludo + Firebase) -->
@@ -1496,7 +1708,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{
     <section id="authScreen" hidden>
       <div class="card featured">
         <h2 id="authTitle">تسجيل الدخول للمباريات الجماعية</h2>
-        <p id="authDesc" class="small">ادخل بحساب Google لحفظ الآيدي والتقييم والسجل، أو ادخل كضيف</p>
+        <p id="authDesc" class="small">ادخل بحساب Google أو البريد الإلكتروني لحفظ الآيدي والتقييم والسجل، أو ادخل كضيف</p>
 
         <button id="googleLoginBtn" class="gsi-material-button" type="button">
           <div class="gsi-material-button-content-wrapper">
@@ -1512,6 +1724,18 @@ button:focus-visible,input:focus-visible,a:focus-visible{
           </div>
         </button>
 
+        <div id="authEmailDivider" class="divider">أو بالبريد الإلكتروني</div>
+        <form id="lobbyEmailForm" class="email-auth-box" novalidate>
+          <div class="auth-mode-switch">
+            <button id="lobbyModeSignIn" class="auth-mode-btn active" type="button">تسجيل الدخول</button>
+            <button id="lobbyModeSignUp" class="auth-mode-btn" type="button">إنشاء حساب</button>
+          </div>
+          <input id="lobbyEmailInput" class="auth-field" type="email" autocomplete="email" placeholder="البريد الإلكتروني" dir="ltr" required>
+          <input id="lobbyPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
+          <button id="lobbyResetPassBtn" class="auth-inline-link" type="button">نسيت كلمة المرور؟</button>
+          <button id="lobbyEmailSubmitBtn" type="submit">دخول بالبريد الإلكتروني</button>
+        </form>
+
         <div id="authDivider" class="divider">أو</div>
         <button id="guestLogin" class="secondary" type="button">الدخول كضيف</button>
       </div>
@@ -1519,6 +1743,13 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 
     <!-- قائمة اللعب الجماعي (بعد تسجيل الدخول) -->
     <section id="lobby" hidden>
+      <div id="emailVerifyBanner" class="verify-banner" hidden>
+        <div id="emailVerifyText"></div>
+        <div class="verify-banner-actions">
+          <button id="resendVerifyBtn" class="compact-btn" type="button">إعادة إرسال التفعيل</button>
+          <button id="refreshVerifyBtn" class="compact-btn secondary" type="button">تحديث الحالة</button>
+        </div>
+      </div>
       <div class="profile-card">
         <div class="profile-top">
           <div class="player-details">
@@ -1623,7 +1854,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 <div id="authModalBackdrop" class="modal-backdrop" hidden>
   <div class="modal-box auth-box" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <h3 id="authModalTitle">حسابك في ZUNVORA</h3>
-    <p id="authModalDesc" class="small">ادخل بحساب Google لحفظ الآيدي والتقييم وسجل المباريات، أو ادخل كضيف.</p>
+    <p id="authModalDesc" class="small">ادخل بحساب Google أو البريد الإلكتروني لحفظ الآيدي والتقييم وسجل المباريات، أو ادخل كضيف.</p>
 
     <button id="modalGoogleLoginBtn" class="gsi-material-button" type="button">
       <div class="gsi-material-button-content-wrapper">
@@ -1639,6 +1870,19 @@ button:focus-visible,input:focus-visible,a:focus-visible{
       </div>
     </button>
 
+    <div id="modalEmailDivider" class="divider">أو بالبريد الإلكتروني</div>
+    <form id="modalEmailForm" class="email-auth-box" novalidate>
+      <div class="auth-mode-switch">
+        <button id="modalModeSignIn" class="auth-mode-btn active" type="button">تسجيل الدخول</button>
+        <button id="modalModeSignUp" class="auth-mode-btn" type="button">إنشاء حساب</button>
+      </div>
+      <input id="modalEmailInput" class="auth-field" type="email" autocomplete="email" placeholder="البريد الإلكتروني" dir="ltr" required>
+      <input id="modalPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
+      <button id="modalResetPassBtn" class="auth-inline-link" type="button">نسيت كلمة المرور؟</button>
+      <button id="modalEmailSubmitBtn" type="submit">دخول بالبريد الإلكتروني</button>
+    </form>
+
+    <div id="modalGuestDivider" class="divider">أو</div>
     <button id="modalGuestLoginBtn" class="secondary" type="button">الدخول كضيف</button>
     <button id="closeAuthModalBtn" class="secondary" type="button" style="margin-top:8px">إغلاق</button>
   </div>
@@ -1692,6 +1936,10 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
   linkWithPopup,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  sendPasswordResetEmail,
+  sendEmailVerification,
   signOut,
   setPersistence,
   browserLocalPersistence
@@ -1711,6 +1959,7 @@ const $ = id => document.getElementById(id);
 const LAST_ROOM_KEY = "xo_last_room";
 const MUSIC_MUTED_KEY = "xo_music_muted";
 const LANG_KEY = "xo_lang";
+const PLAY_COUNTS_KEY = "zunvora_play_counts";
 const IS_ANDROID_APP =
   navigator.userAgent.includes("XOOnlineAndroidApp") ||
   typeof window.XOAndroidBridge !== "undefined";
@@ -1831,181 +2080,377 @@ const PROVIDERS = {
     hideProviderLinkAllowed: false,
     homepage: "https://gamedistribution.com/",
     notes: "Connector ready for approved publisher accounts."
+  },
+  gamepix: {
+    id: "gamepix",
+    name: "GamePix",
+    status: "ready",
+    adsPolicy: "pending_review",
+    embeddingPermission: "requires_partner_verification",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://www.gamepix.com/",
+    notes: "Connector ready for partner-verified GamePix HTML5 embeds."
   }
 };
 
+/* رسومات SVG مخصصة عالية الوضوح لألعاب Tibo Games التكميلية */
+function svgArtDataUrl(kind){
+  const scenes = {
+    "spider-solitaire": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0d2137"/><stop offset="100%" stop-color="#07111f"/></linearGradient></defs><rect width="320" height="200" fill="url(#bg)"/><circle cx="265" cy="40" r="64" fill="rgba(56,189,248,0.12)"/><g transform="translate(38 28)"><rect x="0" y="0" width="54" height="78" rx="8" fill="#172554" stroke="#38bdf8" stroke-width="1.5"/><rect x="46" y="14" width="54" height="78" rx="8" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/><rect x="92" y="28" width="54" height="78" rx="8" fill="#f8fafc" stroke="#f59e0b" stroke-width="2"/><path d="M119 46c-10 11-16 18-16 25a9 9 0 0 0 14 7l-4 10h12l-4-10a9 9 0 0 0 14-7c0-7-6-14-16-25z" fill="#0f172a"/><rect x="148" y="42" width="54" height="78" rx="8" fill="#0f172a" stroke="#fbbf24" stroke-width="2"/><path d="M175 60c-9 10-14 16-14 23a8 8 0 0 0 12 6l-3 9h10l-3-9a8 8 0 0 0 12-6c0-7-5-13-14-23z" fill="#fbbf24"/><circle cx="218" cy="112" r="18" fill="rgba(16,185,129,0.2)" stroke="#10b981" stroke-width="2"/><path d="M210 112h16M218 104v16" stroke="#10b981" stroke-width="2.5" stroke-linecap="round"/></g></svg>`,
+    "freecell": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#081a24"/><rect x="20" y="18" width="60" height="36" rx="6" fill="rgba(255,255,255,0.06)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="92" y="18" width="60" height="36" rx="6" fill="rgba(255,255,255,0.06)" stroke="#38bdf8" stroke-width="1.5" stroke-dasharray="4 3"/><rect x="168" y="18" width="60" height="36" rx="6" fill="rgba(245,158,11,0.12)" stroke="#f59e0b" stroke-width="1.5"/><rect x="240" y="18" width="60" height="36" rx="6" fill="rgba(16,185,129,0.12)" stroke="#10b981" stroke-width="1.5"/><g transform="translate(24 72)"><rect x="0" y="0" width="46" height="68" rx="6" fill="#f8fafc"/><path d="M23 20l11 14-11 14-11-14z" fill="#dc2626"/><rect x="56" y="10" width="46" height="68" rx="6" fill="#f1f5f9"/><circle cx="79" cy="40" r="10" fill="#0f172a"/><rect x="112" y="20" width="46" height="68" rx="6" fill="#f8fafc"/><path d="M135 42c-7-8-14-3-14 4 0 7 14 15 14 15s14-8 14-15c0-7-7-12-14-4z" fill="#e11d48"/><rect x="168" y="8" width="46" height="68" rx="6" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/><rect x="224" y="18" width="46" height="68" rx="6" fill="#f8fafc"/><path d="M247 36l9 12-9 12-9-12z" fill="#0f172a"/></g></svg>`,
+    "pyramid-solitaire": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="pbg" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1c122e"/><stop offset="100%" stop-color="#090b18"/></linearGradient></defs><rect width="320" height="200" fill="url(#pbg)"/><polygon points="160,18 286,174 34,174" fill="rgba(245,158,11,0.09)" stroke="rgba(245,158,11,0.35)" stroke-width="1.5"/><g fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"><rect x="142" y="24" width="36" height="48" rx="5" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/><rect x="120" y="64" width="36" height="48" rx="5"/><rect x="164" y="64" width="36" height="48" rx="5"/><rect x="98" y="104" width="36" height="48" rx="5"/><rect x="142" y="104" width="36" height="48" rx="5"/><rect x="186" y="104" width="36" height="48" rx="5"/><rect x="76" y="138" width="36" height="46" rx="5"/><rect x="120" y="138" width="36" height="46" rx="5"/><rect x="164" y="138" width="36" height="46" rx="5"/><rect x="208" y="138" width="36" height="46" rx="5"/></g><path d="M160 39l8 10-8 10-8-10z" fill="#d97706"/></svg>`,
+    "tripeaks-solitaire": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><defs><linearGradient id="tp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0a2832"/><stop offset="100%" stop-color="#0b1120"/></linearGradient></defs><rect width="320" height="200" fill="url(#tp)"/><path d="M18 158L82 44l60 98 48-96 58 98 32-52 24 66z" fill="rgba(16,185,129,0.16)" stroke="#10b981" stroke-width="1.5"/><g fill="#f8fafc" stroke="#38bdf8" stroke-width="1.5"><rect x="64" y="34" width="34" height="46" rx="5"/><rect x="143" y="34" width="34" height="46" rx="5"/><rect x="222" y="34" width="34" height="46" rx="5"/><rect x="44" y="84" width="34" height="46" rx="5"/><rect x="84" y="84" width="34" height="46" rx="5"/><rect x="123" y="84" width="34" height="46" rx="5"/><rect x="163" y="84" width="34" height="46" rx="5"/><rect x="202" y="84" width="34" height="46" rx="5"/><rect x="242" y="84" width="34" height="46" rx="5"/></g><rect x="136" y="136" width="48" height="48" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/><circle cx="160" cy="160" r="9" fill="#fbbf24"/></svg>`,
+    "sos": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#0d1528"/><g transform="translate(76 22)"><rect x="0" y="0" width="168" height="156" rx="14" fill="#162340" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><line x1="56" y1="10" x2="56" y2="146" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><line x1="112" y1="10" x2="112" y2="146" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><line x1="10" y1="52" x2="158" y2="52" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><line x1="10" y1="104" x2="158" y2="104" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><line x1="28" y1="26" x2="140" y2="130" stroke="#10b981" stroke-width="6" stroke-linecap="round" opacity="0.75"/><circle cx="84" cy="78" r="14" fill="none" stroke="#38bdf8" stroke-width="5"/><path d="M36 20c-8-4-17 1-14 7 2 5 14 4 14 10 0 7-11 8-17 4" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><path d="M148 122c-8-4-17 1-14 7 2 5 14 4 14 10 0 7-11 8-17 4" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><circle cx="140" cy="26" r="12" fill="none" stroke="#f472b6" stroke-width="4.5"/></g></svg>`,
+    "peg-solitaire": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#131024"/><g transform="translate(88 18)"><polygon points="48,0 96,0 96,48 144,48 144,112 96,112 96,160 48,160 48,112 0,112 0,48 48,48" fill="#1f1b38" stroke="#f59e0b" stroke-width="2.2"/><circle cx="62" cy="20" r="8" fill="#38bdf8"/><circle cx="84" cy="20" r="8" fill="#38bdf8"/><circle cx="62" cy="42" r="8" fill="#38bdf8"/><circle cx="84" cy="42" r="8" fill="#38bdf8"/><circle cx="24" cy="68" r="8" fill="#fbbf24"/><circle cx="46" cy="68" r="8" fill="#fbbf24"/><circle cx="73" cy="68" r="9" fill="#090d1a" stroke="#f59e0b" stroke-width="2"/><circle cx="100" cy="68" r="8" fill="#fbbf24"/><circle cx="122" cy="68" r="8" fill="#fbbf24"/><circle cx="62" cy="96" r="8" fill="#10b981"/><circle cx="84" cy="96" r="8" fill="#10b981"/><circle cx="62" cy="122" r="8" fill="#8b5cf6"/><circle cx="84" cy="122" r="8" fill="#8b5cf6"/><circle cx="62" cy="144" r="8" fill="#8b5cf6"/><circle cx="84" cy="144" r="8" fill="#8b5cf6"/></g></svg>`,
+    "tower-of-hanoi": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#0c1528"/><rect x="28" y="158" width="264" height="16" rx="8" fill="#334155"/><rect x="72" y="42" width="10" height="118" rx="5" fill="#94a3b8"/><rect x="155" y="42" width="10" height="118" rx="5" fill="#94a3b8"/><rect x="238" y="42" width="10" height="118" rx="5" fill="#94a3b8"/><rect x="34" y="138" width="86" height="18" rx="9" fill="#6366f1"/><rect x="44" y="116" width="66" height="18" rx="9" fill="#38bdf8"/><rect x="54" y="94" width="46" height="18" rx="9" fill="#10b981"/><rect x="210" y="138" width="66" height="18" rx="9" fill="#f59e0b"/><path d="M88 64c26-22 108-22 142 0" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><polygon points="235,66 224,60 227,72" fill="#fbbf24"/></svg>`,
+    "block-puzzle": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#091122"/><g transform="translate(50 22)"><rect x="0" y="0" width="144" height="144" rx="12" fill="#111d38" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><rect x="12" y="12" width="28" height="28" rx="6" fill="#38bdf8"/><rect x="44" y="12" width="28" height="28" rx="6" fill="#38bdf8"/><rect x="76" y="12" width="28" height="28" rx="6" fill="#38bdf8"/><rect x="12" y="44" width="28" height="28" rx="6" fill="#8b5cf6"/><rect x="12" y="76" width="28" height="28" rx="6" fill="#8b5cf6"/><rect x="44" y="76" width="28" height="28" rx="6" fill="#8b5cf6"/><rect x="76" y="76" width="28" height="28" rx="6" fill="#10b981"/><rect x="108" y="76" width="28" height="28" rx="6" fill="#10b981"/><rect x="76" y="108" width="28" height="28" rx="6" fill="#f59e0b"/><rect x="108" y="108" width="28" height="28" rx="6" fill="#f59e0b"/><rect x="168" y="34" width="28" height="28" rx="6" fill="#fbbf24"/><rect x="198" y="34" width="28" height="28" rx="6" fill="#fbbf24"/><rect x="168" y="64" width="28" height="28" rx="6" fill="#fbbf24"/><rect x="168" y="104" width="28" height="28" rx="6" fill="#f43f5e"/><rect x="198" y="104" width="28" height="28" rx="6" fill="#f43f5e"/></g></svg>`
+  };
+  const svg = scenes[kind] || scenes["block-puzzle"];
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
 /* ============================================================================
  * قائمة الألعاب الموحدة والقابلة للتوسيع (ZUNVORA CATALOG)
- * لإضافة لعبة جديدة مستقبلًا (أو لعبة بترخيص White Label):
- * أضف عنصرًا هنا فقط بالبيانات القياسية وبيانات الترخيص والمطور وستظهر تلقائيًا
- * في الصفحة الرئيسية، البحث، التصنيفات المناسبة، وصفحة التشغيل المستقلة.
+ * تضم 18 لعبة رسمية من Tibo Games بدون تكرار + Playgama + 4 ألعاب جماعية
  * ============================================================================ */
-const CATALOG_GAMES = [
-  {
+function buildTiboEntry({
+  id,
+  title,
+  titleAr,
+  description,
+  descriptionAr,
+  slug,
+  image,
+  svgArt,
+  category,
+  tags,
+  gameType = "single",
+  maxPlayers = 1,
+  isFeatured = false,
+  isNew = true,
+  isPopular = false,
+  releaseOrder = 10
+}){
+  const art = image || svgArtDataUrl(svgArt || slug);
+  const url = "https://tibogames.com/embed/" + slug + "/";
+  return {
+    id,
+    title,
+    titleAr: titleAr || title,
+    description,
+    descriptionAr,
+    slug,
+    image: art,
+    icon: art,
+    providerId: "tibo_games",
+    provider: "Tibo Games",
+    developerName: "Tibo Games",
+    providerGameId: slug,
+    gameURL: url,
+    embedURL: url,
+    category,
+    tags: [...tags, "Tibo Games", "No Ads"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "square",
+    gameType,
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: title + " – free game by Tibo Games",
+    attributionUrl: url,
+    isFeatured,
+    isNew,
+    isPopular,
+    releaseOrder,
+    internalGameId: null,
+    maxPlayers
+  };
+}
+
+const CATALOG_GAMES_RAW = [
+  /* 4 ألعاب Tibo Games الموجودة مسبقًا (بدون تكرار) */
+  buildTiboEntry({
     id: "tibo-tic-tac-toe",
     title: "Tic Tac Toe",
-    titleAr: "Tic Tac Toe",
     description: "Classic 3x3 Tic Tac Toe with solo AI difficulty modes and local 2-player pass-and-play on the same device. Clean, responsive, and ad-free.",
     descriptionAr: "لعبة إكس أو الكلاسيكية (3×3) للعب الفردي ضد الكمبيوتر أو اللعب الثنائي المحلي على نفس الجهاز بسرعة وخفة وبدون إعلانات.",
     slug: "tic-tac-toe",
     image: "/assets/icons/game_tictactoe_tibo_1796226470562.jpg",
-    icon: "/assets/icons/game_tictactoe_tibo_1796226470562.jpg",
-    providerId: "tibo_games",
-    provider: "Tibo Games",
-    developerName: "Tibo Games",
-    providerGameId: "tic-tac-toe",
-    gameURL: "https://tibogames.com/embed/tic-tac-toe/",
-    embedURL: "https://tibogames.com/embed/tic-tac-toe/",
     category: ["Puzzle"],
-    tags: ["Tic Tac Toe", "XO", "Puzzle", "Single Player", "Local Multiplayer", "No Ads", "Tibo Games"],
-    supportedLanguages: ["English"],
-    mobileReady: true,
-    platforms: ["Android", "iOS", "Desktop"],
-    screenOrientation: "square",
+    tags: ["Tic Tac Toe", "XO", "Puzzle", "Single Player", "Local Multiplayer"],
     gameType: "single_or_local",
-    requiresInternet: true,
-    inAppPurchases: false,
-    adsStatus: "no_ads",
-    embeddingPermission: "allowed_free_with_attribution",
-    licenseType: "attribution_required",
-    whiteLabelBrandAllowed: false,
-    hideProviderLinkAllowed: false,
-    requiredLegalNotice: "",
-    attributionText: "Tic Tac Toe – free game by Tibo Games",
-    attributionUrl: "https://tibogames.com/embed/tic-tac-toe/",
+    maxPlayers: 2,
     isFeatured: true,
-    isNew: true,
+    isNew: false,
     isPopular: true,
-    internalGameId: null,
-    maxPlayers: 2
-  },
-  {
+    releaseOrder: 4
+  }),
+  buildTiboEntry({
     id: "tibo-snake",
     title: "Snake",
-    titleAr: "Snake",
     description: "Retro arcade Snake built for touchscreens and desktop keyboards. Collect food, grow longer, and chase a high score with zero ads.",
     descriptionAr: "لعبة الثعبان الكلاسيكية بنمط الأركيد متوافقة مع شاشات اللمس ولوحة المفاتيح للّعب الفردي المباشر بدون إعلانات.",
     slug: "snake",
     image: "/assets/icons/game_snake_tibo_1796226470760.jpg",
-    icon: "/assets/icons/game_snake_tibo_1796226470760.jpg",
-    providerId: "tibo_games",
-    provider: "Tibo Games",
-    developerName: "Tibo Games",
-    providerGameId: "snake",
-    gameURL: "https://tibogames.com/embed/snake/",
-    embedURL: "https://tibogames.com/embed/snake/",
     category: ["Arcade"],
-    tags: ["Snake", "Arcade", "Retro", "Single Player", "No Ads", "Tibo Games"],
-    supportedLanguages: ["English"],
-    mobileReady: true,
-    platforms: ["Android", "iOS", "Desktop"],
-    screenOrientation: "square",
-    gameType: "single",
-    requiresInternet: true,
-    inAppPurchases: false,
-    adsStatus: "no_ads",
-    embeddingPermission: "allowed_free_with_attribution",
-    licenseType: "attribution_required",
-    whiteLabelBrandAllowed: false,
-    hideProviderLinkAllowed: false,
-    requiredLegalNotice: "",
-    attributionText: "Snake – free game by Tibo Games",
-    attributionUrl: "https://tibogames.com/embed/snake/",
+    tags: ["Snake", "Arcade", "Retro", "Single Player"],
     isFeatured: false,
-    isNew: true,
+    isNew: false,
     isPopular: true,
-    internalGameId: null,
-    maxPlayers: 1
-  },
-  {
+    releaseOrder: 3
+  }),
+  buildTiboEntry({
     id: "tibo-bubblenado",
     title: "Bubblenado",
-    titleAr: "Bubblenado",
     description: "Dynamic bubble shooter set inside a swirling storm—aim your shots carefully before missed bubbles push the ceiling down.",
     descriptionAr: "لعبة تصويب فقاعات سريعة الإيقاع وسط عاصفة دوّارة؛ صوّب بدقة قبل انخفاض السقف عند كل رمية ضائعة وبدون إعلانات.",
     slug: "bubblenado",
     image: "/assets/icons/game_bubblenado_tibo_1796226470418.jpg",
-    icon: "/assets/icons/game_bubblenado_tibo_1796226470418.jpg",
-    providerId: "tibo_games",
-    provider: "Tibo Games",
-    developerName: "Tibo Games",
-    providerGameId: "bubblenado",
-    gameURL: "https://tibogames.com/embed/bubblenado/",
-    embedURL: "https://tibogames.com/embed/bubblenado/",
     category: ["Arcade"],
-    tags: ["Bubblenado", "Bubble Shooter", "Arcade", "Single Player", "No Ads", "Tibo Games"],
-    supportedLanguages: ["English"],
-    mobileReady: true,
-    platforms: ["Android", "iOS", "Desktop"],
-    screenOrientation: "square",
-    gameType: "single",
-    requiresInternet: true,
-    inAppPurchases: false,
-    adsStatus: "no_ads",
-    embeddingPermission: "allowed_free_with_attribution",
-    licenseType: "attribution_required",
-    whiteLabelBrandAllowed: false,
-    hideProviderLinkAllowed: false,
-    requiredLegalNotice: "",
-    attributionText: "Bubblenado – free game by Tibo Games",
-    attributionUrl: "https://tibogames.com/embed/bubblenado/",
+    tags: ["Bubblenado", "Bubble Shooter", "Arcade", "Single Player"],
     isFeatured: true,
-    isNew: true,
+    isNew: false,
     isPopular: true,
-    internalGameId: null,
-    maxPlayers: 1
-  },
-  {
+    releaseOrder: 2
+  }),
+  buildTiboEntry({
     id: "2048",
     title: "2048",
-    titleAr: "2048",
     description: "Slide numbered tiles on a 4x4 grid to combine matching numbers and reach the 2048 tile. Lightweight, responsive, and ad-free.",
     descriptionAr: "لعبة الأرقام والألغاز الشهيرة 2048: حرّك المربعات وادمج الأرقام المتشابهة للوصول إلى الرقم 2048 بسرعة وخفة وبدون إعلانات.",
     slug: "2048",
     image: "/assets/icons/game_2048_puzzle_1796225658824.jpg",
-    icon: "/assets/icons/game_2048_puzzle_1796225658824.jpg",
-    providerId: "tibo_games",
-    provider: "Tibo Games",
-    developerName: "Tibo Games",
-    providerGameId: "2048",
-    gameURL: "https://tibogames.com/embed/2048/",
-    embedURL: "https://tibogames.com/embed/2048/",
     category: ["Puzzle"],
-    tags: ["2048", "Puzzle", "Numbers", "Logic", "No Ads", "Single Player", "Tibo Games"],
-    supportedLanguages: ["English"],
-    mobileReady: true,
-    platforms: ["Android", "iOS", "Desktop"],
-    screenOrientation: "square",
-    gameType: "single",
-    requiresInternet: true,
-    inAppPurchases: false,
-    adsStatus: "no_ads",
-    embeddingPermission: "allowed_free_with_attribution",
-    licenseType: "attribution_required",
-    whiteLabelBrandAllowed: false,
-    hideProviderLinkAllowed: false,
-    requiredLegalNotice: "",
-    attributionText: "2048 – free game by Tibo Games",
-    attributionUrl: "https://tibogames.com/embed/2048/",
+    tags: ["2048", "Puzzle", "Numbers", "Logic", "Single Player"],
+    isFeatured: true,
+    isNew: false,
+    isPopular: true,
+    releaseOrder: 1
+  }),
+
+  /* 14 لعبة متبقية من كتالوج Tibo Games الرسمي */
+  buildTiboEntry({
+    id: "tibo-solitaire",
+    title: "Solitaire",
+    description: "Timeless Klondike Solitaire card game with crisp visual layout, undo support, and smooth touch/mouse card dragging without ads.",
+    descriptionAr: "لعبة سوليتير كلوندايك الكلاسيكية لترتيب أوراق اللعب بواجهة مريحة وسحب سلس بدون إعلانات.",
+    slug: "solitaire",
+    image: "/assets/icons/game_solitaire_tibo_1796227517697.jpg",
+    category: ["Card Games"],
+    tags: ["Solitaire", "Klondike", "Card Games", "Single Player"],
     isFeatured: true,
     isNew: true,
     isPopular: true,
-    internalGameId: null,
-    maxPlayers: 1
-  },
+    releaseOrder: 18
+  }),
+  buildTiboEntry({
+    id: "tibo-spider-solitaire",
+    title: "Spider Solitaire",
+    description: "Build descending sequences from King to Ace across multiple suits in classic Spider Solitaire—clean HTML5 card strategy.",
+    descriptionAr: "لعبة سبايدر سوليتير لترتيب سلاسل الأوراق التنازلية بذكاء وصبر عبر عدة مستويات صعوبة وبدون إعلانات.",
+    slug: "spider-solitaire",
+    svgArt: "spider-solitaire",
+    category: ["Card Games"],
+    tags: ["Spider Solitaire", "Card Games", "Single Player"],
+    isFeatured: false,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 17
+  }),
+  buildTiboEntry({
+    id: "tibo-freecell",
+    title: "FreeCell",
+    description: "Strategic open-card FreeCell Solitaire where nearly every deal is solvable using the four open cells wisely.",
+    descriptionAr: "لعبة فري سيل الاستراتيجية حيث تظهر كل الأوراق منذ البداية مع أربع خانات حرة للتخطيط الدقيق.",
+    slug: "freecell",
+    svgArt: "freecell",
+    category: ["Card Games"],
+    tags: ["FreeCell", "Solitaire", "Card Games", "Single Player"],
+    isFeatured: false,
+    isNew: true,
+    isPopular: false,
+    releaseOrder: 16
+  }),
+  buildTiboEntry({
+    id: "tibo-pyramid-solitaire",
+    title: "Pyramid Solitaire",
+    description: "Pair exposed pyramid cards adding up to 13 to clear the entire ancient card pyramid cleanly without ads.",
+    descriptionAr: "لعبة سوليتير الهرم: اجمع كل ورقتين مجموعهما 13 لإزالة أوراق الهرم بالكامل بتركيز وتخطيط.",
+    slug: "pyramid-solitaire",
+    svgArt: "pyramid-solitaire",
+    category: ["Card Games"],
+    tags: ["Pyramid Solitaire", "Card Games", "Single Player"],
+    isFeatured: false,
+    isNew: true,
+    isPopular: false,
+    releaseOrder: 15
+  }),
+  buildTiboEntry({
+    id: "tibo-tripeaks-solitaire",
+    title: "TriPeaks Solitaire",
+    description: "Climb three card peaks by chaining cards one rank higher or lower than your waste pile in fast, relaxing TriPeaks play.",
+    descriptionAr: "لعبة تراي بيكس سوليتير السريعة لإزالة القمم الثلاث عبر اختيار أوراق أعلى أو أقل بدرجة واحدة.",
+    slug: "tripeaks-solitaire",
+    svgArt: "tripeaks-solitaire",
+    category: ["Card Games"],
+    tags: ["TriPeaks Solitaire", "Card Games", "Single Player"],
+    isFeatured: false,
+    isNew: true,
+    isPopular: false,
+    releaseOrder: 14
+  }),
+  buildTiboEntry({
+    id: "tibo-minesweeper",
+    title: "Minesweeper",
+    description: "Classic Minesweeper logic puzzle—deduce hidden mine coordinates from neighbor counts, place flags, and clear every safe tile.",
+    descriptionAr: "لعبة كاسحة الألغام الكلاسيكية لاكتشاف المواقع الآمنة وتحديد الألغام بالأعلام بالمنطق الرياضي الدقيق.",
+    slug: "minesweeper",
+    image: "/assets/icons/game_minesweeper_tibo_1796227516284.jpg",
+    category: ["Puzzle"],
+    tags: ["Minesweeper", "Logic", "Puzzle", "Single Player"],
+    isFeatured: false,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 13
+  }),
+  buildTiboEntry({
+    id: "tibo-sos",
+    title: "SOS",
+    description: "Pen-and-paper classic SOS board game on a clean digital grid—form S-O-S sequences against AI or a second local player.",
+    descriptionAr: "لعبة SOS الشهيرة لتكوين سلسلة S-O-S أفقيًا أو عموديًا أو قطريًا ضد الذكاء الاصطناعي أو لاعب محلي.",
+    slug: "sos",
+    svgArt: "sos",
+    category: ["Puzzle"],
+    tags: ["SOS", "Board", "Puzzle", "Single Player", "Local Multiplayer"],
+    gameType: "single_or_local",
+    maxPlayers: 2,
+    isFeatured: false,
+    isNew: true,
+    isPopular: false,
+    releaseOrder: 12
+  }),
+  buildTiboEntry({
+    id: "tibo-sudoku",
+    title: "Sudoku",
+    description: "Clean 9x9 Sudoku logic puzzles with notes, conflict highlights, and balanced difficulty modes for calm daily brain training.",
+    descriptionAr: "لعبة سودوكو للألغاز المنطقية 9×9 مع تدوين الملاحظات ومستويات متعددة لتنشيط الذهن بدون إعلانات.",
+    slug: "sudoku",
+    image: "/assets/icons/game_sudoku_tibo_1796227516248.jpg",
+    category: ["Puzzle"],
+    tags: ["Sudoku", "Numbers", "Logic", "Puzzle", "Single Player"],
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 11
+  }),
+  buildTiboEntry({
+    id: "tibo-peg-solitaire",
+    title: "Peg Solitaire",
+    description: "Traditional wooden-style Peg Solitaire: jump pegs orthogonally to remove pieces until only a single center peg remains.",
+    descriptionAr: "لعبة الأوتاد الكلاسيكية (Peg Solitaire): اقفز بالأوتاد لإزالتها حتى يتبقى وتد واحد فقط في المنتصف.",
+    slug: "peg-solitaire",
+    svgArt: "peg-solitaire",
+    category: ["Puzzle"],
+    tags: ["Peg Solitaire", "Brain", "Puzzle", "Single Player"],
+    isFeatured: false,
+    isNew: true,
+    isPopular: false,
+    releaseOrder: 10
+  }),
+  buildTiboEntry({
+    id: "tibo-tower-of-hanoi",
+    title: "Tower of Hanoi",
+    description: "Move all stacked discs from the first peg to the last peg in minimal moves—never place a larger disc onto a smaller one.",
+    descriptionAr: "لغز برج هانوي الشهير: انقل جميع الأقراص بين الأعمدة بأقل عدد من الحركات دون وضع قرص أكبر فوق أصغر.",
+    slug: "tower-of-hanoi",
+    svgArt: "tower-of-hanoi",
+    category: ["Puzzle"],
+    tags: ["Tower of Hanoi", "Logic", "Puzzle", "Single Player"],
+    isFeatured: false,
+    isNew: true,
+    isPopular: false,
+    releaseOrder: 9
+  }),
+  buildTiboEntry({
+    id: "tibo-block-puzzle",
+    title: "Block Puzzle",
+    description: "Drop polyomino blocks into a 10x10 grid to clear full rows and columns for combo streaks with no time pressure.",
+    descriptionAr: "لعبة ترتيب المكعبات الذهنية: ضع القطع لإكمال صفوف أو أعمدة كاملة وحقق أعلى نقاط بأسلوب هادئ وبدون إعلانات.",
+    slug: "block-puzzle",
+    svgArt: "block-puzzle",
+    category: ["Puzzle"],
+    tags: ["Block Puzzle", "Blocks", "Puzzle", "Casual", "Single Player"],
+    isFeatured: false,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 8
+  }),
+  buildTiboEntry({
+    id: "tibo-mahjong",
+    title: "Mahjong",
+    description: "Classic Mahjong Solitaire tile matching—pair free exposed ivory tiles to clear multi-layered layouts calmly without ads.",
+    descriptionAr: "لعبة ماجونغ الكلاسيكية لمطابقة الأحجار المتشابهة وكشف الطبقات بهدوء وتركيز وبدون إعلانات.",
+    slug: "mahjong",
+    image: "/assets/icons/game_mahjong_tibo_1796227515297.jpg",
+    category: ["Puzzle", "Casual"],
+    tags: ["Mahjong", "Matching", "Puzzle", "Casual", "Single Player"],
+    isFeatured: false,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 7
+  }),
+  buildTiboEntry({
+    id: "tibo-bubble-shooter",
+    title: "Bubble Shooter",
+    description: "Aim and pop clusters of 3 or more colored bubbles in this crisp, responsive arcade Bubble Shooter without ads.",
+    descriptionAr: "لعبة قاذف الفقاعات الكلاسيكية: طابق 3 فقاعات أو أكثر من نفس اللون وحقق أعلى نتيجة بدون إعلانات.",
+    slug: "bubble-shooter",
+    image: "/assets/icons/game_bubbleshooter_tibo_1796227516313.jpg",
+    category: ["Arcade"],
+    tags: ["Bubble Shooter", "Bubbles", "Arcade", "Single Player"],
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 6
+  }),
+  buildTiboEntry({
+    id: "tibo-brick-breaker",
+    title: "Brick Breaker",
+    description: "Deflect the energy ball with your paddle to smash glowing brick formations and collect arcade power-ups.",
+    descriptionAr: "لعبة كسر الطوب الكلاسيكية: تحكم بالمضرب لصد الكرة وتحطيم صفوف الطوب وجمع المكافآت السريعة.",
+    slug: "brick-breaker",
+    image: "/assets/icons/game_brickbreaker_tibo_1796227516650.jpg",
+    category: ["Arcade"],
+    tags: ["Brick Breaker", "Breakout", "Arcade", "Single Player"],
+    isFeatured: false,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 5
+  }),
+
+  /* لعبة Playgama الرسمية الحالية */
   {
     id: "piece-of-cake-merge-bake",
     title: "Piece of Cake: Merge & Bake",
     titleAr: "Piece of Cake: Merge & Bake",
     description: "A merge, puzzle, and café management game where players collect ingredients, discover recipes, renovate the family café, and unlock new locations.",
     descriptionAr: "لعبة دمج وألغاز وإدارة مقهى. يجمع اللاعب المكونات ويكتشف الوصفات ويعيد ترميم مقهى العائلة ويفتح مناطق ومواقع جديدة.",
-    slug: "piece-of-cake-merge-bake",
+    slug: "piece-of-cake-merge--bake",
     image: "https://static.playgama.com/p-img/pg/piece-of-cake-merge--bake/big_preview/b772122937124aa6b59d6e130537c8a8?width=448",
     icon: "https://static.playgama.com/p-img/pg/piece-of-cake-merge--bake/icon/db5eeee7fee34af1984e6c7ff9199283?width=448",
     providerId: "playgama",
     provider: "Playgama",
     developerName: "Playgama Partner Studio",
-    providerGameId: "piece-of-cake-merge--bake",
+    providerGameId: "97426",
     gameURL: "https://playgama.com/game/piece-of-cake-merge--bake",
     embedURL: "https://playgama.com/export/game/piece-of-cake-merge--bake?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
     category: ["Puzzle", "Cooking", "Casual"],
@@ -2028,6 +2473,7 @@ const CATALOG_GAMES = [
     isFeatured: true,
     isNew: true,
     isPopular: true,
+    releaseOrder: 19,
     internalGameId: null,
     maxPlayers: 1
   },
@@ -2066,6 +2512,7 @@ const CATALOG_GAMES = [
     isFeatured: false,
     isNew: false,
     isPopular: true,
+    releaseOrder: 4,
     internalGameId: "xo",
     maxPlayers: 2
   },
@@ -2104,6 +2551,7 @@ const CATALOG_GAMES = [
     isFeatured: false,
     isNew: false,
     isPopular: true,
+    releaseOrder: 4,
     internalGameId: "connect4",
     maxPlayers: 2
   },
@@ -2142,6 +2590,7 @@ const CATALOG_GAMES = [
     isFeatured: false,
     isNew: false,
     isPopular: true,
+    releaseOrder: 4,
     internalGameId: "snakes",
     maxPlayers: 3
   },
@@ -2180,10 +2629,35 @@ const CATALOG_GAMES = [
     isFeatured: true,
     isNew: true,
     isPopular: true,
+    releaseOrder: 5,
     internalGameId: "ludo",
     maxPlayers: 4
   }
 ];
+
+function dedupeCatalogGames(list){
+  const seenIds = new Set();
+  const seenUrls = new Set();
+  const seenProviderKeys = new Set();
+  const out = [];
+  for(const g of list){
+    const idKey = (g.id || "").toLowerCase();
+    const urlKey = g.embedURL ? g.embedURL.trim().replace(/\/+$/, "").toLowerCase() : "";
+    const provKey = g.providerId && g.providerGameId
+      ? (g.providerId + ":" + g.providerGameId).toLowerCase()
+      : "";
+    if(seenIds.has(idKey) || (urlKey && seenUrls.has(urlKey)) || (provKey && seenProviderKeys.has(provKey))){
+      continue;
+    }
+    seenIds.add(idKey);
+    if(urlKey) seenUrls.add(urlKey);
+    if(provKey) seenProviderKeys.add(provKey);
+    out.push(g);
+  }
+  return out;
+}
+
+const CATALOG_GAMES = dedupeCatalogGames(CATALOG_GAMES_RAW);
 
 /* الألعاب الجماعية الداخلية (تغذي غرفة Firebase الحالية) */
 const GAMES = [
@@ -2228,19 +2702,22 @@ const GAMES = [
 const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
 const CATEGORY_LABELS = {
-  all: { ar: "جميع الألعاب", en: "All" },
+  all: { ar: "جميع الألعاب", en: "All Games" },
+  Popular: { ar: "الألعاب الشائعة", en: "Popular" },
+  New: { ar: "الألعاب الجديدة", en: "New" },
   NoAds: { ar: "بدون إعلانات", en: "No Ads" },
   Puzzle: { ar: "ألغاز", en: "Puzzle" },
-  Cooking: { ar: "طبخ", en: "Cooking" },
-  Casual: { ar: "خفيفة", en: "Casual" },
-  Adventure: { ar: "مغامرات", en: "Adventure" },
-  Racing: { ar: "سباقات", en: "Racing" },
   Arcade: { ar: "أركيد", en: "Arcade" },
+  Casual: { ar: "خفيفة", en: "Casual" },
+  "Card Games": { ar: "ألعاب الورق", en: "Card Games" },
+  Adventure: { ar: "مغامرات", en: "Adventure" },
+  Cooking: { ar: "طبخ", en: "Cooking" },
+  Racing: { ar: "سباقات", en: "Racing" },
   Multiplayer: { ar: "جماعية", en: "Multiplayer" }
 };
 
 function getDynamicCategoryDefs(){
-  const orderedIds = ["all", "NoAds", "Puzzle", "Cooking", "Casual", "Adventure", "Racing", "Arcade"];
+  const orderedIds = ["all", "Popular", "New", "NoAds", "Puzzle", "Arcade", "Casual", "Card Games", "Adventure", "Cooking", "Racing"];
   CATALOG_GAMES.forEach(g => {
     (g.category || []).forEach(cat => {
       if(cat && !orderedIds.some(existing => existing.toLowerCase() === cat.toLowerCase())){
@@ -2280,8 +2757,15 @@ const I18N = {
     signInHeader: "تسجيل الدخول",
     drawerOnlineSub: "اكتشف والعب أونلاين فورًا",
     drawerMultiSub: "ألعاب جماعية مع الأصدقاء",
-    searchPlaceholder: "ابحث بالاسم أو المزود أو التصنيف (مثال: 2048، Tibo Games، Cake، طبخ، بدون إعلانات)...",
+    searchPlaceholder: "ابحث بالاسم أو المزود أو التصنيف (مثال: Solitaire، 2048، Tibo Games، بدون إعلانات)...",
     searchResultsTitle: "نتائج البحث والتصنيف",
+    sortLabel: "الترتيب:",
+    sortFeatured: "المميزة",
+    sortNewest: "الأحدث",
+    sortMostPlayed: "الأكثر لعبًا",
+    newLabel: "جديد",
+    playsCountSuffix: "مرات لعب",
+    similarGamesTitle: "ألعاب مشابهة",
     resetFilter: "عرض الكل",
     noSearchMatches: "لا توجد ألعاب مطابقة لبحثك حاليًا.",
     upcomingInCategory: "لا توجد ألعاب مضافة في هذا التصنيف بعد — ستظهر هنا فور إضافتها إلى القائمة.",
@@ -2334,10 +2818,29 @@ const I18N = {
     html5MultiEmpty: "هذا القسم مهيأ لاستقبال ألعاب HTML5 الجماعية الجديدة التي ستضيفها لاحقًا دون التأثير على لعبة XO الأصلية.",
     offlineBanner: "انقطع الاتصال بالإنترنت. جارٍ محاولة إعادة الاتصال...",
     authTitle: "تسجيل الدخول للمباريات الجماعية",
-    authDesc: "ادخل بحساب Google لحفظ الآيدي والتقييم والسجل، أو ادخل كضيف",
+    authDesc: "ادخل بحساب Google أو البريد الإلكتروني لحفظ الآيدي والتقييم والسجل، أو ادخل كضيف",
     authModalTitle: "حسابك في ZUNVORA",
-    authModalDesc: "ادخل بحساب Google لحفظ الآيدي والتقييم وسجل المباريات، أو ادخل كضيف.",
+    authModalDesc: "ادخل بحساب Google أو البريد الإلكتروني لحفظ الآيدي والتقييم وسجل المباريات، أو ادخل كضيف.",
     googleBtn: "الدخول بحساب Google",
+    emailDivider: "أو بالبريد الإلكتروني",
+    emailSignInTab: "تسجيل الدخول",
+    emailSignUpTab: "إنشاء حساب",
+    emailPlaceholder: "البريد الإلكتروني",
+    passPlaceholder: "كلمة المرور (6+ أحرف)",
+    forgotPass: "نسيت كلمة المرور؟",
+    emailSubmitSignIn: "دخول بالبريد الإلكتروني",
+    emailSubmitSignUp: "إنشاء حساب بالبريد",
+    enterValidEmail: "أدخل بريدًا إلكترونيًا صحيحًا.",
+    enterValidPass: "كلمة المرور يجب أن تكون 6 أحرف على الأقل.",
+    signedInEmail: "تم تسجيل الدخول بالبريد الإلكتروني بنجاح.",
+    signedUpEmail: "تم إنشاء الحساب وإرسال رابط التفعيل إلى بريدك الإلكتروني.",
+    resetEmailSent: "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.",
+    verifyBannerUnverified: "حسابك غير مفعّل بعد عبر البريد الإلكتروني. تحقق من صندوق الوارد.",
+    resendVerify: "إعادة إرسال التفعيل",
+    refreshVerify: "تحديث الحالة",
+    verifySentToast: "تم إرسال رسالة التفعيل مجددًا.",
+    emailVerifiedToast: "تم تأكيد بريدك الإلكتروني بنجاح!",
+    emailMode: "البريد الإلكتروني",
     or: "أو",
     guestBtn: "الدخول كضيف",
     guestMode: "حساب ضيف (مجهول)",
@@ -2415,8 +2918,15 @@ const I18N = {
     signInHeader: "Sign In",
     drawerOnlineSub: "Browse & play games instantly",
     drawerMultiSub: "Real-time rooms with friends",
-    searchPlaceholder: "Search by title, provider, category, or tags (e.g. 2048, Tibo Games, Cake, No Ads)...",
+    searchPlaceholder: "Search by title, provider, category, or tags (e.g. Solitaire, 2048, Tibo Games, No Ads)...",
     searchResultsTitle: "Filtered Results",
+    sortLabel: "Sort:",
+    sortFeatured: "Featured",
+    sortNewest: "Newest",
+    sortMostPlayed: "Most Played",
+    newLabel: "New",
+    playsCountSuffix: "plays",
+    similarGamesTitle: "Similar Games",
     resetFilter: "Show All",
     noSearchMatches: "No games match your search right now.",
     upcomingInCategory: "No games added to this category yet — any game added to CATALOG_GAMES will appear here automatically.",
@@ -2469,10 +2979,29 @@ const I18N = {
     html5MultiEmpty: "Ready for new HTML5 multiplayer games you design later without touching Classic XO or Firebase rooms.",
     offlineBanner: "Internet disconnected. Trying to reconnect...",
     authTitle: "Sign In for Multiplayer",
-    authDesc: "Sign in with Google to save your fixed ID, Rank & Match History, or join as Guest",
+    authDesc: "Sign in with Google or Email/Password to save your ID, Rank & Match History, or continue as Guest",
     authModalTitle: "ZUNVORA Account",
-    authModalDesc: "Sign in with Google to keep your Player ID, Rank, and Match History, or continue as Guest.",
+    authModalDesc: "Sign in with Google or Email/Password to keep your Player ID, Rank, and Match History, or continue as Guest.",
     googleBtn: "Sign in with Google",
+    emailDivider: "Or with Email",
+    emailSignInTab: "Sign In",
+    emailSignUpTab: "Create Account",
+    emailPlaceholder: "Email address",
+    passPlaceholder: "Password (6+ chars)",
+    forgotPass: "Forgot password?",
+    emailSubmitSignIn: "Sign In with Email",
+    emailSubmitSignUp: "Create Email Account",
+    enterValidEmail: "Please enter a valid email address.",
+    enterValidPass: "Password must be at least 6 characters.",
+    signedInEmail: "Signed in with Email successfully.",
+    signedUpEmail: "Account created! A verification email has been sent.",
+    resetEmailSent: "Password reset link sent to your email.",
+    verifyBannerUnverified: "Your email address is not verified yet. Please check your inbox.",
+    resendVerify: "Resend Verification",
+    refreshVerify: "Refresh Status",
+    verifySentToast: "Verification email sent again.",
+    emailVerifiedToast: "Your email is now verified!",
+    emailMode: "Email",
     or: "OR",
     guestBtn: "Continue as Guest",
     guestMode: "Guest Account",
@@ -2553,10 +3082,59 @@ const t = key => (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] |
 /* حالة التنقل في المنصة */
 let activeSection = "online"; // "online" | "multiplayer" | "player"
 let activeCategory = "all";
+let activeSort = "featured"; // "featured" | "newest" | "most_played"
 let searchQuery = "";
 let activePortalGame = null;
 let embedLoadTimer = null;
 let isPseudoFullscreen = false;
+let lobbyEmailMode = "signin"; // "signin" | "signup"
+let modalEmailMode = "signin";
+
+function loadPlayCounts(){
+  try{
+    const raw = localStorage.getItem(PLAY_COUNTS_KEY);
+    if(!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === "object" ? parsed : {};
+  }catch(_){
+    return {};
+  }
+}
+
+function getRealPlayCount(gameId){
+  const counts = loadPlayCounts();
+  return Math.max(0, Number(counts[gameId]) || 0);
+}
+
+function recordRealGamePlay(gameId){
+  if(!gameId) return;
+  try{
+    const counts = loadPlayCounts();
+    counts[gameId] = (Number(counts[gameId]) || 0) + 1;
+    localStorage.setItem(PLAY_COUNTS_KEY, JSON.stringify(counts));
+  }catch(_){}
+}
+
+function sortCatalogList(list){
+  const copy = [...list];
+  if(activeSort === "most_played"){
+    copy.sort((a, b) => {
+      const diff = getRealPlayCount(b.id) - getRealPlayCount(a.id);
+      if(diff !== 0) return diff;
+      return (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0);
+    });
+  }else if(activeSort === "newest"){
+    copy.sort((a, b) => (b.releaseOrder || 0) - (a.releaseOrder || 0));
+  }else{
+    copy.sort((a, b) => {
+      const fa = (a.isFeatured ? 2 : 0) + (a.isPopular ? 1 : 0);
+      const fb = (b.isFeatured ? 2 : 0) + (b.isPopular ? 1 : 0);
+      if(fb !== fa) return fb - fa;
+      return (b.releaseOrder || 0) - (a.releaseOrder || 0);
+    });
+  }
+  return copy;
+}
 
 /* حالة Firebase والغرف */
 let app, db, auth, googleProvider;
@@ -2901,16 +3479,24 @@ function createPortalGameCard(game){
   title.textContent = gameDisplayTitle(game);
   title.onclick = () => launchPortalGame(game);
 
+  const meta = document.createElement("div");
+  meta.className = "portal-card-meta";
+  const plays = getRealPlayCount(game.id);
   const metaParts = [
     (game.category || []).slice(0, 2).join(" / "),
     licensing.displayProvider
   ].filter(Boolean);
-  if(game.adsStatus === "no_ads"){
-    metaParts.push(t("adsNoAdsLabel"));
+  if(plays > 0){
+    metaParts.push(plays + " " + t("playsCountSuffix"));
   }
-  const meta = document.createElement("div");
-  meta.className = "portal-card-meta";
   meta.textContent = metaParts.join(" · ");
+  if(game.isNew){
+    meta.appendChild(document.createTextNode(" · "));
+    const newSpan = document.createElement("span");
+    newSpan.className = "meta-new-accent";
+    newSpan.textContent = t("newLabel");
+    meta.appendChild(newSpan);
+  }
 
   const playBtn = document.createElement("button");
   playBtn.type = "button";
@@ -3017,7 +3603,11 @@ function renderCategoryTabs(){
 
 function matchesSearchAndCategory(game){
   if(activeCategory !== "all"){
-    if(activeCategory === "Multiplayer"){
+    if(activeCategory === "Popular"){
+      if(!game.isPopular) return false;
+    }else if(activeCategory === "New"){
+      if(!game.isNew) return false;
+    }else if(activeCategory === "Multiplayer"){
       if(game.gameType !== "multiplayer") return false;
     }else if(activeCategory === "NoAds"){
       if(game.adsStatus !== "no_ads") return false;
@@ -3049,6 +3639,8 @@ function matchesSearchAndCategory(game){
   const arCategoryMap = {
     "ألغاز": "puzzle",
     "الغاز": "puzzle",
+    "ورق": "card games",
+    "سوليتير": "solitaire",
     "طبخ": "cooking",
     "مغامرات": "adventure",
     "خفيفة": "casual",
@@ -3122,14 +3714,14 @@ function buildCarouselSection(titleAr, titleEn, games, allowEmptyNotice = false)
 }
 
 function renderOnlineGamesCatalog(){
-  const hasFilter = activeCategory !== "all" || searchQuery.trim().length > 0;
+  const hasFilter = activeCategory !== "all" || searchQuery.trim().length > 0 || activeSort !== "featured";
   const resultsWrap = $("searchResultsSection");
   const rowsWrap = $("discoveryRowsContainer");
 
   $("searchClearBtn").hidden = searchQuery.trim().length === 0;
 
   if(hasFilter){
-    const filtered = CATALOG_GAMES.filter(matchesSearchAndCategory);
+    const filtered = sortCatalogList(CATALOG_GAMES.filter(matchesSearchAndCategory));
     resultsWrap.hidden = false;
     $("searchResultsTitle").textContent = t("searchResultsTitle");
     $("searchResultsCount").textContent = "(" + filtered.length + ")";
@@ -3151,21 +3743,23 @@ function renderOnlineGamesCatalog(){
   }
 
   rowsWrap.innerHTML = "";
+  const sortedAll = sortCatalogList(CATALOG_GAMES);
   const byCategory = catName =>
-    CATALOG_GAMES.filter(g => (g.category || []).some(c => c.toLowerCase() === catName.toLowerCase()));
+    sortedAll.filter(g => (g.category || []).some(c => c.toLowerCase() === catName.toLowerCase()));
 
   const sections = [
-    { ar: "الألعاب الشائعة", en: "Popular Games", list: CATALOG_GAMES.filter(g => g.isPopular), emptyNote: false },
-    { ar: "الألعاب الجديدة", en: "New Games", list: CATALOG_GAMES.filter(g => g.isNew), emptyNote: false },
-    { ar: "الألعاب المميزة", en: "Featured Games", list: CATALOG_GAMES.filter(g => g.isFeatured), emptyNote: false },
-    { ar: "ألعاب بدون إعلانات", en: "Ad-Free Games", list: CATALOG_GAMES.filter(g => g.adsStatus === "no_ads"), emptyNote: false },
+    { ar: "الألعاب الشائعة", en: "Popular Games", list: sortedAll.filter(g => g.isPopular), emptyNote: false },
+    { ar: "الألعاب الجديدة", en: "New Games", list: sortedAll.filter(g => g.isNew), emptyNote: false },
+    { ar: "الألعاب المميزة", en: "Featured Games", list: sortedAll.filter(g => g.isFeatured), emptyNote: false },
+    { ar: "ألعاب الورق", en: "Card Games", list: byCategory("Card Games"), emptyNote: false },
     { ar: "ألعاب الألغاز", en: "Puzzle Games", list: byCategory("Puzzle"), emptyNote: true },
-    { ar: "المغامرات", en: "Adventure Games", list: byCategory("Adventure"), emptyNote: true },
+    { ar: "الأركيد", en: "Arcade Games", list: byCategory("Arcade"), emptyNote: true },
+    { ar: "ألعاب بدون إعلانات", en: "Ad-Free Games", list: sortedAll.filter(g => g.adsStatus === "no_ads"), emptyNote: false },
     { ar: "الألعاب الخفيفة", en: "Casual Games", list: byCategory("Casual"), emptyNote: true },
     { ar: "الطبخ", en: "Cooking Games", list: byCategory("Cooking"), emptyNote: true },
+    { ar: "المغامرات", en: "Adventure Games", list: byCategory("Adventure"), emptyNote: true },
     { ar: "السباقات", en: "Racing Games", list: byCategory("Racing"), emptyNote: true },
-    { ar: "الأركيد", en: "Arcade Games", list: byCategory("Arcade"), emptyNote: true },
-    { ar: "جميع الألعاب", en: "All Games", list: CATALOG_GAMES, emptyNote: false }
+    { ar: "جميع الألعاب", en: "All Games", list: sortedAll, emptyNote: false }
   ];
 
   sections.forEach(s => {
@@ -3179,6 +3773,10 @@ $("gameSearchInput").addEventListener("input", e => {
   searchQuery = e.target.value || "";
   renderOnlineGamesCatalog();
 });
+$("sortSelect").addEventListener("change", e => {
+  activeSort = e.target.value || "featured";
+  renderOnlineGamesCatalog();
+});
 $("searchClearBtn").onclick = () => {
   searchQuery = "";
   $("gameSearchInput").value = "";
@@ -3187,7 +3785,9 @@ $("searchClearBtn").onclick = () => {
 $("resetSearchFilterBtn").onclick = () => {
   searchQuery = "";
   activeCategory = "all";
+  activeSort = "featured";
   $("gameSearchInput").value = "";
+  $("sortSelect").value = "featured";
   renderCategoryTabs();
   renderOnlineGamesCatalog();
 };
@@ -3386,17 +3986,49 @@ function renderPlayerMetadata(game){
   });
 }
 
+function renderSimilarGames(game){
+  const sec = $("similarGamesSection");
+  const grid = $("similarGamesGrid");
+  if(!sec || !grid || !game) return;
+  $("similarGamesTitle").textContent = t("similarGamesTitle");
+
+  const targetCats = new Set((game.category || []).map(c => c.toLowerCase()));
+  const targetTags = new Set((game.tags || []).map(tg => tg.toLowerCase()));
+  const scored = CATALOG_GAMES
+    .filter(other => other.id !== game.id && Boolean(other.embedURL))
+    .map(other => {
+      let score = 0;
+      (other.category || []).forEach(c => { if(targetCats.has(c.toLowerCase())) score += 4; });
+      (other.tags || []).forEach(tg => { if(targetTags.has(tg.toLowerCase())) score += 1; });
+      if(other.providerId === game.providerId) score += 2;
+      return { game: other, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6)
+    .map(entry => entry.game);
+
+  grid.innerHTML = "";
+  if(!scored.length){
+    sec.hidden = true;
+    return;
+  }
+  scored.forEach(g => grid.appendChild(createPortalGameCard(g)));
+  sec.hidden = false;
+}
+
 function launchPortalGame(game){
   if(!game) return;
 
   // الألعاب الجماعية الداخلية (XO / Connect 4 / Snakes / Ludo) تفتح في قسم MULTIPLAYER
   if(game.internalGameId && !game.embedURL){
+    recordRealGamePlay(game.id);
     selectedGameId = game.internalGameId;
     renderGamesGrid();
     setActivePortalSection("multiplayer");
     return;
   }
 
+  recordRealGamePlay(game.id);
   activePortalGame = game;
   setActivePortalSection("player", { skipHash: true });
   history.replaceState(null, "", "#game/" + game.slug);
@@ -3408,6 +4040,7 @@ function launchPortalGame(game){
   stage.classList.toggle("portrait", ori === "portrait");
 
   renderPlayerMetadata(game);
+  renderSimilarGames(game);
   startEmbeddedIframe();
 }
 
@@ -3504,9 +4137,11 @@ function renderProfileBadge(){
   hdrBtn.classList.add("signed-in");
 
   $("playerNameText").textContent = name;
+  const hasGoogle = Boolean(user.providerData?.some(p => p.providerId === "google.com"));
+  const modeLabel = hasGoogle ? t("googleMode") : t("emailMode");
   $("playerModeText").textContent = user.isAnonymous
     ? t("guestMode")
-    : (t("googleMode") + (user.email ? ": " + user.email : ""));
+    : (modeLabel + (user.email ? ": " + user.email : ""));
   $("playerCodeText").textContent = userProfile?.playerCode || "...";
 
   const rank = getRankInfo(userProfile?.xp || 0);
@@ -3586,6 +4221,14 @@ function applyLanguage(){
   $("drawerMultiSub").textContent = t("drawerMultiSub");
 
   $("gameSearchInput").placeholder = t("searchPlaceholder");
+  $("sortLabel").textContent = t("sortLabel");
+  const sortSel = $("sortSelect");
+  if(sortSel && sortSel.options.length >= 3){
+    sortSel.options[0].textContent = t("sortFeatured");
+    sortSel.options[1].textContent = t("sortNewest");
+    sortSel.options[2].textContent = t("sortMostPlayed");
+  }
+  $("similarGamesTitle").textContent = t("similarGamesTitle");
   $("mpSectionTitle").textContent = t("mpTitle");
   $("mpSectionDesc").textContent = t("mpDesc");
   $("html5MultiHeading").textContent = t("html5MultiTitle");
@@ -3598,14 +4241,32 @@ function applyLanguage(){
   $("authTitle").textContent = t("authTitle");
   $("authDesc").textContent = t("authDesc");
   $("googleLoginLabel").textContent = t("googleBtn");
+  $("authEmailDivider").textContent = t("emailDivider");
+  $("lobbyModeSignIn").textContent = t("emailSignInTab");
+  $("lobbyModeSignUp").textContent = t("emailSignUpTab");
+  $("lobbyEmailInput").placeholder = t("emailPlaceholder");
+  $("lobbyPassInput").placeholder = t("passPlaceholder");
+  $("lobbyResetPassBtn").textContent = t("forgotPass");
+  $("lobbyEmailSubmitBtn").textContent = lobbyEmailMode === "signup" ? t("emailSubmitSignUp") : t("emailSubmitSignIn");
   $("authDivider").textContent = t("or");
   $("guestLogin").textContent = t("guestBtn");
 
   $("authModalTitle").textContent = t("authModalTitle");
   $("authModalDesc").textContent = t("authModalDesc");
   $("modalGoogleLoginLabel").textContent = t("googleBtn");
+  $("modalEmailDivider").textContent = t("emailDivider");
+  $("modalModeSignIn").textContent = t("emailSignInTab");
+  $("modalModeSignUp").textContent = t("emailSignUpTab");
+  $("modalEmailInput").placeholder = t("emailPlaceholder");
+  $("modalPassInput").placeholder = t("passPlaceholder");
+  $("modalResetPassBtn").textContent = t("forgotPass");
+  $("modalEmailSubmitBtn").textContent = modalEmailMode === "signup" ? t("emailSubmitSignUp") : t("emailSubmitSignIn");
+  $("modalGuestDivider").textContent = t("or");
   $("modalGuestLoginBtn").textContent = t("guestBtn");
   $("closeAuthModalBtn").textContent = t("close");
+  $("emailVerifyText").textContent = t("verifyBannerUnverified");
+  $("resendVerifyBtn").textContent = t("resendVerify");
+  $("refreshVerifyBtn").textContent = t("refreshVerify");
 
   $("playerIdLabel").textContent = t("playerIdLabel");
   $("upgradeWithGoogle").textContent = t("linkGoogle");
@@ -3754,6 +4415,13 @@ function errorText(error){
     "auth/popup-closed-by-user": "تم إغلاق نافذة تسجيل الدخول قبل الإكمال.",
     "auth/popup-blocked": "المتصفح منع النافذة المنبثقة.",
     "auth/credential-already-in-use": "حساب Google مرتبط بحساب آخر بالفعل.",
+    "auth/email-already-in-use": "هذا البريد الإلكتروني مسجل بالفعل.",
+    "auth/invalid-email": "صيغة البريد الإلكتروني غير صحيحة.",
+    "auth/user-not-found": "لا يوجد حساب بهذا البريد الإلكتروني.",
+    "auth/wrong-password": "كلمة المرور غير صحيحة.",
+    "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "auth/weak-password": "كلمة المرور ضعيفة؛ استخدم 6 أحرف على الأقل.",
+    "auth/missing-password": "أدخل كلمة المرور.",
     "permission-denied": "لا توجد صلاحية لتنفيذ العملية."
   };
   return messages[code] || (code ? code + " - " : "") + (error?.message || "Unknown error");
@@ -4098,20 +4766,33 @@ $("authModalBackdrop").onclick = e => {
 };
 
 /* ========= مزامنة Auth ========= */
+function updateEmailVerifyBanner(user){
+  const banner = $("emailVerifyBanner");
+  if(!banner) return;
+  const isPasswordProvider = Boolean(user?.providerData?.some(p => p.providerId === "password"));
+  const needsVerify = Boolean(user && !user.isAnonymous && isPasswordProvider && !user.emailVerified);
+  banner.hidden = !needsVerify;
+  if(needsVerify){
+    $("emailVerifyText").textContent = t("verifyBannerUnverified");
+  }
+}
+
 function syncAuthUi(user){
   uid = user ? user.uid : null;
 
   if(user){
     $("authModalBackdrop").hidden = true;
+    const fallbackMailName = user.email ? user.email.split("@")[0] : "";
     myDisplayName = user.isAnonymous
       ? ((currentLang === "ar" ? "ضيف-" : "Guest-") + user.uid.substring(0, 4))
-      : (user.displayName || user.email || ("Player-" + user.uid.substring(0, 4)));
+      : (user.displayName || fallbackMailName || ("Player-" + user.uid.substring(0, 4)));
 
     if(currentScreen !== "game"){
       showScreen("lobby");
     }
 
     $("upgradeWithGoogle").hidden = !user.isAnonymous;
+    updateEmailVerifyBanner(user);
     renderGamesGrid();
     renderProfileBadge();
 
@@ -4136,6 +4817,7 @@ function syncAuthUi(user){
     currentRoom = null;
     roomData = null;
     sessionStorage.removeItem(LAST_ROOM_KEY);
+    $("emailVerifyBanner").hidden = true;
     $("rejoinCard").hidden = true;
     $("upgradeWithGoogle").hidden = true;
     $("matchmakingBox").hidden = true;
@@ -4161,6 +4843,92 @@ async function googleSignIn(){
     showNoticeDialog(msg);
   }finally{
     isSigningIn = false;
+    authBusy = false;
+  }
+}
+
+async function emailPasswordAuth(emailInputEl, passInputEl, mode){
+  if(authBusy || isSigningIn) return;
+  const email = (emailInputEl?.value || "").trim();
+  const pass = passInputEl?.value || "";
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    showNoticeDialog(t("enterValidEmail"));
+    return;
+  }
+  if(pass.length < 6){
+    showNoticeDialog(t("enterValidPass"));
+    return;
+  }
+
+  try{
+    authBusy = true;
+    if(mode === "signup"){
+      pendingLoginToast = t("signedUpEmail");
+      const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      try{
+        await sendEmailVerification(cred.user);
+      }catch(_){}
+      syncAuthUi(cred.user);
+    }else{
+      pendingLoginToast = t("signedInEmail");
+      const cred = await signInWithEmailAndPassword(auth, email, pass);
+      syncAuthUi(cred.user);
+    }
+  }catch(error){
+    pendingLoginToast = "";
+    const msg = errorText(error);
+    showToast(msg, 4000, true);
+    showNoticeDialog(msg);
+  }finally{
+    authBusy = false;
+  }
+}
+
+async function resetEmailPassword(emailInputEl){
+  if(authBusy) return;
+  const email = (emailInputEl?.value || "").trim();
+  if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    showNoticeDialog(t("enterValidEmail"));
+    return;
+  }
+  try{
+    authBusy = true;
+    await sendPasswordResetEmail(auth, email);
+    showToast(t("resetEmailSent"), 3500);
+  }catch(error){
+    const msg = errorText(error);
+    showToast(msg, 4000, true);
+    showNoticeDialog(msg);
+  }finally{
+    authBusy = false;
+  }
+}
+
+async function resendVerificationEmail(){
+  if(!auth?.currentUser || auth.currentUser.isAnonymous || authBusy) return;
+  try{
+    authBusy = true;
+    await sendEmailVerification(auth.currentUser);
+    showToast(t("verifySentToast"), 3000);
+  }catch(error){
+    showNoticeDialog(errorText(error));
+  }finally{
+    authBusy = false;
+  }
+}
+
+async function refreshVerificationStatus(){
+  if(!auth?.currentUser || authBusy) return;
+  try{
+    authBusy = true;
+    await auth.currentUser.reload();
+    updateEmailVerifyBanner(auth.currentUser);
+    if(auth.currentUser.emailVerified){
+      showToast(t("emailVerifiedToast"), 3000);
+    }
+  }catch(error){
+    showNoticeDialog(errorText(error));
+  }finally{
     authBusy = false;
   }
 }
@@ -5530,6 +6298,39 @@ window.__xoHandleBack = function(){
   }
   return false;
 };
+
+function setLobbyEmailMode(mode){
+  lobbyEmailMode = mode;
+  $("lobbyModeSignIn").classList.toggle("active", mode === "signin");
+  $("lobbyModeSignUp").classList.toggle("active", mode === "signup");
+  $("lobbyPassInput").autocomplete = mode === "signup" ? "new-password" : "current-password";
+  $("lobbyEmailSubmitBtn").textContent = mode === "signup" ? t("emailSubmitSignUp") : t("emailSubmitSignIn");
+}
+function setModalEmailMode(mode){
+  modalEmailMode = mode;
+  $("modalModeSignIn").classList.toggle("active", mode === "signin");
+  $("modalModeSignUp").classList.toggle("active", mode === "signup");
+  $("modalPassInput").autocomplete = mode === "signup" ? "new-password" : "current-password";
+  $("modalEmailSubmitBtn").textContent = mode === "signup" ? t("emailSubmitSignUp") : t("emailSubmitSignIn");
+}
+
+$("lobbyModeSignIn").onclick = () => setLobbyEmailMode("signin");
+$("lobbyModeSignUp").onclick = () => setLobbyEmailMode("signup");
+$("modalModeSignIn").onclick = () => setModalEmailMode("signin");
+$("modalModeSignUp").onclick = () => setModalEmailMode("signup");
+
+$("lobbyEmailForm").onsubmit = e => {
+  e.preventDefault();
+  emailPasswordAuth($("lobbyEmailInput"), $("lobbyPassInput"), lobbyEmailMode);
+};
+$("modalEmailForm").onsubmit = e => {
+  e.preventDefault();
+  emailPasswordAuth($("modalEmailInput"), $("modalPassInput"), modalEmailMode);
+};
+$("lobbyResetPassBtn").onclick = () => resetEmailPassword($("lobbyEmailInput"));
+$("modalResetPassBtn").onclick = () => resetEmailPassword($("modalEmailInput"));
+$("resendVerifyBtn").onclick = resendVerificationEmail;
+$("refreshVerifyBtn").onclick = refreshVerificationStatus;
 
 $("googleLoginBtn").onclick = googleSignIn;
 $("guestLogin").onclick = guestLogin;
