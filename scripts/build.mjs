@@ -19,22 +19,25 @@ if (fs.existsSync(fbConfigSrc)) {
   fs.copyFileSync(fbConfigSrc, path.join(distDir, 'firebase-applet-config.json'));
 }
 
-const royaltySrc = path.join(root, 'assets', 'royalty.mp3');
-if (fs.existsSync(royaltySrc)) {
-  const distAssetsDir = path.join(distDir, 'assets');
-  fs.mkdirSync(distAssetsDir, { recursive: true });
-  fs.copyFileSync(royaltySrc, path.join(distAssetsDir, 'royalty.mp3'));
+const distAssetsDir = path.join(distDir, 'assets');
+fs.mkdirSync(distAssetsDir, { recursive: true });
+
+for (const assetFile of ['royalty.mp3', 'catalog-idev.json']) {
+  const src = path.join(root, 'assets', assetFile);
+  if (fs.existsSync(src)) {
+    fs.copyFileSync(src, path.join(distAssetsDir, assetFile));
+  }
 }
 
 const iconsSrcDir = path.join(root, 'assets', 'icons');
 if (fs.existsSync(iconsSrcDir)) {
-  const distIconsDir = path.join(distDir, 'assets', 'icons');
+  const distIconsDir = path.join(distAssetsDir, 'icons');
   fs.mkdirSync(distIconsDir, { recursive: true });
   for (const file of fs.readdirSync(iconsSrcDir)) {
-    if (file.endsWith('.jpg') || file.endsWith('.png') || file.endsWith('.webp')) {
+    if (/\.(jpg|png|webp|svg)$/i.test(file)) {
       fs.copyFileSync(path.join(iconsSrcDir, file), path.join(distIconsDir, file));
     }
   }
 }
 
-console.log('Built XO ONLINE static files into dist/');
+console.log('Built ZUNVORA static files into dist/');

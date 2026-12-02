@@ -845,6 +845,73 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   font-size:13px;
   text-align:center;
 }
+.all-games-header{
+  background:var(--glass-bg);
+  border:1px solid var(--border-strong);
+  border-radius:18px;
+  padding:18px 20px;
+  margin-bottom:18px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  box-shadow:var(--glass-highlight);
+}
+.all-games-title{
+  margin:0;
+  font-size:24px;
+  font-weight:900;
+  color:#fff;
+  letter-spacing:.4px;
+}
+.all-games-subtitle{
+  margin:4px 0 0;
+  color:var(--muted);
+  font-size:13.5px;
+}
+.all-games-count-line{
+  font-size:14px;
+  font-weight:800;
+  color:var(--gold);
+  font-variant-numeric:tabular-nums;
+}
+.section-view-all-btn{
+  background:transparent;
+  color:var(--gold);
+  border:1px solid rgba(245,158,11,0.35);
+  border-radius:9px;
+  padding:5px 11px;
+  font-size:12px;
+  font-weight:700;
+  white-space:nowrap;
+}
+.section-view-all-btn:hover{border-color:var(--gold);background:rgba(245,158,11,0.1)}
+.pagination-bar{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  margin-top:20px;
+  padding-top:8px;
+}
+.pagination-status{
+  font-size:13px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.load-more-btn{
+  min-width:220px;
+  min-height:44px;
+  padding:10px 24px;
+  background:linear-gradient(135deg,#f59e0b,#d97706);
+  color:#060913;
+  border-radius:12px;
+  font-size:14px;
+  font-weight:800;
+  cursor:pointer;
+}
+.load-more-btn:hover{filter:brightness(1.07)}
 
 /* ========= صفحة تشغيل اللعبة المستقلة ========= */
 .player-page{
@@ -1468,6 +1535,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 
     <nav class="top-nav" aria-label="Main sections">
       <button id="topNavOnlineBtn" class="nav-text-btn active" type="button">ONLINE GAMES</button>
+      <button id="topNavAllBtn" class="nav-text-btn" type="button">ALL GAMES</button>
       <button id="topNavMultiBtn" class="nav-text-btn" type="button">MULTIPLAYER</button>
     </nav>
 
@@ -1531,6 +1599,24 @@ button:focus-visible,input:focus-visible,a:focus-visible{
             <div>
               <div class="drawer-nav-title">ONLINE GAMES</div>
               <div id="drawerOnlineSub" class="drawer-nav-sub">اكتشف والعب أونلاين فورًا</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <button id="drawerAllBtn" class="drawer-nav-item" type="button">
+          <div class="drawer-nav-main">
+            <div class="drawer-nav-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </div>
+            <div>
+              <div class="drawer-nav-title">ALL GAMES</div>
+              <div id="drawerAllSub" class="drawer-nav-sub">تصفح مكتبة الألعاب الكاملة</div>
             </div>
           </div>
           <span>›</span>
@@ -1601,6 +1687,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{
           <select id="sortSelect" class="sort-select" aria-label="Sort games">
             <option value="featured">المميزة</option>
             <option value="newest">الأحدث</option>
+            <option value="name_asc">الاسم (A-Z)</option>
             <option value="most_played">الأكثر لعبًا</option>
           </select>
         </div>
@@ -1619,10 +1706,53 @@ button:focus-visible,input:focus-visible,a:focus-visible{
         <button id="resetSearchFilterBtn" class="ghost-action-btn" style="min-height:36px;padding:6px 12px;font-size:12px" type="button">عرض الكل</button>
       </div>
       <div id="searchResultsGrid" class="games-results-grid"></div>
+      <div id="searchPaginationBar" class="pagination-bar" hidden></div>
     </div>
 
     <!-- صفوف الاكتشاف الأفقية القابلة للتمرير -->
     <div id="discoveryRowsContainer"></div>
+  </section>
+
+  <!-- 1B. قسم ALL GAMES (المكتبة الكاملة مع البحث والفرز والترقيم التدريجي) -->
+  <section id="allGamesView" hidden>
+    <div class="all-games-header">
+      <div>
+        <h1 id="allGamesTitle" class="all-games-title">جميع الألعاب</h1>
+        <p id="allGamesSubtitle" class="all-games-subtitle">تصفح كتالوج ZUNVORA الكامل وابحث أو صنّف حسب النوع</p>
+      </div>
+      <div id="allGamesTotalCount" class="all-games-count-line"></div>
+    </div>
+
+    <div class="discovery-toolbar">
+      <div class="search-sort-row">
+        <div class="search-bar-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="allGamesSearchInput" class="search-input" type="search" placeholder="ابحث داخل جميع الألعاب بالاسم أو التصنيف أو المطور...">
+          <button id="allGamesClearBtn" class="search-clear-btn" type="button" hidden aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="sort-wrap">
+          <label id="allGamesSortLabel" class="sort-label" for="allGamesSortSelect">الترتيب:</label>
+          <select id="allGamesSortSelect" class="sort-select" aria-label="Sort all games">
+            <option value="featured">المميزة</option>
+            <option value="newest">الأحدث</option>
+            <option value="name_asc">الاسم (A-Z)</option>
+            <option value="name_desc">الاسم (Z-A)</option>
+            <option value="most_played">الأكثر لعبًا</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="allGamesCategoryTabs" class="category-tabs" role="tablist" aria-label="All games categories"></div>
+    </div>
+
+    <div id="allGamesGrid" class="games-results-grid"></div>
+    <div id="allGamesPaginationBar" class="pagination-bar" hidden></div>
   </section>
 
   <!-- 2. صفحة تشغيل اللعبة المستقلة داخل الموقع -->
@@ -2008,6 +2138,18 @@ const PROVIDERS = {
     hideProviderLinkAllowed: false,
     homepage: "https://playgama.com/",
     notes: "Official partner export links with clid; Playgama Bridge SDK handles monetization."
+  },
+  idev_games: {
+    id: "idev_games",
+    name: "iDev.Games",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://idev.games/",
+    notes: "Official HTML5 embeds from iDev.Games catalog with developer credit and source page attribution."
   },
   white_label_partner: {
     id: "white_label_partner",
@@ -2638,26 +2780,99 @@ const CATALOG_GAMES_RAW = [
 function dedupeCatalogGames(list){
   const seenIds = new Set();
   const seenUrls = new Set();
+  const seenTitles = new Set();
   const seenProviderKeys = new Set();
   const out = [];
   for(const g of list){
     const idKey = (g.id || "").toLowerCase();
     const urlKey = g.embedURL ? g.embedURL.trim().replace(/\/+$/, "").toLowerCase() : "";
+    const titleKey = (g.title || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
     const provKey = g.providerId && g.providerGameId
       ? (g.providerId + ":" + g.providerGameId).toLowerCase()
       : "";
-    if(seenIds.has(idKey) || (urlKey && seenUrls.has(urlKey)) || (provKey && seenProviderKeys.has(provKey))){
+    if(seenIds.has(idKey) || (urlKey && seenUrls.has(urlKey)) || (titleKey && seenTitles.has(titleKey)) || (provKey && seenProviderKeys.has(provKey))){
       continue;
     }
     seenIds.add(idKey);
     if(urlKey) seenUrls.add(urlKey);
+    if(titleKey) seenTitles.add(titleKey);
     if(provKey) seenProviderKeys.add(provKey);
     out.push(g);
   }
   return out;
 }
 
-const CATALOG_GAMES = dedupeCatalogGames(CATALOG_GAMES_RAW);
+let CATALOG_GAMES = dedupeCatalogGames(CATALOG_GAMES_RAW);
+let idevCatalogLoaded = false;
+
+function mapCompactIdevEntry(raw, idx){
+  const title = String(raw.t || "").trim();
+  const dev = String(raw.dev || "iDev.Games Creator").trim();
+  const gameUrl = String(raw.u || ("https://idev.games/game/" + raw.gid)).trim();
+  const embedUrl = String(raw.e || "").trim();
+  const cats = Array.isArray(raw.c) && raw.c.length ? raw.c : ["Casual"];
+  const isMp = raw.mp === 1;
+  return {
+    id: raw.id || ("idev-" + raw.gid),
+    title,
+    titleAr: title,
+    description: raw.d || (title + " — indie HTML5 game by " + dev + " on iDev.Games."),
+    descriptionAr: raw.d || (title + " — لعبة HTML5 من تطوير " + dev + " عبر iDev.Games."),
+    slug: raw.s || ("idev-" + raw.gid),
+    image: raw.img || raw.ico || "",
+    icon: raw.ico || raw.img || "",
+    providerId: "idev_games",
+    provider: "iDev.Games",
+    developerName: dev,
+    providerGameId: String(raw.gid || idx),
+    gameURL: gameUrl,
+    embedURL: embedUrl,
+    category: cats,
+    tags: [...(Array.isArray(raw.tg) ? raw.tg : []), "iDev.Games", "HTML5"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    gameType: isMp ? "multiplayer" : "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "contains_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: title + " by " + dev + " (iDev.Games)",
+    attributionUrl: gameUrl,
+    isFeatured: Boolean(raw.ft),
+    isNew: Boolean(raw.nw),
+    isPopular: Boolean(raw.pp),
+    releaseOrder: Number(raw.ts) || (1700000000 - idx),
+    internalGameId: null,
+    maxPlayers: isMp ? 2 : 1
+  };
+}
+
+async function hydrateIdevGamesCatalog(){
+  if(idevCatalogLoaded) return;
+  try{
+    const res = await fetch("/assets/catalog-idev.json", { cache: "force-cache" });
+    if(!res.ok) return;
+    const rows = await res.json();
+    if(!Array.isArray(rows) || !rows.length) return;
+    const mapped = rows.map(mapCompactIdevEntry).filter(g => g.embedURL && g.title);
+    CATALOG_GAMES = dedupeCatalogGames([...CATALOG_GAMES_RAW, ...mapped]);
+    idevCatalogLoaded = true;
+    renderHeroSpotlight();
+    renderCategoryTabs();
+    renderOnlineGamesCatalog();
+    renderAllGamesCatalog();
+    renderHtml5MultiplayerSlot();
+    if((window.location.hash || "").startsWith("#game/") && activeSection !== "player"){
+      routeFromHash();
+    }
+  }catch(_){}
+}
 
 /* الألعاب الجماعية الداخلية (تغذي غرفة Firebase الحالية) */
 const GAMES = [
@@ -2703,21 +2918,42 @@ const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
 const CATEGORY_LABELS = {
   all: { ar: "جميع الألعاب", en: "All Games" },
+  Featured: { ar: "المميزة", en: "Featured" },
   Popular: { ar: "الألعاب الشائعة", en: "Popular" },
-  New: { ar: "الألعاب الجديدة", en: "New" },
-  NoAds: { ar: "بدون إعلانات", en: "No Ads" },
+  New: { ar: "الألعاب الجديدة", en: "New Games" },
   Puzzle: { ar: "ألغاز", en: "Puzzle" },
-  Arcade: { ar: "أركيد", en: "Arcade" },
-  Casual: { ar: "خفيفة", en: "Casual" },
-  "Card Games": { ar: "ألعاب الورق", en: "Card Games" },
+  Action: { ar: "أكشن", en: "Action" },
   Adventure: { ar: "مغامرات", en: "Adventure" },
-  Cooking: { ar: "طبخ", en: "Cooking" },
+  Arcade: { ar: "أركيد", en: "Arcade" },
   Racing: { ar: "سباقات", en: "Racing" },
+  Sports: { ar: "رياضة", en: "Sports" },
+  Cooking: { ar: "طبخ", en: "Cooking" },
+  Casual: { ar: "خفيفة", en: "Casual" },
+  Strategy: { ar: "استراتيجية", en: "Strategy" },
+  "Card Games": { ar: "ألعاب الورق", en: "Card" },
+  Board: { ar: "ألعاب الطاولة", en: "Board" },
+  Simulation: { ar: "محاكاة", en: "Simulation" },
+  NoAds: { ar: "بدون إعلانات", en: "No Ads" },
   Multiplayer: { ar: "جماعية", en: "Multiplayer" }
 };
 
+function matchesCategoryId(game, catId){
+  if(catId === "all") return true;
+  if(catId === "Featured") return Boolean(game.isFeatured);
+  if(catId === "Popular") return Boolean(game.isPopular);
+  if(catId === "New") return Boolean(game.isNew);
+  if(catId === "Multiplayer") return game.gameType === "multiplayer";
+  if(catId === "NoAds") return game.adsStatus === "no_ads";
+  const cats = [...(game.category || []), ...(game.tags || [])].map(s => String(s).toLowerCase());
+  return cats.includes(catId.toLowerCase());
+}
+
 function getDynamicCategoryDefs(){
-  const orderedIds = ["all", "Popular", "New", "NoAds", "Puzzle", "Arcade", "Casual", "Card Games", "Adventure", "Cooking", "Racing"];
+  const orderedIds = [
+    "all", "Featured", "Popular", "New", "Puzzle", "Action", "Adventure",
+    "Arcade", "Racing", "Sports", "Cooking", "Casual", "Strategy",
+    "Card Games", "Board", "Simulation", "NoAds", "Multiplayer"
+  ];
   CATALOG_GAMES.forEach(g => {
     (g.category || []).forEach(cat => {
       if(cat && !orderedIds.some(existing => existing.toLowerCase() === cat.toLowerCase())){
@@ -2725,12 +2961,13 @@ function getDynamicCategoryDefs(){
       }
     });
   });
-  orderedIds.push("Multiplayer");
-  return orderedIds.map(id => ({
-    id,
-    ar: CATEGORY_LABELS[id]?.ar || id,
-    en: CATEGORY_LABELS[id]?.en || id
-  }));
+  return orderedIds
+    .filter(id => id === "all" || CATALOG_GAMES.some(g => matchesCategoryId(g, id)))
+    .map(id => ({
+      id,
+      ar: CATEGORY_LABELS[id]?.ar || id,
+      en: CATEGORY_LABELS[id]?.en || id
+    }));
 }
 
 /* نظام التقييم والمستويات */
@@ -2756,12 +2993,23 @@ const I18N = {
     langBtn: "EN",
     signInHeader: "تسجيل الدخول",
     drawerOnlineSub: "اكتشف والعب أونلاين فورًا",
+    drawerAllSub: "تصفح مكتبة الألعاب الكاملة",
     drawerMultiSub: "ألعاب جماعية مع الأصدقاء",
-    searchPlaceholder: "ابحث بالاسم أو المزود أو التصنيف (مثال: Solitaire، 2048، Tibo Games، بدون إعلانات)...",
+    allGamesTitle: "جميع الألعاب",
+    allGamesSubtitle: "تصفح مكتبة ZUNVORA الكاملة مع البحث والفرز والتصنيف",
+    allGamesSearchPlaceholder: "ابحث داخل جميع الألعاب بالاسم أو التصنيف أو المطور...",
+    allGamesCountSuffix: "لعبة",
+    loadMoreBtn: "عرض المزيد",
+    showingPrefix: "عرض",
+    ofLabel: "من أصل",
+    viewAllSectionBtn: "عرض الكل ›",
+    searchPlaceholder: "ابحث بالاسم أو المزود أو التصنيف (مثال: Solitaire، 2048، Tibo Games، iDev.Games)...",
     searchResultsTitle: "نتائج البحث والتصنيف",
     sortLabel: "الترتيب:",
     sortFeatured: "المميزة",
     sortNewest: "الأحدث",
+    sortNameAsc: "الاسم (A-Z)",
+    sortNameDesc: "الاسم (Z-A)",
     sortMostPlayed: "الأكثر لعبًا",
     newLabel: "جديد",
     playsCountSuffix: "مرات لعب",
@@ -2917,12 +3165,23 @@ const I18N = {
     langBtn: "عربي",
     signInHeader: "Sign In",
     drawerOnlineSub: "Browse & play games instantly",
+    drawerAllSub: "Explore the full game library",
     drawerMultiSub: "Real-time rooms with friends",
-    searchPlaceholder: "Search by title, provider, category, or tags (e.g. Solitaire, 2048, Tibo Games, No Ads)...",
+    allGamesTitle: "ALL GAMES",
+    allGamesSubtitle: "Browse the complete ZUNVORA library with instant search, filters & sorting",
+    allGamesSearchPlaceholder: "Search all games by title, category, or developer...",
+    allGamesCountSuffix: "games",
+    loadMoreBtn: "Load More",
+    showingPrefix: "Showing",
+    ofLabel: "of",
+    viewAllSectionBtn: "View All ›",
+    searchPlaceholder: "Search by title, provider, category, or tags (e.g. Solitaire, 2048, Tibo Games, iDev.Games)...",
     searchResultsTitle: "Filtered Results",
     sortLabel: "Sort:",
     sortFeatured: "Featured",
     sortNewest: "Newest",
+    sortNameAsc: "Name (A-Z)",
+    sortNameDesc: "Name (Z-A)",
     sortMostPlayed: "Most Played",
     newLabel: "New",
     playsCountSuffix: "plays",
@@ -3080,10 +3339,17 @@ try{
 const t = key => (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
 
 /* حالة التنقل في المنصة */
-let activeSection = "online"; // "online" | "multiplayer" | "player"
+let activeSection = "online"; // "online" | "all" | "multiplayer" | "player"
 let activeCategory = "all";
-let activeSort = "featured"; // "featured" | "newest" | "most_played"
+let activeSort = "featured"; // "featured" | "newest" | "name_asc" | "most_played"
 let searchQuery = "";
+let searchVisibleLimit = 40;
+let allGamesCategory = "all";
+let allGamesSort = "featured";
+let allGamesSearch = "";
+let allGamesVisibleLimit = 40;
+let multiVisibleLimit = 24;
+let lastCatalogReturnSection = "online";
 let activePortalGame = null;
 let embedLoadTimer = null;
 let isPseudoFullscreen = false;
@@ -3115,16 +3381,20 @@ function recordRealGamePlay(gameId){
   }catch(_){}
 }
 
-function sortCatalogList(list){
+function sortCatalogList(list, sortMode = activeSort){
   const copy = [...list];
-  if(activeSort === "most_played"){
+  if(sortMode === "most_played"){
     copy.sort((a, b) => {
       const diff = getRealPlayCount(b.id) - getRealPlayCount(a.id);
       if(diff !== 0) return diff;
       return (b.isPopular ? 1 : 0) - (a.isPopular ? 1 : 0);
     });
-  }else if(activeSort === "newest"){
+  }else if(sortMode === "newest"){
     copy.sort((a, b) => (b.releaseOrder || 0) - (a.releaseOrder || 0));
+  }else if(sortMode === "name_asc"){
+    copy.sort((a, b) => (a.title || "").localeCompare(b.title || "", undefined, { sensitivity: "base" }));
+  }else if(sortMode === "name_desc"){
+    copy.sort((a, b) => (b.title || "").localeCompare(a.title || "", undefined, { sensitivity: "base" }));
   }else{
     copy.sort((a, b) => {
       const fa = (a.isFeatured ? 2 : 0) + (a.isPopular ? 1 : 0);
@@ -3344,26 +3614,45 @@ function setActivePortalSection(section, options = {}){
   if(section !== "player"){
     teardownEmbeddedPlayer();
   }
+  if(section === "online" || section === "all" || section === "multiplayer"){
+    lastCatalogReturnSection = section;
+  }
   activeSection = section;
 
   $("onlineGamesView").hidden = section !== "online";
+  $("allGamesView").hidden = section !== "all";
   $("gamePlayerView").hidden = section !== "player";
   $("multiplayerView").hidden = section !== "multiplayer";
 
-  const onlineHighlighted = section === "online" || section === "player";
+  const onlineHighlighted = section === "online" || (section === "player" && lastCatalogReturnSection === "online");
+  const allHighlighted = section === "all" || (section === "player" && lastCatalogReturnSection === "all");
   $("topNavOnlineBtn").classList.toggle("active", onlineHighlighted);
+  $("topNavAllBtn").classList.toggle("active", allHighlighted);
   $("topNavMultiBtn").classList.toggle("active", section === "multiplayer");
   $("drawerOnlineBtn").classList.toggle("active", onlineHighlighted);
+  $("drawerAllBtn").classList.toggle("active", allHighlighted);
   $("drawerMultiBtn").classList.toggle("active", section === "multiplayer");
+
+  if(section === "all"){
+    renderAllGamesCatalog();
+  }
 
   if(!options.skipHash){
     if(section === "online"){
       history.replaceState(null, "", "#online-games");
+    }else if(section === "all"){
+      history.replaceState(null, "", "#all-games");
     }else if(section === "multiplayer"){
       history.replaceState(null, "", "#multiplayer");
     }
   }
   window.scrollTo({ top: 0, behavior: "instant" });
+}
+
+function goToAllGamesWithCategory(catId = "all"){
+  allGamesCategory = catId || "all";
+  allGamesVisibleLimit = 40;
+  setActivePortalSection("all");
 }
 
 $("brandHomeLink").onclick = e => {
@@ -3372,10 +3661,15 @@ $("brandHomeLink").onclick = e => {
   setActivePortalSection("online");
 };
 $("topNavOnlineBtn").onclick = () => setActivePortalSection("online");
+$("topNavAllBtn").onclick = () => setActivePortalSection("all");
 $("topNavMultiBtn").onclick = () => setActivePortalSection("multiplayer");
 $("drawerOnlineBtn").onclick = () => {
   closeDrawer();
   setActivePortalSection("online");
+};
+$("drawerAllBtn").onclick = () => {
+  closeDrawer();
+  setActivePortalSection("all");
 };
 $("drawerMultiBtn").onclick = () => {
   closeDrawer();
@@ -3460,6 +3754,7 @@ function createPortalGameCard(game){
   img.src = game.image || game.icon;
   img.alt = gameDisplayTitle(game);
   img.loading = "lazy";
+  img.decoding = "async";
   img.referrerPolicy = "no-referrer";
   img.onerror = () => {
     if(game.icon && img.src !== game.icon){
@@ -3585,39 +3880,44 @@ function renderHeroSpotlight(){
 }
 
 function renderCategoryTabs(){
+  const defs = getDynamicCategoryDefs();
   const wrap = $("categoryTabs");
   wrap.innerHTML = "";
-  getDynamicCategoryDefs().forEach(cat => {
+  defs.forEach(cat => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "cat-tab" + (activeCategory === cat.id ? " active" : "");
     btn.textContent = currentLang === "ar" ? cat.ar : cat.en;
     btn.onclick = () => {
       activeCategory = cat.id;
+      searchVisibleLimit = 40;
       renderCategoryTabs();
       renderOnlineGamesCatalog();
     };
     wrap.appendChild(btn);
   });
+
+  const allWrap = $("allGamesCategoryTabs");
+  if(allWrap){
+    allWrap.innerHTML = "";
+    defs.forEach(cat => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cat-tab" + (allGamesCategory === cat.id ? " active" : "");
+      btn.textContent = currentLang === "ar" ? cat.ar : cat.en;
+      btn.onclick = () => {
+        allGamesCategory = cat.id;
+        allGamesVisibleLimit = 40;
+        renderCategoryTabs();
+        renderAllGamesCatalog();
+      };
+      allWrap.appendChild(btn);
+    });
+  }
 }
 
-function matchesSearchAndCategory(game){
-  if(activeCategory !== "all"){
-    if(activeCategory === "Popular"){
-      if(!game.isPopular) return false;
-    }else if(activeCategory === "New"){
-      if(!game.isNew) return false;
-    }else if(activeCategory === "Multiplayer"){
-      if(game.gameType !== "multiplayer") return false;
-    }else if(activeCategory === "NoAds"){
-      if(game.adsStatus !== "no_ads") return false;
-    }else{
-      const cats = [...(game.category || []), ...(game.tags || [])].map(s => s.toLowerCase());
-      if(!cats.includes(activeCategory.toLowerCase())) return false;
-    }
-  }
-
-  const q = searchQuery.trim().toLowerCase();
+function matchesQueryOnGame(game, rawQ){
+  const q = String(rawQ || "").trim().toLowerCase();
   if(!q) return true;
 
   const haystack = [
@@ -3626,6 +3926,7 @@ function matchesSearchAndCategory(game){
     game.description,
     game.descriptionAr,
     game.provider,
+    game.developerName,
     game.providerId,
     game.adsStatus === "no_ads" ? "no ads بدون إعلانات خالية" : "ads إعلانات",
     game.gameType === "multiplayer" ? "multiplayer جماعية" : "single فردية",
@@ -3643,9 +3944,15 @@ function matchesSearchAndCategory(game){
     "سوليتير": "solitaire",
     "طبخ": "cooking",
     "مغامرات": "adventure",
+    "أكشن": "action",
+    "اكشن": "action",
     "خفيفة": "casual",
     "سباق": "racing",
     "سباقات": "racing",
+    "رياضة": "sports",
+    "استراتيجية": "strategy",
+    "طاولة": "board",
+    "محاكاة": "simulation",
     "اركيد": "arcade",
     "أركيد": "arcade",
     "بدون إعلانات": "no ads",
@@ -3656,7 +3963,35 @@ function matchesSearchAndCategory(game){
   return haystack.includes(q) || haystack.includes(mapped);
 }
 
-function buildCarouselSection(titleAr, titleEn, games, allowEmptyNotice = false){
+function matchesSearchAndCategory(game, catId = activeCategory, rawQ = searchQuery){
+  if(!matchesCategoryId(game, catId)) return false;
+  return matchesQueryOnGame(game, rawQ);
+}
+
+function renderPaginationControls(barEl, totalCount, visibleCount, onLoadMore){
+  if(!barEl) return;
+  barEl.innerHTML = "";
+  if(totalCount <= visibleCount){
+    barEl.hidden = true;
+    return;
+  }
+  barEl.hidden = false;
+  const shown = Math.min(visibleCount, totalCount);
+  const status = document.createElement("div");
+  status.className = "pagination-status";
+  status.textContent = t("showingPrefix") + " " + shown.toLocaleString() + " " + t("ofLabel") + " " + totalCount.toLocaleString();
+
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "load-more-btn";
+  btn.textContent = t("loadMoreBtn") + " (+" + Math.min(40, totalCount - shown) + ")";
+  btn.onclick = onLoadMore;
+
+  barEl.appendChild(status);
+  barEl.appendChild(btn);
+}
+
+function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all"){
   const sec = document.createElement("section");
   sec.className = "game-section";
 
@@ -3670,7 +4005,7 @@ function buildCarouselSection(titleAr, titleEn, games, allowEmptyNotice = false)
   h2.textContent = currentLang === "ar" ? titleAr : titleEn;
   const cnt = document.createElement("span");
   cnt.className = "section-count";
-  cnt.textContent = "(" + games.length + ")";
+  cnt.textContent = "(" + games.length.toLocaleString() + ")";
   titleWrap.appendChild(h2);
   titleWrap.appendChild(cnt);
 
@@ -3682,6 +4017,16 @@ function buildCarouselSection(titleAr, titleEn, games, allowEmptyNotice = false)
   if(games.length > 0){
     const controls = document.createElement("div");
     controls.className = "carousel-controls";
+
+    if(games.length > 12){
+      const viewAllBtn = document.createElement("button");
+      viewAllBtn.type = "button";
+      viewAllBtn.className = "section-view-all-btn";
+      viewAllBtn.textContent = t("viewAllSectionBtn");
+      viewAllBtn.onclick = () => goToAllGamesWithCategory(catIdForViewAll);
+      controls.appendChild(viewAllBtn);
+    }
+
     const prevBtn = document.createElement("button");
     prevBtn.type = "button";
     prevBtn.className = "scroll-arrow-btn";
@@ -3700,12 +4045,7 @@ function buildCarouselSection(titleAr, titleEn, games, allowEmptyNotice = false)
     controls.appendChild(nextBtn);
     head.appendChild(controls);
 
-    games.forEach(g => track.appendChild(createPortalGameCard(g)));
-  }else if(allowEmptyNotice){
-    const note = document.createElement("div");
-    note.className = "section-empty-note";
-    note.textContent = t("upcomingInCategory");
-    track.appendChild(note);
+    games.slice(0, 24).forEach(g => track.appendChild(createPortalGameCard(g)));
   }
 
   sec.appendChild(head);
@@ -3721,16 +4061,16 @@ function renderOnlineGamesCatalog(){
   $("searchClearBtn").hidden = searchQuery.trim().length === 0;
 
   if(hasFilter){
-    const filtered = sortCatalogList(CATALOG_GAMES.filter(matchesSearchAndCategory));
+    const filtered = sortCatalogList(CATALOG_GAMES.filter(g => matchesSearchAndCategory(g, activeCategory, searchQuery)), activeSort);
     resultsWrap.hidden = false;
     $("searchResultsTitle").textContent = t("searchResultsTitle");
-    $("searchResultsCount").textContent = "(" + filtered.length + ")";
+    $("searchResultsCount").textContent = "(" + filtered.length.toLocaleString() + ")";
     $("resetSearchFilterBtn").textContent = t("resetFilter");
 
     const grid = $("searchResultsGrid");
     grid.innerHTML = "";
     if(filtered.length){
-      filtered.forEach(g => grid.appendChild(createPortalGameCard(g)));
+      filtered.slice(0, searchVisibleLimit).forEach(g => grid.appendChild(createPortalGameCard(g)));
     }else{
       const empty = document.createElement("div");
       empty.className = "section-empty-note";
@@ -3738,47 +4078,93 @@ function renderOnlineGamesCatalog(){
       empty.textContent = t("noSearchMatches");
       grid.appendChild(empty);
     }
+    renderPaginationControls($("searchPaginationBar"), filtered.length, searchVisibleLimit, () => {
+      searchVisibleLimit += 40;
+      renderOnlineGamesCatalog();
+    });
   }else{
     resultsWrap.hidden = true;
+    $("searchPaginationBar").hidden = true;
   }
 
   rowsWrap.innerHTML = "";
-  const sortedAll = sortCatalogList(CATALOG_GAMES);
+  const sortedAll = sortCatalogList(CATALOG_GAMES, activeSort);
   const byCategory = catName =>
     sortedAll.filter(g => (g.category || []).some(c => c.toLowerCase() === catName.toLowerCase()));
 
   const sections = [
-    { ar: "الألعاب الشائعة", en: "Popular Games", list: sortedAll.filter(g => g.isPopular), emptyNote: false },
-    { ar: "الألعاب الجديدة", en: "New Games", list: sortedAll.filter(g => g.isNew), emptyNote: false },
-    { ar: "الألعاب المميزة", en: "Featured Games", list: sortedAll.filter(g => g.isFeatured), emptyNote: false },
-    { ar: "ألعاب الورق", en: "Card Games", list: byCategory("Card Games"), emptyNote: false },
-    { ar: "ألعاب الألغاز", en: "Puzzle Games", list: byCategory("Puzzle"), emptyNote: true },
-    { ar: "الأركيد", en: "Arcade Games", list: byCategory("Arcade"), emptyNote: true },
-    { ar: "ألعاب بدون إعلانات", en: "Ad-Free Games", list: sortedAll.filter(g => g.adsStatus === "no_ads"), emptyNote: false },
-    { ar: "الألعاب الخفيفة", en: "Casual Games", list: byCategory("Casual"), emptyNote: true },
-    { ar: "الطبخ", en: "Cooking Games", list: byCategory("Cooking"), emptyNote: true },
-    { ar: "المغامرات", en: "Adventure Games", list: byCategory("Adventure"), emptyNote: true },
-    { ar: "السباقات", en: "Racing Games", list: byCategory("Racing"), emptyNote: true },
-    { ar: "جميع الألعاب", en: "All Games", list: sortedAll, emptyNote: false }
+    { ar: "الألعاب المميزة", en: "Featured Games", list: sortedAll.filter(g => g.isFeatured), catId: "Featured" },
+    { ar: "الألعاب الشائعة", en: "Popular Games", list: sortedAll.filter(g => g.isPopular), catId: "Popular" },
+    { ar: "الألعاب الجديدة", en: "New Games", list: sortedAll.filter(g => g.isNew), catId: "New" },
+    { ar: "ألعاب الألغاز", en: "Puzzle Games", list: byCategory("Puzzle"), catId: "Puzzle" },
+    { ar: "الأكشن", en: "Action Games", list: byCategory("Action"), catId: "Action" },
+    { ar: "المغامرات", en: "Adventure Games", list: byCategory("Adventure"), catId: "Adventure" },
+    { ar: "الأركيد", en: "Arcade Games", list: byCategory("Arcade"), catId: "Arcade" },
+    { ar: "السباقات", en: "Racing Games", list: byCategory("Racing"), catId: "Racing" },
+    { ar: "الرياضة", en: "Sports Games", list: byCategory("Sports"), catId: "Sports" },
+    { ar: "الطبخ", en: "Cooking Games", list: byCategory("Cooking"), catId: "Cooking" },
+    { ar: "الألعاب الخفيفة", en: "Casual Games", list: byCategory("Casual"), catId: "Casual" },
+    { ar: "الاستراتيجية", en: "Strategy Games", list: byCategory("Strategy"), catId: "Strategy" },
+    { ar: "ألعاب الورق", en: "Card Games", list: byCategory("Card Games"), catId: "Card Games" },
+    { ar: "ألعاب الطاولة", en: "Board Games", list: byCategory("Board"), catId: "Board" },
+    { ar: "المحاكاة", en: "Simulation Games", list: byCategory("Simulation"), catId: "Simulation" },
+    { ar: "ألعاب بدون إعلانات", en: "Ad-Free Games", list: sortedAll.filter(g => g.adsStatus === "no_ads"), catId: "NoAds" },
+    { ar: "جميع الألعاب", en: "All Games", list: sortedAll, catId: "all" }
   ];
 
   sections.forEach(s => {
-    if(s.list.length > 0 || s.emptyNote){
-      rowsWrap.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.emptyNote));
+    if(s.list.length > 0){
+      rowsWrap.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.catId));
     }
+  });
+}
+
+function renderAllGamesCatalog(){
+  const grid = $("allGamesGrid");
+  if(!grid) return;
+
+  $("allGamesClearBtn").hidden = allGamesSearch.trim().length === 0;
+  const filtered = sortCatalogList(
+    CATALOG_GAMES.filter(g => matchesSearchAndCategory(g, allGamesCategory, allGamesSearch)),
+    allGamesSort
+  );
+
+  $("allGamesTotalCount").textContent =
+    filtered.length.toLocaleString() + " " + t("allGamesCountSuffix") +
+    (filtered.length !== CATALOG_GAMES.length
+      ? (" (" + t("ofLabel") + " " + CATALOG_GAMES.length.toLocaleString() + ")")
+      : "");
+
+  grid.innerHTML = "";
+  if(filtered.length){
+    filtered.slice(0, allGamesVisibleLimit).forEach(g => grid.appendChild(createPortalGameCard(g)));
+  }else{
+    const empty = document.createElement("div");
+    empty.className = "section-empty-note";
+    empty.style.gridColumn = "1 / -1";
+    empty.textContent = t("noSearchMatches");
+    grid.appendChild(empty);
+  }
+
+  renderPaginationControls($("allGamesPaginationBar"), filtered.length, allGamesVisibleLimit, () => {
+    allGamesVisibleLimit += 40;
+    renderAllGamesCatalog();
   });
 }
 
 $("gameSearchInput").addEventListener("input", e => {
   searchQuery = e.target.value || "";
+  searchVisibleLimit = 40;
   renderOnlineGamesCatalog();
 });
 $("sortSelect").addEventListener("change", e => {
   activeSort = e.target.value || "featured";
+  searchVisibleLimit = 40;
   renderOnlineGamesCatalog();
 });
 $("searchClearBtn").onclick = () => {
   searchQuery = "";
+  searchVisibleLimit = 40;
   $("gameSearchInput").value = "";
   renderOnlineGamesCatalog();
 };
@@ -3786,10 +4172,28 @@ $("resetSearchFilterBtn").onclick = () => {
   searchQuery = "";
   activeCategory = "all";
   activeSort = "featured";
+  searchVisibleLimit = 40;
   $("gameSearchInput").value = "";
   $("sortSelect").value = "featured";
   renderCategoryTabs();
   renderOnlineGamesCatalog();
+};
+
+$("allGamesSearchInput").addEventListener("input", e => {
+  allGamesSearch = e.target.value || "";
+  allGamesVisibleLimit = 40;
+  renderAllGamesCatalog();
+});
+$("allGamesSortSelect").addEventListener("change", e => {
+  allGamesSort = e.target.value || "featured";
+  allGamesVisibleLimit = 40;
+  renderAllGamesCatalog();
+});
+$("allGamesClearBtn").onclick = () => {
+  allGamesSearch = "";
+  allGamesVisibleLimit = 40;
+  $("allGamesSearchInput").value = "";
+  renderAllGamesCatalog();
 };
 
 /* ========= صفحة تشغيل الألعاب المستقلة (Playgama & HTML5 Embeds) ========= */
@@ -4045,10 +4449,10 @@ function launchPortalGame(game){
 }
 
 $("playerBackBtn").onclick = () => {
-  setActivePortalSection(activePortalGame?.gameType === "multiplayer" ? "multiplayer" : "online");
+  setActivePortalSection(activePortalGame?.gameType === "multiplayer" ? "multiplayer" : lastCatalogReturnSection);
 };
 $("stageBackFallbackBtn").onclick = () => {
-  setActivePortalSection("online");
+  setActivePortalSection(lastCatalogReturnSection);
 };
 $("playerStartBtn").onclick = startEmbeddedIframe;
 $("stageOverlayPlayBtn").onclick = startEmbeddedIframe;
@@ -4093,8 +4497,18 @@ function renderHtml5MultiplayerSlot(){
   }
   const grid = document.createElement("div");
   grid.className = "games-results-grid";
-  externalMultiGames.forEach(g => grid.appendChild(createPortalGameCard(g)));
+  externalMultiGames.slice(0, multiVisibleLimit).forEach(g => grid.appendChild(createPortalGameCard(g)));
   host.appendChild(grid);
+
+  if(externalMultiGames.length > multiVisibleLimit){
+    const pagBar = document.createElement("div");
+    pagBar.className = "pagination-bar";
+    renderPaginationControls(pagBar, externalMultiGames.length, multiVisibleLimit, () => {
+      multiVisibleLimit += 24;
+      renderHtml5MultiplayerSlot();
+    });
+    host.appendChild(pagBar);
+  }
 }
 
 /* ========= نظام التقييم والأوسمة ========= */
@@ -4218,15 +4632,30 @@ function applyLanguage(){
   $("langToggleBtn").textContent = t("langBtn");
   $("connectionBanner").textContent = t("offlineBanner");
   $("drawerOnlineSub").textContent = t("drawerOnlineSub");
+  $("drawerAllSub").textContent = t("drawerAllSub");
   $("drawerMultiSub").textContent = t("drawerMultiSub");
+
+  $("allGamesTitle").textContent = t("allGamesTitle");
+  $("allGamesSubtitle").textContent = t("allGamesSubtitle");
+  $("allGamesSearchInput").placeholder = t("allGamesSearchPlaceholder");
+  $("allGamesSortLabel").textContent = t("sortLabel");
+  const allSortSel = $("allGamesSortSelect");
+  if(allSortSel && allSortSel.options.length >= 5){
+    allSortSel.options[0].textContent = t("sortFeatured");
+    allSortSel.options[1].textContent = t("sortNewest");
+    allSortSel.options[2].textContent = t("sortNameAsc");
+    allSortSel.options[3].textContent = t("sortNameDesc");
+    allSortSel.options[4].textContent = t("sortMostPlayed");
+  }
 
   $("gameSearchInput").placeholder = t("searchPlaceholder");
   $("sortLabel").textContent = t("sortLabel");
   const sortSel = $("sortSelect");
-  if(sortSel && sortSel.options.length >= 3){
+  if(sortSel && sortSel.options.length >= 4){
     sortSel.options[0].textContent = t("sortFeatured");
     sortSel.options[1].textContent = t("sortNewest");
-    sortSel.options[2].textContent = t("sortMostPlayed");
+    sortSel.options[2].textContent = t("sortNameAsc");
+    sortSel.options[3].textContent = t("sortMostPlayed");
   }
   $("similarGamesTitle").textContent = t("similarGamesTitle");
   $("mpSectionTitle").textContent = t("mpTitle");
@@ -4301,6 +4730,7 @@ function applyLanguage(){
   renderHeroSpotlight();
   renderCategoryTabs();
   renderOnlineGamesCatalog();
+  renderAllGamesCatalog();
   renderHtml5MultiplayerSlot();
   renderGamesGrid();
   renderProfileBadge();
@@ -6285,6 +6715,10 @@ window.__xoHandleBack = function(){
     return true;
   }
   if(activeSection === "player"){
+    setActivePortalSection(lastCatalogReturnSection);
+    return true;
+  }
+  if(activeSection === "all"){
     setActivePortalSection("online");
     return true;
   }
@@ -6371,6 +6805,10 @@ function routeFromHash(){
     setActivePortalSection("multiplayer", { skipHash: true });
     return;
   }
+  if(h === "#all-games"){
+    setActivePortalSection("all", { skipHash: true });
+    return;
+  }
   if(h.startsWith("#game/")){
     const slug = h.slice("#game/".length);
     const match = CATALOG_GAMES.find(g => g.slug === slug || g.id === slug);
@@ -6387,6 +6825,7 @@ window.addEventListener("hashchange", routeFromHash);
 applyLanguage();
 routeFromHash();
 startMusicIfAllowed();
+hydrateIdevGamesCatalog();
 
 async function startApp(){
   try{

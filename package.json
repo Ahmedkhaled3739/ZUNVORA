@@ -9,6 +9,9 @@
     "build": "node scripts/build.mjs",
     "lint": "node scripts/lint.mjs"
   },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "devDependencies": {
     "@firebase/eslint-plugin-security-rules": "^0.0.2",
     "eslint": "^10.16.0"

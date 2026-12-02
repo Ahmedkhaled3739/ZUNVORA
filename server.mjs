@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import zlib from 'node:zlib';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -10,18 +11,15 @@ const ROOT_DIR = fs.existsSync(path.join(__dirname, 'index.html')) || fs.existsS
   : path.resolve(process.cwd());
 
 const FALLBACK_PORT = Number(process.env.DEFAULT_APP_PORT || 3000);
-const isDevBehindNginx =
-  Boolean(process.env.NGINX_PORT) && process.env.NODE_ENV === 'development';
-const PORT = isDevBehindNginx
-  ? FALLBACK_PORT
-  : Number(process.env.PORT || 3000);
+const PRIMARY_PORT = Number(process.env.PORT || FALLBACK_PORT);
 
 const STATIC_ROUTES = new Map([
-  ['/', { file: 'index.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
-  ['/index.html', { file: 'index.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
-  ['/download-apk', { file: 'download-apk.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
-  ['/download-apk.html', { file: 'download-apk.html', type: 'text/html; charset=utf-8', cache: 'no-cache' }],
-  ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8', cache: 'no-cache' }],
+  ['/', { file: 'index.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
+  ['/index.html', { file: 'index.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
+  ['/download-apk', { file: 'download-apk.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
+  ['/download-apk.html', { file: 'download-apk.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
+  ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8', cache: 'no-cache', compressible: true }],
+  ['/assets/catalog-idev.json', { file: 'assets/catalog-idev.json', type: 'application/json; charset=utf-8', cache: 'public, max-age=3600', compressible: true }],
   ['/assets/royalty.mp3', { file: 'assets/royalty.mp3', type: 'audio/mpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/icon_game_xo_1796138713267.jpg', { file: 'assets/icons/icon_game_xo_1796138713267.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/icon_game_connect4_1796138714197.jpg', { file: 'assets/icons/icon_game_connect4_1796138714197.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
@@ -332,6 +330,17 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
+    if (reqUrl.pathname === '/favicon.ico') {
+      const svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/><path d="M20 22h24L22 42h22" fill="none" stroke="#fbbf24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      res.writeHead(200, {
+        'Content-Type': 'image/svg+xml; charset=utf-8',
+        'Cache-Control': 'public, max-age=86400',
+        'X-Content-Type-Options': 'nosniff',
+      });
+      res.end(req.method === 'HEAD' ? undefined : svgIcon);
+      return;
+    }
+
     const route = STATIC_ROUTES.get(reqUrl.pathname);
     if (!route) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -350,9 +359,36 @@ const server = http.createServer(async (req, res) => {
       return serveBinaryWithRanges(req, res, filePath, route);
     }
 
-    const content = fs.readFileSync(filePath, 'utf8');
+    const stat = fs.statSync(filePath);
+    const acceptEnc = String(req.headers['accept-encoding'] || '');
+    const useGzip = Boolean(route.compressible && /\bgzip\b/i.test(acceptEnc));
+
+    let payload;
+    if (useGzip) {
+      const cached = gzipCache.get(filePath);
+      if (cached && cached.mtimeMs === stat.mtimeMs) {
+        payload = cached.buf;
+      } else {
+        payload = zlib.gzipSync(fs.readFileSync(filePath));
+        gzipCache.set(filePath, { mtimeMs: stat.mtimeMs, buf: payload });
+      }
+      res.writeHead(200, {
+        'Content-Type': route.type,
+        'Content-Encoding': 'gzip',
+        'Vary': 'Accept-Encoding',
+        'Content-Length': payload.length,
+        'Cache-Control': route.cache || 'no-cache',
+        'X-Content-Type-Options': 'nosniff',
+      });
+      res.end(req.method === 'HEAD' ? undefined : payload);
+      return;
+    }
+
+    const content = fs.readFileSync(filePath);
     res.writeHead(200, {
       'Content-Type': route.type,
+      'Vary': 'Accept-Encoding',
+      'Content-Length': content.length,
       'Cache-Control': route.cache || 'no-cache',
       'X-Content-Type-Options': 'nosniff',
     });
@@ -366,11 +402,13 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
+const gzipCache = new Map();
+
 let retriedFallbackPort = false;
 server.on('error', err => {
-  if (err && err.code === 'EADDRINUSE' && !retriedFallbackPort && PORT !== FALLBACK_PORT) {
+  if (err && err.code === 'EADDRINUSE' && !retriedFallbackPort && PRIMARY_PORT !== FALLBACK_PORT) {
     retriedFallbackPort = true;
-    console.warn(`Port ${PORT} already in use; falling back to ${FALLBACK_PORT}`);
+    console.warn(`Port ${PRIMARY_PORT} already in use; falling back to ${FALLBACK_PORT}`);
     server.listen(FALLBACK_PORT, '0.0.0.0');
     return;
   }
@@ -378,8 +416,8 @@ server.on('error', err => {
   process.exit(1);
 });
 
-server.listen(PORT, '0.0.0.0', () => {
+server.listen(PRIMARY_PORT, '0.0.0.0', () => {
   const addr = server.address();
-  const actualPort = typeof addr === 'object' && addr ? addr.port : PORT;
-  console.log(`XO ONLINE server running at http://0.0.0.0:${actualPort}`);
+  const actualPort = typeof addr === 'object' && addr ? addr.port : PRIMARY_PORT;
+  console.log(`ZUNVORA server running at http://0.0.0.0:${actualPort}`);
 });
