@@ -40,4 +40,15 @@ if (fs.existsSync(iconsSrcDir)) {
   }
 }
 
+const promoSrcDir = path.join(root, 'assets', 'promo');
+if (fs.existsSync(promoSrcDir)) {
+  const distPromoDir = path.join(distAssetsDir, 'promo');
+  fs.mkdirSync(distPromoDir, { recursive: true });
+  for (const file of fs.readdirSync(promoSrcDir)) {
+    if (/^[^_].*\.(mp4|png|jpg|webp|svg)$/i.test(file)) {
+      fs.copyFileSync(path.join(promoSrcDir, file), path.join(distPromoDir, file));
+    }
+  }
+}
+
 console.log('Built ZUNVORA static files into dist/');

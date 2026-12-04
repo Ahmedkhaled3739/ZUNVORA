@@ -35,6 +35,10 @@ const STATIC_ROUTES = new Map([
   ['/assets/icons/game_mahjong_tibo_1796227515297.jpg', { file: 'assets/icons/game_mahjong_tibo_1796227515297.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', { file: 'assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/game_brickbreaker_tibo_1796227516650.jpg', { file: 'assets/icons/game_brickbreaker_tibo_1796227516650.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/promo/zunvora-promo.mp4', { file: 'assets/promo/zunvora-promo.mp4', type: 'video/mp4', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/promo/zunvora-shorts-4k.mp4', { file: 'assets/promo/zunvora-shorts-4k.mp4', type: 'video/mp4', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/promo/zunvora-promo-logo.png', { file: 'assets/promo/zunvora-promo-logo.png', type: 'image/png', cache: 'public, max-age=86400', binary: true }],
+  ['/assets/promo/zunvora-promo-logo.jpg', { file: 'assets/promo/zunvora-promo-logo.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
 ]);
 
 const GAME_CAPACITY = new Map([
