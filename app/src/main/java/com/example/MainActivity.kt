@@ -97,10 +97,15 @@ object XoAppConfig {
   const val USER_AGENT_SUFFIX = "XOOnlineAndroidApp/1.0"
   private val IN_APP_HOSTS =
     setOf(
+      "zunvora.pages.dev",
       "xo-online-game.pages.dev",
+      "xo-z7s.pages.dev",
       "sample-firebase-ai-app-e8368.firebaseapp.com",
       "sample-firebase-ai-app-e8368.web.app",
+      "aajajaj.firebaseapp.com",
+      "aajajaj.web.app",
       "accounts.google.com",
+      "accounts.youtube.com",
       "apis.google.com",
     )
 
@@ -108,7 +113,9 @@ object XoAppConfig {
     if (uri == null) return false
     if (uri.scheme != "https") return false
     val host = uri.host?.lowercase() ?: return false
-    return host in IN_APP_HOSTS || host.endsWith(".xo-online-game.pages.dev")
+    return host in IN_APP_HOSTS ||
+      host.endsWith(".zunvora.pages.dev") ||
+      host.endsWith(".xo-online-game.pages.dev")
   }
 }
 
@@ -274,6 +281,8 @@ fun XOOnlineAppScreen() {
 
           settings.apply {
             javaScriptEnabled = true
+            javaScriptCanOpenWindowsAutomatically = true
+            setSupportMultipleWindows(true)
             domStorageEnabled = true
             databaseEnabled = true
             loadsImagesAutomatically = true
@@ -297,6 +306,47 @@ fun XOOnlineAppScreen() {
                 if (newProgress >= 90) {
                   isInitialSplashVisible = false
                 }
+              }
+
+              override fun onCreateWindow(
+                view: WebView?,
+                isDialog: Boolean,
+                isUserGesture: Boolean,
+                resultMsg: android.os.Message?,
+              ): Boolean {
+                val transport = resultMsg?.obj as? WebView.WebViewTransport ?: return false
+                val popupDialog = android.app.Dialog(ctx, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+                val popupWebView = WebView(ctx).apply {
+                  settings.javaScriptEnabled = true
+                  settings.domStorageEnabled = true
+                  settings.javaScriptCanOpenWindowsAutomatically = true
+                  settings.allowFileAccess = false
+                  settings.allowContentAccess = false
+                  settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                  settings.userAgentString = view?.settings?.userAgentString
+                  CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                  webChromeClient = object : WebChromeClient() {
+                    override fun onCloseWindow(window: WebView?) {
+                      popupDialog.dismiss()
+                      destroy()
+                    }
+                  }
+                  webViewClient = object : WebViewClient() {
+                    override fun shouldOverrideUrlLoading(v: WebView?, req: WebResourceRequest?): Boolean {
+                      val uri = req?.url ?: return true
+                      val scheme = uri.scheme?.lowercase() ?: return true
+                      return scheme != "https" && scheme != "about"
+                    }
+                  }
+                }
+                popupDialog.setContentView(popupWebView)
+                popupDialog.setOnDismissListener {
+                  try { popupWebView.destroy() } catch (_: Exception) {}
+                }
+                popupDialog.show()
+                transport.webView = popupWebView
+                resultMsg.sendToTarget()
+                return true
               }
             }
 

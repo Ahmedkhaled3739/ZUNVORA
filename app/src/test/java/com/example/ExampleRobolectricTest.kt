@@ -24,6 +24,7 @@ class ExampleRobolectricTest {
 
   @Test
   fun `in app url allowlist enforces https and trusted hosts`() {
+    assertTrue(XoAppConfig.isInAppUrl(Uri.parse("https://zunvora.pages.dev/")))
     assertTrue(XoAppConfig.isInAppUrl(Uri.parse("https://xo-online-game.pages.dev/")))
     assertTrue(
       XoAppConfig.isInAppUrl(Uri.parse("https://sample-firebase-ai-app-e8368.firebaseapp.com/"))

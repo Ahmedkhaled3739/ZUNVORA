@@ -10,8 +10,19 @@ const ROOT_DIR = fs.existsSync(path.join(__dirname, 'index.html')) || fs.existsS
   ? __dirname
   : path.resolve(process.cwd());
 
-const FALLBACK_PORT = Number(process.env.DEFAULT_APP_PORT || 3000);
-const PRIMARY_PORT = Number(process.env.PORT || FALLBACK_PORT);
+function parsePort(value) {
+  const n = Number(value);
+  return Number.isInteger(n) && n > 0 && n <= 65535 ? n : null;
+}
+
+const DEFAULT_APP_PORT = parsePort(process.env.DEFAULT_APP_PORT) || 3000;
+const NGINX_OWNED_PORT = parsePort(process.env.NGINX_PORT);
+const ENV_PORT = parsePort(process.env.PORT);
+const PRIMARY_PORT =
+  NGINX_OWNED_PORT && ENV_PORT === NGINX_OWNED_PORT
+    ? DEFAULT_APP_PORT
+    : (ENV_PORT || DEFAULT_APP_PORT);
+const FALLBACK_PORT = PRIMARY_PORT === DEFAULT_APP_PORT ? 8080 : DEFAULT_APP_PORT;
 
 const STATIC_ROUTES = new Map([
   ['/', { file: 'index.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
@@ -35,10 +46,6 @@ const STATIC_ROUTES = new Map([
   ['/assets/icons/game_mahjong_tibo_1796227515297.jpg', { file: 'assets/icons/game_mahjong_tibo_1796227515297.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', { file: 'assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/game_brickbreaker_tibo_1796227516650.jpg', { file: 'assets/icons/game_brickbreaker_tibo_1796227516650.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/promo/zunvora-promo.mp4', { file: 'assets/promo/zunvora-promo.mp4', type: 'video/mp4', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/promo/zunvora-shorts-4k.mp4', { file: 'assets/promo/zunvora-shorts-4k.mp4', type: 'video/mp4', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/promo/zunvora-promo-logo.png', { file: 'assets/promo/zunvora-promo-logo.png', type: 'image/png', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/promo/zunvora-promo-logo.jpg', { file: 'assets/promo/zunvora-promo-logo.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
 ]);
 
 const GAME_CAPACITY = new Map([
@@ -194,7 +201,7 @@ function serveBinaryWithRanges(req, res, filePath, route) {
   fullStream.pipe(res);
 }
 
-const HEALTH_PATHS = new Set(['/healthz', '/health', '/readyz', '/_ah/health']);
+const HEALTH_PATHS = new Set(['/healthz', '/health', '/readyz', '/healthcheck', '/_ah/health', '/_ah/warmup', '/_ah/start']);
 
 const server = http.createServer(async (req, res) => {
   try {
@@ -425,3 +432,12 @@ server.listen(PRIMARY_PORT, '0.0.0.0', () => {
   const actualPort = typeof addr === 'object' && addr ? addr.port : PRIMARY_PORT;
   console.log(`ZUNVORA server running at http://0.0.0.0:${actualPort}`);
 });
+
+function shutdown(signal) {
+  console.log(`Received ${signal}; shutting down ZUNVORA server...`);
+  server.close(() => process.exit(0));
+  setTimeout(() => process.exit(0), 3000).unref();
+}
+
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+process.on('SIGINT', () => shutdown('SIGINT'));

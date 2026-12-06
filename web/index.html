@@ -1220,6 +1220,71 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   color:#fff;
   font-size:14px;
 }
+.auth-field.invalid{
+  border-color:rgba(248,113,113,0.85);
+  box-shadow:0 0 0 2px rgba(248,113,113,0.18);
+}
+.auth-field-wrap{
+  position:relative;
+  display:flex;
+  align-items:center;
+}
+.auth-field-wrap .auth-field{
+  padding-inline-end:48px;
+}
+.auth-eye-btn{
+  position:absolute;
+  inset-inline-end:8px;
+  top:50%;
+  transform:translateY(-50%);
+  width:34px!important;
+  height:34px!important;
+  min-width:34px!important;
+  padding:0!important;
+  margin:0!important;
+  border-radius:9px!important;
+  background:rgba(255,255,255,0.08)!important;
+  color:var(--muted)!important;
+  border:1px solid rgba(255,255,255,0.1)!important;
+  display:grid!important;
+  place-items:center!important;
+  font-size:15px!important;
+}
+.auth-eye-btn:hover{
+  color:#fff!important;
+  border-color:var(--gold)!important;
+}
+.auth-feedback{
+  margin:10px 0 6px;
+  padding:10px 12px;
+  border-radius:12px;
+  font-size:12.5px;
+  font-weight:700;
+  line-height:1.55;
+  text-align:start;
+  overflow-wrap:anywhere;
+}
+.auth-feedback.error{
+  background:rgba(127,29,29,0.52);
+  border:1px solid rgba(248,113,113,0.65);
+  color:#fee2e2;
+}
+.auth-feedback.success{
+  background:rgba(15,60,51,0.68);
+  border:1px solid rgba(16,185,129,0.6);
+  color:#d1fae5;
+}
+.auth-feedback.info{
+  background:rgba(14,42,74,0.72);
+  border:1px solid rgba(56,189,248,0.55);
+  color:#e0f2fe;
+}
+.auth-reset-hint{
+  font-size:12px;
+  color:var(--muted);
+  margin:0;
+  line-height:1.55;
+}
 .auth-inline-link{
   background:transparent!important;
   color:var(--sky)!important;
@@ -1504,6 +1569,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   position:fixed;inset:0;background:rgba(4,10,20,0.82);backdrop-filter:blur(4px);
   display:grid;place-items:center;padding:16px;z-index:999;
 }
+#dialogBackdrop{z-index:1200}
 .modal-box{
   width:100%;max-width:440px;max-height:86vh;overflow-y:auto;
   background:var(--surface);border:1px solid var(--border-strong);border-radius:20px;padding:18px;
@@ -1513,87 +1579,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 .modal-box p{margin:0 0 14px;color:var(--text);font-size:14px;line-height:1.7}
 .modal-actions{display:flex;gap:8px}
 .modal-actions button{margin:0}
-
-/* ========= نافذة الفيديو واللوجو الترويجي ========= */
-.promo-modal-box{
-  max-width:960px;
-  text-align:start;
-}
-.promo-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:16px;
-  margin-bottom:16px;
-}
-@media(min-width:760px){
-  .promo-grid{
-    grid-template-columns:1.25fr .95fr 1fr;
-    align-items:start;
-  }
-}
-.promo-card{
-  background:var(--surface-2);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:12px;
-  display:grid;
-  gap:10px;
-}
-.promo-card-title{
-  margin:0;
-  font-size:13.5px;
-  font-weight:800;
-  color:var(--gold);
-}
-.promo-video{
-  width:100%;
-  aspect-ratio:16/9;
-  border-radius:10px;
-  background:#060913;
-  display:block;
-}
-.promo-video.shorts{
-  aspect-ratio:9/16;
-  max-height:360px;
-  object-fit:contain;
-  margin:0 auto;
-}
-.promo-logo-preview{
-  width:100%;
-  aspect-ratio:1/1;
-  object-fit:cover;
-  border-radius:10px;
-  background:#060913;
-  border:1px solid var(--border);
-  display:block;
-}
-.promo-dl-row{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-.promo-dl-btn{
-  flex:1;
-  min-width:120px;
-  min-height:40px;
-  padding:8px 12px;
-  border-radius:10px;
-  background:linear-gradient(135deg,#f59e0b,#d97706);
-  color:#060913;
-  font-size:12.5px;
-  font-weight:800;
-  text-decoration:none;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-}
-.promo-dl-btn.secondary{
-  background:var(--surface-3);
-  color:#fff;
-  border:1px solid var(--border-strong);
-}
-.promo-dl-btn:hover{filter:brightness(1.07)}
 
 .xp-bar-track{width:100%;height:10px;background:#1f3552;border-radius:99px;overflow:hidden;margin:8px 0}
 .xp-bar-fill{height:100%;background:linear-gradient(90deg,#cd7f32,#efbd52);border-radius:99px;transition:width .25s ease}
@@ -1773,22 +1758,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{
             <div>
               <div class="drawer-nav-title">MULTIPLAYER</div>
               <div id="drawerMultiSub" class="drawer-nav-sub">ألعاب جماعية مع الأصدقاء</div>
-            </div>
-          </div>
-          <span>›</span>
-        </button>
-
-        <button id="drawerPromoBtn" class="drawer-nav-item" type="button">
-          <div class="drawer-nav-main">
-            <div class="drawer-nav-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="23 7 16 12 23 17 23 7"></polygon>
-                <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
-              </svg>
-            </div>
-            <div>
-              <div id="drawerPromoTitle" class="drawer-nav-title">PROMO KIT</div>
-              <div id="drawerPromoSub" class="drawer-nav-sub">فيديو الترويج واللوجو الرسمي</div>
             </div>
           </div>
           <span>›</span>
@@ -2001,6 +1970,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{
       <div class="card featured">
         <h2 id="authTitle">تسجيل الدخول للمباريات الجماعية</h2>
         <p id="authDesc" class="small">ادخل بحساب Google أو البريد الإلكتروني لحفظ الآيدي والتقييم والسجل، أو ادخل كضيف</p>
+        <div id="lobbyAuthFeedback" class="auth-feedback" role="alert" hidden></div>
 
         <button id="googleLoginBtn" class="gsi-material-button" type="button">
           <div class="gsi-material-button-content-wrapper">
@@ -2022,8 +1992,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{
             <button id="lobbyModeSignIn" class="auth-mode-btn active" type="button">تسجيل الدخول</button>
             <button id="lobbyModeSignUp" class="auth-mode-btn" type="button">إنشاء حساب</button>
           </div>
+          <input id="lobbyNameInput" class="auth-field" type="text" maxlength="40" autocomplete="name" placeholder="اسم اللاعب (اختياري)" hidden>
           <input id="lobbyEmailInput" class="auth-field" type="email" autocomplete="email" placeholder="البريد الإلكتروني" dir="ltr" required>
-          <input id="lobbyPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
+          <div id="lobbyPassWrap" class="auth-field-wrap">
+            <input id="lobbyPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
+            <button id="lobbyPassToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
+          </div>
+          <div id="lobbyPassConfirmWrap" class="auth-field-wrap" hidden>
+            <input id="lobbyPassConfirmInput" class="auth-field" type="password" autocomplete="new-password" minlength="6" placeholder="تأكيد كلمة المرور" dir="ltr">
+            <button id="lobbyPassConfirmToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
+          </div>
+          <p id="lobbyResetHint" class="auth-reset-hint" hidden>أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.</p>
           <button id="lobbyResetPassBtn" class="auth-inline-link" type="button">نسيت كلمة المرور؟</button>
           <button id="lobbyEmailSubmitBtn" type="submit">دخول بالبريد الإلكتروني</button>
         </form>
@@ -2147,6 +2126,7 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   <div class="modal-box auth-box" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <h3 id="authModalTitle">حسابك في ZUNVORA</h3>
     <p id="authModalDesc" class="small">ادخل بحساب Google أو البريد الإلكتروني لحفظ الآيدي والتقييم وسجل المباريات، أو ادخل كضيف.</p>
+    <div id="modalAuthFeedback" class="auth-feedback" role="alert" hidden></div>
 
     <button id="modalGoogleLoginBtn" class="gsi-material-button" type="button">
       <div class="gsi-material-button-content-wrapper">
@@ -2168,8 +2148,17 @@ button:focus-visible,input:focus-visible,a:focus-visible{
         <button id="modalModeSignIn" class="auth-mode-btn active" type="button">تسجيل الدخول</button>
         <button id="modalModeSignUp" class="auth-mode-btn" type="button">إنشاء حساب</button>
       </div>
+      <input id="modalNameInput" class="auth-field" type="text" maxlength="40" autocomplete="name" placeholder="اسم اللاعب (اختياري)" hidden>
       <input id="modalEmailInput" class="auth-field" type="email" autocomplete="email" placeholder="البريد الإلكتروني" dir="ltr" required>
-      <input id="modalPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
+      <div id="modalPassWrap" class="auth-field-wrap">
+        <input id="modalPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
+        <button id="modalPassToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
+      </div>
+      <div id="modalPassConfirmWrap" class="auth-field-wrap" hidden>
+        <input id="modalPassConfirmInput" class="auth-field" type="password" autocomplete="new-password" minlength="6" placeholder="تأكيد كلمة المرور" dir="ltr">
+        <button id="modalPassConfirmToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
+      </div>
+      <p id="modalResetHint" class="auth-reset-hint" hidden>أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.</p>
       <button id="modalResetPassBtn" class="auth-inline-link" type="button">نسيت كلمة المرور؟</button>
       <button id="modalEmailSubmitBtn" type="submit">دخول بالبريد الإلكتروني</button>
     </form>
@@ -2203,41 +2192,6 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   </div>
 </div>
 
-<!-- نافذة الفيديو واللوجو الترويجي لمنصة ZUNVORA -->
-<div id="promoBackdrop" class="modal-backdrop" hidden>
-  <div class="modal-box promo-modal-box" role="dialog" aria-modal="true" aria-labelledby="promoModalTitle">
-    <h3 id="promoModalTitle">الفيديو واللوجو الترويجي — ZUNVORA</h3>
-    <p id="promoModalSub">شاهد وحمّل العرض الترويجي الرسمي والشعار الترويجي بجودة عالية.</p>
-    <div class="promo-grid">
-      <div class="promo-card">
-        <h4 id="promoVideoHeading" class="promo-card-title">فيديو الترويج الرسمي (HD MP4)</h4>
-        <video id="promoVideoPlayer" class="promo-video" controls playsinline preload="metadata" poster="/assets/promo/zunvora-promo-logo.jpg" src="/assets/promo/zunvora-promo.mp4"></video>
-        <div class="promo-dl-row">
-          <a id="downloadPromoVideoBtn" class="promo-dl-btn" href="/assets/promo/zunvora-promo.mp4" download="zunvora-promo.mp4">تحميل الفيديو MP4</a>
-        </div>
-      </div>
-      <div class="promo-card">
-        <h4 id="promoShortsHeading" class="promo-card-title">فيديو يوتيوب شورتس 4K حقيقي (9:16)</h4>
-        <video id="promoShortsPlayer" class="promo-video shorts" controls playsinline preload="metadata" poster="/assets/promo/zunvora-promo-logo.jpg" src="/assets/promo/zunvora-shorts-4k.mp4"></video>
-        <div class="promo-dl-row">
-          <a id="downloadPromoShortsBtn" class="promo-dl-btn" href="/assets/promo/zunvora-shorts-4k.mp4" download="zunvora-shorts-4k.mp4">تحميل فيديو 4K MP4</a>
-        </div>
-      </div>
-      <div class="promo-card">
-        <h4 id="promoLogoHeading" class="promo-card-title">اللوجو الترويجي الرسمي</h4>
-        <img class="promo-logo-preview" src="/assets/promo/zunvora-promo-logo.png" alt="ZUNVORA Promotional Logo" referrerpolicy="no-referrer">
-        <div class="promo-dl-row">
-          <a id="downloadPromoLogoPngBtn" class="promo-dl-btn" href="/assets/promo/zunvora-promo-logo.png" download="zunvora-promo-logo.png">تحميل PNG</a>
-          <a id="downloadPromoLogoJpgBtn" class="promo-dl-btn secondary" href="/assets/promo/zunvora-promo-logo.jpg" download="zunvora-promo-logo.jpg">تحميل JPG</a>
-        </div>
-      </div>
-    </div>
-    <div class="modal-actions">
-      <button id="closePromoModalBtn" class="secondary" type="button">إغلاق</button>
-    </div>
-  </div>
-</div>
-
 <script type="module">
 import { initializeApp }
 from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
@@ -2262,14 +2216,19 @@ import {
   signInAnonymously,
   GoogleAuthProvider,
   signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult,
   linkWithPopup,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
   sendEmailVerification,
+  updateProfile,
   signOut,
   setPersistence,
-  browserLocalPersistence
+  browserLocalPersistence,
+  browserSessionPersistence,
+  inMemoryPersistence
 } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 
 const OperationType = {
@@ -3192,17 +3151,6 @@ const I18N = {
     drawerOnlineSub: "اكتشف والعب أونلاين فورًا",
     drawerAllSub: "تصفح مكتبة الألعاب الكاملة",
     drawerMultiSub: "ألعاب جماعية مع الأصدقاء",
-    drawerPromoTitle: "PROMO KIT",
-    drawerPromoSub: "فيديو الترويج واللوجو الرسمي",
-    promoModalTitle: "الفيديو واللوجو الترويجي — ZUNVORA",
-    promoModalSub: "شاهد وحمّل العرض الترويجي الرسمي والشعار الترويجي بجودة عالية.",
-    promoVideoHeading: "فيديو الترويج الرسمي (HD MP4)",
-    promoShortsHeading: "فيديو يوتيوب شورتس 4K حقيقي (9:16)",
-    promoLogoHeading: "اللوجو الترويجي الرسمي",
-    downloadPromoVideo: "تحميل الفيديو MP4",
-    downloadPromoShorts: "تحميل فيديو 4K MP4",
-    downloadPromoPng: "تحميل PNG",
-    downloadPromoJpg: "تحميل JPG",
     allGamesTitle: "جميع الألعاب",
     allGamesSubtitle: "تصفح مكتبة ZUNVORA الكاملة مع البحث والفرز والتصنيف",
     allGamesSearchPlaceholder: "ابحث داخل جميع الألعاب بالاسم أو التصنيف أو المطور...",
@@ -3282,21 +3230,30 @@ const I18N = {
     emailDivider: "أو بالبريد الإلكتروني",
     emailSignInTab: "تسجيل الدخول",
     emailSignUpTab: "إنشاء حساب",
+    namePlaceholder: "اسم اللاعب (اختياري)",
     emailPlaceholder: "البريد الإلكتروني",
     passPlaceholder: "كلمة المرور (6+ أحرف)",
+    passConfirmPlaceholder: "تأكيد كلمة المرور",
     forgotPass: "نسيت كلمة المرور؟",
+    backToSignIn: "← العودة لتسجيل الدخول",
+    resetHintText: "أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.",
     emailSubmitSignIn: "دخول بالبريد الإلكتروني",
     emailSubmitSignUp: "إنشاء حساب بالبريد",
+    emailSubmitReset: "إرسال رابط استعادة كلمة المرور",
     enterValidEmail: "أدخل بريدًا إلكترونيًا صحيحًا.",
     enterValidPass: "كلمة المرور يجب أن تكون 6 أحرف على الأقل.",
+    passMismatch: "كلمتا المرور غير متطابقتين.",
+    showPass: "إظهار كلمة المرور",
+    hidePass: "إخفاء كلمة المرور",
     signedInEmail: "تم تسجيل الدخول بالبريد الإلكتروني بنجاح.",
     signedUpEmail: "تم إنشاء الحساب وإرسال رابط التفعيل إلى بريدك الإلكتروني.",
-    resetEmailSent: "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.",
+    resetEmailSent: "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني. تحقق من البريد الوارد أو الرسائل غير المرغوب فيها.",
     verifyBannerUnverified: "حسابك غير مفعّل بعد عبر البريد الإلكتروني. تحقق من صندوق الوارد.",
     resendVerify: "إعادة إرسال التفعيل",
     refreshVerify: "تحديث الحالة",
     verifySentToast: "تم إرسال رسالة التفعيل مجددًا.",
     emailVerifiedToast: "تم تأكيد بريدك الإلكتروني بنجاح!",
+    switchGoogleConfirm: "حساب Google هذا مسجل بالفعل. هل تريد تسجيل الدخول به بدلًا من حساب الضيف؟",
     emailMode: "البريد الإلكتروني",
     or: "أو",
     guestBtn: "الدخول كضيف",
@@ -3376,17 +3333,6 @@ const I18N = {
     drawerOnlineSub: "Browse & play games instantly",
     drawerAllSub: "Explore the full game library",
     drawerMultiSub: "Real-time rooms with friends",
-    drawerPromoTitle: "PROMO KIT",
-    drawerPromoSub: "Official promo video & brand logo",
-    promoModalTitle: "ZUNVORA — Official Promo Video & Logo",
-    promoModalSub: "Watch and download the official ZUNVORA promotional video and high-resolution logo.",
-    promoVideoHeading: "Official Promo Video (HD MP4)",
-    promoShortsHeading: "YouTube Shorts True 4K (9:16)",
-    promoLogoHeading: "Official Promotional Logo",
-    downloadPromoVideo: "Download Video MP4",
-    downloadPromoShorts: "Download 4K MP4",
-    downloadPromoPng: "Download PNG",
-    downloadPromoJpg: "Download JPG",
     allGamesTitle: "ALL GAMES",
     allGamesSubtitle: "Browse the complete ZUNVORA library with instant search, filters & sorting",
     allGamesSearchPlaceholder: "Search all games by title, category, or developer...",
@@ -3466,21 +3412,30 @@ const I18N = {
     emailDivider: "Or with Email",
     emailSignInTab: "Sign In",
     emailSignUpTab: "Create Account",
+    namePlaceholder: "Player name (optional)",
     emailPlaceholder: "Email address",
     passPlaceholder: "Password (6+ chars)",
+    passConfirmPlaceholder: "Confirm password",
     forgotPass: "Forgot password?",
+    backToSignIn: "← Back to Sign In",
+    resetHintText: "Enter your email address and we will send you a password reset link.",
     emailSubmitSignIn: "Sign In with Email",
     emailSubmitSignUp: "Create Email Account",
+    emailSubmitReset: "Send Password Reset Link",
     enterValidEmail: "Please enter a valid email address.",
     enterValidPass: "Password must be at least 6 characters.",
+    passMismatch: "Passwords do not match.",
+    showPass: "Show password",
+    hidePass: "Hide password",
     signedInEmail: "Signed in with Email successfully.",
     signedUpEmail: "Account created! A verification email has been sent.",
-    resetEmailSent: "Password reset link sent to your email.",
+    resetEmailSent: "Password reset link sent. Please check your inbox and spam folder.",
     verifyBannerUnverified: "Your email address is not verified yet. Please check your inbox.",
     resendVerify: "Resend Verification",
     refreshVerify: "Refresh Status",
     verifySentToast: "Verification email sent again.",
     emailVerifiedToast: "Your email is now verified!",
+    switchGoogleConfirm: "This Google account already exists. Switch to it from your guest session?",
     emailMode: "Email",
     or: "OR",
     guestBtn: "Continue as Guest",
@@ -3645,6 +3600,8 @@ let roomData = null;
 let authBusy = false;
 let roomBusy = false;
 let dialogResolve = null;
+let authReadyPromise = null;
+const inFlightProfileLoads = new Map();
 
 let toastTimer = null;
 let pendingLoginToast = "";
@@ -4999,16 +4956,23 @@ function applyLanguage(){
   $("playerFullscreenBtn").textContent = t("fullscreenBtn");
   $("playerExitFsBtn").textContent = t("exitFsBtn");
 
+  if(auth) auth.languageCode = currentLang;
+
   $("authTitle").textContent = t("authTitle");
   $("authDesc").textContent = t("authDesc");
   $("googleLoginLabel").textContent = t("googleBtn");
   $("authEmailDivider").textContent = t("emailDivider");
   $("lobbyModeSignIn").textContent = t("emailSignInTab");
   $("lobbyModeSignUp").textContent = t("emailSignUpTab");
+  $("lobbyNameInput").placeholder = t("namePlaceholder");
   $("lobbyEmailInput").placeholder = t("emailPlaceholder");
   $("lobbyPassInput").placeholder = t("passPlaceholder");
-  $("lobbyResetPassBtn").textContent = t("forgotPass");
-  $("lobbyEmailSubmitBtn").textContent = lobbyEmailMode === "signup" ? t("emailSubmitSignUp") : t("emailSubmitSignIn");
+  $("lobbyPassConfirmInput").placeholder = t("passConfirmPlaceholder");
+  $("lobbyResetHint").textContent = t("resetHintText");
+  $("lobbyResetPassBtn").textContent = lobbyEmailMode === "reset" ? t("backToSignIn") : t("forgotPass");
+  $("lobbyEmailSubmitBtn").textContent = lobbyEmailMode === "signup"
+    ? t("emailSubmitSignUp")
+    : (lobbyEmailMode === "reset" ? t("emailSubmitReset") : t("emailSubmitSignIn"));
   $("authDivider").textContent = t("or");
   $("guestLogin").textContent = t("guestBtn");
 
@@ -5018,10 +4982,15 @@ function applyLanguage(){
   $("modalEmailDivider").textContent = t("emailDivider");
   $("modalModeSignIn").textContent = t("emailSignInTab");
   $("modalModeSignUp").textContent = t("emailSignUpTab");
+  $("modalNameInput").placeholder = t("namePlaceholder");
   $("modalEmailInput").placeholder = t("emailPlaceholder");
   $("modalPassInput").placeholder = t("passPlaceholder");
-  $("modalResetPassBtn").textContent = t("forgotPass");
-  $("modalEmailSubmitBtn").textContent = modalEmailMode === "signup" ? t("emailSubmitSignUp") : t("emailSubmitSignIn");
+  $("modalPassConfirmInput").placeholder = t("passConfirmPlaceholder");
+  $("modalResetHint").textContent = t("resetHintText");
+  $("modalResetPassBtn").textContent = modalEmailMode === "reset" ? t("backToSignIn") : t("forgotPass");
+  $("modalEmailSubmitBtn").textContent = modalEmailMode === "signup"
+    ? t("emailSubmitSignUp")
+    : (modalEmailMode === "reset" ? t("emailSubmitReset") : t("emailSubmitSignIn"));
   $("modalGuestDivider").textContent = t("or");
   $("modalGuestLoginBtn").textContent = t("guestBtn");
   $("closeAuthModalBtn").textContent = t("close");
@@ -5057,18 +5026,6 @@ function applyLanguage(){
   $("appFooter").textContent = t("footer");
   $("profileModalTitle").textContent = t("profileModalTitle");
   $("closeProfileModalBtn").textContent = t("close");
-  $("drawerPromoTitle").textContent = t("drawerPromoTitle");
-  $("drawerPromoSub").textContent = t("drawerPromoSub");
-  $("promoModalTitle").textContent = t("promoModalTitle");
-  $("promoModalSub").textContent = t("promoModalSub");
-  $("promoVideoHeading").textContent = t("promoVideoHeading");
-  $("promoShortsHeading").textContent = t("promoShortsHeading");
-  $("promoLogoHeading").textContent = t("promoLogoHeading");
-  $("downloadPromoVideoBtn").textContent = t("downloadPromoVideo");
-  $("downloadPromoShortsBtn").textContent = t("downloadPromoShorts");
-  $("downloadPromoLogoPngBtn").textContent = t("downloadPromoPng");
-  $("downloadPromoLogoJpgBtn").textContent = t("downloadPromoJpg");
-  $("closePromoModalBtn").textContent = t("close");
 
   updateMusicUi();
   renderHeroSpotlight();
@@ -5178,27 +5135,65 @@ async function testConnection(){
 
 function errorText(error){
   const code = error?.code || "";
-  const messages = {
-    "auth/invalid-api-key": "Firebase API Key غير صحيح.",
-    "auth/api-key-not-valid": "Firebase API Key غير صالح.",
-    "auth/operation-not-allowed": "طريقة الدخول غير مفعلة في Firebase Console.",
+  const rawMsg = String(error?.message || "");
+  const isAr = currentLang === "ar";
+  const arMessages = {
+    "auth/invalid-api-key": "مفتاح Firebase API غير صحيح.",
+    "auth/api-key-not-valid": "مفتاح Firebase API غير صالح.",
+    "auth/operation-not-allowed": "تسجيل الدخول بالبريد الإلكتروني غير مفعّل حاليًا في إعدادات Firebase Authentication. فعّل Email/Password من Firebase Console ثم أعد المحاولة.",
     "auth/admin-restricted-operation": "الدخول المجهول مقيد في Firebase Console.",
-    "auth/too-many-requests": "محاولات كثيرة، انتظر قليلًا.",
-    "auth/network-request-failed": "تحقق من اتصال الإنترنت.",
-    "auth/unauthorized-domain": "نطاق الموقع غير مضاف إلى Authorized domains في Firebase.",
-    "auth/popup-closed-by-user": "تم إغلاق نافذة تسجيل الدخول قبل الإكمال.",
-    "auth/popup-blocked": "المتصفح منع النافذة المنبثقة.",
-    "auth/credential-already-in-use": "حساب Google مرتبط بحساب آخر بالفعل.",
-    "auth/email-already-in-use": "هذا البريد الإلكتروني مسجل بالفعل.",
+    "auth/too-many-requests": "محاولات كثيرة متتالية، انتظر دقيقة ثم حاول مجددًا.",
+    "auth/network-request-failed": "تحقق من اتصال الإنترنت ثم أعد المحاولة.",
+    "auth/unauthorized-domain": "نطاق الموقع (" + window.location.hostname + ") غير مضاف إلى Authorized domains في Firebase Authentication.",
+    "auth/unauthorized-continue-uri": "نطاق رابط المتابعة غير مضاف إلى Authorized domains في Firebase Authentication.",
+    "auth/popup-closed-by-user": "تم إغلاق نافذة تسجيل الدخول قبل إكمال العملية.",
+    "auth/cancelled-popup-request": "تم إلغاء الطلب السابق، يرجى المحاولة مجددًا.",
+    "auth/popup-blocked": "المتصفح منع النافذة المنبثقة. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.",
+    "auth/credential-already-in-use": "حساب Google هذا مرتبط بحساب آخر بالفعل.",
+    "auth/account-exists-with-different-credential": "يوجد حساب بهذا البريد الإلكتروني مسجل بطريقة دخول مختلفة.",
+    "auth/email-already-in-use": "هذا البريد الإلكتروني مسجل بالفعل. سجّل الدخول بدلًا من إنشاء حساب.",
     "auth/invalid-email": "صيغة البريد الإلكتروني غير صحيحة.",
-    "auth/user-not-found": "لا يوجد حساب بهذا البريد الإلكتروني.",
+    "auth/missing-email": "يرجى إدخال البريد الإلكتروني أولًا.",
+    "auth/user-not-found": "لا يوجد حساب مسجل بهذا البريد الإلكتروني.",
     "auth/wrong-password": "كلمة المرور غير صحيحة.",
     "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
-    "auth/weak-password": "كلمة المرور ضعيفة؛ استخدم 6 أحرف على الأقل.",
-    "auth/missing-password": "أدخل كلمة المرور.",
-    "permission-denied": "لا توجد صلاحية لتنفيذ العملية."
+    "auth/weak-password": "كلمة المرور ضعيفة؛ استخدم 6 أحرف أو أرقام على الأقل.",
+    "auth/missing-password": "يرجى إدخال كلمة المرور.",
+    "auth/user-disabled": "تم تعطيل هذا الحساب.",
+    "auth/requires-recent-login": "يرجى تسجيل الدخول مجددًا لإتمام هذه العملية.",
+    "permission-denied": "لا توجد صلاحية لتنفيذ العملية في قاعدة البيانات."
   };
-  return messages[code] || (code ? code + " - " : "") + (error?.message || "Unknown error");
+  const enMessages = {
+    "auth/invalid-api-key": "Invalid Firebase API key.",
+    "auth/api-key-not-valid": "Firebase API key is not valid.",
+    "auth/operation-not-allowed": "Email/Password sign-in is not enabled yet in Firebase Authentication. Enable Email/Password in Firebase Console and try again.",
+    "auth/admin-restricted-operation": "Anonymous sign-in is restricted in Firebase Console.",
+    "auth/too-many-requests": "Too many attempts. Please wait a minute and try again.",
+    "auth/network-request-failed": "Network error. Check your internet connection.",
+    "auth/unauthorized-domain": "Current domain (" + window.location.hostname + ") is not listed in Firebase Authorized domains.",
+    "auth/unauthorized-continue-uri": "Continue domain is not listed in Firebase Authorized domains.",
+    "auth/popup-closed-by-user": "Sign-in window was closed before completing.",
+    "auth/cancelled-popup-request": "Previous sign-in request was cancelled. Please try again.",
+    "auth/popup-blocked": "Browser blocked the sign-in popup. Allow popups and try again.",
+    "auth/credential-already-in-use": "This Google account is already linked to another user.",
+    "auth/account-exists-with-different-credential": "An account already exists with the same email under a different sign-in method.",
+    "auth/email-already-in-use": "This email address is already registered. Sign in instead.",
+    "auth/invalid-email": "Invalid email address format.",
+    "auth/missing-email": "Please enter your email address first.",
+    "auth/user-not-found": "No account found with this email address.",
+    "auth/wrong-password": "Incorrect password.",
+    "auth/invalid-credential": "Incorrect email address or password.",
+    "auth/weak-password": "Password is too weak. Use at least 6 characters.",
+    "auth/missing-password": "Please enter your password.",
+    "auth/user-disabled": "This account has been disabled.",
+    "auth/requires-recent-login": "Please sign in again to complete this action.",
+    "permission-denied": "Permission denied in Firestore."
+  };
+  const map = isAr ? arMessages : enMessages;
+  if(map[code]) return map[code];
+  if(rawMsg.includes("PASSWORD_LOGIN_DISABLED")) return map["auth/operation-not-allowed"];
+  if(rawMsg.includes("UNAUTHORIZED_DOMAIN")) return map["auth/unauthorized-domain"];
+  return (code ? code + " - " : "") + (rawMsg || (isAr ? "حدث خطأ غير متوقع" : "Unexpected error"));
 }
 
 /* ملف اللاعب الثابت + السجل في Firestore */
@@ -5207,46 +5202,60 @@ function generateRandomPlayerCode(){
 }
 
 async function loadOrCreateUserProfile(targetUid){
+  if(!db || !targetUid) return null;
+  if(inFlightProfileLoads.has(targetUid)){
+    return inFlightProfileLoads.get(targetUid);
+  }
   const userPath = "users/" + targetUid;
   const userRef = doc(db, "users", targetUid);
+  const safeName = (myDisplayName || "Player").trim().slice(0, 60) || "Player";
 
-  try{
-    const profile = await runTransaction(db, async tx => {
-      const snap = await tx.get(userRef);
-      if(snap.exists()){
-        const data = snap.data();
-        if(data.displayName !== myDisplayName){
-          tx.update(userRef, {
-            displayName: myDisplayName.slice(0, 60),
-            updatedAt: serverTimestamp()
-          });
+  const task = (async () => {
+    try{
+      const profile = await runTransaction(db, async tx => {
+        const snap = await tx.get(userRef);
+        if(snap.exists()){
+          const data = snap.data();
+          if(data.displayName !== safeName){
+            tx.update(userRef, {
+              displayName: safeName,
+              updatedAt: serverTimestamp()
+            });
+          }
+          return { ...data, displayName: safeName };
         }
-        return { ...data, displayName: myDisplayName.slice(0, 60) };
+
+        const fresh = {
+          uid: targetUid,
+          playerCode: generateRandomPlayerCode(),
+          displayName: safeName,
+          xp: 0,
+          wins: 0,
+          losses: 0,
+          draws: 0,
+          totalMatches: 0,
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        };
+        tx.set(userRef, fresh);
+        return { ...fresh, createdAt: null, updatedAt: null };
+      });
+
+      if(uid === targetUid){
+        userProfile = profile;
+        renderProfileBadge();
       }
-
-      const fresh = {
-        uid: targetUid,
-        playerCode: generateRandomPlayerCode(),
-        displayName: myDisplayName.slice(0, 60) || "Player",
-        xp: 0,
-        wins: 0,
-        losses: 0,
-        draws: 0,
-        totalMatches: 0,
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      };
-      tx.set(userRef, fresh);
-      return { ...fresh, createdAt: null, updatedAt: null };
-    });
-
-    if(uid === targetUid){
-      userProfile = profile;
-      renderProfileBadge();
+      return profile;
+    }catch(error){
+      handleFirestoreError(error, OperationType.WRITE, userPath);
+      return null;
+    }finally{
+      inFlightProfileLoads.delete(targetUid);
     }
-  }catch(error){
-    handleFirestoreError(error, OperationType.WRITE, userPath);
-  }
+  })();
+
+  inFlightProfileLoads.set(targetUid, task);
+  return task;
 }
 
 async function loadMatchHistory(targetUid){
@@ -5511,6 +5520,36 @@ function renderProfileModal(){
     });
   }
   body.appendChild(histList);
+
+  if(auth?.currentUser){
+    const acctRow = document.createElement("div");
+    acctRow.style.display = "flex";
+    acctRow.style.flexWrap = "wrap";
+    acctRow.style.gap = "8px";
+    acctRow.style.marginTop = "14px";
+    if(auth.currentUser.isAnonymous){
+      const linkBtn = document.createElement("button");
+      linkBtn.type = "button";
+      linkBtn.style.flex = "1";
+      linkBtn.textContent = t("linkGoogle");
+      linkBtn.onclick = () => {
+        $("profileBackdrop").hidden = true;
+        upgradeGuestWithGoogle();
+      };
+      acctRow.appendChild(linkBtn);
+    }
+    const outBtn = document.createElement("button");
+    outBtn.type = "button";
+    outBtn.className = "secondary";
+    outBtn.style.flex = "1";
+    outBtn.textContent = t("signOut");
+    outBtn.onclick = () => {
+      $("profileBackdrop").hidden = true;
+      changeAccount();
+    };
+    acctRow.appendChild(outBtn);
+    body.appendChild(acctRow);
+  }
 }
 
 async function openProfileModal(){
@@ -5531,15 +5570,68 @@ $("headerAccountBtn").onclick = () => {
   if(auth?.currentUser){
     openProfileModal();
   }else{
+    clearAuthFeedback();
     $("authModalBackdrop").hidden = false;
   }
 };
-$("closeAuthModalBtn").onclick = () => { $("authModalBackdrop").hidden = true; };
+$("closeAuthModalBtn").onclick = () => {
+  clearAuthFeedback();
+  $("authModalBackdrop").hidden = true;
+};
 $("authModalBackdrop").onclick = e => {
-  if(e.target === $("authModalBackdrop")) $("authModalBackdrop").hidden = true;
+  if(e.target === $("authModalBackdrop")){
+    clearAuthFeedback();
+    $("authModalBackdrop").hidden = true;
+  }
 };
 
-/* ========= مزامنة Auth ========= */
+/* ========= مزامنة Auth وحماية كل عناصر تسجيل الدخول ========= */
+function showAuthFeedback(message, kind = "error"){
+  ["lobbyAuthFeedback", "modalAuthFeedback"].forEach(id => {
+    const box = $(id);
+    if(!box) return;
+    box.textContent = message;
+    box.className = "auth-feedback " + kind;
+    box.hidden = false;
+  });
+}
+
+function clearAuthFeedback(){
+  ["lobbyAuthFeedback", "modalAuthFeedback"].forEach(id => {
+    const box = $(id);
+    if(!box) return;
+    box.textContent = "";
+    box.hidden = true;
+  });
+  ["lobbyEmailInput", "lobbyPassInput", "lobbyPassConfirmInput", "modalEmailInput", "modalPassInput", "modalPassConfirmInput"].forEach(id => {
+    const el = $(id);
+    if(el) el.classList.remove("invalid");
+  });
+}
+
+function setAuthControlsDisabled(disabled){
+  [
+    "googleLoginBtn", "modalGoogleLoginBtn",
+    "lobbyEmailSubmitBtn", "modalEmailSubmitBtn",
+    "guestLogin", "modalGuestLoginBtn",
+    "lobbyResetPassBtn", "modalResetPassBtn"
+  ].forEach(id => {
+    const el = $(id);
+    if(el) el.disabled = Boolean(disabled);
+  });
+}
+
+async function ensureAuthReady(){
+  if(auth) return auth;
+  if(authReadyPromise){
+    await authReadyPromise;
+  }
+  if(!auth){
+    throw new Error(currentLang === "ar" ? "خدمات المصادقة قيد التحميل، حاول بعد لحظة." : "Authentication is still initializing, please retry.");
+  }
+  return auth;
+}
+
 function updateEmailVerifyBanner(user){
   const banner = $("emailVerifyBanner");
   if(!banner) return;
@@ -5555,11 +5647,12 @@ function syncAuthUi(user){
   uid = user ? user.uid : null;
 
   if(user){
+    clearAuthFeedback();
     $("authModalBackdrop").hidden = true;
     const fallbackMailName = user.email ? user.email.split("@")[0] : "";
     myDisplayName = user.isAnonymous
       ? ((currentLang === "ar" ? "ضيف-" : "Guest-") + user.uid.substring(0, 4))
-      : (user.displayName || fallbackMailName || ("Player-" + user.uid.substring(0, 4)));
+      : ((user.displayName || fallbackMailName || ("Player-" + user.uid.substring(0, 4))).trim().slice(0, 60));
 
     if(currentScreen !== "game"){
       showScreen("lobby");
@@ -5604,77 +5697,125 @@ function syncAuthUi(user){
 
 async function googleSignIn(){
   if(authBusy || isSigningIn) return;
+  clearAuthFeedback();
   try{
     isSigningIn = true;
     authBusy = true;
+    setAuthControlsDisabled(true);
+    await ensureAuthReady();
     pendingLoginToast = t("signedInGoogle");
-    const result = await signInWithPopup(auth, googleProvider);
-    syncAuthUi(result.user);
+    try{
+      await signInWithPopup(auth, googleProvider);
+    }catch(popupErr){
+      let inIframe = false;
+      try{ inIframe = window.self !== window.top; }catch(_){ inIframe = true; }
+      const canRedirect = !inIframe && (popupErr?.code === "auth/popup-blocked" || popupErr?.code === "auth/operation-not-supported-in-this-environment");
+      if(canRedirect){
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
+      throw popupErr;
+    }
   }catch(error){
     pendingLoginToast = "";
     const msg = errorText(error);
+    showAuthFeedback(msg, "error");
     showToast(msg, 4000, true);
-    showNoticeDialog(msg);
   }finally{
     isSigningIn = false;
     authBusy = false;
+    setAuthControlsDisabled(false);
   }
 }
 
-async function emailPasswordAuth(emailInputEl, passInputEl, mode){
+async function emailPasswordAuth({ emailInputEl, passInputEl, confirmInputEl, nameInputEl, mode }){
   if(authBusy || isSigningIn) return;
+  clearAuthFeedback();
+
+  if(mode === "reset"){
+    return resetEmailPassword(emailInputEl);
+  }
+
   const email = (emailInputEl?.value || "").trim();
   const pass = passInputEl?.value || "";
+  const confirmPass = confirmInputEl?.value || "";
+  const playerName = (nameInputEl?.value || "").trim();
+
   if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    showNoticeDialog(t("enterValidEmail"));
+    emailInputEl?.classList.add("invalid");
+    emailInputEl?.focus();
+    showAuthFeedback(t("enterValidEmail"), "error");
     return;
   }
   if(pass.length < 6){
-    showNoticeDialog(t("enterValidPass"));
+    passInputEl?.classList.add("invalid");
+    passInputEl?.focus();
+    showAuthFeedback(t("enterValidPass"), "error");
+    return;
+  }
+  if(mode === "signup" && pass !== confirmPass){
+    confirmInputEl?.classList.add("invalid");
+    confirmInputEl?.focus();
+    showAuthFeedback(t("passMismatch"), "error");
     return;
   }
 
   try{
     authBusy = true;
+    setAuthControlsDisabled(true);
+    await ensureAuthReady();
     if(mode === "signup"){
       pendingLoginToast = t("signedUpEmail");
       const cred = await createUserWithEmailAndPassword(auth, email, pass);
+      if(playerName){
+        try{
+          await updateProfile(cred.user, { displayName: playerName.slice(0, 60) });
+        }catch(_){}
+      }
       try{
         await sendEmailVerification(cred.user);
       }catch(_){}
       syncAuthUi(cred.user);
     }else{
       pendingLoginToast = t("signedInEmail");
-      const cred = await signInWithEmailAndPassword(auth, email, pass);
-      syncAuthUi(cred.user);
+      await signInWithEmailAndPassword(auth, email, pass);
     }
   }catch(error){
     pendingLoginToast = "";
     const msg = errorText(error);
+    showAuthFeedback(msg, "error");
     showToast(msg, 4000, true);
-    showNoticeDialog(msg);
   }finally{
     authBusy = false;
+    setAuthControlsDisabled(false);
   }
 }
 
 async function resetEmailPassword(emailInputEl){
   if(authBusy) return;
+  clearAuthFeedback();
   const email = (emailInputEl?.value || "").trim();
   if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
-    showNoticeDialog(t("enterValidEmail"));
+    emailInputEl?.classList.add("invalid");
+    emailInputEl?.focus();
+    showAuthFeedback(t("enterValidEmail"), "error");
     return;
   }
   try{
     authBusy = true;
+    setAuthControlsDisabled(true);
+    await ensureAuthReady();
     await sendPasswordResetEmail(auth, email);
-    showToast(t("resetEmailSent"), 3500);
+    const okMsg = t("resetEmailSent");
+    showAuthFeedback(okMsg, "success");
+    showToast(okMsg, 4000);
   }catch(error){
     const msg = errorText(error);
+    showAuthFeedback(msg, "error");
     showToast(msg, 4000, true);
-    showNoticeDialog(msg);
   }finally{
     authBusy = false;
+    setAuthControlsDisabled(false);
   }
 }
 
@@ -5709,27 +5850,30 @@ async function refreshVerificationStatus(){
 
 async function guestLogin(){
   if(authBusy) return;
+  clearAuthFeedback();
   try{
     authBusy = true;
+    setAuthControlsDisabled(true);
+    await ensureAuthReady();
     pendingLoginToast = t("signedInGuest");
     if(auth.currentUser){
       syncAuthUi(auth.currentUser);
       return;
     }
-    const result = await signInAnonymously(auth);
-    syncAuthUi(result.user);
+    await signInAnonymously(auth);
   }catch(error){
     pendingLoginToast = "";
     const msg = errorText(error);
+    showAuthFeedback(msg, "error");
     showToast(msg, 4000, true);
-    showNoticeDialog(msg);
   }finally{
     authBusy = false;
+    setAuthControlsDisabled(false);
   }
 }
 
 async function upgradeGuestWithGoogle(){
-  if(!auth.currentUser?.isAnonymous || authBusy || isSigningIn) return;
+  if(!auth?.currentUser?.isAnonymous || authBusy || isSigningIn) return;
   try{
     isSigningIn = true;
     authBusy = true;
@@ -5738,6 +5882,21 @@ async function upgradeGuestWithGoogle(){
     syncAuthUi(result.user);
   }catch(error){
     pendingLoginToast = "";
+    if(error?.code === "auth/credential-already-in-use" || error?.code === "auth/email-already-in-use"){
+      const switchOk = await showConfirmDialog(t("switchGoogleConfirm"));
+      if(switchOk){
+        try{
+          pendingLoginToast = t("signedInGoogle");
+          await signInWithPopup(auth, googleProvider);
+          return;
+        }catch(switchErr){
+          pendingLoginToast = "";
+          showNoticeDialog(errorText(switchErr));
+          return;
+        }
+      }
+      return;
+    }
     showNoticeDialog(errorText(error));
   }finally{
     isSigningIn = false;
@@ -7079,18 +7238,51 @@ window.__xoHandleBack = function(){
 
 function setLobbyEmailMode(mode){
   lobbyEmailMode = mode;
+  clearAuthFeedback();
   $("lobbyModeSignIn").classList.toggle("active", mode === "signin");
   $("lobbyModeSignUp").classList.toggle("active", mode === "signup");
+  $("lobbyNameInput").hidden = mode !== "signup";
+  $("lobbyPassWrap").hidden = mode === "reset";
+  $("lobbyPassConfirmWrap").hidden = mode !== "signup";
+  $("lobbyResetHint").hidden = mode !== "reset";
+  $("lobbyPassInput").required = mode !== "reset";
   $("lobbyPassInput").autocomplete = mode === "signup" ? "new-password" : "current-password";
-  $("lobbyEmailSubmitBtn").textContent = mode === "signup" ? t("emailSubmitSignUp") : t("emailSubmitSignIn");
+  $("lobbyResetPassBtn").textContent = mode === "reset" ? t("backToSignIn") : t("forgotPass");
+  $("lobbyEmailSubmitBtn").textContent = mode === "signup"
+    ? t("emailSubmitSignUp")
+    : (mode === "reset" ? t("emailSubmitReset") : t("emailSubmitSignIn"));
 }
 function setModalEmailMode(mode){
   modalEmailMode = mode;
+  clearAuthFeedback();
   $("modalModeSignIn").classList.toggle("active", mode === "signin");
   $("modalModeSignUp").classList.toggle("active", mode === "signup");
+  $("modalNameInput").hidden = mode !== "signup";
+  $("modalPassWrap").hidden = mode === "reset";
+  $("modalPassConfirmWrap").hidden = mode !== "signup";
+  $("modalResetHint").hidden = mode !== "reset";
+  $("modalPassInput").required = mode !== "reset";
   $("modalPassInput").autocomplete = mode === "signup" ? "new-password" : "current-password";
-  $("modalEmailSubmitBtn").textContent = mode === "signup" ? t("emailSubmitSignUp") : t("emailSubmitSignIn");
+  $("modalResetPassBtn").textContent = mode === "reset" ? t("backToSignIn") : t("forgotPass");
+  $("modalEmailSubmitBtn").textContent = mode === "signup"
+    ? t("emailSubmitSignUp")
+    : (mode === "reset" ? t("emailSubmitReset") : t("emailSubmitSignIn"));
 }
+function bindPasswordToggle(btnId, inputId){
+  const btn = $(btnId);
+  const inp = $(inputId);
+  if(!btn || !inp) return;
+  btn.onclick = () => {
+    const show = inp.type === "password";
+    inp.type = show ? "text" : "password";
+    btn.textContent = show ? "🙈" : "👁";
+    btn.setAttribute("aria-label", show ? t("hidePass") : t("showPass"));
+  };
+}
+bindPasswordToggle("lobbyPassToggle", "lobbyPassInput");
+bindPasswordToggle("lobbyPassConfirmToggle", "lobbyPassConfirmInput");
+bindPasswordToggle("modalPassToggle", "modalPassInput");
+bindPasswordToggle("modalPassConfirmToggle", "modalPassConfirmInput");
 
 $("lobbyModeSignIn").onclick = () => setLobbyEmailMode("signin");
 $("lobbyModeSignUp").onclick = () => setLobbyEmailMode("signup");
@@ -7099,14 +7291,50 @@ $("modalModeSignUp").onclick = () => setModalEmailMode("signup");
 
 $("lobbyEmailForm").onsubmit = e => {
   e.preventDefault();
-  emailPasswordAuth($("lobbyEmailInput"), $("lobbyPassInput"), lobbyEmailMode);
+  emailPasswordAuth({
+    emailInputEl: $("lobbyEmailInput"),
+    passInputEl: $("lobbyPassInput"),
+    confirmInputEl: $("lobbyPassConfirmInput"),
+    nameInputEl: $("lobbyNameInput"),
+    mode: lobbyEmailMode
+  });
 };
 $("modalEmailForm").onsubmit = e => {
   e.preventDefault();
-  emailPasswordAuth($("modalEmailInput"), $("modalPassInput"), modalEmailMode);
+  emailPasswordAuth({
+    emailInputEl: $("modalEmailInput"),
+    passInputEl: $("modalPassInput"),
+    confirmInputEl: $("modalPassConfirmInput"),
+    nameInputEl: $("modalNameInput"),
+    mode: modalEmailMode
+  });
 };
-$("lobbyResetPassBtn").onclick = () => resetEmailPassword($("lobbyEmailInput"));
-$("modalResetPassBtn").onclick = () => resetEmailPassword($("modalEmailInput"));
+$("lobbyResetPassBtn").onclick = () => {
+  if(lobbyEmailMode === "reset"){
+    setLobbyEmailMode("signin");
+  }else{
+    setLobbyEmailMode("reset");
+    const email = ($("lobbyEmailInput").value || "").trim();
+    if(email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      resetEmailPassword($("lobbyEmailInput"));
+    }else{
+      $("lobbyEmailInput").focus();
+    }
+  }
+};
+$("modalResetPassBtn").onclick = () => {
+  if(modalEmailMode === "reset"){
+    setModalEmailMode("signin");
+  }else{
+    setModalEmailMode("reset");
+    const email = ($("modalEmailInput").value || "").trim();
+    if(email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+      resetEmailPassword($("modalEmailInput"));
+    }else{
+      $("modalEmailInput").focus();
+    }
+  }
+};
 $("resendVerifyBtn").onclick = resendVerificationEmail;
 $("refreshVerifyBtn").onclick = refreshVerificationStatus;
 
@@ -7134,46 +7362,6 @@ $("back").onclick = backToLobby;
 $("apkComingSoonBtn").onclick = e => {
   e.preventDefault();
 };
-
-/* نافذة الفيديو واللوجو الترويجي */
-function openPromoModal(){
-  closeDrawer();
-  $("promoBackdrop").hidden = false;
-}
-function closePromoModal(){
-  const vid = $("promoVideoPlayer");
-  const shortsVid = $("promoShortsPlayer");
-  if(vid && !vid.paused){
-    try{ vid.pause(); }catch(_){}
-  }
-  if(shortsVid && !shortsVid.paused){
-    try{ shortsVid.pause(); }catch(_){}
-  }
-  $("promoBackdrop").hidden = true;
-}
-$("drawerPromoBtn").onclick = openPromoModal;
-$("closePromoModalBtn").onclick = closePromoModal;
-$("promoBackdrop").onclick = e => {
-  if(e.target === $("promoBackdrop")) closePromoModal();
-};
-$("promoVideoPlayer").addEventListener("play", () => {
-  if(bgMusic && !bgMusic.paused){
-    try{ bgMusic.pause(); }catch(_){}
-  }
-  const shortsVid = $("promoShortsPlayer");
-  if(shortsVid && !shortsVid.paused){
-    try{ shortsVid.pause(); }catch(_){}
-  }
-});
-$("promoShortsPlayer").addEventListener("play", () => {
-  if(bgMusic && !bgMusic.paused){
-    try{ bgMusic.pause(); }catch(_){}
-  }
-  const vid = $("promoVideoPlayer");
-  if(vid && !vid.paused){
-    try{ vid.pause(); }catch(_){}
-  }
-});
 
 $("roomCode").addEventListener("keydown", e => {
   if(e.key === "Enter") joinRoom();
@@ -7227,23 +7415,38 @@ async function startApp(){
     googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: "select_account" });
 
-    await setPersistence(auth, browserLocalPersistence);
-    await testConnection();
-
-    hideToast();
+    try{
+      await setPersistence(auth, browserLocalPersistence);
+    }catch(_){
+      try{
+        await setPersistence(auth, browserSessionPersistence);
+      }catch(__){
+        try{ await setPersistence(auth, inMemoryPersistence); }catch(___){}
+      }
+    }
 
     onAuthStateChanged(auth, user => {
       syncAuthUi(user);
     }, error => {
       showToast(errorText(error), 4000, true);
     });
+
+    getRedirectResult(auth).catch(error => {
+      if(error){
+        const msg = errorText(error);
+        showAuthFeedback(msg, "error");
+        showToast(msg, 4000, true);
+      }
+    });
+
+    testConnection().catch(() => {});
   }catch(error){
     showToast(errorText(error), 0, true);
     console.error("Firebase startup error:", error);
   }
 }
 
-startApp();
+authReadyPromise = startApp();
 </script>
 </body>
 </html>

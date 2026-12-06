@@ -3,10 +3,12 @@ import path from 'node:path';
 
 const root = process.cwd();
 const distDir = path.join(root, 'dist');
+const MAX_CF_PAGES_FILE_BYTES = 25 * 1024 * 1024;
 
+fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distDir, { recursive: true });
 
-for (const file of ['index.html', 'download-apk.html']) {
+for (const file of ['index.html', 'download-apk.html', 'server.mjs']) {
   const src = path.join(root, file);
   if (!fs.existsSync(src)) {
     throw new Error(`Missing required file: ${file}`);
@@ -40,15 +42,20 @@ if (fs.existsSync(iconsSrcDir)) {
   }
 }
 
-const promoSrcDir = path.join(root, 'assets', 'promo');
-if (fs.existsSync(promoSrcDir)) {
-  const distPromoDir = path.join(distAssetsDir, 'promo');
-  fs.mkdirSync(distPromoDir, { recursive: true });
-  for (const file of fs.readdirSync(promoSrcDir)) {
-    if (/^[^_].*\.(mp4|png|jpg|webp|svg)$/i.test(file)) {
-      fs.copyFileSync(path.join(promoSrcDir, file), path.join(distPromoDir, file));
+function assertFileSizesUnderLimit(dir) {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      assertFileSizesUnderLimit(fullPath);
+    } else if (entry.isFile()) {
+      const { size } = fs.statSync(fullPath);
+      if (size > MAX_CF_PAGES_FILE_BYTES) {
+        const mb = (size / (1024 * 1024)).toFixed(2);
+        throw new Error(`File exceeds Cloudflare Pages 25 MiB limit (${mb} MiB): ${path.relative(root, fullPath)}`);
+      }
     }
   }
 }
 
+assertFileSizesUnderLimit(distDir);
 console.log('Built ZUNVORA static files into dist/');
