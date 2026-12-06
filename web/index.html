@@ -4,11 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1120">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ZUNVORA">
 <meta name="description" content="ZUNVORA — YOUR WORLD OF GAMES. منصة ألعاب أونلاين وجماعية متكاملة.">
 <meta property="og:title" content="ZUNVORA — YOUR WORLD OF GAMES">
 <meta property="og:description" content="العب ألعاب المتصفح الأونلاين والألعاب الجماعية مع أصدقائك على ZUNVORA.">
 <meta property="og:type" content="website">
 <title>ZUNVORA — YOUR WORLD OF GAMES</title>
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='55%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M18 20h28L24 44h22' fill='none' stroke='url(%23g)' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1615,6 +1620,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   color:#0f172a;border-color:rgba(251,191,36,0.65);
   box-shadow:0 8px 20px rgba(245,158,11,0.22);
 }
+.apk-btn.ios-install-btn{
+  background:linear-gradient(135deg,#0ea5e9,#38bdf8);
+  color:#062033;border-color:rgba(56,189,248,0.65);
+  box-shadow:0 8px 20px rgba(56,189,248,0.22);
+}
 .apk-btn.website-visit-btn{
   background:linear-gradient(135deg,#0284c7,#38bdf8);
   color:#082f49;border-color:rgba(56,189,248,0.65);
@@ -1886,6 +1896,10 @@ html.android-app #authScreen .card{
 
       <div id="apkCard">
         <a id="apkInstallLink" class="apk-btn apk-install-btn" href="/download-apk.html">تثبيت نسخة التطبيق (APK)</a>
+      </div>
+
+      <div id="iosCard">
+        <a id="iosInstallLink" class="apk-btn ios-install-btn" href="/download-ios.html">تثبيت نسخة الآيفون (iOS)</a>
       </div>
 
       <div id="websiteVisitCard" hidden>
@@ -2369,10 +2383,17 @@ const IS_ANDROID_APP =
 if(IS_ANDROID_APP){
   document.documentElement.classList.add("android-app");
   $("apkCard").hidden = true;
+  $("iosCard").hidden = true;
   $("websiteVisitCard").hidden = false;
 }else{
   $("apkCard").hidden = false;
+  $("iosCard").hidden = false;
   $("websiteVisitCard").hidden = true;
+  if("serviceWorker" in navigator){
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("/sw.js").catch(() => {});
+    });
+  }
 }
 
 /* ============================================================================
@@ -3273,6 +3294,7 @@ const I18N = {
     drawerAllSub: "تصفح مكتبة الألعاب الكاملة",
     drawerMultiSub: "ألعاب جماعية مع الأصدقاء",
     installApkBtn: "تثبيت نسخة التطبيق (APK)",
+    installIosBtn: "تثبيت نسخة الآيفون (iOS)",
     visitWebsiteBtn: "الدخول على الموقع",
     allGamesTitle: "جميع الألعاب",
     allGamesSubtitle: "تصفح مكتبة ZUNVORA الكاملة مع البحث والفرز والتصنيف",
@@ -3457,6 +3479,7 @@ const I18N = {
     drawerAllSub: "Explore the full game library",
     drawerMultiSub: "Real-time rooms with friends",
     installApkBtn: "Install Android App (APK)",
+    installIosBtn: "Install iPhone App (iOS)",
     visitWebsiteBtn: "Visit Website",
     allGamesTitle: "ALL GAMES",
     allGamesSubtitle: "Browse the complete ZUNVORA library with instant search, filters & sorting",
@@ -5047,6 +5070,7 @@ function applyLanguage(){
   $("drawerAllSub").textContent = t("drawerAllSub");
   $("drawerMultiSub").textContent = t("drawerMultiSub");
   $("apkInstallLink").textContent = t("installApkBtn");
+  $("iosInstallLink").textContent = t("installIosBtn");
   $("visitWebsiteBtn").textContent = t("visitWebsiteBtn");
 
   $("allGamesTitle").textContent = t("allGamesTitle");
@@ -5875,10 +5899,18 @@ async function webGoogleSignInFlow(isUpgrade){
   }
 }
 
-window.__onNativeGoogleSignIn = async (idToken, isUpgrade) => {
+window.__onNativeGoogleSignIn = async (idToken, accessTokenOrUpgrade, maybeUpgrade) => {
+  let accessToken = "";
+  let isUpgrade = false;
+  if(typeof accessTokenOrUpgrade === "boolean"){
+    isUpgrade = accessTokenOrUpgrade;
+  }else{
+    accessToken = accessTokenOrUpgrade || "";
+    isUpgrade = Boolean(maybeUpgrade);
+  }
   try{
     await ensureAuthReady();
-    const cred = GoogleAuthProvider.credential(idToken);
+    const cred = GoogleAuthProvider.credential(idToken || null, accessToken || null);
     if(isUpgrade && auth?.currentUser?.isAnonymous){
       pendingLoginToast = t("linkedGoogle");
       try{
@@ -5890,7 +5922,8 @@ window.__onNativeGoogleSignIn = async (idToken, isUpgrade) => {
           const switchOk = await showConfirmDialog(t("switchGoogleConfirm"));
           if(switchOk){
             pendingLoginToast = t("signedInGoogle");
-            await signInWithCredential(auth, cred);
+            const switched = await signInWithCredential(auth, cred);
+            syncAuthUi(switched.user);
           }
         }else{
           throw error;
@@ -5898,7 +5931,8 @@ window.__onNativeGoogleSignIn = async (idToken, isUpgrade) => {
       }
     }else{
       pendingLoginToast = t("signedInGoogle");
-      await signInWithCredential(auth, cred);
+      const signedIn = await signInWithCredential(auth, cred);
+      syncAuthUi(signedIn.user);
     }
   }catch(error){
     pendingLoginToast = "";
@@ -7555,6 +7589,10 @@ $("changeAccount").onclick = changeAccount;
 $("back").onclick = backToLobby;
 
 $("apkInstallLink").onclick = () => {
+  closeDrawer();
+};
+
+$("iosInstallLink").onclick = () => {
   closeDrawer();
 };
 

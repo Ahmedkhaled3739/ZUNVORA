@@ -27,6 +27,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.browser.customtabs.CustomTabsIntent
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
@@ -36,6 +37,7 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import java.util.UUID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.json.JSONObject
@@ -107,7 +109,75 @@ import com.example.ui.theme.XoMuted
 import com.example.ui.theme.XoPanel
 import com.example.ui.theme.XoSecondaryBtn
 import com.example.ui.theme.XoText
-import kotlinx.coroutines.delay
+
+private object XoNativeAuthBus {
+  var pendingCustomTabState: String? = null
+  var pendingCustomTabUpgrade: Boolean = false
+  var pendingCallbackResult: Triple<String, String, Boolean>? = null
+  var pendingCancelled: Boolean = false
+  var webView: WebView? = null
+  var isPageLoaded: Boolean = false
+
+  fun deliverToWebView(activity: ComponentActivity?) {
+    val wv = webView ?: return
+    if (!isPageLoaded) return
+    val res = pendingCallbackResult
+    if (res != null) {
+      pendingCallbackResult = null
+      val (idToken, accessToken, isUpgrade) = res
+      val script =
+        "window.__onNativeGoogleSignIn && window.__onNativeGoogleSignIn(${JSONObject.quote(idToken)}, ${JSONObject.quote(accessToken)}, $isUpgrade);"
+      if (activity != null) {
+        activity.runOnUiThread { wv.evaluateJavascript(script, null) }
+      } else {
+        wv.post { wv.evaluateJavascript(script, null) }
+      }
+      return
+    }
+    if (pendingCancelled) {
+      pendingCancelled = false
+      val script = "window.__onNativeGoogleSignInCancel && window.__onNativeGoogleSignInCancel();"
+      if (activity != null) {
+        activity.runOnUiThread { wv.evaluateJavascript(script, null) }
+      } else {
+        wv.post { wv.evaluateJavascript(script, null) }
+      }
+    }
+  }
+
+  fun handleAuthCallbackUri(activity: ComponentActivity, uri: Uri?) {
+    if (uri == null) return
+    if (uri.scheme != "zunvora" || uri.host != "auth-callback") return
+
+    val cbState = uri.getQueryParameter("state")
+    val expectedState = pendingCustomTabState
+    pendingCustomTabState = null
+
+    if (uri.getQueryParameter("cancelled") == "1") {
+      pendingCancelled = true
+      deliverToWebView(activity)
+      return
+    }
+
+    if (expectedState != null && cbState != null && cbState != expectedState) {
+      pendingCancelled = true
+      deliverToWebView(activity)
+      return
+    }
+
+    val idToken = uri.getQueryParameter("idToken")?.trim().orEmpty()
+    val accessToken = uri.getQueryParameter("accessToken")?.trim().orEmpty()
+    val isUpgrade = (uri.getQueryParameter("upgrade") == "1") || pendingCustomTabUpgrade
+    if (idToken.isBlank() && accessToken.isBlank()) {
+      pendingCancelled = true
+      deliverToWebView(activity)
+      return
+    }
+
+    pendingCallbackResult = Triple(idToken, accessToken, isUpgrade)
+    deliverToWebView(activity)
+  }
+}
 
 object XoAppConfig {
   const val APP_URL = "https://zunvora.pages.dev/"
@@ -215,11 +285,33 @@ class MainActivity : ComponentActivity() {
     super.onCreate(savedInstanceState)
     val darkBar = SystemBarStyle.dark(android.graphics.Color.parseColor("#060913"))
     enableEdgeToEdge(statusBarStyle = darkBar, navigationBarStyle = darkBar)
+    XoNativeAuthBus.handleAuthCallbackUri(this, intent?.data)
 
     setContent {
       XOOnlineTheme {
         CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
           XOOnlineAppScreen()
+        }
+      }
+    }
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    setIntent(intent)
+    XoNativeAuthBus.handleAuthCallbackUri(this, intent.data)
+  }
+
+  override fun onResume() {
+    super.onResume()
+    XoNativeAuthBus.deliverToWebView(this)
+    if (XoNativeAuthBus.pendingCustomTabState != null) {
+      lifecycleScope.launch {
+        delay(700)
+        if (XoNativeAuthBus.pendingCustomTabState != null) {
+          XoNativeAuthBus.pendingCustomTabState = null
+          XoNativeAuthBus.pendingCancelled = true
+          XoNativeAuthBus.deliverToWebView(this@MainActivity)
         }
       }
     }
@@ -301,6 +393,35 @@ private class XOAndroidBridge(
     } catch (_: Exception) {}
   }
 
+  private fun launchCustomTabGoogleAuth(activity: ComponentActivity, isUpgrade: Boolean): Boolean {
+    val state = UUID.randomUUID().toString()
+    XoNativeAuthBus.pendingCustomTabState = state
+    XoNativeAuthBus.pendingCustomTabUpgrade = isUpgrade
+    XoNativeAuthBus.pendingCancelled = false
+    val authUri = Uri.parse("${XoAppConfig.APP_URL}apk-auth.html").buildUpon()
+      .appendQueryParameter("state", state)
+      .appendQueryParameter("upgrade", if (isUpgrade) "1" else "0")
+      .build()
+    return try {
+      val customTabsIntent = CustomTabsIntent.Builder()
+        .setShowTitle(true)
+        .build()
+      customTabsIntent.launchUrl(activity, authUri)
+      true
+    } catch (_: Exception) {
+      try {
+        val browserIntent = Intent(Intent.ACTION_VIEW, authUri).apply {
+          addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        activity.startActivity(browserIntent)
+        true
+      } catch (_: Exception) {
+        XoNativeAuthBus.pendingCustomTabState = null
+        false
+      }
+    }
+  }
+
   @JavascriptInterface
   fun signInWithGoogle(isUpgrade: Boolean = false) {
     val activity = context as? ComponentActivity
@@ -320,7 +441,7 @@ private class XOAndroidBridge(
 
         val result = try {
           credentialManager.getCredential(activity, request)
-        } catch (noCred: NoCredentialException) {
+        } catch (_: NoCredentialException) {
           val googleIdOption =
             GetGoogleIdOption.Builder()
               .setFilterByAuthorizedAccounts(false)
@@ -342,21 +463,25 @@ private class XOAndroidBridge(
           val idToken = googleCred.idToken
           if (idToken.isNotBlank()) {
             evalJsOnUiThread(
-              "window.__onNativeGoogleSignIn && window.__onNativeGoogleSignIn(${JSONObject.quote(idToken)}, $isUpgrade);"
+              "window.__onNativeGoogleSignIn && window.__onNativeGoogleSignIn(${JSONObject.quote(idToken)}, \"\", $isUpgrade);"
             )
             return@launch
           }
         }
-        evalJsOnUiThread(
-          "window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback('EMPTY_TOKEN', $isUpgrade);"
-        )
+        if (!launchCustomTabGoogleAuth(activity, isUpgrade)) {
+          evalJsOnUiThread(
+            "window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback('EMPTY_TOKEN', $isUpgrade);"
+          )
+        }
       } catch (_: GetCredentialCancellationException) {
         evalJsOnUiThread("window.__onNativeGoogleSignInCancel && window.__onNativeGoogleSignInCancel();")
       } catch (err: Exception) {
-        val reason = JSONObject.quote(err.message ?: err.javaClass.simpleName)
-        evalJsOnUiThread(
-          "window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback($reason, $isUpgrade);"
-        )
+        if (!launchCustomTabGoogleAuth(activity, isUpgrade)) {
+          val reason = JSONObject.quote(err.message ?: err.javaClass.simpleName)
+          evalJsOnUiThread(
+            "window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback($reason, $isUpgrade);"
+          )
+        }
       }
     }
   }
@@ -583,12 +708,16 @@ fun XOOnlineAppScreen() {
               override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 pageLoading = true
                 hasLoadError = false
+                XoNativeAuthBus.isPageLoaded = false
               }
 
               override fun onPageFinished(view: WebView?, url: String?) {
                 pageLoading = false
                 isInitialSplashVisible = false
                 CookieManager.getInstance().flush()
+                XoNativeAuthBus.webView = view
+                XoNativeAuthBus.isPageLoaded = true
+                XoNativeAuthBus.deliverToWebView(ctx as? ComponentActivity)
               }
 
               override fun onReceivedError(
@@ -624,9 +753,14 @@ fun XOOnlineAppScreen() {
 
           loadUrl(XoAppConfig.APP_URL)
           webViewRef = this
+          XoNativeAuthBus.webView = this
         }
       },
       onRelease = { webView ->
+        if (XoNativeAuthBus.webView === webView) {
+          XoNativeAuthBus.webView = null
+          XoNativeAuthBus.isPageLoaded = false
+        }
         webView.stopLoading()
         webView.destroy()
       },

@@ -24,8 +24,18 @@ try {
   fs.writeFileSync(dlScript, m2[1]);
   execFileSync(process.execPath, ['--check', dlScript], { stdio: 'inherit' });
 
+  JSON.parse(fs.readFileSync('manifest.webmanifest', 'utf8'));
+
+  const apkAuthHtml = fs.readFileSync('apk-auth.html', 'utf8');
+  const m3 = apkAuthHtml.match(/<script type="module">([\s\S]*?)<\/script>/);
+  if (!m3) throw new Error('Missing module script in apk-auth.html');
+  const apkAuthScript = path.join(tmpDir, 'apk-auth.mjs');
+  fs.writeFileSync(apkAuthScript, m3[1]);
+  execFileSync(process.execPath, ['--check', apkAuthScript], { stdio: 'inherit' });
+
+  execFileSync(process.execPath, ['--check', 'sw.js'], { stdio: 'inherit' });
   execFileSync(process.execPath, ['--check', 'server.mjs'], { stdio: 'inherit' });
-  console.log('Lint passed: JSON, HTML scripts, and server.mjs are valid.');
+  console.log('Lint passed: JSON, manifest, sw.js, HTML scripts, and server.mjs are valid.');
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

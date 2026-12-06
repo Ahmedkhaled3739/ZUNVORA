@@ -8,7 +8,7 @@ const MAX_CF_PAGES_FILE_BYTES = 25 * 1024 * 1024;
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distDir, { recursive: true });
 
-for (const file of ['index.html', 'download-apk.html', 'server.mjs']) {
+for (const file of ['index.html', 'download-apk.html', 'download-ios.html', 'apk-auth.html', 'manifest.webmanifest', 'sw.js', 'server.mjs']) {
   const src = path.join(root, file);
   if (!fs.existsSync(src)) {
     throw new Error(`Missing required file: ${file}`);
@@ -71,6 +71,14 @@ if (fs.existsSync(apkSrc)) {
     fs.mkdirSync(distApkDir, { recursive: true });
     fs.copyFileSync(apkSrc, path.join(distApkDir, 'app-debug.apk'));
   }
+}
+
+// Copy iOS configuration profile to dist/IOS_DOWNLOAD/
+const iosSrc = path.join(root, 'IOS_DOWNLOAD', 'ZUNVORA-iOS.mobileconfig');
+if (fs.existsSync(iosSrc)) {
+  const distIosDir = path.join(distDir, 'IOS_DOWNLOAD');
+  fs.mkdirSync(distIosDir, { recursive: true });
+  fs.copyFileSync(iosSrc, path.join(distIosDir, 'ZUNVORA-iOS.mobileconfig'));
 }
 
 function assertFileSizesUnderLimit(dir) {
