@@ -1,9 +1,11 @@
-const CACHE_NAME = 'zunvora-pwa-v1';
+const CACHE_NAME = 'zunvora-pwa-v2';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
   '/download-ios.html',
   '/download-apk.html',
+  '/privacy.html',
+  '/promo-video.html',
   '/manifest.webmanifest',
   '/assets/icons/apple-touch-icon.png',
   '/assets/icons/pwa-192x192.png',

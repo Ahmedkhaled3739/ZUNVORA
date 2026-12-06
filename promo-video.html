@@ -55,6 +55,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 @media(min-width:720px){.nav-links{display:flex}}
 .nav-links a{color:var(--muted);white-space:nowrap;flex-shrink:0}
 .nav-links a:hover,.nav-links a.active{color:var(--gold);text-decoration:none}
+.mobile-quick-nav{
+  display:flex;align-items:center;gap:8px;overflow-x:auto;padding:8px 18px 12px;
+  border-top:1px solid rgba(255,255,255,0.06);scrollbar-width:none;
+}
+.mobile-quick-nav::-webkit-scrollbar{display:none}
+@media(min-width:720px){.mobile-quick-nav{display:none}}
+.mobile-quick-nav a{
+  min-height:36px;padding:6px 12px;border-radius:9px;font-size:12.5px;font-weight:700;
+  background:var(--surface);border:1px solid var(--border);color:var(--muted);
+  white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;text-decoration:none;
+}
+.mobile-quick-nav a.active,.mobile-quick-nav a:hover{
+  color:var(--gold);border-color:var(--gold);text-decoration:none;
+}
 .cta-nav{
   min-height:40px;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:800;
   background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#0f172a;
@@ -136,6 +150,13 @@ footer{
 
     <a class="cta-nav" href="/PROMO_VIDEO/zunvora-promo-4k.mp4" download="ZUNVORA-Promo-4K.mp4">تحميل الفيديو 4K</a>
   </div>
+  <nav class="mobile-quick-nav" aria-label="Mobile Navigation">
+    <a href="./">الألعاب</a>
+    <a class="active" href="/promo-video.html">فيديو 4K</a>
+    <a href="/privacy.html">سياسة الخصوصية</a>
+    <a href="/download-apk.html">Android</a>
+    <a href="/download-ios.html">iPhone</a>
+  </nav>
 </header>
 
 <main>
@@ -146,7 +167,7 @@ footer{
   </div>
 
   <div class="video-shell">
-    <video controls playsinline preload="metadata" src="/PROMO_VIDEO/zunvora-promo-4k.mp4">
+    <video id="promoVideoPlayer" controls playsinline preload="metadata" src="/PROMO_VIDEO/zunvora-promo-4k.mp4">
       متصفحك لا يدعم تشغيل الفيديو مباشرة — يمكنك تنزيل ملف MP4 عبر زر التحميل أدناه.
     </video>
   </div>
@@ -154,8 +175,10 @@ footer{
   <div class="actions-bar">
     <div id="videoSpecs" class="specs-line">الدقة: 3840×2160 (4K UHD) · المدة: 53 ثانية · الصوت: تعليق صوتي عربي استيريو 48kHz</div>
     <div class="btn-row">
-      <a class="btn" href="/PROMO_VIDEO/zunvora-promo-4k.mp4" download="ZUNVORA-Promo-4K.mp4">تنزيل الفيديو الترويجي (4K MP4)</a>
-      <a class="btn secondary" href="./">تشغيل المنصة الآن</a>
+      <button id="playPromoBtn" class="btn" type="button" style="border:0;cursor:pointer;font-family:inherit">▶ تشغيل الفيديو بالصوت الآن</button>
+      <a class="btn secondary" href="/PROMO_VIDEO/zunvora-promo-4k.mp4" download="ZUNVORA-Promo-4K.mp4">تنزيل الفيديو الترويجي (4K MP4)</a>
+      <a class="btn secondary" href="/privacy.html">سياسة الخصوصية</a>
+      <a class="btn secondary" href="./">العودة إلى الألعاب</a>
     </div>
   </div>
 
@@ -182,12 +205,36 @@ footer{
 </footer>
 
 <script>
+const videoEl = document.getElementById("promoVideoPlayer");
+const playPromoBtn = document.getElementById("playPromoBtn");
+const specsEl = document.getElementById("videoSpecs");
+
+if(playPromoBtn && videoEl){
+  playPromoBtn.addEventListener("click", () => {
+    videoEl.scrollIntoView({ behavior: "smooth", block: "center" });
+    videoEl.play().catch(() => {});
+  });
+}
+
+let triedRemoteFallback = false;
+if(videoEl){
+  videoEl.addEventListener("error", () => {
+    if(!triedRemoteFallback && !location.hostname.includes("zunvora.pages.dev")){
+      triedRemoteFallback = true;
+      videoEl.src = "https://zunvora.pages.dev/PROMO_VIDEO/zunvora-promo-4k.mp4";
+      videoEl.load();
+    }else if(specsEl){
+      specsEl.textContent = "تعذر تحميل الفيديو حاليًا — تأكد من الاتصال بالإنترنت أو استخدم زر التنزيل المباشر.";
+    }
+  });
+}
+
 fetch("/PROMO_VIDEO/zunvora-promo-4k.mp4", { method: "HEAD" })
   .then(r => {
     const len = Number(r.headers.get("Content-Length") || 0);
-    if(len > 0){
+    if(len > 0 && specsEl){
       const mb = (len / (1024 * 1024)).toFixed(2);
-      document.getElementById("videoSpecs").textContent =
+      specsEl.textContent =
         "الدقة: 3840×2160 (4K UHD) · المدة: 53 ثانية · الحجم: " + mb + " MB · الصوت: تعليق صوتي عربي استيريو 48kHz";
     }
   })

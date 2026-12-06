@@ -48,7 +48,7 @@ const androidWwwDir = path.join(root, 'app', 'src', 'main', 'assets', 'www');
 if (fs.existsSync(path.join(root, 'app', 'src', 'main'))) {
   fs.rmSync(androidWwwDir, { recursive: true, force: true });
   fs.mkdirSync(androidWwwDir, { recursive: true });
-  for (const file of ['index.html', 'download-apk.html', 'privacy.html', 'firebase-applet-config.json']) {
+  for (const file of ['index.html', 'download-apk.html', 'download-ios.html', 'privacy.html', 'promo-video.html', 'firebase-applet-config.json']) {
     const src = path.join(distDir, file);
     if (fs.existsSync(src)) {
       fs.copyFileSync(src, path.join(androidWwwDir, file));

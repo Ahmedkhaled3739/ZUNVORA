@@ -57,6 +57,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offse
 @media(min-width:720px){.nav-links{display:flex}}
 .nav-links a{color:var(--muted);white-space:nowrap;flex-shrink:0}
 .nav-links a:hover,.nav-links a.active{color:var(--gold);text-decoration:none}
+.mobile-quick-nav{
+  display:flex;align-items:center;gap:8px;overflow-x:auto;padding:8px 18px 12px;
+  border-top:1px solid rgba(255,255,255,0.06);scrollbar-width:none;
+}
+.mobile-quick-nav::-webkit-scrollbar{display:none}
+@media(min-width:720px){.mobile-quick-nav{display:none}}
+.mobile-quick-nav a{
+  min-height:36px;padding:6px 12px;border-radius:9px;font-size:12.5px;font-weight:700;
+  background:var(--surface);border:1px solid var(--border);color:var(--muted);
+  white-space:nowrap;flex-shrink:0;display:inline-flex;align-items:center;text-decoration:none;
+}
+.mobile-quick-nav a.active,.mobile-quick-nav a:hover{
+  color:var(--gold);border-color:var(--gold);text-decoration:none;
+}
 .lang-btn{
   min-height:40px;padding:0 14px;border-radius:10px;
   background:var(--surface);border:1px solid var(--border-strong);color:#fff;
@@ -146,6 +160,13 @@ footer{
 
     <button id="langBtn" class="lang-btn" type="button">EN</button>
   </div>
+  <nav class="mobile-quick-nav" aria-label="Mobile Navigation">
+    <a id="mNavHome" href="./">الألعاب</a>
+    <a id="mNavPromo" href="/promo-video.html">فيديو 4K</a>
+    <a id="mNavPrivacy" class="active" href="/privacy.html">سياسة الخصوصية</a>
+    <a id="mNavAndroid" href="/download-apk.html">Android</a>
+    <a id="mNavIos" href="/download-ios.html">iPhone</a>
+  </nav>
 </header>
 
 <main>
@@ -320,6 +341,9 @@ function renderLang(){
   document.getElementById("navHome").textContent = c.navHome;
   document.getElementById("navPrivacy").textContent = c.navPrivacy;
   document.getElementById("navPromo").textContent = c.navPromo;
+  document.getElementById("mNavHome").textContent = c.navHome;
+  document.getElementById("mNavPrivacy").textContent = c.navPrivacy;
+  document.getElementById("mNavPromo").textContent = c.navPromo;
   document.getElementById("metaLine").textContent = c.metaLine;
   document.getElementById("pageTitle").textContent = c.pageTitle;
   document.getElementById("pageLead").textContent = c.pageLead;
