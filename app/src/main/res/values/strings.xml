@@ -1,13 +1,13 @@
 <resources>
-    <string name="app_name">XO ONLINE</string>
-    <string name="app_subtitle">العب مع أصدقائك في أي مكان</string>
-    <string name="loading_text">جارٍ تحميل اللعبة...</string>
+    <string name="app_name">ZUNVORA</string>
+    <string name="app_subtitle">YOUR WORLD OF GAMES</string>
+    <string name="loading_text">جارٍ تحميل عالم الألعاب...</string>
     <string name="offline_title">لا يوجد اتصال بالإنترنت</string>
-    <string name="offline_message">تأكد من اتصالك بالشبكة ثم أعد المحاولة للاتصال بالغرف وحسابك.</string>
-    <string name="error_title">تعذر تحميل اللعبة</string>
-    <string name="error_message">حدث خطأ مؤقت أثناء الاتصال بالخادم. تحقق من الإنترنت وحاول مرة أخرى.</string>
+    <string name="offline_message">تأكد من اتصالك بالشبكة للوصول إلى الألعاب الجماعية وحسابك، أو أعد المحاولة.</string>
+    <string name="error_title">تعذر تحميل الصفحة</string>
+    <string name="error_message">حدث خطأ مؤقت أثناء تحميل المحتوى. حاول إعادة التحميل مرة أخرى.</string>
     <string name="retry_button">إعادة المحاولة</string>
-    <string name="exit_title">الخروج من XO ONLINE</string>
+    <string name="exit_title">الخروج من ZUNVORA</string>
     <string name="exit_message">هل تريد إغلاق التطبيق؟</string>
     <string name="exit_confirm">خروج</string>
     <string name="exit_cancel">البقاء</string>

@@ -3,89 +3,144 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#081426">
-<title>تحميل تطبيق XO ONLINE لنظام Android</title>
+<meta name="theme-color" content="#060913">
+<title>تحميل تطبيق ZUNVORA لنظام Android (APK)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Outfit:wght@600;800;900&display=swap" rel="stylesheet">
 
 <style>
 :root{
-  --bg:#081426;
-  --card:#122640;
-  --panel:#192f4b;
-  --gold:#efbd52;
-  --text:#f5f7fb;
-  --muted:#aebdd0;
-  --border:#304966;
+  --bg:#060913;
+  --surface:#0f172a;
+  --panel:#162038;
+  --gold:#f59e0b;
+  --gold-light:#fbbf24;
+  --cyan:#38bdf8;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --border:#263452;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
   min-height:100vh;
-  padding:18px;
+  padding:20px 14px 36px;
   background:
-    radial-gradient(circle at 50% 0%,#1b3658 0,transparent 45%),
+    radial-gradient(circle at 20% 0%,rgba(56,189,248,0.14) 0,transparent 42%),
+    radial-gradient(circle at 80% 0%,rgba(245,158,11,0.14) 0,transparent 42%),
     var(--bg);
   color:var(--text);
-  font-family:Arial,sans-serif;
+  font-family:'Cairo','Outfit',Arial,sans-serif;
   text-align:center;
 }
 main{
   width:100%;
-  max-width:480px;
-  margin:20px auto;
-  padding:24px;
-  background:rgba(18,38,64,.97);
+  max-width:500px;
+  margin:14px auto;
+  padding:26px 22px;
+  background:rgba(15,23,42,0.92);
   border:1px solid var(--border);
-  border-radius:25px;
-  box-shadow:0 20px 60px #0006;
+  border-radius:24px;
+  box-shadow:0 24px 60px rgba(0,0,0,0.55);
+  backdrop-filter:blur(14px);
+}
+.brand-wrap{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  margin-bottom:6px;
+}
+.brand-emblem{
+  width:64px;
+  height:64px;
+  filter:drop-shadow(0 8px 18px rgba(245,158,11,0.28));
 }
 .logo{
-  color:var(--gold);
-  font-size:36px;
+  font-family:'Outfit','Cairo',sans-serif;
+  background:linear-gradient(135deg,#fff 20%,var(--gold-light) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  font-size:34px;
   font-weight:900;
-  letter-spacing:2px;
-  margin:5px;
+  letter-spacing:3px;
+  margin:0;
 }
-.subtitle{color:var(--muted);font-size:13px;margin-top:0}
-h2{color:var(--gold);font-size:20px;margin:8px 0}
+.tagline{
+  font-family:'Outfit',sans-serif;
+  color:var(--gold-light);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:2.2px;
+  margin:0;
+}
+.subtitle{
+  color:var(--muted);
+  font-size:13.5px;
+  margin:6px 0 14px;
+  line-height:1.7;
+}
+h2{
+  color:var(--gold-light);
+  font-size:18px;
+  margin:0 0 10px;
+}
 .card{
   background:var(--panel);
   border:1px solid var(--border);
-  border-radius:17px;
+  border-radius:18px;
   padding:16px;
   margin:14px 0;
   text-align:right;
 }
 .card h2{text-align:center}
 .notice{
-  background:#263e5c;
-  border:1px solid #3a5471;
-  border-radius:13px;
-  padding:12px;
+  background:rgba(56,189,248,0.09);
+  border:1px solid rgba(56,189,248,0.28);
+  color:#e0f2fe;
+  border-radius:14px;
+  padding:12px 14px;
   margin:12px 0;
   font-size:13px;
   line-height:1.8;
   text-align:center;
 }
+.notice.ready{
+  background:rgba(16,185,129,0.1);
+  border-color:rgba(16,185,129,0.35);
+  color:#d1fae5;
+}
 .btn{
-  display:block;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
   width:100%;
-  padding:15px;
-  margin:8px 0;
+  padding:14px 16px;
+  margin:9px 0;
   border:0;
-  border-radius:13px;
-  font-size:16px;
-  font-weight:bold;
+  border-radius:14px;
+  font-family:'Cairo','Outfit',sans-serif;
+  font-size:15.5px;
+  font-weight:800;
   text-decoration:none;
   text-align:center;
   cursor:pointer;
-  transition:.2s;
-  background:var(--gold);
-  color:#142238;
+  transition:transform .16s ease, box-shadow .16s ease;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:#0f172a;
+  box-shadow:0 10px 24px rgba(245,158,11,0.25);
 }
+.btn:hover{transform:translateY(-1px)}
 .btn:active{transform:scale(.98)}
 .btn.secondary{
-  background:#304967;
-  color:white;
+  background:var(--surface);
+  color:var(--text);
+  border:1px solid var(--border);
+  box-shadow:none;
+  font-size:14px;
 }
 .btn.disabled{
   opacity:.55;
@@ -94,7 +149,7 @@ h2{color:var(--gold);font-size:20px;margin:8px 0}
 ol{
   margin:8px 0 0;
   padding-right:20px;
-  line-height:1.9;
+  line-height:1.95;
   font-size:13px;
   color:var(--muted);
 }
@@ -102,114 +157,184 @@ ol{
   display:flex;
   justify-content:space-between;
   gap:8px;
-  font-size:12px;
-  color:var(--muted);
-  margin:8px 0;
-  padding:8px 10px;
-  background:#263e5c;
-  border-radius:10px;
+  font-size:12.5px;
+  font-weight:700;
+  color:#e2e8f0;
+  margin:8px 0 12px;
+  padding:9px 12px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:11px;
 }
-.footer{margin-top:20px;color:#8194ad;font-size:11px}
+.footer{
+  margin-top:18px;
+  color:var(--muted);
+  font-size:11.5px;
+  letter-spacing:.6px;
+}
 @media(max-width:420px){
-  body{padding:9px}
-  main{padding:17px;margin:8px auto}
-  .logo{font-size:30px}
+  body{padding:12px 9px 28px}
+  main{padding:20px 15px;margin:6px auto}
+  .logo{font-size:29px}
 }
 </style>
 </head>
 <body>
 <main>
-  <div class="logo">XO ONLINE</div>
-  <p class="subtitle">تطبيق Android الرسمي المتصل بنفس الموقع وقاعدة البيانات</p>
+  <div class="brand-wrap">
+    <svg class="brand-emblem" viewBox="0 0 64 64" aria-hidden="true">
+      <defs>
+        <linearGradient id="zunHexGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#fbbf24"/>
+          <stop offset="50%" stop-color="#f59e0b"/>
+          <stop offset="100%" stop-color="#38bdf8"/>
+        </linearGradient>
+      </defs>
+      <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0f172a" stroke="url(#zunHexGrad)" stroke-width="3.2"/>
+      <path d="M20 22h24L22 42h22" fill="none" stroke="url(#zunHexGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1 class="logo">ZUNVORA</h1>
+    <p class="tagline">YOUR WORLD OF GAMES</p>
+  </div>
+  <p class="subtitle">تطبيق ZUNVORA الرسمي لنظام Android — نفس الألعاب والحسابات والغرف الجماعية</p>
 
   <div id="releaseStatus" class="notice">
-    جارٍ التحقق من أحدث إصدار APK متاح...
+    جارٍ تجهيز رابط تحميل أحدث نسخة من تطبيق ZUNVORA...
   </div>
 
   <div class="card">
-    <h2>📱 تنزيل التطبيق (APK)</h2>
+    <h2>تنزيل تطبيق ZUNVORA (APK)</h2>
     <div id="releaseMeta" class="meta" hidden>
       <span id="releaseVersion">-</span>
       <span id="releaseSize">-</span>
     </div>
     <a id="downloadApkBtn" class="btn disabled" href="#" aria-disabled="true">
-      تحميل app-release.apk
+      جارٍ تجهيز التحميل...
     </a>
-    <a class="btn secondary" href="https://github.com/Ahmedkhaled3739/xo-online-game/releases" target="_blank" rel="noopener noreferrer">
-      عرض جميع الإصدارات على GitHub
+    <a class="btn secondary" href="https://github.com/Ahmedkhaled3739/ZUNVORA/releases" target="_blank" rel="noopener noreferrer">
+      صفحة الإصدارات على GitHub
     </a>
   </div>
 
   <div class="card">
     <h2>خطوات التثبيت على هاتف Android</h2>
     <ol>
-      <li>اضغط على زر <strong>تحميل app-release.apk</strong> بعد توفر الإصدار.</li>
-      <li>افتح الملف بعد اكتمال التنزيل.</li>
-      <li>إذا ظهرت رسالة أمان، فعّل <strong>السماح بتثبيت التطبيقات من هذا المصدر</strong>.</li>
-      <li>اضغط <strong>تثبيت</strong> ثم سجّل الدخول بنفس حسابك في الموقع.</li>
+      <li>اضغط على زر <strong>تحميل تطبيق ZUNVORA (APK)</strong> أعلاه لبدء التنزيل.</li>
+      <li>افتح ملف <strong>ZUNVORA-app-debug.apk</strong> بعد اكتمال التحميل.</li>
+      <li>إذا طلب النظام الإذن، فعّل <strong>السماح بتثبيت التطبيقات من هذا المصدر</strong>.</li>
+      <li>اضغط <strong>تثبيت</strong> ثم استمتع بجميع ألعاب ZUNVORA مباشرة من التطبيق.</li>
     </ol>
   </div>
 
-  <a class="btn secondary" href="./">← العودة إلى لعبة XO ONLINE</a>
+  <a class="btn secondary" href="./">← العودة إلى موقع ZUNVORA</a>
 
-  <div class="footer">XO ONLINE • نفس الحسابات • نفس الغرف</div>
+  <div class="footer">ZUNVORA • YOUR WORLD OF GAMES</div>
 </main>
 
 <script>
-const GITHUB_RELEASE_API =
-  "https://api.github.com/repos/Ahmedkhaled3739/xo-online-game/releases/latest";
+const LOCAL_APK_PATHS = [
+  "/APK_DOWNLOAD/app-debug.apk",
+  "/app-debug.apk"
+];
 
-async function loadLatestApkRelease(){
+const GITHUB_RELEASES = [
+  "https://api.github.com/repos/Ahmedkhaled3739/ZUNVORA/releases/latest",
+  "https://api.github.com/repos/Ahmedkhaled3739/xo-online-game/releases/latest"
+];
+
+const GITHUB_RAW_FALLBACK =
+  "https://github.com/Ahmedkhaled3739/ZUNVORA/raw/main/APK_DOWNLOAD/app-debug.apk";
+
+function activateDownload(url, fileName, versionLabel, sizeBytes, noticeText){
   const statusEl = document.getElementById("releaseStatus");
   const btnEl = document.getElementById("downloadApkBtn");
   const metaEl = document.getElementById("releaseMeta");
   const versionEl = document.getElementById("releaseVersion");
   const sizeEl = document.getElementById("releaseSize");
 
-  try{
-    const res = await fetch(GITHUB_RELEASE_API, {
-      headers: { "Accept": "application/vnd.github+json" }
-    });
+  const sizeMb = sizeBytes
+    ? (sizeBytes / (1024 * 1024)).toFixed(2) + " MB"
+    : "APK";
 
-    if(!res.ok){
-      statusEl.textContent =
-        "لم يتم نشر ملف APK في GitHub Releases بعد. شغّل Workflow بناء APK في GitHub أولًا ليظهر رابط التنزيل الحقيقي هنا تلقائيًا.";
-      return;
-    }
+  versionEl.textContent = "الإصدار: " + versionLabel;
+  sizeEl.textContent = "الحجم: " + sizeMb;
+  metaEl.hidden = false;
 
-    const release = await res.json();
-    const assets = Array.isArray(release.assets) ? release.assets : [];
-    const apkAsset =
-      assets.find(a => a.name === "app-release.apk") ||
-      assets.find(a => typeof a.name === "string" && a.name.endsWith(".apk"));
+  btnEl.href = url;
+  btnEl.setAttribute("download", fileName);
+  btnEl.classList.remove("disabled");
+  btnEl.removeAttribute("aria-disabled");
+  btnEl.textContent = sizeBytes
+    ? ("تحميل تطبيق ZUNVORA (" + sizeMb + ")")
+    : "تحميل تطبيق ZUNVORA (APK)";
 
-    if(!apkAsset || !apkAsset.browser_download_url){
-      statusEl.textContent =
-        "يوجد إصدار منشور لكن لا يحتوي على ملف APK حاليًا. تحقق من صفحة الإصدارات على GitHub.";
-      return;
-    }
-
-    const sizeMb = apkAsset.size
-      ? (apkAsset.size / (1024 * 1024)).toFixed(2) + " MB"
-      : "APK";
-
-    versionEl.textContent = "الإصدار: " + (release.tag_name || release.name || "v1.1.0");
-    sizeEl.textContent = "الحجم: " + sizeMb;
-    metaEl.hidden = false;
-
-    btnEl.href = apkAsset.browser_download_url;
-    btnEl.setAttribute("download", apkAsset.name || "app-release.apk");
-    btnEl.classList.remove("disabled");
-    btnEl.removeAttribute("aria-disabled");
-    btnEl.textContent = "تحميل " + (apkAsset.name || "app-release.apk") + " (" + sizeMb + ")";
-    statusEl.textContent = "الإصدار الرسمي جاهز للتحميل والتثبيت على Android.";
-  }catch(_){
-    statusEl.textContent =
-      "تعذر التحقق من GitHub Releases حاليًا. يمكنك التحقق مباشرة من صفحة الإصدارات على GitHub.";
-  }
+  statusEl.className = "notice ready";
+  statusEl.textContent = noticeText;
 }
 
-loadLatestApkRelease();
+async function resolveApkDownload(){
+  // 1) Check direct server-hosted latest APK first
+  for(const path of LOCAL_APK_PATHS){
+    try{
+      const headRes = await fetch(path, { method: "HEAD", cache: "no-store" });
+      if(headRes.ok){
+        const contentType = (headRes.headers.get("Content-Type") || "").toLowerCase();
+        const len = Number(headRes.headers.get("Content-Length") || 0);
+        if(
+          (contentType.includes("android.package-archive") || contentType.includes("octet-stream")) &&
+          len > 1048576
+        ){
+          activateDownload(
+            path,
+            "ZUNVORA-app-debug.apk",
+            "ZUNVORA v1.1.0 (الأحدث)",
+            len,
+            "أحدث نسخة من تطبيق ZUNVORA جاهزة للتحميل المباشر والتثبيت على Android."
+          );
+          return;
+        }
+      }
+    }catch(_){}
+  }
+
+  // 2) Check GitHub Releases (used when served from static CDN such as Cloudflare Pages)
+  for(const apiUrl of GITHUB_RELEASES){
+    try{
+      const res = await fetch(apiUrl, {
+        headers: { "Accept": "application/vnd.github+json" }
+      });
+      if(!res.ok) continue;
+      const release = await res.json();
+      const assets = Array.isArray(release.assets) ? release.assets : [];
+      const apkAsset =
+        assets.find(a => typeof a.name === "string" && a.name.toLowerCase().includes("zunvora") && a.name.endsWith(".apk")) ||
+        assets.find(a => a.name === "app-debug.apk" || a.name === "app-release.apk") ||
+        assets.find(a => typeof a.name === "string" && a.name.endsWith(".apk"));
+
+      if(apkAsset && apkAsset.browser_download_url){
+        activateDownload(
+          apkAsset.browser_download_url,
+          apkAsset.name || "ZUNVORA-app-debug.apk",
+          release.tag_name || release.name || "v1.1.0",
+          Number(apkAsset.size || 0),
+          "أحدث نسخة رسمية من تطبيق ZUNVORA جاهزة للتحميل والتثبيت على Android."
+        );
+        return;
+      }
+    }catch(_){}
+  }
+
+  // 3) Fallback to direct APK file in the GitHub repository
+  activateDownload(
+    GITHUB_RAW_FALLBACK,
+    "ZUNVORA-app-debug.apk",
+    "ZUNVORA v1.1.0 (الأحدث)",
+    0,
+    "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة من تطبيق ZUNVORA لنظام Android."
+  );
+}
+
+resolveApkDownload();
 </script>
 </body>
 </html>

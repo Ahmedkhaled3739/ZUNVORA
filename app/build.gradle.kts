@@ -64,6 +64,7 @@ android {
     buildConfig = true
   }
   testOptions { unitTests { isIncludeAndroidResources = true } }
+  androidResources { noCompress += listOf("mp3") }
   dependenciesInfo {
     includeInApk = false
     includeInBundle = true

@@ -1,56 +1,71 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Rounded dark panel inside adaptive icon safe zone -->
+    <!-- Outer ZUNVORA hexagon -->
     <path
-        android:fillColor="#FF122640"
-        android:pathData="M30,24H78A6,6 0 0 1 84,30V78A6,6 0 0 1 78,84H30A6,6 0 0 1 24,78V30A6,6 0 0 1 30,24Z"
-        android:strokeWidth="2.2"
-        android:strokeColor="#FF304966" />
+        android:pathData="M54,23 L82,38.5 L82,69.5 L54,85 L26,69.5 L26,38.5 Z"
+        android:strokeWidth="2.8"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="54"
+                android:startY="23"
+                android:endX="54"
+                android:endY="85"
+                android:type="linear">
+                <item android:color="#FF1E293B" android:offset="0.0" />
+                <item android:color="#FF090E1C" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="26"
+                android:startY="23"
+                android:endX="82"
+                android:endY="85"
+                android:type="linear">
+                <item android:color="#FFF59E0B" android:offset="0.0" />
+                <item android:color="#FFFBBF24" android:offset="0.5" />
+                <item android:color="#FF38BDF8" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
 
-    <!-- Subtle 2x2 tic-tac-toe divider lines -->
+    <!-- Inner subtle glass hexagon border -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M54,28V80"
-        android:strokeWidth="2"
-        android:strokeColor="#FF304966" />
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M28,54H80"
-        android:strokeWidth="2"
-        android:strokeColor="#FF304966" />
+        android:pathData="M54,29.5 L75.5,41.5 L75.5,66.5 L54,78.5 L32.5,66.5 L32.5,41.5 Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#26FFFFFF" />
 
-    <!-- Top-Left X (#60A5FA) -->
+    <!-- ZUNVORA Z emblem -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M34,34L46,46M46,34L34,46"
-        android:strokeWidth="4.5"
-        android:strokeColor="#FF60A5FA"
-        android:strokeLineCap="round" />
+        android:pathData="M41,43 H67 L43,65 H66"
+        android:strokeWidth="5.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round">
+        <aapt:attr name="android:strokeColor">
+            <gradient
+                android:startX="41"
+                android:startY="43"
+                android:endX="67"
+                android:endY="65"
+                android:type="linear">
+                <item android:color="#FFF59E0B" android:offset="0.0" />
+                <item android:color="#FFFBBF24" android:offset="0.5" />
+                <item android:color="#FF38BDF8" android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
 
-    <!-- Top-Right O (#EFBD52) -->
+    <!-- Sky-blue accent dot -->
     <path
-        android:fillColor="#00000000"
-        android:pathData="M68,34A6.5,6.5 0 1,1 67.99,34Z"
-        android:strokeWidth="4.5"
-        android:strokeColor="#FFEFBD52" />
-
-    <!-- Bottom-Left O (#EFBD52) -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M40,61A6.5,6.5 0 1,1 39.99,61Z"
-        android:strokeWidth="4.5"
-        android:strokeColor="#FFEFBD52" />
-
-    <!-- Bottom-Right X (#60A5FA) -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M62,62L74,74M74,62L62,74"
-        android:strokeWidth="4.5"
-        android:strokeColor="#FF60A5FA"
-        android:strokeLineCap="round" />
+        android:fillColor="#FF38BDF8"
+        android:pathData="M68.5,40.5 A3,3 0 1,1 68.49,40.5 Z" />
 </vector>

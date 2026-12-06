@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="xo_bg">#FF081426</color>
-    <color name="xo_card">#FF122640</color>
-    <color name="xo_panel">#FF192F4B</color>
-    <color name="xo_gold">#FFEFBD52</color>
-    <color name="xo_blue">#FF60A5FA</color>
-    <color name="xo_text">#FFF5F7FB</color>
-    <color name="xo_muted">#FFAEBDD0</color>
-    <color name="xo_border">#FF304966</color>
+    <color name="xo_bg">#FF060913</color>
+    <color name="xo_card">#FF0F172A</color>
+    <color name="xo_panel">#FF162038</color>
+    <color name="xo_gold">#FFF59E0B</color>
+    <color name="xo_blue">#FF38BDF8</color>
+    <color name="xo_text">#FFF8FAFC</color>
+    <color name="xo_muted">#FF94A3B8</color>
+    <color name="xo_border">#FF334155</color>
 </resources>

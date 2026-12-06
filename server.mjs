@@ -46,6 +46,9 @@ const STATIC_ROUTES = new Map([
   ['/assets/icons/game_mahjong_tibo_1796227515297.jpg', { file: 'assets/icons/game_mahjong_tibo_1796227515297.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', { file: 'assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/game_brickbreaker_tibo_1796227516650.jpg', { file: 'assets/icons/game_brickbreaker_tibo_1796227516650.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
+  ['/APK_DOWNLOAD/app-debug.apk', { file: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'ZUNVORA-app-debug.apk' }],
+  ['/app-debug.apk', { file: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'ZUNVORA-app-debug.apk' }],
+  ['/download/app-debug.apk', { file: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'ZUNVORA-app-debug.apk' }],
 ]);
 
 const GAME_CAPACITY = new Map([
@@ -180,13 +183,17 @@ function serveBinaryWithRanges(req, res, filePath, route) {
     return;
   }
 
-  res.writeHead(200, {
+  const baseHeaders = {
     'Accept-Ranges': 'bytes',
     'Content-Length': totalSize,
     'Content-Type': route.type,
     'Cache-Control': route.cache || 'public, max-age=86400',
     'X-Content-Type-Options': 'nosniff',
-  });
+  };
+  if (route.downloadName) {
+    baseHeaders['Content-Disposition'] = `attachment; filename="${route.downloadName}"`;
+  }
+  res.writeHead(200, baseHeaders);
 
   if (req.method === 'HEAD') {
     res.end();

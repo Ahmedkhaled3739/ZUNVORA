@@ -58,4 +58,33 @@ function assertFileSizesUnderLimit(dir) {
 }
 
 assertFileSizesUnderLimit(distDir);
-console.log('Built ZUNVORA static files into dist/');
+
+const androidWwwDir = path.join(root, 'app', 'src', 'main', 'assets', 'www');
+if (fs.existsSync(path.join(root, 'app', 'src', 'main'))) {
+  fs.rmSync(androidWwwDir, { recursive: true, force: true });
+  fs.mkdirSync(androidWwwDir, { recursive: true });
+  for (const file of ['index.html', 'download-apk.html', 'firebase-applet-config.json']) {
+    const src = path.join(distDir, file);
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(androidWwwDir, file));
+    }
+  }
+  const androidAssetsDir = path.join(androidWwwDir, 'assets');
+  fs.mkdirSync(androidAssetsDir, { recursive: true });
+  for (const assetFile of ['royalty.mp3', 'catalog-idev.json']) {
+    const src = path.join(distAssetsDir, assetFile);
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(androidAssetsDir, assetFile));
+    }
+  }
+  const distIconsDir = path.join(distAssetsDir, 'icons');
+  if (fs.existsSync(distIconsDir)) {
+    const androidIconsDir = path.join(androidAssetsDir, 'icons');
+    fs.mkdirSync(androidIconsDir, { recursive: true });
+    for (const file of fs.readdirSync(distIconsDir)) {
+      fs.copyFileSync(path.join(distIconsDir, file), path.join(androidIconsDir, file));
+    }
+  }
+}
+
+console.log('Built ZUNVORA static files into dist/ and synced app/src/main/assets/www/');

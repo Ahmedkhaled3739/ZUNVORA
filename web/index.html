@@ -1603,10 +1603,23 @@ button:focus-visible,input:focus-visible,a:focus-visible{
 .history-res.draw{color:var(--gold)}
 
 .apk-btn{
-  display:block;width:100%;padding:11px 14px;background:var(--surface-2);color:#cbd5e1;
-  font-weight:700;font-size:13px;border:1px solid var(--border);border-radius:11px;cursor:default;
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:12px 14px;
+  background:var(--surface-2);color:#e2e8f0;font-weight:800;font-size:13.5px;
+  border:1px solid var(--border);border-radius:12px;cursor:pointer;text-decoration:none;
+  text-align:center;transition:transform .16s ease, border-color .16s ease, filter .16s ease;
 }
-.apk-btn:active{transform:none}
+.apk-btn:hover{border-color:rgba(245,158,11,0.5);filter:brightness(1.06)}
+.apk-btn:active{transform:scale(.98)}
+.apk-btn.apk-install-btn{
+  background:linear-gradient(135deg,#f59e0b,#fbbf24);
+  color:#0f172a;border-color:rgba(251,191,36,0.65);
+  box-shadow:0 8px 20px rgba(245,158,11,0.22);
+}
+.apk-btn.website-visit-btn{
+  background:linear-gradient(135deg,#0284c7,#38bdf8);
+  color:#082f49;border-color:rgba(56,189,248,0.65);
+  box-shadow:0 8px 20px rgba(56,189,248,0.22);
+}
 
 .site-footer{
   border-top:1px solid var(--border);
@@ -1775,7 +1788,11 @@ button:focus-visible,input:focus-visible,a:focus-visible{
       </div>
 
       <div id="apkCard">
-        <button id="apkComingSoonBtn" class="apk-btn" type="button">APK Coming Soon</button>
+        <a id="apkInstallLink" class="apk-btn apk-install-btn" href="/download-apk.html">تثبيت نسخة التطبيق (APK)</a>
+      </div>
+
+      <div id="websiteVisitCard" hidden>
+        <button id="visitWebsiteBtn" class="apk-btn website-visit-btn" type="button">الدخول على الموقع</button>
       </div>
     </div>
   </aside>
@@ -2252,6 +2269,10 @@ const IS_ANDROID_APP =
 
 if(IS_ANDROID_APP){
   $("apkCard").hidden = true;
+  $("websiteVisitCard").hidden = false;
+}else{
+  $("apkCard").hidden = false;
+  $("websiteVisitCard").hidden = true;
 }
 
 /* ============================================================================
@@ -3151,6 +3172,8 @@ const I18N = {
     drawerOnlineSub: "اكتشف والعب أونلاين فورًا",
     drawerAllSub: "تصفح مكتبة الألعاب الكاملة",
     drawerMultiSub: "ألعاب جماعية مع الأصدقاء",
+    installApkBtn: "تثبيت نسخة التطبيق (APK)",
+    visitWebsiteBtn: "الدخول على الموقع",
     allGamesTitle: "جميع الألعاب",
     allGamesSubtitle: "تصفح مكتبة ZUNVORA الكاملة مع البحث والفرز والتصنيف",
     allGamesSearchPlaceholder: "ابحث داخل جميع الألعاب بالاسم أو التصنيف أو المطور...",
@@ -3333,6 +3356,8 @@ const I18N = {
     drawerOnlineSub: "Browse & play games instantly",
     drawerAllSub: "Explore the full game library",
     drawerMultiSub: "Real-time rooms with friends",
+    installApkBtn: "Install Android App (APK)",
+    visitWebsiteBtn: "Visit Website",
     allGamesTitle: "ALL GAMES",
     allGamesSubtitle: "Browse the complete ZUNVORA library with instant search, filters & sorting",
     allGamesSearchPlaceholder: "Search all games by title, category, or developer...",
@@ -4921,6 +4946,8 @@ function applyLanguage(){
   $("drawerOnlineSub").textContent = t("drawerOnlineSub");
   $("drawerAllSub").textContent = t("drawerAllSub");
   $("drawerMultiSub").textContent = t("drawerMultiSub");
+  $("apkInstallLink").textContent = t("installApkBtn");
+  $("visitWebsiteBtn").textContent = t("visitWebsiteBtn");
 
   $("allGamesTitle").textContent = t("allGamesTitle");
   $("allGamesSubtitle").textContent = t("allGamesSubtitle");
@@ -7358,9 +7385,18 @@ $("rematch").onclick = rematch;
 $("changeAccount").onclick = changeAccount;
 $("back").onclick = backToLobby;
 
-// زر APK Coming Soon لا يستجيب عمدًا في الوقت الحالي
-$("apkComingSoonBtn").onclick = e => {
-  e.preventDefault();
+$("apkInstallLink").onclick = () => {
+  closeDrawer();
+};
+
+$("visitWebsiteBtn").onclick = () => {
+  closeDrawer();
+  const targetUrl = "https://zunvora.pages.dev/";
+  if(window.XOAndroidBridge && typeof window.XOAndroidBridge.openWebsite === "function"){
+    window.XOAndroidBridge.openWebsite(targetUrl);
+  }else{
+    window.open(targetUrl, "_blank", "noopener,noreferrer");
+  }
 };
 
 $("roomCode").addEventListener("keydown", e => {

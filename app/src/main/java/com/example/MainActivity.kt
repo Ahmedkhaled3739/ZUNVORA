@@ -17,6 +17,7 @@ import android.webkit.JavascriptInterface
 import android.webkit.WebChromeClient
 import android.webkit.WebResourceError
 import android.webkit.WebResourceRequest
+import android.webkit.WebResourceResponse
 import android.webkit.WebSettings
 import android.webkit.WebView
 import android.webkit.WebViewClient
@@ -30,12 +31,11 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -66,8 +66,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -93,8 +98,9 @@ import com.example.ui.theme.XoText
 import kotlinx.coroutines.delay
 
 object XoAppConfig {
-  const val APP_URL = "https://xo-online-game.pages.dev/"
-  const val USER_AGENT_SUFFIX = "XOOnlineAndroidApp/1.0"
+  const val APP_URL = "https://zunvora.pages.dev/"
+  const val USER_AGENT_SUFFIX = "XOOnlineAndroidApp/1.0 ZUNVORAAndroidApp/1.0"
+  private val BUNDLED_HOSTS = setOf("zunvora.pages.dev", "xo-online-game.pages.dev")
   private val IN_APP_HOSTS =
     setOf(
       "zunvora.pages.dev",
@@ -117,12 +123,84 @@ object XoAppConfig {
       host.endsWith(".zunvora.pages.dev") ||
       host.endsWith(".xo-online-game.pages.dev")
   }
+
+  fun isBundledHost(host: String?): Boolean {
+    return host?.lowercase() in BUNDLED_HOSTS
+  }
+}
+
+private fun mimeTypeForPath(assetPath: String): Pair<String, String?> {
+  val lower = assetPath.lowercase()
+  return when {
+    lower.endsWith(".html") -> "text/html" to "utf-8"
+    lower.endsWith(".json") -> "application/json" to "utf-8"
+    lower.endsWith(".mp3") -> "audio/mpeg" to null
+    lower.endsWith(".jpg") || lower.endsWith(".jpeg") -> "image/jpeg" to null
+    lower.endsWith(".png") -> "image/png" to null
+    lower.endsWith(".webp") -> "image/webp" to null
+    lower.endsWith(".svg") -> "image/svg+xml" to "utf-8"
+    else -> "application/octet-stream" to null
+  }
+}
+
+private fun serveBundledSite(context: Context, request: WebResourceRequest?): WebResourceResponse? {
+  val uri = request?.url ?: return null
+  if (uri.scheme?.lowercase() != "https" || !XoAppConfig.isBundledHost(uri.host)) return null
+  val rawPath = uri.path ?: "/"
+  if (rawPath.contains("..")) return null
+
+  if (rawPath == "/favicon.ico") {
+    val svg =
+      """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/><path d="M20 22h24L22 42h22" fill="none" stroke="#fbbf24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>"""
+    return WebResourceResponse("image/svg+xml", "utf-8", java.io.ByteArrayInputStream(svg.toByteArray()))
+  }
+
+  val relAsset =
+    when (rawPath) {
+      "", "/", "/index.html" -> "www/index.html"
+      "/download-apk", "/download-apk.html" -> "www/download-apk.html"
+      "/firebase-applet-config.json" -> "www/firebase-applet-config.json"
+      else -> {
+        if (rawPath.startsWith("/assets/")) {
+          "www" + rawPath
+        } else {
+          return null
+        }
+      }
+    }
+
+  val (mime, encoding) = mimeTypeForPath(relAsset)
+  return try {
+    val headers = hashMapOf("Accept-Ranges" to "bytes", "X-Content-Type-Options" to "nosniff")
+    val rangeHeader = request.requestHeaders?.entries?.firstOrNull {
+      it.key.equals("Range", ignoreCase = true)
+    }?.value
+
+    if (rangeHeader != null && rangeHeader.startsWith("bytes=") && relAsset.endsWith(".mp3")) {
+      val bytes = context.assets.open(relAsset).use { it.readBytes() }
+      val total = bytes.size
+      val spec = rangeHeader.removePrefix("bytes=").split("-", limit = 2)
+      val start = spec.getOrNull(0)?.toIntOrNull()?.coerceIn(0, (total - 1).coerceAtLeast(0)) ?: 0
+      val rawEnd = spec.getOrNull(1)?.toIntOrNull()
+      val end = (rawEnd ?: (total - 1)).coerceIn(start, (total - 1).coerceAtLeast(0))
+      val sliceLen = (end - start + 1).coerceAtLeast(0)
+      headers["Content-Range"] = "bytes $start-$end/$total"
+      headers["Content-Length"] = sliceLen.toString()
+      val sliceStream = java.io.ByteArrayInputStream(bytes, start, sliceLen)
+      WebResourceResponse(mime, encoding, 206, "Partial Content", headers, sliceStream)
+    } else {
+      val stream = context.assets.open(relAsset)
+      WebResourceResponse(mime, encoding, 200, "OK", headers, stream)
+    }
+  } catch (_: Exception) {
+    null
+  }
 }
 
 class MainActivity : ComponentActivity() {
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
-    val darkBar = SystemBarStyle.dark(android.graphics.Color.parseColor("#081426"))
+    val darkBar = SystemBarStyle.dark(android.graphics.Color.parseColor("#060913"))
     enableEdgeToEdge(statusBarStyle = darkBar, navigationBarStyle = darkBar)
 
     setContent {
@@ -146,7 +224,7 @@ private class XOAndroidBridge(private val context: Context) {
     val clean = text.trim()
     if (clean.isEmpty() || clean.length > 200) return
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-    clipboard.setPrimaryClip(ClipData.newPlainText("XO ONLINE", clean))
+    clipboard.setPrimaryClip(ClipData.newPlainText("ZUNVORA", clean))
     Toast.makeText(context, "تم النسخ: $clean", Toast.LENGTH_SHORT).show()
   }
 
@@ -159,13 +237,37 @@ private class XOAndroidBridge(private val context: Context) {
         type = "text/plain"
         putExtra(
           Intent.EXTRA_TEXT,
-          "انضم معي في لعبة XO ONLINE!\nكود الغرفة: $clean\n${XoAppConfig.APP_URL}",
+          "انضم معي في ZUNVORA!\nكود الغرفة: $clean\n${XoAppConfig.APP_URL}",
         )
       }
     val chooser = Intent.createChooser(shareIntent, context.getString(R.string.share_room_chooser))
     chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     try {
       context.startActivity(chooser)
+    } catch (_: Exception) {}
+  }
+
+  @JavascriptInterface
+  fun openWebsite(url: String = XoAppConfig.APP_URL) {
+    val parsed = try {
+      Uri.parse(url.trim())
+    } catch (_: Exception) {
+      null
+    }
+    val safeUri = if (
+      parsed != null &&
+      parsed.scheme?.lowercase() == "https" &&
+      XoAppConfig.isBundledHost(parsed.host)
+    ) {
+      parsed
+    } else {
+      Uri.parse(XoAppConfig.APP_URL)
+    }
+    val intent = Intent(Intent.ACTION_VIEW, safeUri).apply {
+      addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    try {
+      context.startActivity(intent)
     } catch (_: Exception) {}
   }
 }
@@ -237,7 +339,7 @@ fun XOOnlineAppScreen() {
 
   BackHandler {
     val webView = webViewRef
-    if (webView == null || !isOnline || hasLoadError) {
+    if (webView == null || hasLoadError) {
       showExitDialog = true
       return@BackHandler
     }
@@ -271,7 +373,7 @@ fun XOOnlineAppScreen() {
               ViewGroup.LayoutParams.MATCH_PARENT,
               ViewGroup.LayoutParams.MATCH_PARENT,
             )
-          setBackgroundColor(android.graphics.Color.parseColor("#081426"))
+          setBackgroundColor(android.graphics.Color.parseColor("#060913"))
 
           val webViewInstance = this
           CookieManager.getInstance().apply {
@@ -286,6 +388,7 @@ fun XOOnlineAppScreen() {
             domStorageEnabled = true
             databaseEnabled = true
             loadsImagesAutomatically = true
+            mediaPlaybackRequiresUserGesture = false
             mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
             allowFileAccess = false
             allowContentAccess = false
@@ -352,6 +455,13 @@ fun XOOnlineAppScreen() {
 
           webViewClient =
             object : WebViewClient() {
+              override fun shouldInterceptRequest(
+                view: WebView?,
+                request: WebResourceRequest?,
+              ): WebResourceResponse? {
+                return serveBundledSite(ctx, request) ?: super.shouldInterceptRequest(view, request)
+              }
+
               override fun onPageStarted(view: WebView?, url: String?, favicon: Bitmap?) {
                 pageLoading = true
                 hasLoadError = false
@@ -404,7 +514,7 @@ fun XOOnlineAppScreen() {
       },
     )
 
-    if (pageLoading && !isInitialSplashVisible && isOnline && !hasLoadError) {
+    if (pageLoading && !isInitialSplashVisible && !hasLoadError) {
       LinearProgressIndicator(
         progress = { loadProgress / 100f },
         modifier = Modifier.fillMaxWidth().height(3.dp).align(Alignment.TopCenter),
@@ -413,19 +523,17 @@ fun XOOnlineAppScreen() {
       )
     }
 
-    if (!isOnline || hasLoadError) {
+    if (hasLoadError) {
       ConnectionFallbackOverlay(
         isOffline = !isOnline,
         onRetry = {
           isOnline = checkNetworkAvailable(context)
-          if (isOnline) {
-            hasLoadError = false
-            val currentUrl = webViewRef?.url
-            if (currentUrl.isNullOrBlank() || currentUrl == "about:blank") {
-              webViewRef?.loadUrl(XoAppConfig.APP_URL)
-            } else {
-              webViewRef?.reload()
-            }
+          hasLoadError = false
+          val currentUrl = webViewRef?.url
+          if (currentUrl.isNullOrBlank() || currentUrl == "about:blank") {
+            webViewRef?.loadUrl(XoAppConfig.APP_URL)
+          } else {
+            webViewRef?.reload()
           }
         },
       )
@@ -489,49 +597,31 @@ private fun SplashOverlay() {
         .background(
           Brush.radialGradient(
             colors = listOf(XoBgGlow, XoBg),
-            radius = 900f,
+            radius = 960f,
           )
         ),
     contentAlignment = Alignment.Center,
   ) {
     Column(
       horizontalAlignment = Alignment.CenterHorizontally,
-      verticalArrangement = Arrangement.spacedBy(14.dp),
+      verticalArrangement = Arrangement.spacedBy(12.dp),
       modifier = Modifier.padding(24.dp),
     ) {
-      Surface(
-        shape = RoundedCornerShape(24.dp),
-        color = XoCard,
-        border = BorderStroke(1.5.dp, XoBorder),
-        shadowElevation = 12.dp,
-      ) {
-        Column(
-          modifier = Modifier.padding(22.dp),
-          horizontalAlignment = Alignment.CenterHorizontally,
-          verticalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-          Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MiniTile(label = "X", color = XoBlue)
-            MiniTile(label = "O", color = XoGold)
-          }
-          Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MiniTile(label = "O", color = XoGold)
-            MiniTile(label = "X", color = XoBlue)
-          }
-        }
-      }
+      ZunvoraLogoEmblem(modifier = Modifier.size(104.dp))
 
       Text(
         text = stringResource(R.string.app_name),
-        color = XoGold,
-        fontSize = 36.sp,
+        color = XoText,
+        fontSize = 38.sp,
         fontWeight = FontWeight.Black,
-        letterSpacing = 2.sp,
+        letterSpacing = 3.5.sp,
       )
       Text(
         text = stringResource(R.string.app_subtitle),
-        color = XoMuted,
-        fontSize = 14.sp,
+        color = XoGold,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.Bold,
+        letterSpacing = 2.sp,
       )
       Spacer(modifier = Modifier.height(8.dp))
       CircularProgressIndicator(
@@ -549,15 +639,54 @@ private fun SplashOverlay() {
 }
 
 @Composable
-private fun MiniTile(label: String, color: Color) {
-  Box(
-    modifier =
-      Modifier.size(44.dp)
-        .background(XoInputBg, RoundedCornerShape(12.dp))
-        .border(1.dp, XoBorder, RoundedCornerShape(12.dp)),
-    contentAlignment = Alignment.Center,
-  ) {
-    Text(text = label, color = color, fontSize = 24.sp, fontWeight = FontWeight.Bold)
+private fun ZunvoraLogoEmblem(modifier: Modifier = Modifier) {
+  Canvas(modifier = modifier) {
+    val s = size.minDimension / 64f
+    val outerHex = Path().apply {
+      moveTo(32f * s, 3f * s)
+      lineTo(59f * s, 17.5f * s)
+      lineTo(59f * s, 46.5f * s)
+      lineTo(32f * s, 61f * s)
+      lineTo(5f * s, 46.5f * s)
+      lineTo(5f * s, 17.5f * s)
+      close()
+    }
+    val innerHex = Path().apply {
+      moveTo(32f * s, 9f * s)
+      lineTo(53f * s, 20.5f * s)
+      lineTo(53f * s, 43.5f * s)
+      lineTo(32f * s, 55f * s)
+      lineTo(11f * s, 43.5f * s)
+      lineTo(11f * s, 20.5f * s)
+      close()
+    }
+    val zPath = Path().apply {
+      moveTo(20f * s, 22f * s)
+      lineTo(44f * s, 22f * s)
+      lineTo(22f * s, 42f * s)
+      lineTo(44f * s, 42f * s)
+    }
+    val primaryBrush = Brush.linearGradient(
+      colors = listOf(Color(0xFFF59E0B), Color(0xFFFBBF24), Color(0xFF38BDF8)),
+      start = Offset.Zero,
+      end = Offset(size.width, size.height),
+    )
+    val glassBrush = Brush.verticalGradient(
+      colors = listOf(Color(0xFF1E293B), Color(0xFF090E1C)),
+    )
+    drawPath(outerHex, brush = glassBrush)
+    drawPath(outerHex, brush = primaryBrush, style = Stroke(width = 2.6f * s, join = StrokeJoin.Round))
+    drawPath(innerHex, color = Color.White.copy(alpha = 0.14f), style = Stroke(width = 1.1f * s))
+    drawPath(
+      zPath,
+      brush = primaryBrush,
+      style = Stroke(width = 5.2f * s, cap = StrokeCap.Round, join = StrokeJoin.Round),
+    )
+    drawCircle(
+      color = Color(0xFF38BDF8),
+      radius = 2.7f * s,
+      center = Offset(46f * s, 22f * s),
+    )
   }
 }
 
