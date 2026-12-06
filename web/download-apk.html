@@ -273,21 +273,18 @@ function activateDownload(url, fileName, versionLabel, sizeBytes, noticeText){
 }
 
 async function resolveApkDownload(){
-  // 1) Check direct server-hosted latest APK first
+  // 1) Check direct server-hosted or Cloudflare-Pages-hosted latest APK first
   for(const path of LOCAL_APK_PATHS){
     try{
       const headRes = await fetch(path, { method: "HEAD", cache: "no-store" });
       if(headRes.ok){
         const contentType = (headRes.headers.get("Content-Type") || "").toLowerCase();
         const len = Number(headRes.headers.get("Content-Length") || 0);
-        if(
-          (contentType.includes("android.package-archive") || contentType.includes("octet-stream")) &&
-          len > 1048576
-        ){
+        if(!contentType.includes("text/html") && (len === 0 || len > 1048576)){
           activateDownload(
             path,
             "ZUNVORA-app-debug.apk",
-            "ZUNVORA v1.1.0 (الأحدث)",
+            "ZUNVORA v1.2.0 (الأحدث)",
             len,
             "أحدث نسخة من تطبيق ZUNVORA جاهزة للتحميل المباشر والتثبيت على Android."
           );
@@ -328,7 +325,7 @@ async function resolveApkDownload(){
   activateDownload(
     GITHUB_RAW_FALLBACK,
     "ZUNVORA-app-debug.apk",
-    "ZUNVORA v1.1.0 (الأحدث)",
+    "ZUNVORA v1.2.0 (الأحدث)",
     0,
     "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة من تطبيق ZUNVORA لنظام Android."
   );

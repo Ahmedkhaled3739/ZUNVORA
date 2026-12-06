@@ -375,6 +375,13 @@ fun XOOnlineAppScreen() {
             )
           setBackgroundColor(android.graphics.Color.parseColor("#060913"))
 
+          val prefs = ctx.getSharedPreferences("zunvora_app_prefs", Context.MODE_PRIVATE)
+          val lastClearedVersion = prefs.getInt("last_cleared_ver", 0)
+          if (lastClearedVersion < BuildConfig.VERSION_CODE) {
+            clearCache(true)
+            prefs.edit().putInt("last_cleared_ver", BuildConfig.VERSION_CODE).apply()
+          }
+
           val webViewInstance = this
           CookieManager.getInstance().apply {
             setAcceptCookie(true)
