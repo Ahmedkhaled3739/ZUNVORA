@@ -33,6 +33,20 @@ try {
   fs.writeFileSync(apkAuthScript, m3[1]);
   execFileSync(process.execPath, ['--check', apkAuthScript], { stdio: 'inherit' });
 
+  const privacyHtml = fs.readFileSync('privacy.html', 'utf8');
+  const m4 = privacyHtml.match(/<script>([\s\S]*?)<\/script>/);
+  if (!m4) throw new Error('Missing script in privacy.html');
+  const privacyScript = path.join(tmpDir, 'privacy.js');
+  fs.writeFileSync(privacyScript, m4[1]);
+  execFileSync(process.execPath, ['--check', privacyScript], { stdio: 'inherit' });
+
+  const promoHtml = fs.readFileSync('promo-video.html', 'utf8');
+  const m5 = promoHtml.match(/<script>([\s\S]*?)<\/script>/);
+  if (!m5) throw new Error('Missing script in promo-video.html');
+  const promoScript = path.join(tmpDir, 'promo-video.js');
+  fs.writeFileSync(promoScript, m5[1]);
+  execFileSync(process.execPath, ['--check', promoScript], { stdio: 'inherit' });
+
   execFileSync(process.execPath, ['--check', 'sw.js'], { stdio: 'inherit' });
   execFileSync(process.execPath, ['--check', 'server.mjs'], { stdio: 'inherit' });
   console.log('Lint passed: JSON, manifest, sw.js, HTML scripts, and server.mjs are valid.');

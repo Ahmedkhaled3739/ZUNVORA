@@ -242,6 +242,7 @@ private fun serveBundledSite(context: Context, request: WebResourceRequest?): We
     when (rawPath) {
       "", "/", "/index.html" -> "www/index.html"
       "/download-apk", "/download-apk.html" -> "www/download-apk.html"
+      "/privacy", "/privacy.html", "/privacy-policy" -> "www/privacy.html"
       "/firebase-applet-config.json" -> "www/firebase-applet-config.json"
       else -> {
         if (rawPath.startsWith("/assets/")) {

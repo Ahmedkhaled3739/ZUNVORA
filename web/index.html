@@ -1734,6 +1734,25 @@ html.android-app #authScreen .card{
   text-align:center;
   color:var(--muted);
   font-size:12.5px;
+  display:grid;
+  gap:8px;
+  justify-items:center;
+}
+.site-footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:center;
+  gap:16px;
+}
+.site-footer-links a{
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:700;
+}
+.site-footer-links a:hover{
+  color:var(--gold);
+  text-decoration:underline;
 }
 </style>
 </head>
@@ -2246,7 +2265,12 @@ html.android-app #authScreen .card{
 </main>
 
 <footer id="appFooter" class="site-footer">
-  ZUNVORA • YOUR WORLD OF GAMES
+  <div id="appFooterBrand">ZUNVORA • YOUR WORLD OF GAMES</div>
+  <div class="site-footer-links">
+    <a id="footerPrivacyLink" href="/privacy.html">سياسة الخصوصية</a>
+    <span aria-hidden="true">·</span>
+    <a id="footerPromoLink" href="/promo-video.html">الفيديو الترويجي 4K</a>
+  </div>
 </footer>
 
 <!-- نافذة تسجيل الدخول السريعة من الشريط العلوي -->
@@ -3432,6 +3456,8 @@ const I18N = {
     rematch: "إعادة اللعب (مباراة جديدة)",
     backToLobby: "العودة للقائمة",
     footer: "ZUNVORA • YOUR WORLD OF GAMES",
+    privacyLink: "سياسة الخصوصية",
+    promoLink: "الفيديو الترويجي 4K",
     profileModalTitle: "التقييم وسجل المباريات",
     close: "إغلاق",
     ok: "موافق",
@@ -3617,6 +3643,8 @@ const I18N = {
     rematch: "Rematch (New Round)",
     backToLobby: "Back to Lobby",
     footer: "ZUNVORA • YOUR WORLD OF GAMES",
+    privacyLink: "Privacy Policy",
+    promoLink: "4K Promo Video",
     profileModalTitle: "Rank Tiers & Match History",
     close: "Close",
     ok: "OK",
@@ -5174,7 +5202,9 @@ function applyLanguage(){
   $("rematch").textContent = t("rematch");
   $("back").textContent = t("backToLobby");
 
-  $("appFooter").textContent = t("footer");
+  $("appFooterBrand").textContent = t("footer");
+  $("footerPrivacyLink").textContent = t("privacyLink");
+  $("footerPromoLink").textContent = t("promoLink");
   $("profileModalTitle").textContent = t("profileModalTitle");
   $("closeProfileModalBtn").textContent = t("close");
 

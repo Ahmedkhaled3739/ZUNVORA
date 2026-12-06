@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060913">
+<meta name="description" content="الفيديو الترويجي الرسمي لمنصة وتطبيق ZUNVORA بجودة 4K مع تعليق صوتي تعريفي كامل.">
+<title>الفيديو الترويجي 4K — ZUNVORA</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5' fill='%230f172a' stroke='%23f59e0b' stroke-width='3'/%3E%3Cpath d='M20 22h24L22 42h22' fill='none' stroke='%23fbbf24' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060913;
+  --surface:#0f172a;
+  --panel:#162038;
+  --gold:#f59e0b;
+  --gold-soft:#fbbf24;
+  --sky:#38bdf8;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --border:rgba(255,255,255,0.12);
+  --border-strong:rgba(255,255,255,0.2);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;background:var(--bg);color:var(--text);
+  font-family:'Cairo','Outfit',system-ui,sans-serif;line-height:1.7;
+  background-image:
+    radial-gradient(ellipse 75% 420px at 18% -60px, rgba(245,158,11,0.14), transparent 70%),
+    radial-gradient(ellipse 75% 420px at 82% -40px, rgba(56,189,248,0.14), transparent 70%);
+}
+a{color:var(--sky);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,16,32,0.86);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner{
+  max-width:1040px;margin:0 auto;padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand-link{
+  display:inline-flex;align-items:center;gap:10px;color:#fff;
+  font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;letter-spacing:1.4px;
+  white-space:nowrap;flex-shrink:0;text-decoration:none;
+}
+.nav-links{
+  display:none;align-items:center;gap:22px;font-size:13.5px;font-weight:700;
+}
+@media(min-width:720px){.nav-links{display:flex}}
+.nav-links a{color:var(--muted);white-space:nowrap;flex-shrink:0}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);text-decoration:none}
+.cta-nav{
+  min-height:40px;padding:8px 16px;border-radius:10px;font-size:13px;font-weight:800;
+  background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#0f172a;
+  white-space:nowrap;flex-shrink:0;text-decoration:none;
+}
+.cta-nav:hover{filter:brightness(1.06);text-decoration:none}
+
+main{max-width:1040px;margin:0 auto;padding:28px 18px 56px}
+.head-block{margin-bottom:20px}
+.meta{font-size:13px;color:var(--muted);font-weight:700;margin-bottom:8px}
+h1{margin:0 0 8px;font-size:clamp(1.75rem,3.5vw,2.6rem);font-weight:900;color:#fff;text-wrap:balance}
+.lead{margin:0;color:#cbd5e1;font-size:15.5px;max-width:68ch}
+
+.video-shell{
+  position:relative;width:100%;aspect-ratio:16/9;
+  background:radial-gradient(circle at 50% 45%,#162544,#060913 72%);
+  border:1px solid var(--border-strong);border-radius:20px;overflow:hidden;
+  box-shadow:0 24px 60px rgba(0,0,0,0.55);margin:20px 0;
+}
+.video-shell video{
+  width:100%;height:100%;display:block;object-fit:contain;background:#060913;
+}
+
+.actions-bar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:16px 20px;background:var(--surface);border:1px solid var(--border);border-radius:16px;
+}
+.specs-line{
+  font-size:13.5px;color:#dbe4f0;font-weight:600;font-variant-numeric:tabular-nums;
+}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:44px;padding:10px 20px;border-radius:12px;font-weight:800;font-size:14px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#0f172a;
+  white-space:nowrap;text-decoration:none;
+}
+.btn:hover{filter:brightness(1.06);text-decoration:none}
+.btn.secondary{
+  background:var(--panel);color:#fff;border:1px solid var(--border-strong);
+}
+
+.script-card{
+  margin-top:22px;padding:20px 22px;background:rgba(15,23,42,0.82);
+  border:1px solid var(--border);border-radius:18px;
+}
+.script-card h2{margin:0 0 10px;font-size:17px;color:var(--gold-soft)}
+.script-card ol{margin:0;padding-inline-start:22px;color:#cbd5e1;font-size:14px;line-height:1.95}
+
+footer{
+  max-width:1040px;margin:0 auto;padding:20px 18px 34px;
+  border-top:1px solid var(--border);color:var(--muted);font-size:13px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+}
+.footer-links{display:flex;flex-wrap:wrap;gap:18px}
+.footer-links a{color:var(--muted)}
+.footer-links a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="./">
+      <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+        <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+        <path d="M20 22h24L22 42h22" fill="none" stroke="#fbbf24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>ZUNVORA</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigation">
+      <a href="./">الألعاب</a>
+      <a class="active" href="/promo-video.html">فيديو 4K</a>
+      <a href="/privacy.html">سياسة الخصوصية</a>
+      <a href="/download-apk.html">Android</a>
+      <a href="/download-ios.html">iPhone</a>
+    </nav>
+
+    <a class="cta-nav" href="/PROMO_VIDEO/zunvora-promo-4k.mp4" download="ZUNVORA-Promo-4K.mp4">تحميل الفيديو 4K</a>
+  </div>
+</header>
+
+<main>
+  <div class="head-block">
+    <div class="meta">ZUNVORA · 3840 × 2160 4K UHD · 30 FPS · تعليق صوتي عربي + موسيقى</div>
+    <h1>الفيديو الترويجي التعريفي لبرنامج ومنصة ZUNVORA</h1>
+    <p class="lead">عرض تعريفي متكامل بدقة 4K حقيقية مع معلق صوتي باللغة العربية يستعرض مكتبة الألعاب الأونلاين، الغرف الجماعية الفورية، وتوفر المنصة على الويب وAndroid وiPhone.</p>
+  </div>
+
+  <div class="video-shell">
+    <video controls playsinline preload="metadata" src="/PROMO_VIDEO/zunvora-promo-4k.mp4">
+      متصفحك لا يدعم تشغيل الفيديو مباشرة — يمكنك تنزيل ملف MP4 عبر زر التحميل أدناه.
+    </video>
+  </div>
+
+  <div class="actions-bar">
+    <div id="videoSpecs" class="specs-line">الدقة: 3840×2160 (4K UHD) · المدة: 53 ثانية · الصوت: تعليق صوتي عربي استيريو 48kHz</div>
+    <div class="btn-row">
+      <a class="btn" href="/PROMO_VIDEO/zunvora-promo-4k.mp4" download="ZUNVORA-Promo-4K.mp4">تنزيل الفيديو الترويجي (4K MP4)</a>
+      <a class="btn secondary" href="./">تشغيل المنصة الآن</a>
+    </div>
+  </div>
+
+  <section class="script-card">
+    <h2>نص التعليق الصوتي داخل الفيديو الترويجي</h2>
+    <ol>
+      <li>مرحباً بكم في منصة زونفورا، عالمك المتكامل للألعاب الأونلاين والتحديات الجماعية.</li>
+      <li>العب مع أصدقائك مباشرة في غرف فورية، من إكس أو وكونكت فور إلى السلم والثعبان واللودو الكلاسيكية.</li>
+      <li>اكتشف مكتبة ضخمة من ألعاب المتصفح السريعة، في الألغاز والأكشن والذكاء، بضغطة زر وبدون انتظار.</li>
+      <li>برنامج زونفورا متوفر على الويب وهواتف الأندرويد والآيفون، بحساب واحد يحفظ تقدمك ومستواك أينما كنت.</li>
+      <li>ابدأ المنافسة الآن وارتقِ بتصنيفك إلى القمة على زونفورا.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <span>ZUNVORA · YOUR WORLD OF GAMES</span>
+  <div class="footer-links">
+    <a href="./">الرئيسية</a>
+    <a href="/privacy.html">سياسة الخصوصية</a>
+    <a href="/download-apk.html">نسخة Android</a>
+    <a href="/download-ios.html">نسخة iPhone</a>
+  </div>
+</footer>
+
+<script>
+fetch("/PROMO_VIDEO/zunvora-promo-4k.mp4", { method: "HEAD" })
+  .then(r => {
+    const len = Number(r.headers.get("Content-Length") || 0);
+    if(len > 0){
+      const mb = (len / (1024 * 1024)).toFixed(2);
+      document.getElementById("videoSpecs").textContent =
+        "الدقة: 3840×2160 (4K UHD) · المدة: 53 ثانية · الحجم: " + mb + " MB · الصوت: تعليق صوتي عربي استيريو 48kHz";
+    }
+  })
+  .catch(() => {});
+</script>
+</body>
+</html>

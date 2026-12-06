@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060913">
+<meta name="description" content="سياسة الخصوصية الرسمية لمنصة وتطبيق ZUNVORA على الويب وAndroid وiOS.">
+<title>سياسة الخصوصية — ZUNVORA</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpolygon points='32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5' fill='%230f172a' stroke='%23f59e0b' stroke-width='3'/%3E%3Cpath d='M20 22h24L22 42h22' fill='none' stroke='%23fbbf24' stroke-width='5.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060913;
+  --surface:#0f172a;
+  --panel:#162038;
+  --gold:#f59e0b;
+  --gold-soft:#fbbf24;
+  --sky:#38bdf8;
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --border:rgba(255,255,255,0.12);
+  --border-strong:rgba(255,255,255,0.2);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:'Cairo','Outfit',system-ui,sans-serif;line-height:1.8}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse 75% 380px at 20% -60px, rgba(56,189,248,0.12), transparent 70%),
+    radial-gradient(ellipse 70% 360px at 82% -40px, rgba(245,158,11,0.12), transparent 70%),
+    var(--bg);
+}
+a{color:var(--sky);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,16,32,0.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.topbar-inner{
+  max-width:960px;margin:0 auto;padding:12px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand-link{
+  display:inline-flex;align-items:center;gap:10px;
+  color:#fff;font-family:'Outfit',sans-serif;font-weight:800;font-size:19px;letter-spacing:1.4px;
+  white-space:nowrap;flex-shrink:0;text-decoration:none;
+}
+.nav-links{
+  display:none;align-items:center;gap:22px;font-size:13.5px;font-weight:700;
+}
+@media(min-width:720px){.nav-links{display:flex}}
+.nav-links a{color:var(--muted);white-space:nowrap;flex-shrink:0}
+.nav-links a:hover,.nav-links a.active{color:var(--gold);text-decoration:none}
+.lang-btn{
+  min-height:40px;padding:0 14px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--border-strong);color:#fff;
+  font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+.lang-btn:hover{border-color:var(--gold);color:var(--gold)}
+
+main{
+  max-width:960px;margin:0 auto;padding:28px 18px 56px;
+}
+.hero-header{
+  padding:12px 0 24px;border-bottom:1px solid var(--border);margin-bottom:28px;
+}
+.meta-line{
+  font-size:13px;color:var(--muted);font-weight:600;margin-bottom:10px;
+}
+h1{
+  margin:0 0 10px;font-size:clamp(1.75rem,3.4vw,2.5rem);font-weight:800;
+  line-height:1.25;color:#fff;text-wrap:balance;
+}
+.lead{
+  margin:0;color:#cbd5e1;font-size:15.5px;max-width:72ch;
+}
+
+.policy-sections{
+  display:grid;gap:22px;
+}
+.policy-card{
+  background:rgba(15,23,42,0.82);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:22px 22px;
+}
+.policy-card h2{
+  margin:0 0 10px;font-size:18px;font-weight:800;color:var(--gold-soft);
+}
+.policy-card p{
+  margin:0 0 10px;color:#dbe4f0;font-size:14.5px;max-width:74ch;
+}
+.policy-card p:last-child{margin-bottom:0}
+.policy-card ul{
+  margin:8px 0 0;padding-inline-start:22px;color:#cbd5e1;font-size:14px;
+}
+.policy-card li{margin-bottom:6px}
+.contact-box{
+  margin-top:26px;padding:20px 22px;
+  background:var(--panel);border:1px solid var(--border-strong);border-radius:18px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;
+}
+.cta-btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;
+  padding:10px 20px;border-radius:12px;font-weight:800;font-size:14px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-soft));color:#0f172a;
+  white-space:nowrap;text-decoration:none;
+}
+.cta-btn:hover{filter:brightness(1.06);text-decoration:none}
+
+footer{
+  max-width:960px;margin:0 auto;padding:20px 18px 34px;
+  border-top:1px solid var(--border);color:var(--muted);font-size:13px;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+}
+.footer-links{display:flex;flex-wrap:wrap;gap:18px}
+.footer-links a{color:var(--muted)}
+.footer-links a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand-link" href="./">
+      <svg width="32" height="32" viewBox="0 0 64 64" aria-hidden="true">
+        <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+        <path d="M20 22h24L22 42h22" fill="none" stroke="#fbbf24" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>ZUNVORA</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigation">
+      <a id="navHome" href="./">الألعاب</a>
+      <a id="navPrivacy" class="active" href="/privacy.html">الخصوصية</a>
+      <a id="navPromo" href="/promo-video.html">فيديو 4K</a>
+      <a id="navAndroid" href="/download-apk.html">Android</a>
+      <a id="navIos" href="/download-ios.html">iPhone</a>
+    </nav>
+
+    <button id="langBtn" class="lang-btn" type="button">EN</button>
+  </div>
+</header>
+
+<main>
+  <div class="hero-header">
+    <div id="metaLine" class="meta-line">ZUNVORA · آخر تحديث: 6 ديسمبر 2026 · الويب وAndroid وiOS</div>
+    <h1 id="pageTitle">سياسة الخصوصية</h1>
+    <p id="pageLead" class="lead">توضح هذه الوثيقة بشفافية كيفية تعامل منصة ZUNVORA وتطبيقاتها على الويب وAndroid وiOS مع بياناتك عند اللعب أو إنشاء الحسابات أو الانضمام إلى الغرف الجماعية.</p>
+  </div>
+
+  <div id="sectionsAr" class="policy-sections">
+    <section class="policy-card">
+      <h2>01. نطاق التطبيق والخدمات المشمولة</h2>
+      <p>تنطبق سياسة الخصوصية هذه على موقع ZUNVORA الرسمي (<strong>zunvora.pages.dev</strong>)، وتطبيق Android الرسمي (<strong>com.xoonline.game</strong>)، وإصدار الويب المثبت على أجهزة iPhone وiPad.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>02. البيانات التي نجمعها ونخزنها</h2>
+      <p>نقتصر فقط على البيانات الضرورية لتشغيل الألعاب الجماعية وحفظ تقدمك:</p>
+      <ul>
+        <li><strong>بيانات الحساب عبر Firebase Authentication:</strong> عند تسجيل الدخول بحساب Google أو البريد الإلكتروني، نتلقى اسم العرض وعنوان البريد الإلكتروني ومعرّف الحساب الفريد (UID). وعند اللعب كضيف يُنشأ معرّف مجهول مؤقت.</li>
+        <li><strong>ملف اللاعب وسجل المباريات في Firestore:</strong> يُحفظ اسم اللاعب، الكود التعريفي (Player ID)، نقاط الخبرة (XP)، التصنيف، إحصائيات الفوز والتعادل والخسارة، وسجل آخر المباريات الجماعية.</li>
+        <li><strong>بيانات الغرف الفورية:</strong> رموز الغرف المؤقتة، نوع اللعبة المختار، وأسماء اللاعبين داخل الغرفة النشطة.</li>
+        <li><strong>تفضيلات الجهاز المحلية:</strong> لغة الواجهة المفضلة، حالة كتم موسيقى الخلفية، وأكواد الغرف الأخيرة ضمن تخزين المتصفح المحلي (<code>localStorage</code> / <code>sessionStorage</code>) وذاكرة التطبيق السريعة.</li>
+      </ul>
+    </section>
+
+    <section class="policy-card">
+      <h2>03. كيفية استخدام البيانات</h2>
+      <ul>
+        <li>تمكين تسجيل الدخول والمزامنة السحابية لحسابك عبر الموقع والتطبيق.</li>
+        <li>مطابقة اللاعبين داخل الغرف الخاصة والمباريات السريعة في ألعاب مثل XO وConnect 4 والسلم والثعبان واللودو.</li>
+        <li>حساب التقييم والمستويات وحماية الغرف من التكرار أو الوصول غير المصرح به.</li>
+        <li>إرسال رسائل التحقق من البريد الإلكتروني أو إعادة تعيين كلمة المرور عند طلبك لها.</li>
+      </ul>
+    </section>
+
+    <section class="policy-card">
+      <h2>04. الألعاب المضمنة ومزودو المحتوى الخارجيون</h2>
+      <p>تحتوي أقسام الألعاب الأونلاين على ألعاب HTML5 مضمنة من مزودين ومطورين مرخصين مثل <strong>Tibo Games</strong> و<strong>Playgama</strong> و<strong>iDev.Games</strong>. تعمل هذه الألعاب داخل إطارات معزولة (iframes)، وقد تجمع شركات التضمين إحصاءات تشغيل قياسية أو تعرض إعلانات داخل اللعبة وفق سياسات الخصوصية الخاصة بكل مزود.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>05. أذونات تطبيق Android ومصادقة Google</h2>
+      <p>لا يطلب تطبيق Android أي أذونات حساسة مثل جهات الاتصال أو الكاميرا أو الميكروفون أو الموقع الجغرافي الدقيق أو الرسائل، ويعتمد فقط على:</p>
+      <ul>
+        <li>الوصول إلى الشبكة (<code>INTERNET</code> و<code>ACCESS_NETWORK_STATE</code>) لتحميل الألعاب ومزامنة الغرف.</li>
+        <li>تسجيل الدخول الآمن عبر مدير بيانات الاعتماد في Android أو Chrome Custom Tabs والعودة إلى التطبيق عبر الرابط الداخلي الآمن <code>zunvora://auth-callback</code> دون حفظ كلمة مرور Google الخاصة بك.</li>
+      </ul>
+    </section>
+
+    <section class="policy-card">
+      <h2>06. الاحتفاظ بالبيانات وطلب الحذف</h2>
+      <p>يظل ملف اللاعب الخاص بك محفوظًا طالما بقي حسابك نشطًا. يمكنك في أي وقت تسجيل الخروج، أو إلغاء ربط التطبيق من إعدادات حساب Google لديك، أو مراسلتنا لطلب حذف حسابك وكافة بيانات ملف اللاعب وسجل المباريات نهائيًا.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>07. خصوصية الأطفال والتعديلات على السياسة</h2>
+      <p>خدماتنا غير موجهة لجمع بيانات شخصية من الأطفال دون السن القانوني في بلدهم. قد نقوم بتحديث هذه السياسة عند إضافة ميزات جديدة مع توضيح تاريخ آخر تحديث في أعلى الصفحة.</p>
+    </section>
+  </div>
+
+  <div id="sectionsEn" class="policy-sections" hidden>
+    <section class="policy-card">
+      <h2>01. Scope of This Policy</h2>
+      <p>This Privacy Policy governs the official ZUNVORA web platform (<strong>zunvora.pages.dev</strong>), the Android application (<strong>com.xoonline.game</strong>), and the iPhone / iPad web app installation.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>02. Information We Collect</h2>
+      <p>We collect only the minimum data needed to operate multiplayer accounts and preserve progress:</p>
+      <ul>
+        <li><strong>Firebase Authentication Account Data:</strong> When signing in with Google or email/password, we process your display name, email address, and unique user identifier (UID). Guest mode generates an anonymous session UID.</li>
+        <li><strong>Player Profile & Match History (Firestore):</strong> We store your player handle, public Player ID, experience points (XP), rank tier, win/draw/loss counts, and recent multiplayer match history.</li>
+        <li><strong>Real-Time Room State:</strong> Temporary 6-digit room codes, selected multiplayer game mode, and participant display names in active rooms.</li>
+        <li><strong>Local Preferences:</strong> Preferred language, background music mute state, and offline asset cache stored locally on your device.</li>
+      </ul>
+    </section>
+
+    <section class="policy-card">
+      <h2>03. How We Use Information</h2>
+      <ul>
+        <li>Authenticate players securely and sync stats across web and mobile apps.</li>
+        <li>Pair players in quick-match queues and private rooms for XO, Connect 4, Snakes &amp; Ladders, and Classic Ludo.</li>
+        <li>Send verification or password-reset emails solely when initiated by you.</li>
+      </ul>
+    </section>
+
+    <section class="policy-card">
+      <h2>04. Embedded Third-Party HTML5 Games</h2>
+      <p>Online browser titles include official HTML5 embeds from partners such as <strong>Tibo Games</strong>, <strong>Playgama</strong>, and <strong>iDev.Games</strong>. Embedded games run in isolated frames and may apply their respective provider privacy and in-game ad policies.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>05. Mobile App Permissions & OAuth</h2>
+      <p>The ZUNVORA Android app does not request access to your contacts, camera, microphone, SMS, or precise GPS location. It uses only standard network connectivity permissions (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>) and completes Google Sign-In safely via Android Credential Manager or Chrome Custom Tabs (<code>zunvora://auth-callback</code>) without storing your Google password.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>06. Data Retention & Deletion Requests</h2>
+      <p>Your player profile remains stored while your account is active. You may sign out anytime, revoke access from your Google Account permissions, or contact us directly to request permanent deletion of your profile and match records.</p>
+    </section>
+
+    <section class="policy-card">
+      <h2>07. Children's Privacy & Policy Updates</h2>
+      <p>ZUNVORA does not knowingly collect personal information from children under the applicable age of consent. Updates to this policy will be reflected by the effective date at the top of this page.</p>
+    </section>
+  </div>
+
+  <div class="contact-box">
+    <div>
+      <strong id="contactHeading" style="display:block;font-size:16px;color:#fff">التواصل وطلبات حذف البيانات</strong>
+      <span id="contactSub" style="font-size:13.5px;color:var(--muted)">البريد الرسمي للدعم والخصوصية: <a href="mailto:ahmedkhaled976324@gmail.com">ahmedkhaled976324@gmail.com</a></span>
+    </div>
+    <a id="backHomeBtn" class="cta-btn" href="./">العودة إلى ZUNVORA</a>
+  </div>
+</main>
+
+<footer>
+  <span>ZUNVORA · YOUR WORLD OF GAMES</span>
+  <div class="footer-links">
+    <a id="ftHome" href="./">الرئيسية</a>
+    <a id="ftPromo" href="/promo-video.html">الفيديو الترويجي 4K</a>
+    <a id="ftApk" href="/download-apk.html">نسخة Android</a>
+    <a id="ftIos" href="/download-ios.html">نسخة iPhone</a>
+  </div>
+</footer>
+
+<script>
+const LANG_KEY = "xo_lang";
+let lang = localStorage.getItem(LANG_KEY) === "en" ? "en" : "ar";
+
+const COPY = {
+  ar: {
+    btn: "EN",
+    navHome: "الألعاب",
+    navPrivacy: "الخصوصية",
+    navPromo: "فيديو 4K",
+    metaLine: "ZUNVORA · آخر تحديث: 6 ديسمبر 2026 · الويب وAndroid وiOS",
+    pageTitle: "سياسة الخصوصية",
+    pageLead: "توضح هذه الوثيقة بشفافية كيفية تعامل منصة ZUNVORA وتطبيقاتها على الويب وAndroid وiOS مع بياناتك عند اللعب أو إنشاء الحسابات أو الانضمام إلى الغرف الجماعية.",
+    contactHeading: "التواصل وطلبات حذف البيانات",
+    contactSub: 'البريد الرسمي للدعم والخصوصية: <a href="mailto:ahmedkhaled976324@gmail.com">ahmedkhaled976324@gmail.com</a>',
+    backHomeBtn: "العودة إلى ZUNVORA",
+    ftHome: "الرئيسية",
+    ftPromo: "الفيديو الترويجي 4K",
+    ftApk: "نسخة Android",
+    ftIos: "نسخة iPhone"
+  },
+  en: {
+    btn: "عربي",
+    navHome: "Games",
+    navPrivacy: "Privacy",
+    navPromo: "4K Video",
+    metaLine: "ZUNVORA · Last updated: December 6, 2026 · Web, Android & iOS",
+    pageTitle: "Privacy Policy",
+    pageLead: "This policy explains transparently how ZUNVORA handles account, profile, and gameplay data across our web platform, Android app, and iOS edition.",
+    contactHeading: "Contact & Data Deletion Requests",
+    contactSub: 'Official privacy & support email: <a href="mailto:ahmedkhaled976324@gmail.com">ahmedkhaled976324@gmail.com</a>',
+    backHomeBtn: "Back to ZUNVORA",
+    ftHome: "Home",
+    ftPromo: "4K Promo Video",
+    ftApk: "Android APK",
+    ftIos: "iPhone iOS"
+  }
+};
+
+function renderLang(){
+  const c = COPY[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  document.getElementById("langBtn").textContent = c.btn;
+  document.getElementById("navHome").textContent = c.navHome;
+  document.getElementById("navPrivacy").textContent = c.navPrivacy;
+  document.getElementById("navPromo").textContent = c.navPromo;
+  document.getElementById("metaLine").textContent = c.metaLine;
+  document.getElementById("pageTitle").textContent = c.pageTitle;
+  document.getElementById("pageLead").textContent = c.pageLead;
+  document.getElementById("contactHeading").textContent = c.contactHeading;
+  document.getElementById("contactSub").innerHTML = c.contactSub;
+  document.getElementById("backHomeBtn").textContent = c.backHomeBtn;
+  document.getElementById("ftHome").textContent = c.ftHome;
+  document.getElementById("ftPromo").textContent = c.ftPromo;
+  document.getElementById("ftApk").textContent = c.ftApk;
+  document.getElementById("ftIos").textContent = c.ftIos;
+  document.getElementById("sectionsAr").hidden = lang !== "ar";
+  document.getElementById("sectionsEn").hidden = lang !== "en";
+}
+
+document.getElementById("langBtn").onclick = () => {
+  lang = lang === "ar" ? "en" : "ar";
+  try{ localStorage.setItem(LANG_KEY, lang); }catch(_){}
+  renderLang();
+};
+
+renderLang();
+</script>
+</body>
+</html>

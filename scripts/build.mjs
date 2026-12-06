@@ -8,7 +8,7 @@ const MAX_CF_PAGES_FILE_BYTES = 25 * 1024 * 1024;
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distDir, { recursive: true });
 
-for (const file of ['index.html', 'download-apk.html', 'download-ios.html', 'apk-auth.html', 'manifest.webmanifest', 'sw.js', 'server.mjs']) {
+for (const file of ['index.html', 'download-apk.html', 'download-ios.html', 'privacy.html', 'promo-video.html', 'apk-auth.html', 'manifest.webmanifest', 'sw.js', 'server.mjs']) {
   const src = path.join(root, file);
   if (!fs.existsSync(src)) {
     throw new Error(`Missing required file: ${file}`);
@@ -48,7 +48,7 @@ const androidWwwDir = path.join(root, 'app', 'src', 'main', 'assets', 'www');
 if (fs.existsSync(path.join(root, 'app', 'src', 'main'))) {
   fs.rmSync(androidWwwDir, { recursive: true, force: true });
   fs.mkdirSync(androidWwwDir, { recursive: true });
-  for (const file of ['index.html', 'download-apk.html', 'firebase-applet-config.json']) {
+  for (const file of ['index.html', 'download-apk.html', 'privacy.html', 'firebase-applet-config.json']) {
     const src = path.join(distDir, file);
     if (fs.existsSync(src)) {
       fs.copyFileSync(src, path.join(androidWwwDir, file));
@@ -79,6 +79,17 @@ if (fs.existsSync(iosSrc)) {
   const distIosDir = path.join(distDir, 'IOS_DOWNLOAD');
   fs.mkdirSync(distIosDir, { recursive: true });
   fs.copyFileSync(iosSrc, path.join(distIosDir, 'ZUNVORA-iOS.mobileconfig'));
+}
+
+// Copy 4K promo video to dist/PROMO_VIDEO/ if within Cloudflare Pages 25 MiB limit
+const promoSrc = path.join(root, 'PROMO_VIDEO', 'zunvora-promo-4k.mp4');
+if (fs.existsSync(promoSrc)) {
+  const { size } = fs.statSync(promoSrc);
+  if (size > 0 && size <= MAX_CF_PAGES_FILE_BYTES) {
+    const distPromoDir = path.join(distDir, 'PROMO_VIDEO');
+    fs.mkdirSync(distPromoDir, { recursive: true });
+    fs.copyFileSync(promoSrc, path.join(distPromoDir, 'zunvora-promo-4k.mp4'));
+  }
 }
 
 function assertFileSizesUnderLimit(dir) {
