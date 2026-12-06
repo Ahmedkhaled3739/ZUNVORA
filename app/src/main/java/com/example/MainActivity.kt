@@ -27,6 +27,18 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.credentials.CredentialManager
+import androidx.credentials.CustomCredential
+import androidx.credentials.GetCredentialRequest
+import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.NoCredentialException
+import androidx.lifecycle.lifecycleScope
+import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import org.json.JSONObject
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -100,6 +112,7 @@ import kotlinx.coroutines.delay
 object XoAppConfig {
   const val APP_URL = "https://zunvora.pages.dev/"
   const val USER_AGENT_SUFFIX = "XOOnlineAndroidApp/1.0 ZUNVORAAndroidApp/1.0"
+  const val GOOGLE_WEB_CLIENT_ID = "300774824891-v5vfie0b95jofu4ne1t0dvcvf1qm8ghv.apps.googleusercontent.com"
   private val BUNDLED_HOSTS = setOf("zunvora.pages.dev", "xo-online-game.pages.dev")
   private val IN_APP_HOSTS =
     setOf(
@@ -218,14 +231,31 @@ class MainActivity : ComponentActivity() {
   }
 }
 
-private class XOAndroidBridge(private val context: Context) {
+private class XOAndroidBridge(
+  private val context: Context,
+  private val webViewProvider: () -> WebView?,
+) {
+  private fun evalJsOnUiThread(script: String) {
+    val activity = context as? ComponentActivity
+    val runnable = Runnable {
+      webViewProvider()?.evaluateJavascript(script, null)
+    }
+    if (activity != null) {
+      activity.runOnUiThread(runnable)
+    } else {
+      webViewProvider()?.post(runnable)
+    }
+  }
+
   @JavascriptInterface
   fun copyText(text: String) {
     val clean = text.trim()
     if (clean.isEmpty() || clean.length > 200) return
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     clipboard.setPrimaryClip(ClipData.newPlainText("ZUNVORA", clean))
-    Toast.makeText(context, "تم النسخ: $clean", Toast.LENGTH_SHORT).show()
+    (context as? ComponentActivity)?.runOnUiThread {
+      Toast.makeText(context, "تم النسخ: $clean", Toast.LENGTH_SHORT).show()
+    }
   }
 
   @JavascriptInterface
@@ -269,6 +299,66 @@ private class XOAndroidBridge(private val context: Context) {
     try {
       context.startActivity(intent)
     } catch (_: Exception) {}
+  }
+
+  @JavascriptInterface
+  fun signInWithGoogle(isUpgrade: Boolean = false) {
+    val activity = context as? ComponentActivity
+    if (activity == null) {
+      evalJsOnUiThread("window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback('NO_ACTIVITY', $isUpgrade);")
+      return
+    }
+    activity.lifecycleScope.launch {
+      try {
+        val credentialManager = CredentialManager.create(activity)
+        val signInWithGoogleOption =
+          GetSignInWithGoogleOption.Builder(XoAppConfig.GOOGLE_WEB_CLIENT_ID).build()
+        val request =
+          GetCredentialRequest.Builder()
+            .addCredentialOption(signInWithGoogleOption)
+            .build()
+
+        val result = try {
+          credentialManager.getCredential(activity, request)
+        } catch (noCred: NoCredentialException) {
+          val googleIdOption =
+            GetGoogleIdOption.Builder()
+              .setFilterByAuthorizedAccounts(false)
+              .setServerClientId(XoAppConfig.GOOGLE_WEB_CLIENT_ID)
+              .setAutoSelectEnabled(false)
+              .build()
+          val fallbackReq =
+            GetCredentialRequest.Builder()
+              .addCredentialOption(googleIdOption)
+              .build()
+          credentialManager.getCredential(activity, fallbackReq)
+        }
+
+        val credential = result.credential
+        if (credential is CustomCredential &&
+          credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL
+        ) {
+          val googleCred = GoogleIdTokenCredential.createFrom(credential.data)
+          val idToken = googleCred.idToken
+          if (idToken.isNotBlank()) {
+            evalJsOnUiThread(
+              "window.__onNativeGoogleSignIn && window.__onNativeGoogleSignIn(${JSONObject.quote(idToken)}, $isUpgrade);"
+            )
+            return@launch
+          }
+        }
+        evalJsOnUiThread(
+          "window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback('EMPTY_TOKEN', $isUpgrade);"
+        )
+      } catch (_: GetCredentialCancellationException) {
+        evalJsOnUiThread("window.__onNativeGoogleSignInCancel && window.__onNativeGoogleSignInCancel();")
+      } catch (err: Exception) {
+        val reason = JSONObject.quote(err.message ?: err.javaClass.simpleName)
+        evalJsOnUiThread(
+          "window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback($reason, $isUpgrade);"
+        )
+      }
+    }
   }
 }
 
@@ -407,7 +497,7 @@ fun XOOnlineAppScreen() {
             userAgentString = "$userAgentString ${XoAppConfig.USER_AGENT_SUFFIX}"
           }
 
-          addJavascriptInterface(XOAndroidBridge(ctx), "XOAndroidBridge")
+          addJavascriptInterface(XOAndroidBridge(ctx) { webViewRef }, "XOAndroidBridge")
 
           webChromeClient =
             object : WebChromeClient() {
@@ -425,23 +515,39 @@ fun XOOnlineAppScreen() {
                 resultMsg: android.os.Message?,
               ): Boolean {
                 val transport = resultMsg?.obj as? WebView.WebViewTransport ?: return false
-                val popupDialog = android.app.Dialog(ctx, android.R.style.Theme_Black_NoTitleBar_Fullscreen)
+                val popupDialog = android.app.Dialog(ctx, android.R.style.Theme_DeviceDefault_NoActionBar)
                 val popupWebView = WebView(ctx).apply {
+                  layoutParams = ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                    ViewGroup.LayoutParams.MATCH_PARENT,
+                  )
                   settings.javaScriptEnabled = true
                   settings.domStorageEnabled = true
+                  settings.databaseEnabled = true
                   settings.javaScriptCanOpenWindowsAutomatically = true
                   settings.allowFileAccess = false
                   settings.allowContentAccess = false
                   settings.mixedContentMode = WebSettings.MIXED_CONTENT_NEVER_ALLOW
+                  settings.useWideViewPort = true
+                  settings.loadWithOverviewMode = true
                   settings.userAgentString = view?.settings?.userAgentString
-                  CookieManager.getInstance().setAcceptThirdPartyCookies(this, true)
+                  val popupInstance = this
+                  CookieManager.getInstance().apply {
+                    setAcceptCookie(true)
+                    setAcceptThirdPartyCookies(popupInstance, true)
+                  }
                   webChromeClient = object : WebChromeClient() {
                     override fun onCloseWindow(window: WebView?) {
+                      CookieManager.getInstance().flush()
                       popupDialog.dismiss()
                       destroy()
                     }
                   }
                   webViewClient = object : WebViewClient() {
+                    override fun onPageFinished(v: WebView?, url: String?) {
+                      CookieManager.getInstance().flush()
+                    }
+
                     override fun shouldOverrideUrlLoading(v: WebView?, req: WebResourceRequest?): Boolean {
                       val uri = req?.url ?: return true
                       val scheme = uri.scheme?.lowercase() ?: return true
@@ -450,7 +556,12 @@ fun XOOnlineAppScreen() {
                   }
                 }
                 popupDialog.setContentView(popupWebView)
+                popupDialog.window?.setLayout(
+                  ViewGroup.LayoutParams.MATCH_PARENT,
+                  ViewGroup.LayoutParams.MATCH_PARENT,
+                )
                 popupDialog.setOnDismissListener {
+                  CookieManager.getInstance().flush()
                   try { popupWebView.destroy() } catch (_: Exception) {}
                 }
                 popupDialog.show()

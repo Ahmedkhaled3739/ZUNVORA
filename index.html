@@ -1621,6 +1621,103 @@ button:focus-visible,input:focus-visible,a:focus-visible{
   box-shadow:0 8px 20px rgba(56,189,248,0.22);
 }
 
+/* تنسيق مخصص لنسخة تطبيق الأندرويد (APK) فقط دون التأثير على نسخة الموقع */
+html.android-app,html.android-app body{
+  overflow-x:hidden;
+  max-width:100%;
+}
+html.android-app .site-header{
+  width:100%;
+}
+html.android-app .header-inner{
+  padding:8px 10px;
+  gap:6px;
+  width:100%;
+}
+html.android-app .brand-zone{
+  gap:7px;
+  min-width:0;
+  flex:1 1 auto;
+  overflow:hidden;
+}
+html.android-app .menu-btn{
+  width:36px;
+  height:36px;
+  border-radius:10px;
+}
+html.android-app .brand-svg-emblem{
+  width:28px;
+  height:28px;
+}
+html.android-app .brand-wordmark{
+  font-size:16px;
+  letter-spacing:.7px;
+}
+html.android-app .brand-sub-tagline{
+  display:none;
+}
+html.android-app .header-actions{
+  gap:5px;
+  flex-shrink:0;
+}
+html.android-app .icon-pill-btn{
+  height:36px;
+  padding:0 8px;
+  font-size:11.5px;
+  border-radius:10px;
+}
+html.android-app .icon-pill-btn .hide-xs{
+  display:none;
+}
+html.android-app .account-cta-btn{
+  height:36px;
+  padding:0 10px;
+  font-size:11.5px;
+  max-width:118px;
+  border-radius:10px;
+}
+html.android-app .modal-backdrop{
+  padding:10px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-y:auto;
+}
+html.android-app .modal-box.auth-box{
+  width:100%;
+  max-width:min(410px, calc(100vw - 20px));
+  max-height:calc(100dvh - 20px);
+  margin:auto;
+  padding:16px 14px;
+  border-radius:18px;
+}
+html.android-app .modal-box.auth-box h3{
+  font-size:17px;
+  margin-bottom:4px;
+}
+html.android-app .modal-box.auth-box p.small{
+  font-size:12px;
+  margin-bottom:10px;
+}
+html.android-app .gsi-material-button{
+  height:46px;
+  font-size:14px!important;
+  border-radius:11px!important;
+}
+html.android-app .auth-field{
+  padding:11px 12px;
+  font-size:14px;
+}
+html.android-app .modal-box.auth-box button:not(.auth-eye-btn):not(.auth-inline-link):not(.auth-mode-btn){
+  padding:11px 12px;
+  margin:4px 0;
+  font-size:14px;
+}
+html.android-app #authScreen .card{
+  padding:16px 14px;
+  margin:10px 0;
+}
+
 .site-footer{
   border-top:1px solid var(--border);
   padding:20px 16px 28px;
@@ -2236,6 +2333,8 @@ import {
   signInWithRedirect,
   getRedirectResult,
   linkWithPopup,
+  signInWithCredential,
+  linkWithCredential,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   sendPasswordResetEmail,
@@ -2268,6 +2367,7 @@ const IS_ANDROID_APP =
   typeof window.XOAndroidBridge !== "undefined";
 
 if(IS_ANDROID_APP){
+  document.documentElement.classList.add("android-app");
   $("apkCard").hidden = true;
   $("websiteVisitCard").hidden = false;
 }else{
@@ -5722,14 +5822,30 @@ function syncAuthUi(user){
   }
 }
 
-async function googleSignIn(){
-  if(authBusy || isSigningIn) return;
-  clearAuthFeedback();
+async function webGoogleSignInFlow(isUpgrade){
   try{
-    isSigningIn = true;
-    authBusy = true;
-    setAuthControlsDisabled(true);
     await ensureAuthReady();
+    if(isUpgrade && auth?.currentUser?.isAnonymous){
+      pendingLoginToast = t("linkedGoogle");
+      try{
+        const result = await linkWithPopup(auth.currentUser, googleProvider);
+        syncAuthUi(result.user);
+      }catch(error){
+        pendingLoginToast = "";
+        if(error?.code === "auth/credential-already-in-use" || error?.code === "auth/email-already-in-use"){
+          const switchOk = await showConfirmDialog(t("switchGoogleConfirm"));
+          if(switchOk){
+            pendingLoginToast = t("signedInGoogle");
+            await signInWithPopup(auth, googleProvider);
+            return;
+          }
+          return;
+        }
+        throw error;
+      }
+      return;
+    }
+
     pendingLoginToast = t("signedInGoogle");
     try{
       await signInWithPopup(auth, googleProvider);
@@ -5746,13 +5862,84 @@ async function googleSignIn(){
   }catch(error){
     pendingLoginToast = "";
     const msg = errorText(error);
-    showAuthFeedback(msg, "error");
-    showToast(msg, 4000, true);
+    if(isUpgrade){
+      showNoticeDialog(msg);
+    }else{
+      showAuthFeedback(msg, "error");
+      showToast(msg, 4000, true);
+    }
   }finally{
     isSigningIn = false;
     authBusy = false;
     setAuthControlsDisabled(false);
   }
+}
+
+window.__onNativeGoogleSignIn = async (idToken, isUpgrade) => {
+  try{
+    await ensureAuthReady();
+    const cred = GoogleAuthProvider.credential(idToken);
+    if(isUpgrade && auth?.currentUser?.isAnonymous){
+      pendingLoginToast = t("linkedGoogle");
+      try{
+        const result = await linkWithCredential(auth.currentUser, cred);
+        syncAuthUi(result.user);
+      }catch(error){
+        pendingLoginToast = "";
+        if(error?.code === "auth/credential-already-in-use" || error?.code === "auth/email-already-in-use"){
+          const switchOk = await showConfirmDialog(t("switchGoogleConfirm"));
+          if(switchOk){
+            pendingLoginToast = t("signedInGoogle");
+            await signInWithCredential(auth, cred);
+          }
+        }else{
+          throw error;
+        }
+      }
+    }else{
+      pendingLoginToast = t("signedInGoogle");
+      await signInWithCredential(auth, cred);
+    }
+  }catch(error){
+    pendingLoginToast = "";
+    const msg = errorText(error);
+    if(isUpgrade){
+      showNoticeDialog(msg);
+    }else{
+      showAuthFeedback(msg, "error");
+      showToast(msg, 4000, true);
+    }
+  }finally{
+    isSigningIn = false;
+    authBusy = false;
+    setAuthControlsDisabled(false);
+  }
+};
+
+window.__onNativeGoogleSignInCancel = () => {
+  pendingLoginToast = "";
+  isSigningIn = false;
+  authBusy = false;
+  setAuthControlsDisabled(false);
+};
+
+window.__onNativeGoogleSignInFallback = async (_reason, isUpgrade) => {
+  await webGoogleSignInFlow(Boolean(isUpgrade));
+};
+
+async function googleSignIn(){
+  if(authBusy || isSigningIn) return;
+  clearAuthFeedback();
+  isSigningIn = true;
+  authBusy = true;
+  setAuthControlsDisabled(true);
+  if(IS_ANDROID_APP && window.XOAndroidBridge && typeof window.XOAndroidBridge.signInWithGoogle === "function"){
+    try{
+      window.XOAndroidBridge.signInWithGoogle(false);
+      return;
+    }catch(_){}
+  }
+  await webGoogleSignInFlow(false);
 }
 
 async function emailPasswordAuth({ emailInputEl, passInputEl, confirmInputEl, nameInputEl, mode }){
@@ -5901,34 +6088,16 @@ async function guestLogin(){
 
 async function upgradeGuestWithGoogle(){
   if(!auth?.currentUser?.isAnonymous || authBusy || isSigningIn) return;
-  try{
-    isSigningIn = true;
-    authBusy = true;
-    pendingLoginToast = t("linkedGoogle");
-    const result = await linkWithPopup(auth.currentUser, googleProvider);
-    syncAuthUi(result.user);
-  }catch(error){
-    pendingLoginToast = "";
-    if(error?.code === "auth/credential-already-in-use" || error?.code === "auth/email-already-in-use"){
-      const switchOk = await showConfirmDialog(t("switchGoogleConfirm"));
-      if(switchOk){
-        try{
-          pendingLoginToast = t("signedInGoogle");
-          await signInWithPopup(auth, googleProvider);
-          return;
-        }catch(switchErr){
-          pendingLoginToast = "";
-          showNoticeDialog(errorText(switchErr));
-          return;
-        }
-      }
+  isSigningIn = true;
+  authBusy = true;
+  setAuthControlsDisabled(true);
+  if(IS_ANDROID_APP && window.XOAndroidBridge && typeof window.XOAndroidBridge.signInWithGoogle === "function"){
+    try{
+      window.XOAndroidBridge.signInWithGoogle(true);
       return;
-    }
-    showNoticeDialog(errorText(error));
-  }finally{
-    isSigningIn = false;
-    authBusy = false;
+    }catch(_){}
   }
+  await webGoogleSignInFlow(true);
 }
 
 /* ========= اللوحات الابتدائية لكل لعبة جماعية ========= */
