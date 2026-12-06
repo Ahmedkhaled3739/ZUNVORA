@@ -1,0 +1,20 @@
+# Short URLs that the old Node server (server.mjs) used to serve.
+[[redirects]]
+  from = "/privacy-policy"
+  to = "/privacy.html"
+  status = 200
+
+[[redirects]]
+  from = "/app-debug.apk"
+  to = "/APK_DOWNLOAD/app-debug.apk"
+  status = 200
+
+[[redirects]]
+  from = "/download/app-debug.apk"
+  to = "/APK_DOWNLOAD/app-debug.apk"
+  status = 200
+
+[[redirects]]
+  from = "/assets/promo/zunvora-promo-4k.mp4"
+  to = "/PROMO_VIDEO/zunvora-promo-4k.mp4"
+  status = 200
