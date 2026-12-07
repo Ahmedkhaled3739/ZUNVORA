@@ -35,20 +35,20 @@ const STATIC_ROUTES = new Map([
   ['/privacy.html', { file: 'privacy.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
   ['/privacy-policy', { file: 'privacy.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
   ['/google9ebdb517060b08b4.html', { file: 'google9ebdb517060b08b4.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: false }],
-  ['/sitemap.xml', { file: 'sitemap.xml', type: 'application/xml; charset=utf-8', cache: 'no-cache', compressible: true }],
-  ['/robots.txt', { file: 'robots.txt', type: 'text/plain; charset=utf-8', cache: 'no-cache', compressible: true }],
+  ['/sitemap.xml', { file: 'sitemap.xml', type: 'application/xml; charset=utf-8', cache: 'public, max-age=300', compressible: true, xRobots: 'all' }],
+  ['/robots.txt', { file: 'robots.txt', type: 'text/plain; charset=utf-8', cache: 'public, max-age=300', compressible: true }],
   ['/promo-video', { file: 'promo-video.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
   ['/promo-video.html', { file: 'promo-video.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
   ['/PROMO_VIDEO/zunvora-promo-4k.mp4', { file: 'PROMO_VIDEO/zunvora-promo-4k.mp4', type: 'video/mp4', cache: 'public, max-age=3600', binary: true }],
   ['/assets/promo/zunvora-promo-4k.mp4', { file: 'PROMO_VIDEO/zunvora-promo-4k.mp4', type: 'video/mp4', cache: 'public, max-age=3600', binary: true }],
   ['/PROMO_VIDEO/zunvora-tiktok-9x16.mp4', { file: 'PROMO_VIDEO/zunvora-tiktok-9x16.mp4', type: 'video/mp4', cache: 'public, max-age=3600', binary: true }],
   ['/assets/promo/zunvora-tiktok-9x16.mp4', { file: 'PROMO_VIDEO/zunvora-tiktok-9x16.mp4', type: 'video/mp4', cache: 'public, max-age=3600', binary: true }],
-  ['/apk-auth', { file: 'apk-auth.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
-  ['/apk-auth.html', { file: 'apk-auth.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
+  ['/apk-auth', { file: 'apk-auth.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true, xRobots: 'noindex, nofollow, noarchive' }],
+  ['/apk-auth.html', { file: 'apk-auth.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true, xRobots: 'noindex, nofollow, noarchive' }],
   ['/manifest.webmanifest', { file: 'manifest.webmanifest', type: 'application/manifest+json; charset=utf-8', cache: 'no-cache', compressible: true }],
   ['/sw.js', { file: 'sw.js', type: 'application/javascript; charset=utf-8', cache: 'no-cache', compressible: true }],
   ['/IOS_DOWNLOAD/ZUNVORA-iOS.mobileconfig', { file: 'IOS_DOWNLOAD/ZUNVORA-iOS.mobileconfig', type: 'application/x-apple-aspen-config', cache: 'no-cache', binary: true, downloadName: 'ZUNVORA-iOS.mobileconfig' }],
-  ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8', cache: 'no-cache', compressible: true }],
+  ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8', cache: 'no-cache', compressible: true, xRobots: 'noindex, nofollow, noarchive' }],
   ['/assets/catalog-idev.json', { file: 'assets/catalog-idev.json', type: 'application/json; charset=utf-8', cache: 'public, max-age=3600', compressible: true }],
   ['/assets/royalty.mp3', { file: 'assets/royalty.mp3', type: 'audio/mpeg', cache: 'public, max-age=86400', binary: true }],
   ['/assets/icons/apple-touch-icon.png', { file: 'assets/icons/apple-touch-icon.png', type: 'image/png', cache: 'public, max-age=86400', binary: true }],
@@ -384,6 +384,18 @@ const server = http.createServer(async (req, res) => {
 
     const route = STATIC_ROUTES.get(reqUrl.pathname);
     if (!route) {
+      const notFoundPath = resolveStaticPath('404.html');
+      if (notFoundPath) {
+        const html404 = fs.readFileSync(notFoundPath);
+        res.writeHead(404, {
+          'Content-Type': 'text/html; charset=utf-8',
+          'Content-Length': html404.length,
+          'X-Robots-Tag': 'noindex, nofollow, noarchive',
+          'X-Content-Type-Options': 'nosniff',
+        });
+        res.end(req.method === 'HEAD' ? undefined : html404);
+        return;
+      }
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('404 Not Found');
       return;
@@ -413,26 +425,30 @@ const server = http.createServer(async (req, res) => {
         payload = zlib.gzipSync(fs.readFileSync(filePath));
         gzipCache.set(filePath, { mtimeMs: stat.mtimeMs, buf: payload });
       }
-      res.writeHead(200, {
+      const headers = {
         'Content-Type': route.type,
         'Content-Encoding': 'gzip',
         'Vary': 'Accept-Encoding',
         'Content-Length': payload.length,
         'Cache-Control': route.cache || 'no-cache',
         'X-Content-Type-Options': 'nosniff',
-      });
+      };
+      if (route.xRobots) headers['X-Robots-Tag'] = route.xRobots;
+      res.writeHead(200, headers);
       res.end(req.method === 'HEAD' ? undefined : payload);
       return;
     }
 
     const content = fs.readFileSync(filePath);
-    res.writeHead(200, {
+    const headers = {
       'Content-Type': route.type,
       'Vary': 'Accept-Encoding',
       'Content-Length': content.length,
       'Cache-Control': route.cache || 'no-cache',
       'X-Content-Type-Options': 'nosniff',
-    });
+    };
+    if (route.xRobots) headers['X-Robots-Tag'] = route.xRobots;
+    res.writeHead(200, headers);
     res.end(req.method === 'HEAD' ? undefined : content);
   } catch (err) {
     console.error('Server error:', err);

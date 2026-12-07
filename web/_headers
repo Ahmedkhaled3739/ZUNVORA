@@ -1,0 +1,27 @@
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+  X-Robots-Tag: all
+
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300
+  X-Content-Type-Options: nosniff
+
+/google9ebdb517060b08b4.html
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+
+/apk-auth
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/apk-auth.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/firebase-applet-config.json
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/404.html
+  X-Robots-Tag: noindex, nofollow, noarchive

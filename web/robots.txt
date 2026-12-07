@@ -1,17 +1,4 @@
 User-agent: *
 Allow: /
-Allow: /privacy.html
-Allow: /promo-video.html
-Allow: /download-apk.html
-Allow: /download-ios.html
-
-Disallow: /api/
-Disallow: /apk-auth.html
-Disallow: /apk-auth
-Disallow: /firebase-applet-config.json
-Disallow: /*?room=
-Disallow: /*?code=
-Disallow: /*?auth=
-Disallow: /*?account=
 
 Sitemap: https://zunvora.pages.dev/sitemap.xml

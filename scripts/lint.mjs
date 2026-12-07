@@ -52,12 +52,27 @@ try {
     throw new Error('google9ebdb517060b08b4.html content must remain exact.');
   }
   const sitemapXml = fs.readFileSync('sitemap.xml', 'utf8');
-  if (!sitemapXml.includes('https://zunvora.pages.dev/')) {
-    throw new Error('sitemap.xml must reference https://zunvora.pages.dev/');
+  const expectedLocs = [
+    'https://zunvora.pages.dev/',
+    'https://zunvora.pages.dev/promo-video.html',
+    'https://zunvora.pages.dev/download-apk.html',
+    'https://zunvora.pages.dev/download-ios.html',
+    'https://zunvora.pages.dev/privacy.html',
+  ];
+  for (const loc of expectedLocs) {
+    if (!sitemapXml.includes(`<loc>${loc}</loc>`)) {
+      throw new Error(`sitemap.xml missing required URL: ${loc}`);
+    }
+  }
+  if (!sitemapXml.startsWith('<?xml version="1.0" encoding="UTF-8"?>') || !sitemapXml.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">')) {
+    throw new Error('sitemap.xml must have valid XML header and urlset declaration.');
   }
   const robotsTxt = fs.readFileSync('robots.txt', 'utf8');
-  if (!robotsTxt.includes('Sitemap: https://zunvora.pages.dev/sitemap.xml')) {
-    throw new Error('robots.txt must reference official sitemap.xml');
+  if (!robotsTxt.includes('User-agent: *') || !robotsTxt.includes('Allow: /') || !robotsTxt.includes('Sitemap: https://zunvora.pages.dev/sitemap.xml')) {
+    throw new Error('robots.txt must allow crawling and reference official sitemap.xml.');
+  }
+  if (!fs.existsSync('404.html') || !fs.existsSync('_headers')) {
+    throw new Error('Missing 404.html or _headers for Cloudflare Pages routing.');
   }
 
   execFileSync(process.execPath, ['--check', 'sw.js'], { stdio: 'inherit' });
