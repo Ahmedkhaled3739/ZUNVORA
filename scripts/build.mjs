@@ -8,7 +8,20 @@ const MAX_CF_PAGES_FILE_BYTES = 25 * 1024 * 1024;
 fs.rmSync(distDir, { recursive: true, force: true });
 fs.mkdirSync(distDir, { recursive: true });
 
-for (const file of ['index.html', 'download-apk.html', 'download-ios.html', 'privacy.html', 'promo-video.html', 'apk-auth.html', 'manifest.webmanifest', 'sw.js', 'server.mjs']) {
+for (const file of [
+  'index.html',
+  'download-apk.html',
+  'download-ios.html',
+  'privacy.html',
+  'promo-video.html',
+  'apk-auth.html',
+  'google9ebdb517060b08b4.html',
+  'sitemap.xml',
+  'robots.txt',
+  'manifest.webmanifest',
+  'sw.js',
+  'server.mjs',
+]) {
   const src = path.join(root, file);
   if (!fs.existsSync(src)) {
     throw new Error(`Missing required file: ${file}`);
@@ -81,14 +94,18 @@ if (fs.existsSync(iosSrc)) {
   fs.copyFileSync(iosSrc, path.join(distIosDir, 'ZUNVORA-iOS.mobileconfig'));
 }
 
-// Copy 4K promo video to dist/PROMO_VIDEO/ if within Cloudflare Pages 25 MiB limit
-const promoSrc = path.join(root, 'PROMO_VIDEO', 'zunvora-promo-4k.mp4');
-if (fs.existsSync(promoSrc)) {
-  const { size } = fs.statSync(promoSrc);
-  if (size > 0 && size <= MAX_CF_PAGES_FILE_BYTES) {
-    const distPromoDir = path.join(distDir, 'PROMO_VIDEO');
-    fs.mkdirSync(distPromoDir, { recursive: true });
-    fs.copyFileSync(promoSrc, path.join(distPromoDir, 'zunvora-promo-4k.mp4'));
+// Copy promo videos (4K + 9:16 TikTok) to dist/PROMO_VIDEO/ if within Cloudflare Pages 25 MiB limit
+const promoSrcDir = path.join(root, 'PROMO_VIDEO');
+if (fs.existsSync(promoSrcDir)) {
+  const distPromoDir = path.join(distDir, 'PROMO_VIDEO');
+  for (const file of fs.readdirSync(promoSrcDir)) {
+    if (!file.endsWith('.mp4')) continue;
+    const srcPath = path.join(promoSrcDir, file);
+    const { size } = fs.statSync(srcPath);
+    if (size > 0 && size <= MAX_CF_PAGES_FILE_BYTES) {
+      fs.mkdirSync(distPromoDir, { recursive: true });
+      fs.copyFileSync(srcPath, path.join(distPromoDir, file));
+    }
   }
 }
 

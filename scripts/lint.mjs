@@ -47,9 +47,22 @@ try {
   fs.writeFileSync(promoScript, m5[1]);
   execFileSync(process.execPath, ['--check', promoScript], { stdio: 'inherit' });
 
+  const gscContent = fs.readFileSync('google9ebdb517060b08b4.html', 'utf8');
+  if (gscContent !== 'google-site-verification: google9ebdb517060b08b4.html') {
+    throw new Error('google9ebdb517060b08b4.html content must remain exact.');
+  }
+  const sitemapXml = fs.readFileSync('sitemap.xml', 'utf8');
+  if (!sitemapXml.includes('https://zunvora.pages.dev/')) {
+    throw new Error('sitemap.xml must reference https://zunvora.pages.dev/');
+  }
+  const robotsTxt = fs.readFileSync('robots.txt', 'utf8');
+  if (!robotsTxt.includes('Sitemap: https://zunvora.pages.dev/sitemap.xml')) {
+    throw new Error('robots.txt must reference official sitemap.xml');
+  }
+
   execFileSync(process.execPath, ['--check', 'sw.js'], { stdio: 'inherit' });
   execFileSync(process.execPath, ['--check', 'server.mjs'], { stdio: 'inherit' });
-  console.log('Lint passed: JSON, manifest, sw.js, HTML scripts, and server.mjs are valid.');
+  console.log('Lint passed: JSON, manifest, sw.js, SEO files, HTML scripts, and server.mjs are valid.');
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });
 }

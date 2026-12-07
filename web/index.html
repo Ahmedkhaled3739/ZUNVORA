@@ -7,11 +7,39 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ZUNVORA">
-<meta name="description" content="ZUNVORA — YOUR WORLD OF GAMES. منصة ألعاب أونلاين وجماعية متكاملة.">
-<meta property="og:title" content="ZUNVORA — YOUR WORLD OF GAMES">
-<meta property="og:description" content="العب ألعاب المتصفح الأونلاين والألعاب الجماعية مع أصدقائك على ZUNVORA.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="description" content="ZUNVORA - YOUR WORLD OF GAMES. العب مئات ألعاب المتصفح الأونلاين والغرف الجماعية الفورية مثل XO وConnect 4 ولودو مجانًا على الويب وAndroid وiPhone.">
+<link rel="canonical" href="https://zunvora.pages.dev/">
 <meta property="og:type" content="website">
-<title>ZUNVORA — YOUR WORLD OF GAMES</title>
+<meta property="og:site_name" content="ZUNVORA">
+<meta property="og:title" content="ZUNVORA - YOUR WORLD OF GAMES">
+<meta property="og:description" content="العب مئات ألعاب المتصفح الأونلاين والألعاب الجماعية المباشرة مع أصدقائك مجانًا على ZUNVORA للويب وAndroid وiPhone.">
+<meta property="og:url" content="https://zunvora.pages.dev/">
+<meta property="og:image" content="https://zunvora.pages.dev/assets/icons/pwa-512x512.png">
+<meta property="og:image:alt" content="ZUNVORA - YOUR WORLD OF GAMES">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ZUNVORA - YOUR WORLD OF GAMES">
+<meta name="twitter:description" content="العب مئات ألعاب المتصفح الأونلاين والألعاب الجماعية المباشرة مع أصدقائك مجانًا على ZUNVORA.">
+<meta name="twitter:image" content="https://zunvora.pages.dev/assets/icons/pwa-512x512.png">
+<title>ZUNVORA - YOUR WORLD OF GAMES</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "ZUNVORA",
+  "alternateName": "ZUNVORA - YOUR WORLD OF GAMES",
+  "url": "https://zunvora.pages.dev/",
+  "description": "منصة ألعاب متصفح أونلاين وغرف جماعية فورية مجانية على الويب وAndroid وiPhone.",
+  "inLanguage": ["ar", "en"],
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://zunvora.pages.dev/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='55%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M18 20h28L24 44h22' fill='none' stroke='url(%23g)' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
@@ -1784,6 +1812,101 @@ html.android-app #authScreen .card{
   border-color:var(--gold);
   color:#fff;
 }
+
+.inline-promo-section{
+  margin-top:28px;
+  padding:22px 20px;
+  background:rgba(15,23,42,0.86);
+  border:1px solid var(--border-strong);
+  border-radius:20px;
+  box-shadow:0 18px 42px rgba(0,0,0,0.42);
+}
+.inline-promo-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:22px;
+  align-items:center;
+}
+@media(min-width:860px){
+  .inline-promo-grid{
+    grid-template-columns:auto 1fr;
+    gap:28px;
+  }
+}
+.inline-promo-player-wrap{
+  display:flex;
+  justify-content:center;
+}
+.inline-promo-stage{
+  width:min(320px, 84vw);
+  aspect-ratio:9/16;
+  background:#060913;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid rgba(245,158,11,0.42);
+  box-shadow:0 18px 40px rgba(0,0,0,0.55);
+}
+.inline-promo-stage.landscape{
+  width:min(540px, 100%);
+  aspect-ratio:16/9;
+}
+.inline-promo-stage video{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+  background:#060913;
+}
+.inline-promo-info{
+  display:grid;
+  gap:12px;
+  text-align:start;
+}
+.inline-promo-kicker{
+  font-size:12px;
+  font-weight:800;
+  color:var(--sky);
+  letter-spacing:.4px;
+}
+.inline-promo-title{
+  margin:0;
+  font-size:clamp(1.25rem, 2.5vw, 1.7rem);
+  font-weight:800;
+  color:#fff;
+}
+.inline-promo-desc{
+  margin:0;
+  color:#cbd5e1;
+  font-size:14px;
+  line-height:1.75;
+  max-width:60ch;
+}
+.inline-promo-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+}
+.inline-promo-tab{
+  min-height:40px;
+  padding:8px 14px;
+  border-radius:10px;
+  background:var(--surface-2);
+  border:1px solid var(--border-strong);
+  color:var(--muted);
+  font-size:13px;
+  font-weight:700;
+}
+.inline-promo-tab.active{
+  background:linear-gradient(135deg,#f59e0b,#fbbf24);
+  color:#060913;
+  border-color:var(--gold);
+}
+.inline-promo-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:4px;
+}
 </style>
 </head>
 
@@ -2051,6 +2174,33 @@ html.android-app #authScreen .card{
 
     <!-- صفوف الاكتشاف الأفقية القابلة للتمرير -->
     <div id="discoveryRowsContainer"></div>
+
+    <!-- عرض الفيديو الترويجي التعريفي داخل الموقع (9:16 تيك توك + 4K) -->
+    <section id="promoVideoSection" class="inline-promo-section" aria-labelledby="inlinePromoTitle">
+      <div class="inline-promo-grid">
+        <div class="inline-promo-player-wrap">
+          <div id="inlinePromoStage" class="inline-promo-stage">
+            <video id="homePromoVideo" controls playsinline preload="metadata" src="/PROMO_VIDEO/zunvora-tiktok-9x16.mp4">
+              متصفحك لا يدعم تشغيل الفيديو مباشرة.
+            </video>
+          </div>
+        </div>
+        <div class="inline-promo-info">
+          <div id="inlinePromoKicker" class="inline-promo-kicker">ZUNVORA · لقطات من داخل الموقع + تعليق صوتي</div>
+          <h2 id="inlinePromoTitle" class="inline-promo-title">شاهد الفيديو الترويجي لمنصة ZUNVORA (9:16 تيك توك و4K)</h2>
+          <p id="inlinePromoDesc" class="inline-promo-desc">فيديو تعريفي بمقاس تيك توك (9:16) يعرض لقطات حقيقية من داخل الموقع والألعاب والغرف الجماعية مع تعليق صوتي عربي كامل، مع خيار التبديل لنسخة 4K الأفقية.</p>
+          <div class="inline-promo-tabs" role="tablist" aria-label="Video format">
+            <button id="homePromoTabTiktok" class="inline-promo-tab active" type="button">تيك توك / ريلز (9:16)</button>
+            <button id="homePromoTab4k" class="inline-promo-tab" type="button">شاشة كاملة 4K (16:9)</button>
+          </div>
+          <div class="inline-promo-actions">
+            <button id="homePromoPlayBtn" class="play-primary-btn" type="button">▶ تشغيل الفيديو بالصوت الآن</button>
+            <a id="homePromoDownloadLink" class="ghost-action-btn" href="/PROMO_VIDEO/zunvora-tiktok-9x16.mp4" download="ZUNVORA-TikTok-9x16.mp4">تنزيل نسخة تيك توك (9:16)</a>
+            <a id="homePromoFullPageLink" class="ghost-action-btn" href="/promo-video.html">صفحة الفيديو الكاملة</a>
+          </div>
+        </div>
+      </div>
+    </section>
   </section>
 
   <!-- 1B. قسم ALL GAMES (المكتبة الكاملة مع البحث والفرز والترقيم التدريجي) -->
@@ -3384,6 +3534,15 @@ const I18N = {
     drawerPrivacySub: "حماية الحسابات والبيانات",
     topNavPromo: "فيديو 4K",
     topNavPrivacy: "الخصوصية",
+    inlinePromoKicker: "ZUNVORA · لقطات من داخل الموقع + تعليق صوتي",
+    inlinePromoTitle: "شاهد الفيديو الترويجي لمنصة ZUNVORA (9:16 تيك توك و4K)",
+    inlinePromoDesc: "فيديو تعريفي بمقاس تيك توك (9:16) يعرض لقطات حقيقية من داخل الموقع والألعاب والغرف الجماعية مع تعليق صوتي عربي كامل، مع خيار التبديل لنسخة 4K الأفقية.",
+    inlinePromoTabTiktok: "تيك توك / ريلز (9:16)",
+    inlinePromoTab4k: "شاشة كاملة 4K (16:9)",
+    inlinePromoPlay: "▶ تشغيل الفيديو بالصوت الآن",
+    inlinePromoDlTiktok: "تنزيل نسخة تيك توك (9:16)",
+    inlinePromoDl4k: "تنزيل نسخة 4K (16:9)",
+    inlinePromoFullPage: "صفحة الفيديو الكاملة",
     installApkBtn: "تثبيت نسخة التطبيق (APK)",
     installIosBtn: "تثبيت نسخة الآيفون (iOS)",
     visitWebsiteBtn: "الدخول على الموقع",
@@ -3577,6 +3736,15 @@ const I18N = {
     drawerPrivacySub: "Accounts & data protection",
     topNavPromo: "4K Promo",
     topNavPrivacy: "Privacy",
+    inlinePromoKicker: "ZUNVORA · INSIDE THE SITE + VOICEOVER",
+    inlinePromoTitle: "Watch ZUNVORA Promo Video (9:16 TikTok & 4K)",
+    inlinePromoDesc: "Vertical 9:16 TikTok showcase featuring real scenes from inside ZUNVORA games and multiplayer rooms with Arabic voiceover commentary, plus 4K widescreen mode.",
+    inlinePromoTabTiktok: "TikTok / Reels (9:16)",
+    inlinePromoTab4k: "4K Widescreen (16:9)",
+    inlinePromoPlay: "▶ Play Video With Sound",
+    inlinePromoDlTiktok: "Download TikTok (9:16)",
+    inlinePromoDl4k: "Download 4K (16:9)",
+    inlinePromoFullPage: "Full Video Page",
     installApkBtn: "Install Android App (APK)",
     installIosBtn: "Install iPhone App (iOS)",
     visitWebsiteBtn: "Visit Website",
@@ -4075,6 +4243,7 @@ function setActivePortalSection(section, options = {}){
       history.replaceState(null, "", "#multiplayer");
     }
   }
+  updateDynamicSeoMeta();
   window.scrollTo({ top: 0, behavior: "instant" });
 }
 
@@ -4390,10 +4559,14 @@ function renderHeroSpotlight(){
   mpJumpBtn.textContent = "MULTIPLAYER";
   mpJumpBtn.onclick = () => setActivePortalSection("multiplayer");
 
-  const promoJumpBtn = document.createElement("a");
+  const promoJumpBtn = document.createElement("button");
+  promoJumpBtn.type = "button";
   promoJumpBtn.className = "ghost-action-btn";
-  promoJumpBtn.href = "/promo-video.html";
   promoJumpBtn.textContent = "▶ " + t("promoLink");
+  promoJumpBtn.onclick = () => {
+    const sec = $("promoVideoSection");
+    if(sec) sec.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
 
   const privacyJumpBtn = document.createElement("a");
   privacyJumpBtn.className = "ghost-action-btn";
@@ -4993,6 +5166,7 @@ function launchPortalGame(game){
 
   renderPlayerMetadata(game);
   renderSimilarGames(game);
+  updateDynamicSeoMeta();
   startEmbeddedIframe();
 }
 
@@ -5188,6 +5362,14 @@ function applyLanguage(){
   if($("drawerPrivacySub")) $("drawerPrivacySub").textContent = t("drawerPrivacySub");
   if($("topNavPromoLink")) $("topNavPromoLink").textContent = t("topNavPromo");
   if($("topNavPrivacyLink")) $("topNavPrivacyLink").textContent = t("topNavPrivacy");
+  if($("inlinePromoKicker")) $("inlinePromoKicker").textContent = t("inlinePromoKicker");
+  if($("inlinePromoTitle")) $("inlinePromoTitle").textContent = t("inlinePromoTitle");
+  if($("inlinePromoDesc")) $("inlinePromoDesc").textContent = t("inlinePromoDesc");
+  if($("homePromoTabTiktok")) $("homePromoTabTiktok").textContent = t("inlinePromoTabTiktok");
+  if($("homePromoTab4k")) $("homePromoTab4k").textContent = t("inlinePromoTab4k");
+  if($("homePromoPlayBtn")) $("homePromoPlayBtn").textContent = t("inlinePromoPlay");
+  if($("homePromoFullPageLink")) $("homePromoFullPageLink").textContent = t("inlinePromoFullPage");
+  if(typeof syncInlinePromoMode === "function") syncInlinePromoMode();
   $("apkInstallLink").textContent = t("installApkBtn");
   $("iosInstallLink").textContent = t("installIosBtn");
   $("visitWebsiteBtn").textContent = t("visitWebsiteBtn");
@@ -5336,6 +5518,7 @@ function showScreen(name){
   $("authScreen").hidden = name !== "auth";
   $("lobby").hidden = name !== "lobby";
   $("game").hidden = name !== "game";
+  updateDynamicSeoMeta();
 }
 
 /* نوافذ التنبيه والتأكيد */
@@ -5828,14 +6011,21 @@ async function openProfileModal(){
   if(!uid) return;
   renderProfileModal();
   $("profileBackdrop").hidden = false;
+  updateDynamicSeoMeta();
   await loadMatchHistory(uid);
   renderProfileModal();
 }
 
 $("openRankHistoryBtn").onclick = openProfileModal;
-$("closeProfileModalBtn").onclick = () => { $("profileBackdrop").hidden = true; };
+$("closeProfileModalBtn").onclick = () => {
+  $("profileBackdrop").hidden = true;
+  updateDynamicSeoMeta();
+};
 $("profileBackdrop").onclick = e => {
-  if(e.target === $("profileBackdrop")) $("profileBackdrop").hidden = true;
+  if(e.target === $("profileBackdrop")){
+    $("profileBackdrop").hidden = true;
+    updateDynamicSeoMeta();
+  }
 };
 
 $("headerAccountBtn").onclick = () => {
@@ -5844,16 +6034,19 @@ $("headerAccountBtn").onclick = () => {
   }else{
     clearAuthFeedback();
     $("authModalBackdrop").hidden = false;
+    updateDynamicSeoMeta();
   }
 };
 $("closeAuthModalBtn").onclick = () => {
   clearAuthFeedback();
   $("authModalBackdrop").hidden = true;
+  updateDynamicSeoMeta();
 };
 $("authModalBackdrop").onclick = e => {
   if(e.target === $("authModalBackdrop")){
     clearAuthFeedback();
     $("authModalBackdrop").hidden = true;
+    updateDynamicSeoMeta();
   }
 };
 
@@ -7734,8 +7927,138 @@ $("roomCode").addEventListener("keydown", e => {
 window.addEventListener("online", updateConnectionBanner);
 window.addEventListener("offline", updateConnectionBanner);
 
+/* مشغل الفيديو الترويجي داخل الموقع (9:16 تيك توك + 4K) + تحسين SEO الديناميكي */
+let homePromoFormat = "tiktok";
+function syncInlinePromoMode(shouldPlay = false){
+  const stage = $("inlinePromoStage");
+  const vid = $("homePromoVideo");
+  const tabTt = $("homePromoTabTiktok");
+  const tab4k = $("homePromoTab4k");
+  const dlLink = $("homePromoDownloadLink");
+  if(!stage || !vid) return;
+
+  const is4k = homePromoFormat === "4k";
+  const relSrc = is4k ? "/PROMO_VIDEO/zunvora-promo-4k.mp4" : "/PROMO_VIDEO/zunvora-tiktok-9x16.mp4";
+  const dlName = is4k ? "ZUNVORA-Promo-4K.mp4" : "ZUNVORA-TikTok-9x16.mp4";
+  stage.classList.toggle("landscape", is4k);
+  if(tabTt) tabTt.classList.toggle("active", !is4k);
+  if(tab4k) tab4k.classList.toggle("active", is4k);
+  if(dlLink){
+    dlLink.href = relSrc;
+    dlLink.setAttribute("download", dlName);
+    dlLink.textContent = is4k ? t("inlinePromoDl4k") : t("inlinePromoDlTiktok");
+  }
+  if(vid.getAttribute("src") !== relSrc){
+    vid.pause();
+    vid.setAttribute("src", relSrc);
+    vid.load();
+  }
+  if(shouldPlay){
+    vid.play().catch(() => {});
+  }
+}
+
+if($("homePromoTabTiktok")){
+  $("homePromoTabTiktok").onclick = () => { homePromoFormat = "tiktok"; syncInlinePromoMode(false); };
+}
+if($("homePromoTab4k")){
+  $("homePromoTab4k").onclick = () => { homePromoFormat = "4k"; syncInlinePromoMode(false); };
+}
+if($("homePromoPlayBtn")){
+  $("homePromoPlayBtn").onclick = () => {
+    const vid = $("homePromoVideo");
+    if(vid){
+      vid.scrollIntoView({ behavior: "smooth", block: "center" });
+      vid.play().catch(() => {});
+    }
+  };
+}
+if($("homePromoVideo")){
+  let triedInlineFallback = false;
+  $("homePromoVideo").addEventListener("error", () => {
+    const vid = $("homePromoVideo");
+    if(!triedInlineFallback && vid && !location.hostname.includes("zunvora.pages.dev")){
+      triedInlineFallback = true;
+      const is4k = homePromoFormat === "4k";
+      vid.src = "https://zunvora.pages.dev/PROMO_VIDEO/" + (is4k ? "zunvora-promo-4k.mp4" : "zunvora-tiktok-9x16.mp4");
+      vid.load();
+    }
+  });
+}
+
+function setMetaAttr(selector, content){
+  const el = document.querySelector(selector);
+  if(el && typeof content === "string") el.setAttribute("content", content);
+}
+
+function updateDynamicSeoMeta(){
+  const defaultTitle = "ZUNVORA - YOUR WORLD OF GAMES";
+  const defaultDesc = currentLang === "ar"
+    ? "ZUNVORA - YOUR WORLD OF GAMES. العب مئات ألعاب المتصفح الأونلاين والغرف الجماعية الفورية مثل XO وConnect 4 ولودو مجانًا على الويب وAndroid وiPhone."
+    : "ZUNVORA - YOUR WORLD OF GAMES. Play instant HTML5 browser games and real-time multiplayer rooms (XO, Connect 4, Snakes, Ludo) free on Web, Android, and iPhone.";
+  const defaultImg = "https://zunvora.pages.dev/assets/icons/pwa-512x512.png";
+  const params = new URLSearchParams(window.location.search || "");
+  const isPrivateParam = params.has("room") || params.has("code") || params.has("auth") || params.has("account");
+  const isAuthOpen = ($("authModalBackdrop") && !$("authModalBackdrop").hidden) || ($("profileBackdrop") && !$("profileBackdrop").hidden);
+  const isPrivateScreen = activeSection === "multiplayer" && (currentScreen === "game" || currentScreen === "auth");
+
+  let nextTitle = defaultTitle;
+  let nextDesc = defaultDesc;
+  let nextImg = defaultImg;
+  let noIndex = isPrivateParam || isAuthOpen || isPrivateScreen;
+
+  if(activeSection === "player" && activePortalGame){
+    const gTitle = gameDisplayTitle(activePortalGame);
+    const gDesc = (gameDisplayDesc(activePortalGame) || "").trim();
+    const gCats = (activePortalGame.category || []).slice(0, 3).join(" · ");
+    nextTitle = `${gTitle} - ZUNVORA - YOUR WORLD OF GAMES`;
+    nextDesc = gDesc
+      ? `${gTitle}: ${gDesc}`.slice(0, 158)
+      : (currentLang === "ar"
+        ? `العب ${gTitle} أونلاين مجانًا على منصة ZUNVORA (${gCats}).`
+        : `Play ${gTitle} free online on ZUNVORA (${gCats}).`);
+    const candidateImg = activePortalGame.image || activePortalGame.icon || "";
+    if(candidateImg.startsWith("https://")){
+      nextImg = candidateImg;
+    }else if(candidateImg.startsWith("/")){
+      nextImg = "https://zunvora.pages.dev" + candidateImg;
+    }
+  }else if(activeSection === "all"){
+    nextTitle = currentLang === "ar"
+      ? "جميع الألعاب - ZUNVORA - YOUR WORLD OF GAMES"
+      : "All Games - ZUNVORA - YOUR WORLD OF GAMES";
+    nextDesc = currentLang === "ar"
+      ? "استكشف مكتبة ألعاب ZUNVORA الكاملة: ألعاب ألغاز، أكشن، ورق، كلاسيك، وألعاب متصفح مجانية بدون تحميل."
+      : "Explore the complete ZUNVORA catalog of instant HTML5 puzzle, arcade, card, and classic browser games.";
+  }else if(activeSection === "multiplayer"){
+    nextTitle = isPrivateScreen
+      ? "ZUNVORA - Private Match & Account"
+      : (currentLang === "ar" ? "الألعاب الجماعية أونلاين - ZUNVORA - YOUR WORLD OF GAMES" : "Online Multiplayer - ZUNVORA - YOUR WORLD OF GAMES");
+  }
+
+  document.title = nextTitle;
+  setMetaAttr('meta[name="description"]', nextDesc);
+  setMetaAttr('meta[property="og:title"]', nextTitle);
+  setMetaAttr('meta[property="og:description"]', nextDesc);
+  setMetaAttr('meta[property="og:image"]', nextImg);
+  setMetaAttr('meta[name="twitter:title"]', nextTitle);
+  setMetaAttr('meta[name="twitter:description"]', nextDesc);
+  setMetaAttr('meta[name="twitter:image"]', nextImg);
+  setMetaAttr(
+    'meta[name="robots"]',
+    noIndex
+      ? "noindex, nofollow, noarchive"
+      : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+  );
+}
+
 /* التهيئة والتوجيه الأولي (يفتح ONLINE GAMES مباشرةً عند دخول الموقع) */
 function routeFromHash(){
+  const qParam = new URLSearchParams(window.location.search || "").get("q");
+  if(qParam && $("gameSearchInput")){
+    searchQuery = qParam;
+    $("gameSearchInput").value = qParam;
+  }
   const h = window.location.hash || "";
   if(h === "#multiplayer"){
     setActivePortalSection("multiplayer", { skipHash: true });
@@ -7760,6 +8083,7 @@ window.addEventListener("hashchange", routeFromHash);
 
 applyLanguage();
 routeFromHash();
+updateDynamicSeoMeta();
 startMusicIfAllowed();
 hydrateIdevGamesCatalog();
 
