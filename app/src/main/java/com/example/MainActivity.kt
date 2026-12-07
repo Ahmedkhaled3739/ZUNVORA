@@ -1,15 +1,18 @@
 package com.example
 
+import android.Manifest
 import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.ConnectivityManager
 import android.net.Network
 import android.net.NetworkCapabilities
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.view.ViewGroup
 import android.webkit.CookieManager
@@ -28,6 +31,8 @@ import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.browser.customtabs.CustomTabsIntent
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
@@ -37,6 +42,8 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.firebase.FirebaseApp
+import com.google.firebase.messaging.FirebaseMessaging
 import java.util.UUID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -110,17 +117,58 @@ import com.example.ui.theme.XoPanel
 import com.example.ui.theme.XoSecondaryBtn
 import com.example.ui.theme.XoText
 
-private object XoNativeAuthBus {
+internal object XoNativeAuthBus {
   var pendingCustomTabState: String? = null
   var pendingCustomTabUpgrade: Boolean = false
   var pendingCallbackResult: Triple<String, String, Boolean>? = null
   var pendingCancelled: Boolean = false
+  var pendingFcmToken: String? = null
+  var pendingNotificationUrl: String? = null
   var webView: WebView? = null
   var isPageLoaded: Boolean = false
+
+  fun deliverFcmToken(token: String) {
+    val clean = token.trim()
+    if (clean.isEmpty()) return
+    pendingFcmToken = clean
+    val wv = webView ?: return
+    if (!isPageLoaded) return
+    val script = "window.__onAndroidFcmToken && window.__onAndroidFcmToken(${JSONObject.quote(clean)});"
+    wv.post { wv.evaluateJavascript(script, null) }
+  }
+
+  fun deliverNotificationLink(activity: ComponentActivity?, rawUrl: String?) {
+    val safeUrl = ZunvoraNotificationHelper.sanitizeNotificationLink(rawUrl)
+    if (safeUrl.isEmpty()) return
+    pendingNotificationUrl = safeUrl
+    deliverToWebView(activity)
+  }
 
   fun deliverToWebView(activity: ComponentActivity?) {
     val wv = webView ?: return
     if (!isPageLoaded) return
+
+    val fcm = pendingFcmToken
+    if (!fcm.isNullOrBlank()) {
+      val fcmScript = "window.__onAndroidFcmToken && window.__onAndroidFcmToken(${JSONObject.quote(fcm)});"
+      if (activity != null) {
+        activity.runOnUiThread { wv.evaluateJavascript(fcmScript, null) }
+      } else {
+        wv.post { wv.evaluateJavascript(fcmScript, null) }
+      }
+    }
+
+    val notifyUrl = pendingNotificationUrl
+    if (!notifyUrl.isNullOrBlank()) {
+      pendingNotificationUrl = null
+      val navScript = "window.__onAndroidNotificationLink && window.__onAndroidNotificationLink(${JSONObject.quote(notifyUrl)});"
+      if (activity != null) {
+        activity.runOnUiThread { wv.evaluateJavascript(navScript, null) }
+      } else {
+        wv.post { wv.evaluateJavascript(navScript, null) }
+      }
+    }
+
     val res = pendingCallbackResult
     if (res != null) {
       pendingCallbackResult = null
@@ -284,11 +332,64 @@ private fun serveBundledSite(context: Context, request: WebResourceRequest?): We
 }
 
 class MainActivity : ComponentActivity() {
+  companion object {
+    private const val REQ_POST_NOTIFICATIONS = 4102
+  }
+
+  private fun syncFcmTokenSafely() {
+    val saved = ZunvoraNotificationHelper.getSavedFcmToken(applicationContext)
+    if (saved.isNotBlank()) {
+      XoNativeAuthBus.pendingFcmToken = saved
+    }
+    try {
+      if (FirebaseApp.getApps(this).isNotEmpty()) {
+        FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
+          if (!token.isNullOrBlank()) {
+            ZunvoraNotificationHelper.saveFcmToken(applicationContext, token)
+            XoNativeAuthBus.deliverFcmToken(token)
+          }
+        }
+      }
+    } catch (_: Exception) {}
+  }
+
+  private fun setupNotificationsForApk() {
+    ZunvoraNotificationHelper.ensureChannel(applicationContext)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+      val granted = ContextCompat.checkSelfPermission(
+        this,
+        Manifest.permission.POST_NOTIFICATIONS,
+      ) == PackageManager.PERMISSION_GRANTED
+      if (!granted) {
+        ActivityCompat.requestPermissions(
+          this,
+          arrayOf(Manifest.permission.POST_NOTIFICATIONS),
+          REQ_POST_NOTIFICATIONS,
+        )
+      }
+    }
+    syncFcmTokenSafely()
+  }
+
+  @Deprecated("Uses standard permission callback for ComponentActivity compatibility")
+  override fun onRequestPermissionsResult(
+    requestCode: Int,
+    permissions: Array<String>,
+    grantResults: IntArray,
+  ) {
+    super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+    if (requestCode == REQ_POST_NOTIFICATIONS) {
+      syncFcmTokenSafely()
+    }
+  }
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     val darkBar = SystemBarStyle.dark(android.graphics.Color.parseColor("#060913"))
     enableEdgeToEdge(statusBarStyle = darkBar, navigationBarStyle = darkBar)
     XoNativeAuthBus.handleAuthCallbackUri(this, intent?.data)
+    XoNativeAuthBus.deliverNotificationLink(this, intent?.getStringExtra("zunvora_notify_url"))
+    setupNotificationsForApk()
 
     setContent {
       XOOnlineTheme {
@@ -303,6 +404,7 @@ class MainActivity : ComponentActivity() {
     super.onNewIntent(intent)
     setIntent(intent)
     XoNativeAuthBus.handleAuthCallbackUri(this, intent.data)
+    XoNativeAuthBus.deliverNotificationLink(this, intent.getStringExtra("zunvora_notify_url"))
   }
 
   override fun onResume() {
@@ -340,6 +442,22 @@ private class XOAndroidBridge(
     } else {
       webViewProvider()?.post(runnable)
     }
+  }
+
+  @JavascriptInterface
+  fun isAndroidApk(): Boolean = true
+
+  @JavascriptInterface
+  fun getAppVersion(): String = BuildConfig.VERSION_NAME
+
+  @JavascriptInterface
+  fun getFcmToken(): String = ZunvoraNotificationHelper.getSavedFcmToken(context)
+
+  @JavascriptInterface
+  fun hasGoogleServicesConfig(): Boolean = try {
+    FirebaseApp.getApps(context).isNotEmpty()
+  } catch (_: Exception) {
+    false
   }
 
   @JavascriptInterface

@@ -21,6 +21,18 @@
           ".validate": "newData.isNumber()"
         }
       }
+    },
+    "apkDevices": {
+      ".read": "auth != null && (auth.token.admin === true || (auth.token.email_verified === true && auth.token.email === 'ahmedkhaled976324@gmail.com'))",
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.admin === true || (auth.token.email_verified === true && auth.token.email === 'ahmedkhaled976324@gmail.com'))",
+        ".write": "auth != null && auth.uid === $uid && newData.exists() && newData.hasChildren(['uid', 'fcmToken', 'platform', 'packageName', 'updatedAt'])",
+        ".validate": "newData.child('uid').isString() && newData.child('uid').val() === $uid && newData.child('platform').val() === 'android_apk' && newData.child('packageName').val() === 'com.xoonline.game' && newData.child('fcmToken').isString() && newData.child('fcmToken').val().length >= 20 && newData.child('fcmToken').val().length <= 512 && (!newData.child('appVersion').exists() || (newData.child('appVersion').isString() && newData.child('appVersion').val().length <= 32)) && (!newData.child('displayName').exists() || (newData.child('displayName').isString() && newData.child('displayName').val().length <= 60)) && (!newData.child('email').exists() || (newData.child('email').isString() && newData.child('email').val().length <= 120)) && (!newData.child('enabled').exists() || newData.child('enabled').isBoolean()) && newData.child('updatedAt').isNumber()"
+      }
+    },
+    "notificationLogs": {
+      ".read": "auth != null && (auth.token.admin === true || (auth.token.email_verified === true && auth.token.email === 'ahmedkhaled976324@gmail.com'))",
+      ".write": false
     }
   }
 }
