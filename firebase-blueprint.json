@@ -24,6 +24,11 @@
           "minLength": 1,
           "maxLength": 60
         },
+        "email": {
+          "type": "string",
+          "description": "Account email address stored on owner-only profile.",
+          "maxLength": 160
+        },
         "xp": {
           "type": "integer",
           "description": "Total accumulated rank experience points."

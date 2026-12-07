@@ -14,6 +14,7 @@ import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.util.Log
 import android.view.ViewGroup
 import android.webkit.CookieManager
 import android.webkit.JavascriptInterface
@@ -33,6 +34,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.browser.customtabs.CustomTabsIntent
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.credentials.ClearCredentialStateRequest
 import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
@@ -42,11 +44,22 @@ import androidx.lifecycle.lifecycleScope
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
 import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
+import com.google.firebase.Firebase
 import com.google.firebase.FirebaseApp
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.GoogleAuthProvider
+import com.google.firebase.auth.auth
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.FirebaseFirestoreException
 import com.google.firebase.messaging.FirebaseMessaging
 import java.util.UUID
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.tasks.await
+import kotlinx.coroutines.withContext
+import org.json.JSONArray
 import org.json.JSONObject
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -230,7 +243,6 @@ internal object XoNativeAuthBus {
 object XoAppConfig {
   const val APP_URL = "https://zunvora.pages.dev/"
   const val USER_AGENT_SUFFIX = "XOOnlineAndroidApp/1.0 ZUNVORAAndroidApp/1.0"
-  const val GOOGLE_WEB_CLIENT_ID = "300774824891-v5vfie0b95jofu4ne1t0dvcvf1qm8ghv.apps.googleusercontent.com"
   private val BUNDLED_HOSTS = setOf("zunvora.pages.dev", "xo-online-game.pages.dev")
   private val IN_APP_HOSTS =
     setOf(
@@ -239,8 +251,8 @@ object XoAppConfig {
       "xo-z7s.pages.dev",
       "sample-firebase-ai-app-e8368.firebaseapp.com",
       "sample-firebase-ai-app-e8368.web.app",
-      "aajajaj.firebaseapp.com",
-      "aajajaj.web.app",
+      "zunvora-63adf.firebaseapp.com",
+      "zunvora-63adf.web.app",
       "accounts.google.com",
       "accounts.youtube.com",
       "apis.google.com",
@@ -257,6 +269,65 @@ object XoAppConfig {
 
   fun isBundledHost(host: String?): Boolean {
     return host?.lowercase() in BUNDLED_HOSTS
+  }
+}
+
+enum class FirestoreOperationType(val value: String) {
+  CREATE("create"),
+  UPDATE("update"),
+  DELETE("delete"),
+  LIST("list"),
+  GET("get"),
+  WRITE("write"),
+}
+
+object ZunvoraFirebaseHelper {
+  fun firestore(context: Context): FirebaseFirestore {
+    val dbId = context.applicationContext.getString(R.string.firestore_database_id)
+    return FirebaseFirestore.getInstance(dbId)
+  }
+
+  fun handleFirestoreError(
+    exception: Throwable,
+    operationType: FirestoreOperationType,
+    path: String?,
+  ): String {
+    val causes = generateSequence(exception) { it.cause }
+    val rootError = causes.firstOrNull { it is FirebaseFirestoreException }
+      ?: causes.firstOrNull { it !is CancellationException }
+      ?: exception
+
+    val currentUser = try {
+      FirebaseAuth.getInstance().currentUser
+    } catch (_: Exception) {
+      null
+    }
+
+    val providerInfoList = currentUser?.providerData?.map { provider ->
+      JSONObject().apply {
+        put("providerId", provider.providerId)
+        put("email", provider.email)
+      }
+    } ?: emptyList()
+
+    val authInfoJson = JSONObject().apply {
+      put("userId", currentUser?.uid)
+      put("email", currentUser?.email)
+      put("emailVerified", currentUser?.isEmailVerified)
+      put("tenantId", currentUser?.tenantId)
+      put("providerInfo", JSONArray(providerInfoList))
+    }
+
+    val errorInfoJson = JSONObject().apply {
+      put("error", rootError.message ?: rootError.toString())
+      put("operationType", operationType.value)
+      put("path", path)
+      put("authInfo", authInfoJson)
+    }
+
+    val jsonString = errorInfoJson.toString()
+    Log.e("FirestoreError", "Firestore Error: $jsonString")
+    return jsonString
   }
 }
 
@@ -550,11 +621,24 @@ private class XOAndroidBridge(
       evalJsOnUiThread("window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback('NO_ACTIVITY', $isUpgrade);")
       return
     }
+    val clientId = try {
+      activity.getString(R.string.default_web_client_id)
+    } catch (_: Exception) {
+      ""
+    }
+    if (clientId.isBlank()) {
+      if (!launchCustomTabGoogleAuth(activity, isUpgrade)) {
+        evalJsOnUiThread(
+          "window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback('MISSING_CLIENT_ID', $isUpgrade);"
+        )
+      }
+      return
+    }
     activity.lifecycleScope.launch {
       try {
         val credentialManager = CredentialManager.create(activity)
         val signInWithGoogleOption =
-          GetSignInWithGoogleOption.Builder(XoAppConfig.GOOGLE_WEB_CLIENT_ID).build()
+          GetSignInWithGoogleOption.Builder(clientId).build()
         val request =
           GetCredentialRequest.Builder()
             .addCredentialOption(signInWithGoogleOption)
@@ -566,7 +650,7 @@ private class XOAndroidBridge(
           val googleIdOption =
             GetGoogleIdOption.Builder()
               .setFilterByAuthorizedAccounts(false)
-              .setServerClientId(XoAppConfig.GOOGLE_WEB_CLIENT_ID)
+              .setServerClientId(clientId)
               .setAutoSelectEnabled(false)
               .build()
           val fallbackReq =
@@ -583,6 +667,15 @@ private class XOAndroidBridge(
           val googleCred = GoogleIdTokenCredential.createFrom(credential.data)
           val idToken = googleCred.idToken
           if (idToken.isNotBlank()) {
+            try {
+              Firebase.auth.signInWithCredential(
+                GoogleAuthProvider.getCredential(idToken, null)
+              ).await()
+            } catch (e: CancellationException) {
+              throw e
+            } catch (e: Exception) {
+              Log.w("Auth", "Native Firebase Auth credential sync skipped: ${e.message}")
+            }
             evalJsOnUiThread(
               "window.__onNativeGoogleSignIn && window.__onNativeGoogleSignIn(${JSONObject.quote(idToken)}, \"\", $isUpgrade);"
             )
@@ -594,14 +687,38 @@ private class XOAndroidBridge(
             "window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback('EMPTY_TOKEN', $isUpgrade);"
           )
         }
-      } catch (_: GetCredentialCancellationException) {
+      } catch (e: GetCredentialCancellationException) {
+        Log.w("Auth", "Google Sign-In flow cancelled or dismissed: ${e.message}", e)
         evalJsOnUiThread("window.__onNativeGoogleSignInCancel && window.__onNativeGoogleSignInCancel();")
+      } catch (e: CancellationException) {
+        throw e
       } catch (err: Exception) {
+        Log.e("Auth", "Google Sign-In failed", err)
         if (!launchCustomTabGoogleAuth(activity, isUpgrade)) {
           val reason = JSONObject.quote(err.message ?: err.javaClass.simpleName)
           evalJsOnUiThread(
             "window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback($reason, $isUpgrade);"
           )
+        }
+      }
+    }
+  }
+
+  @JavascriptInterface
+  fun signOut() {
+    val activity = context as? ComponentActivity ?: return
+    activity.lifecycleScope.launch {
+      withContext(NonCancellable) {
+        try {
+          CredentialManager.create(activity).clearCredentialState(ClearCredentialStateRequest())
+        } catch (e: Exception) {
+          Log.w("Auth", "Failed to clear credential state: ${e.message}")
+        } finally {
+          try {
+            Firebase.auth.signOut()
+          } catch (e: Exception) {
+            Log.w("Auth", "Failed to sign out FirebaseAuth: ${e.message}")
+          }
         }
       }
     }

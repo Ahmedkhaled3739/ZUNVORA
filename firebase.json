@@ -2,8 +2,20 @@
   "database": {
     "rules": "database.rules.json"
   },
-  "firestore": {
-    "rules": "firestore.rules"
+  "firestore": [
+    {
+      "database": "ai-studio-android-zunvora-67586837-ef67-4e17-b730-ee2167d6c508",
+      "rules": "firestore.rules"
+    }
+  ],
+  "emulators": {
+    "firestore": {
+      "host": "127.0.0.1",
+      "port": 8085
+    },
+    "ui": {
+      "enabled": false
+    }
   },
   "functions": [
     {
