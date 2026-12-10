@@ -62,8 +62,17 @@ import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -107,6 +116,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
@@ -122,11 +133,15 @@ import com.example.ui.theme.XoBgGlow
 import com.example.ui.theme.XoBlue
 import com.example.ui.theme.XoBorder
 import com.example.ui.theme.XoCard
+import com.example.ui.theme.XoGlassBorder
+import com.example.ui.theme.XoGlassSurface
 import com.example.ui.theme.XoGold
+import com.example.ui.theme.XoGoldSoft
 import com.example.ui.theme.XoGoldText
 import com.example.ui.theme.XoInputBg
 import com.example.ui.theme.XoMuted
 import com.example.ui.theme.XoPanel
+import com.example.ui.theme.XoPurple
 import com.example.ui.theme.XoSecondaryBtn
 import com.example.ui.theme.XoText
 
@@ -1031,8 +1046,8 @@ fun XOOnlineAppScreen() {
 
     AnimatedVisibility(
       visible = isInitialSplashVisible,
-      enter = fadeIn(),
-      exit = fadeOut(),
+      enter = fadeIn(animationSpec = tween(220)) + scaleIn(initialScale = 0.96f, animationSpec = tween(260)),
+      exit = fadeOut(animationSpec = tween(260)) + scaleOut(targetScale = 1.03f, animationSpec = tween(260)),
     ) {
       SplashOverlay()
     }
@@ -1041,9 +1056,10 @@ fun XOOnlineAppScreen() {
   if (showExitDialog) {
     AlertDialog(
       onDismissRequest = { showExitDialog = false },
-      containerColor = XoCard,
-      titleContentColor = XoGold,
+      containerColor = Color(0xEA0F172A),
+      titleContentColor = XoGoldSoft,
       textContentColor = XoText,
+      shape = RoundedCornerShape(24.dp),
       title = {
         Text(
           text = stringResource(R.string.exit_title),
@@ -1072,7 +1088,7 @@ fun XOOnlineAppScreen() {
       },
       dismissButton = {
         TextButton(onClick = { showExitDialog = false }) {
-          Text(text = stringResource(R.string.exit_cancel), color = XoMuted)
+          Text(text = stringResource(R.string.exit_cancel), color = XoBlue)
         }
       },
     )
@@ -1081,49 +1097,151 @@ fun XOOnlineAppScreen() {
 
 @Composable
 private fun SplashOverlay() {
-  Box(
-    modifier =
-      Modifier.fillMaxSize()
-        .background(
-          Brush.radialGradient(
-            colors = listOf(XoBgGlow, XoBg),
-            radius = 960f,
-          )
+  val infiniteTransition = rememberInfiniteTransition(label = "zunvoraSplashMotion")
+  val orbitAngle by
+    infiniteTransition.animateFloat(
+      initialValue = 0f,
+      targetValue = 360f,
+      animationSpec = infiniteRepeatable(animation = tween(5600, easing = LinearEasing)),
+      label = "orbitAngle",
+    )
+  val pulseScale by
+    infiniteTransition.animateFloat(
+      initialValue = 0.96f,
+      targetValue = 1.04f,
+      animationSpec =
+        infiniteRepeatable(
+          animation = tween(1900, easing = FastOutSlowInEasing),
+          repeatMode = RepeatMode.Reverse,
         ),
+      label = "pulseScale",
+    )
+
+  Box(
+    modifier = Modifier.fillMaxSize().background(XoBg),
     contentAlignment = Alignment.Center,
   ) {
-    Column(
-      horizontalAlignment = Alignment.CenterHorizontally,
-      verticalArrangement = Arrangement.spacedBy(12.dp),
-      modifier = Modifier.padding(24.dp),
-    ) {
-      ZunvoraLogoEmblem(modifier = Modifier.size(104.dp))
+    Canvas(modifier = Modifier.fillMaxSize()) {
+      drawCircle(
+        brush =
+          Brush.radialGradient(
+            colors = listOf(XoPurple.copy(alpha = 0.24f), Color.Transparent),
+            center = Offset(size.width * 0.2f, size.height * 0.16f),
+            radius = size.minDimension * 0.72f,
+          ),
+        center = Offset(size.width * 0.2f, size.height * 0.16f),
+        radius = size.minDimension * 0.72f,
+      )
+      drawCircle(
+        brush =
+          Brush.radialGradient(
+            colors = listOf(XoBlue.copy(alpha = 0.20f), Color.Transparent),
+            center = Offset(size.width * 0.82f, size.height * 0.78f),
+            radius = size.minDimension * 0.68f,
+          ),
+        center = Offset(size.width * 0.82f, size.height * 0.78f),
+        radius = size.minDimension * 0.68f,
+      )
+      drawCircle(
+        brush =
+          Brush.radialGradient(
+            colors = listOf(XoGold.copy(alpha = 0.14f), Color.Transparent),
+            center = Offset(size.width * 0.5f, size.height * 0.48f),
+            radius = size.minDimension * 0.52f,
+          ),
+        center = Offset(size.width * 0.5f, size.height * 0.48f),
+        radius = size.minDimension * 0.52f,
+      )
+    }
 
-      Text(
-        text = stringResource(R.string.app_name),
-        color = XoText,
-        fontSize = 38.sp,
-        fontWeight = FontWeight.Black,
-        letterSpacing = 3.5.sp,
-      )
-      Text(
-        text = stringResource(R.string.app_subtitle),
-        color = XoGold,
-        fontSize = 13.sp,
-        fontWeight = FontWeight.Bold,
-        letterSpacing = 2.sp,
-      )
-      Spacer(modifier = Modifier.height(8.dp))
-      CircularProgressIndicator(
-        color = XoGold,
-        strokeWidth = 3.dp,
-        modifier = Modifier.size(30.dp),
-      )
-      Text(
-        text = stringResource(R.string.loading_text),
-        color = XoMuted,
-        fontSize = 12.sp,
-      )
+    Surface(
+      modifier = Modifier.padding(24.dp).widthIn(max = 360.dp).fillMaxWidth(),
+      shape = RoundedCornerShape(28.dp),
+      color = XoGlassSurface,
+      border =
+        BorderStroke(
+          1.2.dp,
+          Brush.linearGradient(
+            colors = listOf(XoGlassBorder, XoBlue.copy(alpha = 0.45f), XoGold.copy(alpha = 0.42f))
+          ),
+        ),
+    ) {
+      Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+        modifier = Modifier.padding(horizontal = 24.dp, vertical = 30.dp),
+      ) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.size(126.dp)) {
+          Canvas(modifier = Modifier.fillMaxSize()) {
+            val ringRadius = size.minDimension * 0.47f
+            drawCircle(
+              color = XoBlue.copy(alpha = 0.14f),
+              radius = ringRadius,
+              style = Stroke(width = 2.dp.toPx()),
+            )
+            rotate(orbitAngle) {
+              drawArc(
+                brush =
+                  Brush.sweepGradient(
+                    colors = listOf(Color.Transparent, XoBlue, XoGoldSoft, Color.Transparent)
+                  ),
+                startAngle = 0f,
+                sweepAngle = 210f,
+                useCenter = false,
+                style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round),
+              )
+            }
+          }
+          ZunvoraLogoEmblem(
+            modifier =
+              Modifier.size(92.dp).graphicsLayer {
+                scaleX = pulseScale
+                scaleY = pulseScale
+              }
+          )
+        }
+
+        Text(
+          text = stringResource(R.string.app_name),
+          color = XoText,
+          fontSize = 36.sp,
+          fontWeight = FontWeight.Black,
+          letterSpacing = 3.5.sp,
+        )
+        Text(
+          text = stringResource(R.string.app_subtitle),
+          color = XoGoldSoft,
+          fontSize = 12.sp,
+          fontWeight = FontWeight.Bold,
+          letterSpacing = 2.2.sp,
+        )
+        Surface(
+          shape = RoundedCornerShape(99.dp),
+          color = Color(0x2638BDF8),
+          border = BorderStroke(1.dp, Color(0x5538BDF8)),
+        ) {
+          Text(
+            text = "v${BuildConfig.VERSION_NAME} • FUTURISTIC EDITION",
+            color = XoBlue,
+            fontSize = 10.sp,
+            fontWeight = FontWeight.Bold,
+            letterSpacing = 1.sp,
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+          )
+        }
+        Spacer(modifier = Modifier.height(4.dp))
+        CircularProgressIndicator(
+          color = XoGold,
+          trackColor = Color(0x26FFFFFF),
+          strokeWidth = 3.dp,
+          modifier = Modifier.size(28.dp),
+        )
+        Text(
+          text = stringResource(R.string.loading_text),
+          color = XoMuted,
+          fontSize = 12.sp,
+        )
+      }
     }
   }
 }
@@ -1183,32 +1301,47 @@ private fun ZunvoraLogoEmblem(modifier: Modifier = Modifier) {
 @Composable
 private fun ConnectionFallbackOverlay(isOffline: Boolean, onRetry: () -> Unit) {
   Box(
-    modifier = Modifier.fillMaxSize().background(XoBg.copy(alpha = 0.96f)).padding(20.dp),
+    modifier =
+      Modifier.fillMaxSize()
+        .background(
+          Brush.radialGradient(
+            colors = listOf(XoBgGlow.copy(alpha = 0.85f), XoBg.copy(alpha = 0.98f)),
+            radius = 1100f,
+          )
+        )
+        .padding(20.dp),
     contentAlignment = Alignment.Center,
   ) {
     Surface(
       modifier = Modifier.widthIn(max = 440.dp).fillMaxWidth(),
-      shape = RoundedCornerShape(24.dp),
-      color = XoCard,
-      border = BorderStroke(1.dp, XoBorder),
+      shape = RoundedCornerShape(28.dp),
+      color = XoGlassSurface,
+      border =
+        BorderStroke(
+          1.2.dp,
+          Brush.linearGradient(
+            colors = listOf(XoGlassBorder, XoBlue.copy(alpha = 0.42f), XoGold.copy(alpha = 0.35f))
+          ),
+        ),
     ) {
       Column(
         modifier = Modifier.padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(12.dp),
       ) {
+        ZunvoraLogoEmblem(modifier = Modifier.size(56.dp))
         Text(
           text = stringResource(R.string.app_name),
-          color = XoGold,
-          fontSize = 30.sp,
+          color = XoGoldSoft,
+          fontSize = 28.sp,
           fontWeight = FontWeight.Black,
-          letterSpacing = 1.5.sp,
+          letterSpacing = 2.sp,
         )
         Surface(
           modifier = Modifier.fillMaxWidth(),
-          shape = RoundedCornerShape(16.dp),
+          shape = RoundedCornerShape(18.dp),
           color = XoPanel,
-          border = BorderStroke(1.dp, XoBorder),
+          border = BorderStroke(1.dp, XoGlassBorder),
         ) {
           Column(
             modifier = Modifier.padding(18.dp),
@@ -1220,8 +1353,8 @@ private fun ConnectionFallbackOverlay(isOffline: Boolean, onRetry: () -> Unit) {
                 stringResource(
                   if (isOffline) R.string.offline_title else R.string.error_title
                 ),
-              color = XoGold,
-              fontSize = 19.sp,
+              color = XoBlue,
+              fontSize = 18.sp,
               fontWeight = FontWeight.Bold,
               textAlign = TextAlign.Center,
             )
@@ -1240,19 +1373,19 @@ private fun ConnectionFallbackOverlay(isOffline: Boolean, onRetry: () -> Unit) {
         Button(
           onClick = onRetry,
           modifier = Modifier.fillMaxWidth().height(52.dp),
-          shape = RoundedCornerShape(13.dp),
+          shape = RoundedCornerShape(14.dp),
           colors = ButtonDefaults.buttonColors(containerColor = XoGold, contentColor = XoGoldText),
         ) {
           Text(
             text = stringResource(R.string.retry_button),
-            fontSize = 16.sp,
+            fontSize = 15.sp,
             fontWeight = FontWeight.Bold,
           )
         }
         Button(
           onClick = { onRetry() },
           modifier = Modifier.fillMaxWidth().height(48.dp),
-          shape = RoundedCornerShape(13.dp),
+          shape = RoundedCornerShape(14.dp),
           colors = ButtonDefaults.buttonColors(containerColor = XoSecondaryBtn, contentColor = XoText),
         ) {
           Text(text = "تحديث الصفحة", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
