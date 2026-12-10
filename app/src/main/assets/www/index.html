@@ -152,10 +152,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
   background:rgba(7,10,26,0.72);
   border-bottom:1px solid rgba(165,180,252,0.14);
   box-shadow:var(--glass-highlight), 0 12px 38px rgba(0,0,0,0.45);
-  transition:background .24s ease, box-shadow .24s ease, border-color .24s ease;
+  transition:background .12s ease, border-color .12s ease;
 }
 .site-header.scrolled{
-  background:rgba(5,7,20,0.86);
+  background:rgba(5,7,20,0.88);
   border-bottom-color:rgba(34,211,238,0.28);
   box-shadow:var(--glass-highlight), 0 16px 46px rgba(0,0,0,0.62);
 }
@@ -169,18 +169,17 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
   pointer-events:none;
 }
 @supports ((-webkit-backdrop-filter:blur(12px)) or (backdrop-filter:blur(12px))){
-  .site-header,.sidebar-drawer,.hero-spotlight,.discovery-toolbar,.player-topbar,.player-stage-shell,.info-panel,.modal-box,.search-input,.sort-select,.drawer-backdrop,.modal-backdrop,.card,.profile-card,.game-tile,.cat-tab,.mobile-glass-dock,.portal-card,.all-games-header,.home-ad-card,.drawer-nav-item,.drawer-lang-box,.drawer-music-box,.notice,.verify-banner,.admin-textarea,.admin-log-item,.roster-row{
-    -webkit-backdrop-filter:var(--glass-blur);
-    backdrop-filter:var(--glass-blur);
+  .site-header,.sidebar-drawer,.mobile-glass-dock,.modal-box{
+    -webkit-backdrop-filter:blur(12px);
+    backdrop-filter:blur(12px);
   }
-  .site-header{background:rgba(7,10,26,0.66)}
-  .hero-spotlight,.player-topbar,.info-panel,.modal-box,.all-games-header{background:var(--glass-card)}
+  .site-header{background:rgba(7,10,26,0.72)}
   .sidebar-drawer{background:var(--glass-bg-strong)}
 }
 .header-inner{
   max-width:1320px;
   margin:0 auto;
-  padding:10px 16px;
+  padding:10px 14px;
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -189,24 +188,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
 .brand-zone{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:10px;
   min-width:0;
   flex-shrink:0;
+  padding-inline-start:2px;
 }
-.menu-btn{
-  width:42px;
-  height:42px;
-  padding:0;
-  background:var(--glass-option);
-  border:1px solid var(--border-strong);
-  border-radius:14px;
-  color:var(--text);
-  display:grid;
-  place-items:center;
-  flex-shrink:0;
-  box-shadow:var(--glass-highlight);
-}
-.menu-btn:hover{border-color:var(--sky);color:var(--sky);transform:translateY(-1px)}
 
 /* ========= شعار ZUNVORA الحصري المتحرك ========= */
 .brand-link{
@@ -315,7 +301,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
   text-decoration:none;
   display:inline-flex;
   align-items:center;
-  transition:all .22s var(--ease);
+  transition:background-color .06s linear, color .06s linear, border-color .06s linear;
 }
 .nav-text-btn:hover{
   color:#fff;
@@ -413,11 +399,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
 .drawer-backdrop{
   position:fixed;
   inset:0;
-  background:rgba(3,5,16,0.72);
+  background:rgba(3,5,16,0.74);
   z-index:200;
   display:flex;
   padding:10px;
-  animation:fadeOverlayIn .22s var(--ease);
+  animation:fadeOverlayIn .08s linear;
 }
 @keyframes fadeOverlayIn{
   from{opacity:0}
@@ -436,22 +422,22 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
   gap:14px;
   overflow-y:auto;
   box-shadow:var(--glass-highlight), 0 24px 70px rgba(0,0,0,0.78), 0 0 36px rgba(167,139,250,0.12);
-  animation:drawerSlideIn .28s var(--ease);
+  animation:drawerSlideIn .10s cubic-bezier(0.22,1,0.36,1);
 }
 @media(max-width:420px){
   .drawer-backdrop{padding:6px}
   .sidebar-drawer{width:min(312px, calc(100vw - 12px));border-radius:22px;padding:15px 13px 18px}
 }
 @keyframes drawerSlideIn{
-  from{opacity:0;transform:translateX(22px) scale(0.97)}
-  to{opacity:1;transform:translateX(0) scale(1)}
+  from{opacity:0;transform:translateX(14px)}
+  to{opacity:1;transform:translateX(0)}
 }
 html[dir="ltr"] .sidebar-drawer{
-  animation:drawerSlideInLtr .28s var(--ease);
+  animation:drawerSlideInLtr .10s cubic-bezier(0.22,1,0.36,1);
 }
 @keyframes drawerSlideInLtr{
-  from{opacity:0;transform:translateX(-22px) scale(0.97)}
-  to{opacity:1;transform:translateX(0) scale(1)}
+  from{opacity:0;transform:translateX(-14px)}
+  to{opacity:1;transform:translateX(0)}
 }
 .drawer-top{
   display:flex;
@@ -525,16 +511,7 @@ html[dir="rtl"] .drawer-group-label::after{
   gap:10px;
   text-align:start;
   box-shadow:var(--glass-highlight), 0 8px 20px rgba(0,0,0,0.24);
-  animation:drawerItemReveal .36s var(--ease) backwards;
-}
-.drawer-nav-item:nth-child(1){animation-delay:.03s}
-.drawer-nav-item:nth-child(2){animation-delay:.07s}
-.drawer-nav-item:nth-child(3){animation-delay:.11s}
-.drawer-nav-item:nth-child(4){animation-delay:.15s}
-.drawer-nav-item:nth-child(5){animation-delay:.19s}
-@keyframes drawerItemReveal{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:translateY(0)}
+  transition:background-color .07s linear, border-color .07s linear, transform .08s ease;
 }
 .drawer-nav-item:hover{
   border-color:rgba(34,211,238,0.52);
@@ -710,13 +687,6 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   max-width:1320px;
   margin:0 auto;
   padding:16px 16px 40px;
-}
-.page-shell > section:not([hidden]){
-  animation:viewSlideFade .32s var(--ease);
-}
-@keyframes viewSlideFade{
-  from{opacity:0;transform:translateY(10px)}
-  to{opacity:1;transform:translateY(0)}
 }
 @media(max-width:1019px){
   .page-shell{padding-bottom:104px}
@@ -1091,6 +1061,8 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 /* صفوف الألعاب الأفقية القابلة للتمرير */
 .game-section{
   margin-bottom:26px;
+  content-visibility:auto;
+  contain-intrinsic-size:320px;
 }
 .section-header{
   display:flex;
@@ -1174,12 +1146,8 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   display:flex;
   flex-direction:column;
   box-shadow:var(--glass-highlight), 0 14px 32px rgba(0,0,0,0.38);
-  transition:transform .26s var(--ease-spring), border-color .22s ease, box-shadow .26s ease;
-  animation:cardReveal .38s var(--ease) both;
-}
-@keyframes cardReveal{
-  from{opacity:0;transform:translateY(12px) scale(0.98)}
-  to{opacity:1;transform:translateY(0) scale(1)}
+  transition:transform .12s ease, border-color .10s linear;
+  contain:layout style;
 }
 @media(max-width:480px){
   .portal-card{flex:0 0 185px;border-radius:20px}
@@ -1500,6 +1468,7 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 .player-stage-shell{
   position:relative;
   width:100%;
+  margin:0 auto;
   background:#050816;
   border:1px solid rgba(34,211,238,0.28);
   border-radius:24px;
@@ -1508,21 +1477,18 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 }
 .player-stage-shell.landscape{
   aspect-ratio:16/9;
-  min-height:300px;
-  max-height:76vh;
+  max-width:1240px;
+  max-height:78dvh;
 }
 .player-stage-shell.square{
   aspect-ratio:4/3;
   max-width:960px;
-  margin:0 auto;
-  min-height:320px;
-  max-height:76vh;
+  max-height:76dvh;
 }
 .player-stage-shell.portrait{
   aspect-ratio:9/16;
   max-width:460px;
-  margin:0 auto;
-  max-height:76vh;
+  max-height:76dvh;
 }
 .player-stage-shell.pseudo-fullscreen{
   position:fixed!important;
@@ -2326,13 +2292,6 @@ html.android-app #authScreen .card{
 <header class="site-header">
   <div class="header-inner">
     <div class="brand-zone">
-      <button id="menuToggleBtn" class="menu-btn" type="button" aria-label="Menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-          <line x1="3" y1="6" x2="21" y2="6"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="18" x2="21" y2="18"></line>
-        </svg>
-      </button>
       <a href="#online-games" id="brandHomeLink" class="brand-link" aria-label="ZUNVORA Home">
         <svg class="brand-svg-emblem" viewBox="0 0 64 64" aria-hidden="true">
           <defs>
@@ -3209,6 +3168,18 @@ const PROVIDERS = {
     homepage: "https://idev.games/",
     notes: "Official HTML5 embeds from iDev.Games catalog with developer credit and source page attribution."
   },
+  famobi: {
+    id: "famobi",
+    name: "Famobi",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://famobi.com/",
+    notes: "Official Famobi HTML5 catalog with verified mobile/desktop orientation and aspect ratio sizing."
+  },
   white_label_partner: {
     id: "white_label_partner",
     name: "White Label Licensed Partner",
@@ -3305,7 +3276,8 @@ function svgArtDataUrl(kind){
     "sos": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#0d1528"/><g transform="translate(76 22)"><rect x="0" y="0" width="168" height="156" rx="14" fill="#162340" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><line x1="56" y1="10" x2="56" y2="146" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><line x1="112" y1="10" x2="112" y2="146" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><line x1="10" y1="52" x2="158" y2="52" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><line x1="10" y1="104" x2="158" y2="104" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><line x1="28" y1="26" x2="140" y2="130" stroke="#10b981" stroke-width="6" stroke-linecap="round" opacity="0.75"/><circle cx="84" cy="78" r="14" fill="none" stroke="#38bdf8" stroke-width="5"/><path d="M36 20c-8-4-17 1-14 7 2 5 14 4 14 10 0 7-11 8-17 4" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><path d="M148 122c-8-4-17 1-14 7 2 5 14 4 14 10 0 7-11 8-17 4" fill="none" stroke="#fbbf24" stroke-width="5" stroke-linecap="round"/><circle cx="140" cy="26" r="12" fill="none" stroke="#f472b6" stroke-width="4.5"/></g></svg>`,
     "peg-solitaire": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#131024"/><g transform="translate(88 18)"><polygon points="48,0 96,0 96,48 144,48 144,112 96,112 96,160 48,160 48,112 0,112 0,48 48,48" fill="#1f1b38" stroke="#f59e0b" stroke-width="2.2"/><circle cx="62" cy="20" r="8" fill="#38bdf8"/><circle cx="84" cy="20" r="8" fill="#38bdf8"/><circle cx="62" cy="42" r="8" fill="#38bdf8"/><circle cx="84" cy="42" r="8" fill="#38bdf8"/><circle cx="24" cy="68" r="8" fill="#fbbf24"/><circle cx="46" cy="68" r="8" fill="#fbbf24"/><circle cx="73" cy="68" r="9" fill="#090d1a" stroke="#f59e0b" stroke-width="2"/><circle cx="100" cy="68" r="8" fill="#fbbf24"/><circle cx="122" cy="68" r="8" fill="#fbbf24"/><circle cx="62" cy="96" r="8" fill="#10b981"/><circle cx="84" cy="96" r="8" fill="#10b981"/><circle cx="62" cy="122" r="8" fill="#8b5cf6"/><circle cx="84" cy="122" r="8" fill="#8b5cf6"/><circle cx="62" cy="144" r="8" fill="#8b5cf6"/><circle cx="84" cy="144" r="8" fill="#8b5cf6"/></g></svg>`,
     "tower-of-hanoi": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#0c1528"/><rect x="28" y="158" width="264" height="16" rx="8" fill="#334155"/><rect x="72" y="42" width="10" height="118" rx="5" fill="#94a3b8"/><rect x="155" y="42" width="10" height="118" rx="5" fill="#94a3b8"/><rect x="238" y="42" width="10" height="118" rx="5" fill="#94a3b8"/><rect x="34" y="138" width="86" height="18" rx="9" fill="#6366f1"/><rect x="44" y="116" width="66" height="18" rx="9" fill="#38bdf8"/><rect x="54" y="94" width="46" height="18" rx="9" fill="#10b981"/><rect x="210" y="138" width="66" height="18" rx="9" fill="#f59e0b"/><path d="M88 64c26-22 108-22 142 0" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="6 5" stroke-linecap="round"/><polygon points="235,66 224,60 227,72" fill="#fbbf24"/></svg>`,
-    "block-puzzle": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#091122"/><g transform="translate(50 22)"><rect x="0" y="0" width="144" height="144" rx="12" fill="#111d38" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><rect x="12" y="12" width="28" height="28" rx="6" fill="#38bdf8"/><rect x="44" y="12" width="28" height="28" rx="6" fill="#38bdf8"/><rect x="76" y="12" width="28" height="28" rx="6" fill="#38bdf8"/><rect x="12" y="44" width="28" height="28" rx="6" fill="#8b5cf6"/><rect x="12" y="76" width="28" height="28" rx="6" fill="#8b5cf6"/><rect x="44" y="76" width="28" height="28" rx="6" fill="#8b5cf6"/><rect x="76" y="76" width="28" height="28" rx="6" fill="#10b981"/><rect x="108" y="76" width="28" height="28" rx="6" fill="#10b981"/><rect x="76" y="108" width="28" height="28" rx="6" fill="#f59e0b"/><rect x="108" y="108" width="28" height="28" rx="6" fill="#f59e0b"/><rect x="168" y="34" width="28" height="28" rx="6" fill="#fbbf24"/><rect x="198" y="34" width="28" height="28" rx="6" fill="#fbbf24"/><rect x="168" y="64" width="28" height="28" rx="6" fill="#fbbf24"/><rect x="168" y="104" width="28" height="28" rx="6" fill="#f43f5e"/><rect x="198" y="104" width="28" height="28" rx="6" fill="#f43f5e"/></g></svg>`
+    "block-puzzle": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#091122"/><g transform="translate(50 22)"><rect x="0" y="0" width="144" height="144" rx="12" fill="#111d38" stroke="rgba(255,255,255,0.16)" stroke-width="2"/><rect x="12" y="12" width="28" height="28" rx="6" fill="#38bdf8"/><rect x="44" y="12" width="28" height="28" rx="6" fill="#38bdf8"/><rect x="76" y="12" width="28" height="28" rx="6" fill="#38bdf8"/><rect x="12" y="44" width="28" height="28" rx="6" fill="#8b5cf6"/><rect x="12" y="76" width="28" height="28" rx="6" fill="#8b5cf6"/><rect x="44" y="76" width="28" height="28" rx="6" fill="#8b5cf6"/><rect x="76" y="76" width="28" height="28" rx="6" fill="#10b981"/><rect x="108" y="76" width="28" height="28" rx="6" fill="#10b981"/><rect x="76" y="108" width="28" height="28" rx="6" fill="#f59e0b"/><rect x="108" y="108" width="28" height="28" rx="6" fill="#f59e0b"/><rect x="168" y="34" width="28" height="28" rx="6" fill="#fbbf24"/><rect x="198" y="34" width="28" height="28" rx="6" fill="#fbbf24"/><rect x="168" y="64" width="28" height="28" rx="6" fill="#fbbf24"/><rect x="168" y="104" width="28" height="28" rx="6" fill="#f43f5e"/><rect x="198" y="104" width="28" height="28" rx="6" fill="#f43f5e"/></g></svg>`,
+    "four-in-a-row": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><rect width="320" height="200" fill="#071024"/><rect x="64" y="22" width="192" height="156" rx="16" fill="#162952" stroke="#22d3ee" stroke-width="2.5"/><g><circle cx="96" cy="54" r="13" fill="#091224"/><circle cx="138" cy="54" r="13" fill="#22d3ee"/><circle cx="182" cy="54" r="13" fill="#091224"/><circle cx="224" cy="54" r="13" fill="#a78bfa"/><circle cx="96" cy="96" r="13" fill="#a78bfa"/><circle cx="138" cy="96" r="13" fill="#22d3ee"/><circle cx="182" cy="96" r="13" fill="#22d3ee"/><circle cx="224" cy="96" r="13" fill="#091224"/><circle cx="96" cy="138" r="13" fill="#22d3ee"/><circle cx="138" cy="138" r="13" fill="#a78bfa"/><circle cx="182" cy="138" r="13" fill="#a78bfa"/><circle cx="224" cy="138" r="13" fill="#22d3ee"/></g></svg>`
   };
   const svg = scenes[kind] || scenes["block-puzzle"];
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
@@ -3356,6 +3328,7 @@ function buildTiboEntry({
     mobileReady: true,
     platforms: ["Android", "iOS", "Desktop"],
     screenOrientation: "square",
+    aspectRatio: 4 / 3,
     gameType,
     requiresInternet: true,
     inAppPurchases: false,
@@ -3636,8 +3609,106 @@ const CATALOG_GAMES_RAW = [
     isPopular: true,
     releaseOrder: 5
   }),
+  buildTiboEntry({
+    id: "tibo-four-in-a-row",
+    title: "Four in a Row",
+    titleAr: "أربعة في صف",
+    description: "Drop colored discs on the 7x6 grid and connect four in any direction against smart AI or a local friend without ads.",
+    descriptionAr: "أسقط الأقراص الملونة لتكوين صف من 4 قطع قبل خصمك ضد الذكاء الاصطناعي أو لاعب محلي وبدون إعلانات.",
+    slug: "four-in-a-row",
+    svgArt: "four-in-a-row",
+    category: ["Board", "Puzzle", "Strategy"],
+    tags: ["Four in a Row", "Connect 4", "Board", "Strategy", "Local Multiplayer"],
+    gameType: "single_or_local",
+    maxPlayers: 2,
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 20
+  }),
 
-  /* لعبة Playgama الرسمية الحالية */
+  /* ألعاب Playgama الرسمية */
+  {
+    id: "playgama-moto-x3m",
+    title: "Moto X3M",
+    titleAr: "موتو إكس 3 إم (Moto X3M)",
+    description: "Race through thrilling off-road stunt circuits, dodge traps, flip in midair, and beat the clock across dozens of action-packed levels.",
+    descriptionAr: "انطلق بدراجتك النارية عبر مسارات العقبات والقفزات المثيرة، ونفّذ حركات بهلوانية في الهواء لتحقيق أسرع وقت!",
+    slug: "moto-x3m",
+    image: "https://static.playgama.com/p-img/pg/moto-x3m/big_preview/6863e1c77f624087bae1d217cdf4c240_og.jpg",
+    icon: "https://static.playgama.com/p-img/pg/moto-x3m/big_preview/6863e1c77f624087bae1d217cdf4c240_og.jpg",
+    providerId: "playgama",
+    provider: "Playgama",
+    developerName: "MadPuffers",
+    providerGameId: "moto-x3m",
+    gameURL: "https://playgama.com/game/moto-x3m",
+    embedURL: "https://playgama.com/export/game/moto-x3m?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
+    category: ["Racing", "Action", "Arcade"],
+    tags: ["Racing", "Moto", "Bike", "Stunt", "Playgama"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "contains_ads",
+    embeddingPermission: "allowed_partner_clid",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: "",
+    attributionUrl: "https://playgama.com/game/moto-x3m",
+    isHeroFeatured: true,
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 30,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "playgama-hazmob-fps",
+    title: "Hazmob FPS: Online Shooter",
+    titleAr: "هاز موب FPS أونلاين",
+    description: "Fast-paced 3D online multiplayer FPS battles across competitive maps with responsive controls directly in your browser.",
+    descriptionAr: "معارك تصويب جماعية ثلاثية الأبعاد سريعة الإيقاع أونلاين عبر المتصفح مع أطوار تنافسية متعددة.",
+    slug: "hazmob-fps-online-shooter",
+    image: "https://static.playgama.com/p-img/pg/hazmob-fps-online-shooter/big_preview/df01c609f8c44052b837b336d0e63617_og.jpg",
+    icon: "https://static.playgama.com/p-img/pg/hazmob-fps-online-shooter/big_preview/df01c609f8c44052b837b336d0e63617_og.jpg",
+    providerId: "playgama",
+    provider: "Playgama",
+    developerName: "Hazmob",
+    providerGameId: "hazmob-fps-online-shooter",
+    gameURL: "https://playgama.com/game/hazmob-fps-online-shooter",
+    embedURL: "https://playgama.com/export/game/hazmob-fps-online-shooter?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
+    category: ["Action", "Strategy"],
+    tags: ["FPS", "Shooter", "Multiplayer", "3D", "Playgama"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Desktop", "Android", "iOS"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "multiplayer",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "contains_ads",
+    embeddingPermission: "allowed_partner_clid",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: "",
+    attributionUrl: "https://playgama.com/game/hazmob-fps-online-shooter",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 29,
+    internalGameId: null,
+    maxPlayers: 10
+  },
   {
     id: "piece-of-cake-merge-bake",
     title: "Piece of Cake: Merge & Bake",
@@ -3659,6 +3730,7 @@ const CATALOG_GAMES_RAW = [
     mobileReady: true,
     platforms: ["Android", "iOS", "Desktop"],
     screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
     gameType: "single",
     requiresInternet: true,
     inAppPurchases: true,
@@ -3862,6 +3934,116 @@ function dedupeCatalogGames(list){
 
 let CATALOG_GAMES = dedupeCatalogGames(CATALOG_GAMES_RAW);
 let idevCatalogLoaded = false;
+let famobiCatalogLoaded = false;
+let idevMappedCache = [];
+let famobiMappedCache = [];
+
+function normalizeExternalCategories(rawCats, isMp = false){
+  const mapCat = {
+    skill: "Arcade",
+    arcade: "Arcade",
+    "time-management-and-strategy": "Strategy",
+    strategy: "Strategy",
+    action: "Action",
+    puzzle: "Puzzle",
+    multiplayer: "Casual",
+    management: "Simulation",
+    racing: "Racing",
+    cars: "Racing",
+    girls: "Casual",
+    quiz: "Puzzle",
+    "match-3": "Puzzle",
+    sports: "Sports",
+    mahjong: "Puzzle",
+    educational: "Puzzle",
+    "bubble-shooter": "Arcade",
+    cards: "Card Games",
+    "dress-up": "Casual",
+    "make-up": "Casual",
+    "jump-and-run": "Adventure",
+    tamagotchi: "Casual",
+    cooking: "Cooking",
+    breakout: "Arcade"
+  };
+  const out = [];
+  (Array.isArray(rawCats) ? rawCats : []).forEach(c => {
+    const key = String(c || "").toLowerCase().trim();
+    const mapped = mapCat[key] || (key ? key.charAt(0).toUpperCase() + key.slice(1) : "");
+    if(mapped && !out.includes(mapped)) out.push(mapped);
+  });
+  if(!out.length) out.push(isMp ? "Action" : "Casual");
+  return out;
+}
+
+function mapCompactFamobiEntry(raw, idx){
+  const title = String(raw.n || "").trim();
+  const id = String(raw.id || "").trim();
+  const embedUrl = String(raw.u || ("https://play.famobi.com/" + id)).trim();
+  const rawCats = Array.isArray(raw.c) ? raw.c : [];
+  const isMp = rawCats.some(c => String(c).toLowerCase() === "multiplayer");
+  const cats = normalizeExternalCategories(rawCats, isMp);
+  const ar = Number(raw.ar) || 0;
+  let ori = "landscape";
+  let stageRatio = 16 / 9;
+  if(ar > 0){
+    stageRatio = Math.max(0.48, Math.min(2.1, ar));
+    ori = stageRatio < 0.85 ? "portrait" : (stageRatio <= 1.15 ? "square" : "landscape");
+  }else if(raw.o === "portrait"){
+    ori = "portrait";
+    stageRatio = 9 / 16;
+  }else if(raw.o === "landscape"){
+    ori = "landscape";
+    stageRatio = 16 / 9;
+  }
+  const ts = raw.dt ? Date.parse(raw.dt) : (1750000000000 - idx * 86400000);
+  const featuredSlugs = new Set([
+    "cut-the-rope-2", "om-nom-run", "8-ball-billiards-classic",
+    "fun-race-3d", "cannon-balls-3d", "basketball-superstars",
+    "archery-world-tour", "gun-spin", "multimonio", "defly",
+    "totemia-cursed-marbles", "cooking-rage", "element-blocks"
+  ]);
+  const isTop = featuredSlugs.has(id) || idx < 18;
+  return {
+    id: "famobi-" + id,
+    title,
+    titleAr: title,
+    description: String(raw.d || (title + " — instant HTML5 game on Famobi.")),
+    descriptionAr: String(raw.d || (title + " — لعبة HTML5 سريعة وممتعة من Famobi.")),
+    slug: "famobi-" + id,
+    image: raw.img || raw.ico || "",
+    icon: raw.ico || raw.img || "",
+    providerId: "famobi",
+    provider: "Famobi",
+    developerName: "Famobi",
+    providerGameId: id,
+    gameURL: embedUrl,
+    embedURL: embedUrl,
+    category: cats,
+    tags: [...rawCats, "Famobi", "HTML5"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: ori,
+    aspectRatio: stageRatio,
+    gameType: isMp ? "multiplayer" : "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "contains_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: title + " – Famobi HTML5",
+    attributionUrl: embedUrl,
+    isFeatured: featuredSlugs.has(id),
+    isNew: idx < 30,
+    isPopular: isTop || idx < 60,
+    releaseOrder: Math.floor((Number.isFinite(ts) ? ts : 1750000000000) / 1000),
+    internalGameId: null,
+    maxPlayers: isMp ? 4 : 1
+  };
+}
 
 function mapCompactIdevEntry(raw, idx){
   const title = String(raw.t || "").trim();
@@ -3891,6 +4073,7 @@ function mapCompactIdevEntry(raw, idx){
     mobileReady: true,
     platforms: ["Android", "iOS", "Desktop"],
     screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
     gameType: isMp ? "multiplayer" : "single",
     requiresInternet: true,
     inAppPurchases: false,
@@ -3911,6 +4094,32 @@ function mapCompactIdevEntry(raw, idx){
   };
 }
 
+function syncHydratedCatalogViews(){
+  CATALOG_GAMES = dedupeCatalogGames([...CATALOG_GAMES_RAW, ...famobiMappedCache, ...idevMappedCache]);
+  invalidateCatalogCaches();
+  renderHeroSpotlight();
+  renderCategoryTabs();
+  if(activeSection === "online") renderOnlineGamesCatalog();
+  if(activeSection === "all") renderAllGamesCatalog();
+  if(activeSection === "multiplayer") renderHtml5MultiplayerSlot();
+  if((window.location.hash || "").startsWith("#game/") && activeSection !== "player"){
+    routeFromHash();
+  }
+}
+
+async function hydrateFamobiGamesCatalog(){
+  if(famobiCatalogLoaded) return;
+  try{
+    const res = await fetch("/assets/catalog-famobi.json", { cache: "force-cache" });
+    if(!res.ok) return;
+    const rows = await res.json();
+    if(!Array.isArray(rows) || !rows.length) return;
+    famobiMappedCache = rows.map(mapCompactFamobiEntry).filter(g => g.embedURL && g.title);
+    famobiCatalogLoaded = true;
+    syncHydratedCatalogViews();
+  }catch(_){}
+}
+
 async function hydrateIdevGamesCatalog(){
   if(idevCatalogLoaded) return;
   try{
@@ -3918,17 +4127,9 @@ async function hydrateIdevGamesCatalog(){
     if(!res.ok) return;
     const rows = await res.json();
     if(!Array.isArray(rows) || !rows.length) return;
-    const mapped = rows.map(mapCompactIdevEntry).filter(g => g.embedURL && g.title);
-    CATALOG_GAMES = dedupeCatalogGames([...CATALOG_GAMES_RAW, ...mapped]);
+    idevMappedCache = rows.map(mapCompactIdevEntry).filter(g => g.embedURL && g.title);
     idevCatalogLoaded = true;
-    renderHeroSpotlight();
-    renderCategoryTabs();
-    renderOnlineGamesCatalog();
-    renderAllGamesCatalog();
-    renderHtml5MultiplayerSlot();
-    if((window.location.hash || "").startsWith("#game/") && activeSection !== "player"){
-      routeFromHash();
-    }
+    syncHydratedCatalogViews();
   }catch(_){}
 }
 
@@ -4470,14 +4671,22 @@ let isPseudoFullscreen = false;
 let lobbyEmailMode = "signin"; // "signin" | "signup"
 let modalEmailMode = "signin";
 
+let playCountsCache = null;
+
 function loadPlayCounts(){
+  if(playCountsCache) return playCountsCache;
   try{
     const raw = localStorage.getItem(PLAY_COUNTS_KEY);
-    if(!raw) return {};
+    if(!raw){
+      playCountsCache = {};
+      return playCountsCache;
+    }
     const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? parsed : {};
+    playCountsCache = parsed && typeof parsed === "object" ? parsed : {};
+    return playCountsCache;
   }catch(_){
-    return {};
+    playCountsCache = {};
+    return playCountsCache;
   }
 }
 
@@ -4491,6 +4700,7 @@ function recordRealGamePlay(gameId){
   try{
     const counts = loadPlayCounts();
     counts[gameId] = (Number(counts[gameId]) || 0) + 1;
+    playCountsCache = counts;
     localStorage.setItem(PLAY_COUNTS_KEY, JSON.stringify(counts));
   }catch(_){}
 }
@@ -4717,14 +4927,14 @@ const unlockMusicOnGesture = e => {
 window.addEventListener("pointerdown", unlockMusicOnGesture, { passive: true });
 window.addEventListener("keydown", unlockMusicOnGesture, { passive: true });
 
-/* ========= القائمة الجانبية المنزلقة (☰) والتنقل بين الأقسام ========= */
+/* ========= القائمة الجانبية المنزلقة والتنقل السريع الفوري ========= */
 let lastDrawerFocusEl = null;
 
 function openDrawer(){
   if(!$("drawerBackdrop").hidden) return;
-  lastDrawerFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : $("menuToggleBtn");
+  lastDrawerFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : ($("dockMenuBtn") || $("brandHomeLink"));
   $("drawerBackdrop").hidden = false;
-  $("menuToggleBtn").setAttribute("aria-expanded", "true");
+  $("dockMenuBtn")?.setAttribute("aria-expanded", "true");
   document.body.style.overflow = "hidden";
   syncMobileGlassDock();
   requestAnimationFrame(() => $("drawerCloseBtn")?.focus?.({ preventScroll: true }));
@@ -4733,22 +4943,18 @@ function openDrawer(){
 function closeDrawer(){
   const wasOpen = !$("drawerBackdrop").hidden;
   $("drawerBackdrop").hidden = true;
-  $("menuToggleBtn").setAttribute("aria-expanded", "false");
+  $("dockMenuBtn")?.setAttribute("aria-expanded", "false");
   if(!isPseudoFullscreen){
     document.body.style.overflow = "";
   }
   syncMobileGlassDock();
   if(wasOpen){
-    const returnFocus = lastDrawerFocusEl && lastDrawerFocusEl.isConnected ? lastDrawerFocusEl : $("menuToggleBtn");
+    const returnFocus = lastDrawerFocusEl && lastDrawerFocusEl.isConnected ? lastDrawerFocusEl : ($("dockMenuBtn") || $("brandHomeLink"));
     lastDrawerFocusEl = null;
     requestAnimationFrame(() => returnFocus?.focus?.({ preventScroll: true }));
   }
 }
 
-$("menuToggleBtn").onclick = () => {
-  if($("drawerBackdrop").hidden) openDrawer();
-  else closeDrawer();
-};
 $("drawerCloseBtn").onclick = closeDrawer;
 $("drawerBackdrop").onclick = e => {
   if(e.target === $("drawerBackdrop")) closeDrawer();
@@ -4773,7 +4979,23 @@ function syncMobileGlassDock(){
   $("dockMenuBtn")?.classList.toggle("active", drawerOpen);
 }
 
+let lastOnlineCatalogRenderKey = "";
+let lastAllGamesRenderKey = "";
+let lastCategoryTabsKey = "";
+let lastMultiSlotRenderKey = "";
+
+function invalidateCatalogCaches(){
+  lastOnlineCatalogRenderKey = "";
+  lastAllGamesRenderKey = "";
+  lastCategoryTabsKey = "";
+  lastMultiSlotRenderKey = "";
+}
+
 function setActivePortalSection(section, options = {}){
+  if(activeSection === section && section !== "player" && !$("onlineGamesView")?.hidden === (section === "online")){
+    if((window.scrollY || 0) > 4) window.scrollTo(0, 0);
+    return;
+  }
   if(section !== "player"){
     teardownEmbeddedPlayer();
   }
@@ -4787,8 +5009,6 @@ function setActivePortalSection(section, options = {}){
   $("gamePlayerView").hidden = section !== "player";
   $("multiplayerView").hidden = section !== "multiplayer";
 
-  syncHomeAdSlot(section);
-
   const onlineHighlighted = section === "online" || (section === "player" && lastCatalogReturnSection === "online");
   const allHighlighted = section === "all" || (section === "player" && lastCatalogReturnSection === "all");
   $("topNavOnlineBtn").classList.toggle("active", onlineHighlighted);
@@ -4799,21 +5019,27 @@ function setActivePortalSection(section, options = {}){
   $("drawerMultiBtn").classList.toggle("active", section === "multiplayer");
   syncMobileGlassDock();
 
-  if(section === "all"){
+  if(section === "online"){
+    renderOnlineGamesCatalog();
+  }else if(section === "all"){
     renderAllGamesCatalog();
+  }else if(section === "multiplayer"){
+    renderHtml5MultiplayerSlot();
+  }
+
+  syncHomeAdSlot(section);
+
+  if((window.scrollY || 0) > 2){
+    window.scrollTo(0, 0);
   }
 
   if(!options.skipHash){
-    if(section === "online"){
-      history.replaceState(null, "", "#online-games");
-    }else if(section === "all"){
-      history.replaceState(null, "", "#all-games");
-    }else if(section === "multiplayer"){
-      history.replaceState(null, "", "#multiplayer");
+    const targetHash = section === "online" ? "#online-games" : (section === "all" ? "#all-games" : (section === "multiplayer" ? "#multiplayer" : ""));
+    if(targetHash && window.location.hash !== targetHash){
+      history.replaceState(null, "", targetHash);
     }
   }
   updateDynamicSeoMeta();
-  window.scrollTo({ top: 0, behavior: "instant" });
 }
 
 /* ========= وحدة الإعلان الرئيسية 300×250 (تعمل فقط بعد تزويد الكود والتحقق من الأمان) ========= */
@@ -4984,9 +5210,17 @@ function gameAdsStatusLabel(g){
 }
 
 function gameOrientationLabel(g){
-  if(g.screenOrientation === "landscape") return t("landscapeLabel");
-  if(g.screenOrientation === "square") return t("squareLabel");
-  return t("portraitLabel");
+  const ar = Number(g.aspectRatio) || 0;
+  let ratioTag = "";
+  if(ar > 0){
+    if(Math.abs(ar - 16 / 9) < 0.08) ratioTag = " (16:9)";
+    else if(Math.abs(ar - 4 / 3) < 0.06) ratioTag = " (4:3)";
+    else if(Math.abs(ar - 9 / 16) < 0.08) ratioTag = " (9:16)";
+    else if(Math.abs(ar - 1) < 0.06) ratioTag = " (1:1)";
+  }
+  if(g.screenOrientation === "landscape") return t("landscapeLabel") + ratioTag;
+  if(g.screenOrientation === "square") return t("squareLabel") + ratioTag;
+  return t("portraitLabel") + ratioTag;
 }
 
 function resolveGameLicensing(game){
@@ -5085,11 +5319,24 @@ function createPortalGameCard(game){
   return card;
 }
 
+let heroSpotlightIndex = 0;
+
+function getHeroSpotlightPool(){
+  const heroFirst = CATALOG_GAMES.filter(g => g.isHeroFeatured);
+  const others = CATALOG_GAMES.filter(g => !g.isHeroFeatured && g.isFeatured && g.id !== "tibo-tic-tac-toe");
+  const pool = [...heroFirst, ...others];
+  if(!pool.length) return CATALOG_GAMES.slice(0, 1);
+  return pool.slice(0, 10);
+}
+
 function renderHeroSpotlight(){
   const host = $("heroSpotlight");
+  const pool = getHeroSpotlightPool();
+  if(!pool.length) return;
+  if(heroSpotlightIndex >= pool.length) heroSpotlightIndex = 0;
+  const featured = pool[heroSpotlightIndex] || pool[0];
+
   host.innerHTML = "";
-  const featured = CATALOG_GAMES.find(g => g.isFeatured) || CATALOG_GAMES[0];
-  if(!featured) return;
 
   const content = document.createElement("div");
   content.className = "hero-content";
@@ -5135,6 +5382,18 @@ function renderHeroSpotlight(){
   actions.appendChild(playBtn);
   actions.appendChild(mpJumpBtn);
 
+  if(pool.length > 1){
+    const nextHeroBtn = document.createElement("button");
+    nextHeroBtn.type = "button";
+    nextHeroBtn.className = "ghost-action-btn";
+    nextHeroBtn.textContent = currentLang === "ar" ? "↻ لعبة أخرى" : "↻ Next Pick";
+    nextHeroBtn.onclick = () => {
+      heroSpotlightIndex = (heroSpotlightIndex + 1) % pool.length;
+      renderHeroSpotlight();
+    };
+    actions.appendChild(nextHeroBtn);
+  }
+
   content.appendChild(kicker);
   content.appendChild(h1);
   content.appendChild(desc);
@@ -5158,9 +5417,16 @@ function renderHeroSpotlight(){
 }
 
 function renderCategoryTabs(){
-  const defs = getDynamicCategoryDefs();
+  const key = `${currentLang}|${activeCategory}|${allGamesCategory}|${CATALOG_GAMES.length}`;
   const wrap = $("categoryTabs");
-  wrap.innerHTML = "";
+  const allWrap = $("allGamesCategoryTabs");
+  if(lastCategoryTabsKey === key && wrap.children.length > 0 && (!allWrap || allWrap.children.length > 0)){
+    return;
+  }
+  lastCategoryTabsKey = key;
+
+  const defs = getDynamicCategoryDefs();
+  const frag1 = document.createDocumentFragment();
   defs.forEach(cat => {
     const btn = document.createElement("button");
     btn.type = "button";
@@ -5172,12 +5438,13 @@ function renderCategoryTabs(){
       renderCategoryTabs();
       renderOnlineGamesCatalog();
     };
-    wrap.appendChild(btn);
+    frag1.appendChild(btn);
   });
+  wrap.innerHTML = "";
+  wrap.appendChild(frag1);
 
-  const allWrap = $("allGamesCategoryTabs");
   if(allWrap){
-    allWrap.innerHTML = "";
+    const frag2 = document.createDocumentFragment();
     defs.forEach(cat => {
       const btn = document.createElement("button");
       btn.type = "button";
@@ -5189,8 +5456,10 @@ function renderCategoryTabs(){
         renderCategoryTabs();
         renderAllGamesCatalog();
       };
-      allWrap.appendChild(btn);
+      frag2.appendChild(btn);
     });
+    allWrap.innerHTML = "";
+    allWrap.appendChild(frag2);
   }
 }
 
@@ -5332,9 +5601,15 @@ function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all"){
 }
 
 function renderOnlineGamesCatalog(){
+  const rowsWrap = $("discoveryRowsContainer");
+  const onlineKey = `${currentLang}|${activeCategory}|${searchQuery}|${activeSort}|${searchVisibleLimit}|${CATALOG_GAMES.length}`;
+  if(lastOnlineCatalogRenderKey === onlineKey && rowsWrap.children.length > 0){
+    return;
+  }
+  lastOnlineCatalogRenderKey = onlineKey;
+
   const hasFilter = activeCategory !== "all" || searchQuery.trim().length > 0 || activeSort !== "featured";
   const resultsWrap = $("searchResultsSection");
-  const rowsWrap = $("discoveryRowsContainer");
 
   $("searchClearBtn").hidden = searchQuery.trim().length === 0;
 
@@ -5346,16 +5621,18 @@ function renderOnlineGamesCatalog(){
     $("resetSearchFilterBtn").textContent = t("resetFilter");
 
     const grid = $("searchResultsGrid");
-    grid.innerHTML = "";
+    const gridFrag = document.createDocumentFragment();
     if(filtered.length){
-      filtered.slice(0, searchVisibleLimit).forEach(g => grid.appendChild(createPortalGameCard(g)));
+      filtered.slice(0, searchVisibleLimit).forEach(g => gridFrag.appendChild(createPortalGameCard(g)));
     }else{
       const empty = document.createElement("div");
       empty.className = "section-empty-note";
       empty.style.gridColumn = "1 / -1";
       empty.textContent = t("noSearchMatches");
-      grid.appendChild(empty);
+      gridFrag.appendChild(empty);
     }
+    grid.innerHTML = "";
+    grid.appendChild(gridFrag);
     renderPaginationControls($("searchPaginationBar"), filtered.length, searchVisibleLimit, () => {
       searchVisibleLimit += 40;
       renderOnlineGamesCatalog();
@@ -5365,7 +5642,6 @@ function renderOnlineGamesCatalog(){
     $("searchPaginationBar").hidden = true;
   }
 
-  rowsWrap.innerHTML = "";
   const sortedAll = sortCatalogList(CATALOG_GAMES, activeSort);
   const byCategory = catName =>
     sortedAll.filter(g => (g.category || []).some(c => c.toLowerCase() === catName.toLowerCase()));
@@ -5390,16 +5666,25 @@ function renderOnlineGamesCatalog(){
     { ar: "جميع الألعاب", en: "All Games", list: sortedAll, catId: "all" }
   ];
 
+  const rowsFrag = document.createDocumentFragment();
   sections.forEach(s => {
     if(s.list.length > 0){
-      rowsWrap.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.catId));
+      rowsFrag.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.catId));
     }
   });
+  rowsWrap.innerHTML = "";
+  rowsWrap.appendChild(rowsFrag);
 }
 
 function renderAllGamesCatalog(){
   const grid = $("allGamesGrid");
   if(!grid) return;
+
+  const allKey = `${currentLang}|${allGamesCategory}|${allGamesSearch}|${allGamesSort}|${allGamesVisibleLimit}|${CATALOG_GAMES.length}`;
+  if(lastAllGamesRenderKey === allKey && grid.children.length > 0){
+    return;
+  }
+  lastAllGamesRenderKey = allKey;
 
   $("allGamesClearBtn").hidden = allGamesSearch.trim().length === 0;
   const filtered = sortCatalogList(
@@ -5413,16 +5698,18 @@ function renderAllGamesCatalog(){
       ? (" (" + t("ofLabel") + " " + CATALOG_GAMES.length.toLocaleString() + ")")
       : "");
 
-  grid.innerHTML = "";
+  const frag = document.createDocumentFragment();
   if(filtered.length){
-    filtered.slice(0, allGamesVisibleLimit).forEach(g => grid.appendChild(createPortalGameCard(g)));
+    filtered.slice(0, allGamesVisibleLimit).forEach(g => frag.appendChild(createPortalGameCard(g)));
   }else{
     const empty = document.createElement("div");
     empty.className = "section-empty-note";
     empty.style.gridColumn = "1 / -1";
     empty.textContent = t("noSearchMatches");
-    grid.appendChild(empty);
+    frag.appendChild(empty);
   }
+  grid.innerHTML = "";
+  grid.appendChild(frag);
 
   renderPaginationControls($("allGamesPaginationBar"), filtered.length, allGamesVisibleLimit, () => {
     allGamesVisibleLimit += 40;
@@ -5699,6 +5986,22 @@ function renderSimilarGames(game){
   sec.hidden = false;
 }
 
+function applyStageDimensionsForGame(stage, game){
+  const ori = game.screenOrientation || "landscape";
+  stage.classList.toggle("landscape", ori === "landscape");
+  stage.classList.toggle("square", ori === "square");
+  stage.classList.toggle("portrait", ori === "portrait");
+
+  const numericAr = Number(game.aspectRatio) || 0;
+  const ratio = numericAr > 0
+    ? Math.max(0.48, Math.min(2.1, numericAr))
+    : (ori === "portrait" ? (9 / 16) : (ori === "square" ? (4 / 3) : (16 / 9)));
+
+  stage.style.aspectRatio = String(Number(ratio.toFixed(4)));
+  const maxWidthCap = ratio < 0.85 ? 460 : (ratio <= 1.15 ? 720 : (ratio <= 1.55 ? 980 : 1240));
+  stage.style.maxWidth = `min(${maxWidthCap}px, calc(76dvh * ${ratio.toFixed(4)}))`;
+}
+
 function launchPortalGame(game){
   if(!game) return;
 
@@ -5716,11 +6019,7 @@ function launchPortalGame(game){
   setActivePortalSection("player", { skipHash: true });
   history.replaceState(null, "", "#game/" + game.slug);
 
-  const stage = $("playerStageShell");
-  const ori = game.screenOrientation || "landscape";
-  stage.classList.toggle("landscape", ori === "landscape");
-  stage.classList.toggle("square", ori === "square");
-  stage.classList.toggle("portrait", ori === "portrait");
+  applyStageDimensionsForGame($("playerStageShell"), game);
 
   renderPlayerMetadata(game);
   renderSimilarGames(game);
@@ -5768,9 +6067,15 @@ document.addEventListener("fullscreenchange", () => {
 /* ألعاب HTML5 الجماعية المستقبلية داخل MULTIPLAYER */
 function renderHtml5MultiplayerSlot(){
   const host = $("html5MultiContainer");
-  host.innerHTML = "";
+  const key = `${currentLang}|${multiVisibleLimit}|${CATALOG_GAMES.length}`;
+  if(lastMultiSlotRenderKey === key && host.children.length > 0){
+    return;
+  }
+  lastMultiSlotRenderKey = key;
+
   const externalMultiGames = CATALOG_GAMES.filter(g => g.gameType === "multiplayer" && Boolean(g.embedURL));
   if(!externalMultiGames.length){
+    host.innerHTML = "";
     const p = document.createElement("p");
     p.className = "small";
     p.style.margin = "0";
@@ -5778,10 +6083,11 @@ function renderHtml5MultiplayerSlot(){
     host.appendChild(p);
     return;
   }
+  const frag = document.createDocumentFragment();
   const grid = document.createElement("div");
   grid.className = "games-results-grid";
   externalMultiGames.slice(0, multiVisibleLimit).forEach(g => grid.appendChild(createPortalGameCard(g)));
-  host.appendChild(grid);
+  frag.appendChild(grid);
 
   if(externalMultiGames.length > multiVisibleLimit){
     const pagBar = document.createElement("div");
@@ -5790,8 +6096,10 @@ function renderHtml5MultiplayerSlot(){
       multiVisibleLimit += 24;
       renderHtml5MultiplayerSlot();
     });
-    host.appendChild(pagBar);
+    frag.appendChild(pagBar);
   }
+  host.innerHTML = "";
+  host.appendChild(frag);
 }
 
 /* ========= نظام التقييم والأوسمة ========= */
@@ -9051,7 +9359,12 @@ applyLanguage();
 routeFromHash();
 updateDynamicSeoMeta();
 startMusicIfAllowed();
+hydrateFamobiGamesCatalog();
 hydrateIdevGamesCatalog();
+setTimeout(() => {
+  renderAllGamesCatalog();
+  renderHtml5MultiplayerSlot();
+}, 60);
 
 async function startApp(){
   try{
