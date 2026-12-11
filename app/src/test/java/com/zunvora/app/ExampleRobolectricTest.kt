@@ -1,4 +1,4 @@
-package com.example
+package com.zunvora.app
 
 import android.content.Context
 import android.net.Uri

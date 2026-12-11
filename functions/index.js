@@ -6,7 +6,7 @@ const { getMessaging } = require('firebase-admin/messaging');
 
 const PROJECT_ID = 'aajajaj';
 const ADMIN_EMAIL = 'ahmedkhaled976324@gmail.com';
-const ANDROID_PACKAGE = 'com.xoonline.game';
+const ANDROID_PACKAGE = 'com.zunvora.app';
 const ANDROID_CHANNEL_ID = 'zunvora_apk_announcements';
 
 const ALLOWED_ORIGINS = new Set([

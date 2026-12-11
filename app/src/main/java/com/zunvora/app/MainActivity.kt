@@ -1,4 +1,4 @@
-package com.example
+package com.zunvora.app
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -128,23 +128,23 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import com.example.ui.theme.XOOnlineTheme
-import com.example.ui.theme.XoBg
-import com.example.ui.theme.XoBgGlow
-import com.example.ui.theme.XoBlue
-import com.example.ui.theme.XoBorder
-import com.example.ui.theme.XoCard
-import com.example.ui.theme.XoGlassBorder
-import com.example.ui.theme.XoGlassSurface
-import com.example.ui.theme.XoGold
-import com.example.ui.theme.XoGoldSoft
-import com.example.ui.theme.XoGoldText
-import com.example.ui.theme.XoInputBg
-import com.example.ui.theme.XoMuted
-import com.example.ui.theme.XoPanel
-import com.example.ui.theme.XoPurple
-import com.example.ui.theme.XoSecondaryBtn
-import com.example.ui.theme.XoText
+import com.zunvora.app.ui.theme.XOOnlineTheme
+import com.zunvora.app.ui.theme.XoBg
+import com.zunvora.app.ui.theme.XoBgGlow
+import com.zunvora.app.ui.theme.XoBlue
+import com.zunvora.app.ui.theme.XoBorder
+import com.zunvora.app.ui.theme.XoCard
+import com.zunvora.app.ui.theme.XoGlassBorder
+import com.zunvora.app.ui.theme.XoGlassSurface
+import com.zunvora.app.ui.theme.XoGold
+import com.zunvora.app.ui.theme.XoGoldSoft
+import com.zunvora.app.ui.theme.XoGoldText
+import com.zunvora.app.ui.theme.XoInputBg
+import com.zunvora.app.ui.theme.XoMuted
+import com.zunvora.app.ui.theme.XoPanel
+import com.zunvora.app.ui.theme.XoPurple
+import com.zunvora.app.ui.theme.XoSecondaryBtn
+import com.zunvora.app.ui.theme.XoText
 
 internal object XoNativeAuthBus {
   var pendingCustomTabState: String? = null
@@ -328,6 +328,7 @@ object ZunvoraFirebaseHelper {
     val providerInfoList = currentUser?.providerData?.map { provider ->
       JSONObject().apply {
         put("providerId", provider.providerId)
+        put("displayName", provider.displayName)
         put("email", provider.email)
       }
     } ?: emptyList()

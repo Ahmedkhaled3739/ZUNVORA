@@ -9,14 +9,14 @@ plugins {
 }
 
 android {
-  namespace = "com.example"
+  namespace = "com.zunvora.app"
   compileSdk { version = release(36) { minorApiLevel = 1 } }
 
   defaultConfig {
-    applicationId = "com.xoonline.game"
+    applicationId = "com.zunvora.app"
     minSdk = 24
     targetSdk = 36
-    versionCode = 8
+    versionCode = 9
     versionName = "1.2.3"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

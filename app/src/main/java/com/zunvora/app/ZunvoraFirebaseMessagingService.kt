@@ -1,4 +1,4 @@
-package com.example
+package com.zunvora.app
 
 import android.app.NotificationChannel
 import android.app.NotificationManager
