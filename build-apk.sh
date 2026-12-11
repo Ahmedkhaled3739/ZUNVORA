@@ -43,13 +43,18 @@ else
   exit 1
 fi
 
+echo "جارٍ تحديث أصول الويب داخل تطبيق Android..."
+node scripts/build.mjs >/dev/null 2>&1 || true
+
 echo "جارٍ بناء app-release.apk..."
 "$GRADLE_CMD" assembleRelease --no-daemon
 
 APK_PATH="$ANDROID_DIR/app/build/outputs/apk/release/app-release.apk"
 if [ -f "$APK_PATH" ]; then
+  mkdir -p "$ANDROID_DIR/APK_DOWNLOAD"
+  cp "$APK_PATH" "$ANDROID_DIR/APK_DOWNLOAD/zunvora.apk"
   echo "تم بناء ملف APK بنجاح:"
-  echo "$APK_PATH"
+  echo "$ANDROID_DIR/APK_DOWNLOAD/zunvora.apk"
 else
   echo "لم يتم العثور على app-release.apk في المسار المتوقع."
   exit 1

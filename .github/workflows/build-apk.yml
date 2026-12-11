@@ -1,11 +1,13 @@
-name: Build XO ONLINE Android APK
+name: Build ZUNVORA Android APK
 
 on:
   push:
     branches:
       - main
     paths:
-      - "android/**"
+      - "app/**"
+      - "index.html"
+      - "assets/**"
       - "build-apk.sh"
       - ".github/workflows/build-apk.yml"
   workflow_dispatch:
@@ -21,6 +23,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync Web Bundle into Android Assets
+        run: node scripts/build.mjs
+
       - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
@@ -32,56 +42,52 @@ jobs:
 
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.3.1"
 
       - name: Ensure secrets default file exists
-        run: touch android/.env.example
+        run: touch .env.example
 
-      - name: Prepare Release Keystore
+      - name: Prepare Signing Keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           if [ -n "$KEYSTORE_BASE64" ]; then
-            echo "$KEYSTORE_BASE64" | base64 -d > android/my-upload-key.jks
-            echo "KEYSTORE_PATH=${{ github.workspace }}/android/my-upload-key.jks" >> "$GITHUB_ENV"
+            echo "$KEYSTORE_BASE64" | base64 -d > my-upload-key.jks
+            echo "KEYSTORE_PATH=${{ github.workspace }}/my-upload-key.jks" >> "$GITHUB_ENV"
             echo "STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
             echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "USE_RELEASE_BUILD=1" >> "$GITHUB_ENV"
           else
-            DEFAULT_PASS="XoOnlineRelease2026!"
-            keytool -genkeypair -v \
-              -keystore android/my-upload-key.jks \
-              -alias upload \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass "$DEFAULT_PASS" \
-              -keypass "$DEFAULT_PASS" \
-              -dname "CN=XO ONLINE, OU=Mobile, O=XO ONLINE, L=Cairo, S=Cairo, C=EG"
-            echo "KEYSTORE_PATH=${{ github.workspace }}/android/my-upload-key.jks" >> "$GITHUB_ENV"
-            echo "STORE_PASSWORD=$DEFAULT_PASS" >> "$GITHUB_ENV"
-            echo "KEY_PASSWORD=$DEFAULT_PASS" >> "$GITHUB_ENV"
+            echo "USE_RELEASE_BUILD=0" >> "$GITHUB_ENV"
           fi
 
-      - name: Build Release APK
-        working-directory: android
-        run: gradle assembleRelease --no-daemon
+      - name: Build APK
+        run: |
+          mkdir -p APK_DOWNLOAD
+          if [ "${USE_RELEASE_BUILD:-0}" = "1" ]; then
+            gradle :app:assembleRelease --no-daemon
+            cp app/build/outputs/apk/release/app-release.apk APK_DOWNLOAD/zunvora.apk
+          else
+            gradle :app:assembleDebug --no-daemon
+            cp app/build/outputs/apk/debug/app-debug.apk APK_DOWNLOAD/zunvora.apk
+          fi
 
       - name: Verify APK output
-        run: ls -lh android/app/build/outputs/apk/release/app-release.apk
+        run: ls -lh APK_DOWNLOAD/zunvora.apk
 
       - name: Upload APK build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: xo-online-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: zunvora-apk
+          path: APK_DOWNLOAD/zunvora.apk
 
       - name: Publish APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.1.${{ github.run_number }}
-          name: XO ONLINE v1.1.${{ github.run_number }}
+          tag_name: v1.2.3-${{ github.run_number }}
+          name: ZUNVORA v1.2.3 (${{ github.run_number }})
           body: |
-            الإصدار الرسمي من تطبيق **XO ONLINE** لنظام Android.
-            متصل مباشرةً بالموقع المنشور وقاعدة بيانات Firebase Realtime Database.
-          files: android/app/build/outputs/apk/release/app-release.apk
+            الإصدار الرسمي المحدث من تطبيق **ZUNVORA** لنظام Android.
+            متزامن مع أحدث واجهة وألعاب الموقع وتسجيل الدخول عبر Google وحساب الضيف.
+          files: APK_DOWNLOAD/zunvora.apk

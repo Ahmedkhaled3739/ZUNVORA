@@ -1,0 +1,87 @@
+name: Build XO ONLINE Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "android/**"
+      - "build-apk.sh"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "9.3.1"
+
+      - name: Ensure secrets default file exists
+        run: touch android/.env.example
+
+      - name: Prepare Release Keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > android/my-upload-key.jks
+            echo "KEYSTORE_PATH=${{ github.workspace }}/android/my-upload-key.jks" >> "$GITHUB_ENV"
+            echo "STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          else
+            DEFAULT_PASS="XoOnlineRelease2026!"
+            keytool -genkeypair -v \
+              -keystore android/my-upload-key.jks \
+              -alias upload \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass "$DEFAULT_PASS" \
+              -keypass "$DEFAULT_PASS" \
+              -dname "CN=XO ONLINE, OU=Mobile, O=XO ONLINE, L=Cairo, S=Cairo, C=EG"
+            echo "KEYSTORE_PATH=${{ github.workspace }}/android/my-upload-key.jks" >> "$GITHUB_ENV"
+            echo "STORE_PASSWORD=$DEFAULT_PASS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$DEFAULT_PASS" >> "$GITHUB_ENV"
+          fi
+
+      - name: Build Release APK
+        working-directory: android
+        run: gradle assembleRelease --no-daemon
+
+      - name: Verify APK output
+        run: ls -lh android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Upload APK build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xo-online-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+
+      - name: Publish APK to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.1.${{ github.run_number }}
+          name: XO ONLINE v1.1.${{ github.run_number }}
+          body: |
+            الإصدار الرسمي من تطبيق **XO ONLINE** لنظام Android.
+            متصل مباشرةً بالموقع المنشور وقاعدة بيانات Firebase Realtime Database.
+          files: android/app/build/outputs/apk/release/app-release.apk

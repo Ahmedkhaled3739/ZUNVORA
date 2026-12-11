@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zunvora-pwa-v6';
+const CACHE_NAME = 'zunvora-pwa-v7';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -36,6 +36,7 @@ self.addEventListener('fetch', event => {
   if (
     url.pathname.startsWith('/api/') ||
     url.pathname.startsWith('/APK_DOWNLOAD/') ||
+    url.pathname === '/zunvora.apk' ||
     url.pathname.startsWith('/IOS_DOWNLOAD/') ||
     url.pathname.startsWith('/PROMO_VIDEO/') ||
     url.pathname === '/apk-auth.html' ||

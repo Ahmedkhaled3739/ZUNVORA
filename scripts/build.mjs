@@ -58,7 +58,7 @@ if (fs.existsSync(iconsSrcDir)) {
   }
 }
 
-// Keep APK bundled web assets lean (< 1.5 MB uncompressed, ~300 KB compressed)
+// Keep APK bundled web assets lean (< 2.5 MB uncompressed)
 // so the compiled APK remains under 25 MiB and can also be served directly from Cloudflare Pages.
 const androidWwwDir = path.join(root, 'app', 'src', 'main', 'assets', 'www');
 if (fs.existsSync(path.join(root, 'app', 'src', 'main'))) {
@@ -78,16 +78,42 @@ if (fs.existsSync(path.join(root, 'app', 'src', 'main'))) {
       fs.copyFileSync(catalogSrc, path.join(androidAssetsDir, androidCatalog));
     }
   }
+  const distIconsDir = path.join(distAssetsDir, 'icons');
+  if (fs.existsSync(distIconsDir)) {
+    const androidIconsDir = path.join(androidAssetsDir, 'icons');
+    fs.mkdirSync(androidIconsDir, { recursive: true });
+    for (const file of fs.readdirSync(distIconsDir)) {
+      if (/\.(jpg|png|webp|svg)$/i.test(file)) {
+        fs.copyFileSync(path.join(distIconsDir, file), path.join(androidIconsDir, file));
+      }
+    }
+  }
 }
 
-// Also bundle APK_DOWNLOAD/app-debug.apk into dist/ if present and within Cloudflare Pages' 25 MiB file limit.
-const apkSrc = path.join(root, 'APK_DOWNLOAD', 'app-debug.apk');
-if (fs.existsSync(apkSrc)) {
+// Keep /web static mirror synchronized for updated app files without touching SEO verification files.
+const webMirrorDir = path.join(root, 'web');
+if (fs.existsSync(webMirrorDir)) {
+  for (const file of ['index.html', 'download-apk.html', 'download-ios.html', 'privacy.html', 'promo-video.html', 'apk-auth.html', '_headers', 'manifest.webmanifest', 'sw.js']) {
+    const src = path.join(distDir, file);
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(webMirrorDir, file));
+    }
+  }
+}
+
+// Bundle zunvora.apk into dist/zunvora.apk and dist/APK_DOWNLOAD/zunvora.apk if within Cloudflare Pages' 25 MiB file limit.
+const apkCandidates = [
+  path.join(root, 'APK_DOWNLOAD', 'zunvora.apk'),
+  path.join(root, 'APK_DOWNLOAD', 'app-debug.apk'),
+];
+const apkSrc = apkCandidates.find(candidate => fs.existsSync(candidate));
+if (apkSrc) {
   const { size } = fs.statSync(apkSrc);
   if (size > 1048576 && size <= MAX_CF_PAGES_FILE_BYTES) {
     const distApkDir = path.join(distDir, 'APK_DOWNLOAD');
     fs.mkdirSync(distApkDir, { recursive: true });
-    fs.copyFileSync(apkSrc, path.join(distApkDir, 'app-debug.apk'));
+    fs.copyFileSync(apkSrc, path.join(distApkDir, 'zunvora.apk'));
+    fs.copyFileSync(apkSrc, path.join(distDir, 'zunvora.apk'));
   }
 }
 

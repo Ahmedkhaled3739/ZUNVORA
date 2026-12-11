@@ -232,7 +232,7 @@ ol{
     <h2>خطوات التثبيت على هاتف Android</h2>
     <ol>
       <li>اضغط على زر <strong>تحميل تطبيق ZUNVORA (APK)</strong> أعلاه لبدء التنزيل.</li>
-      <li>افتح ملف <strong>ZUNVORA-app-debug.apk</strong> بعد اكتمال التحميل.</li>
+      <li>افتح ملف <strong>zunvora.apk</strong> بعد اكتمال التحميل.</li>
       <li>إذا طلب النظام الإذن، فعّل <strong>السماح بتثبيت التطبيقات من هذا المصدر</strong>.</li>
       <li>اضغط <strong>تثبيت</strong> ثم استمتع بجميع ألعاب ZUNVORA مباشرة من التطبيق.</li>
     </ol>
@@ -247,6 +247,8 @@ ol{
 
 <script>
 const LOCAL_APK_PATHS = [
+  "/zunvora.apk",
+  "/APK_DOWNLOAD/zunvora.apk",
   "/APK_DOWNLOAD/app-debug.apk",
   "/app-debug.apk"
 ];
@@ -257,7 +259,7 @@ const GITHUB_RELEASES = [
 ];
 
 const GITHUB_RAW_FALLBACK =
-  "https://github.com/Ahmedkhaled3739/ZUNVORA/raw/main/APK_DOWNLOAD/app-debug.apk";
+  "https://github.com/Ahmedkhaled3739/ZUNVORA/raw/main/APK_DOWNLOAD/zunvora.apk";
 
 function activateDownload(url, fileName, versionLabel, sizeBytes, noticeText){
   const statusEl = document.getElementById("releaseStatus");
@@ -297,7 +299,7 @@ async function resolveApkDownload(){
         if(!contentType.includes("text/html") && (len === 0 || len > 1048576)){
           activateDownload(
             path,
-            "ZUNVORA-app-debug.apk",
+            "zunvora.apk",
             "ZUNVORA v1.2.3 (الأحدث)",
             len,
             "أحدث نسخة من تطبيق ZUNVORA جاهزة للتحميل المباشر والتثبيت على Android."
@@ -318,6 +320,7 @@ async function resolveApkDownload(){
       const release = await res.json();
       const assets = Array.isArray(release.assets) ? release.assets : [];
       const apkAsset =
+        assets.find(a => a.name === "zunvora.apk") ||
         assets.find(a => typeof a.name === "string" && a.name.toLowerCase().includes("zunvora") && a.name.endsWith(".apk")) ||
         assets.find(a => a.name === "app-debug.apk" || a.name === "app-release.apk") ||
         assets.find(a => typeof a.name === "string" && a.name.endsWith(".apk"));
@@ -325,8 +328,8 @@ async function resolveApkDownload(){
       if(apkAsset && apkAsset.browser_download_url){
         activateDownload(
           apkAsset.browser_download_url,
-          apkAsset.name || "ZUNVORA-app-debug.apk",
-          release.tag_name || release.name || "v1.1.0",
+          "zunvora.apk",
+          release.tag_name || release.name || "ZUNVORA v1.2.3",
           Number(apkAsset.size || 0),
           "أحدث نسخة رسمية من تطبيق ZUNVORA جاهزة للتحميل والتثبيت على Android."
         );
@@ -338,7 +341,7 @@ async function resolveApkDownload(){
   // 3) Fallback to direct APK file in the GitHub repository
   activateDownload(
     GITHUB_RAW_FALLBACK,
-    "ZUNVORA-app-debug.apk",
+    "zunvora.apk",
     "ZUNVORA v1.2.3 (الأحدث)",
     0,
     "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة من تطبيق ZUNVORA لنظام Android."

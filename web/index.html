@@ -470,6 +470,7 @@ html[dir="ltr"] .sidebar-drawer{
 .drawer-group-label{
   display:flex;
   align-items:center;
+  justify-content:space-between;
   gap:8px;
   margin:14px 4px 7px;
   font-size:11px;
@@ -510,8 +511,8 @@ html[dir="rtl"] .drawer-group-label::after{
   transition:background-color .07s linear, border-color .07s linear, transform .08s ease;
 }
 .drawer-nav-item:hover{
-  transform:translateY(-2px);
   border-color:rgba(34,211,238,0.52);
+  transform:translateY(-2px);
   box-shadow:var(--glass-highlight), 0 12px 26px rgba(34,211,238,0.16);
 }
 .drawer-nav-item.active{
@@ -578,6 +579,81 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 .drawer-nav-sub{
   font-size:11.5px;
   color:var(--muted);
+}
+
+.drawer-lang-box{
+  margin:6px 0 8px;
+  padding:12px;
+  background:var(--glass-option);
+  border:1px solid rgba(34,211,238,0.28);
+  border-radius:18px;
+  box-shadow:var(--glass-highlight), 0 10px 26px rgba(0,0,0,0.28);
+  display:grid;
+  gap:10px;
+}
+.drawer-lang-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.drawer-lang-meta{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  min-width:0;
+}
+.drawer-lang-icon{
+  width:34px;
+  height:34px;
+  border-radius:11px;
+  background:linear-gradient(135deg,rgba(34,211,238,0.2),rgba(167,139,250,0.2));
+  border:1px solid rgba(34,211,238,0.4);
+  color:var(--sky);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.drawer-lang-title{
+  font-size:13px;
+  font-weight:800;
+  color:#fff;
+  line-height:1.25;
+}
+.drawer-lang-sub{
+  font-size:11px;
+  color:var(--muted);
+}
+.drawer-lang-switch{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+  padding:4px;
+  background:rgba(7,10,24,0.62);
+  border:1px solid rgba(165,180,252,0.14);
+  border-radius:14px;
+}
+.drawer-lang-btn{
+  min-height:40px;
+  padding:7px 10px;
+  border-radius:11px;
+  background:transparent;
+  border:1px solid transparent;
+  color:var(--muted);
+  font-size:12.5px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  transition:border-color .16s ease,background .16s ease,color .16s ease,transform .12s ease;
+}
+.drawer-lang-btn:hover{border-color:rgba(34,211,238,0.45);color:#fff}
+.drawer-lang-btn.active{
+  background:linear-gradient(135deg,rgba(34,211,238,0.26),rgba(139,92,246,0.28));
+  border-color:rgba(34,211,238,0.65);
+  color:#ecfeff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.22), 0 4px 14px rgba(34,211,238,0.2);
 }
 
 .drawer-footer{
@@ -955,9 +1031,13 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 .category-tabs{
   display:flex;
   align-items:center;
+  flex-wrap:nowrap;
   gap:8px;
+  height:46px;
   min-height:46px;
+  max-height:46px;
   overflow-x:auto;
+  overflow-y:hidden;
   padding:2px 2px 4px;
   scrollbar-width:none;
 }
@@ -972,6 +1052,7 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   font-weight:700;
   white-space:nowrap;
   flex-shrink:0;
+  height:40px;
   min-height:40px;
   box-shadow:var(--glass-highlight);
 }
@@ -988,13 +1069,20 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 }
 
 /* صفوف الألعاب الأفقية القابلة للتمرير */
-#discoveryRowsContainer:empty{
+#discoveryRowsContainer{
   min-height:760px;
 }
 .game-section{
   margin-bottom:26px;
+  min-height:326px;
   content-visibility:auto;
-  contain-intrinsic-size:320px;
+  contain-intrinsic-size:326px;
+}
+@media(max-width:480px){
+  .game-section{
+    min-height:298px;
+    contain-intrinsic-size:298px;
+  }
 }
 .section-header{
   display:flex;
@@ -1043,11 +1131,15 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 .games-carousel{
   display:flex;
   gap:14px;
+  min-height:268px;
   overflow-x:auto;
   scroll-snap-type:x proximity;
   padding:4px 2px 10px;
   scrollbar-width:thin;
   scrollbar-color:rgba(34,211,238,0.32) transparent;
+}
+@media(max-width:480px){
+  .games-carousel{min-height:244px}
 }
 .games-carousel::-webkit-scrollbar{height:6px}
 .games-carousel::-webkit-scrollbar-thumb{
@@ -1070,6 +1162,7 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 .portal-card{
   position:relative;
   flex:0 0 228px;
+  height:254px;
   scroll-snap-align:start;
   background:var(--glass-card);
   border:1px solid rgba(165,180,252,0.16);
@@ -1082,7 +1175,7 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   contain:layout style;
 }
 @media(max-width:480px){
-  .portal-card{flex:0 0 185px;border-radius:20px}
+  .portal-card{flex:0 0 185px;height:232px;border-radius:20px}
 }
 .games-results-grid .portal-card{
   flex:none;
@@ -2124,118 +2217,97 @@ html.android-app #authScreen .card{
   font-size:13.5px;
   font-weight:800;
   box-shadow:var(--glass-highlight);
-  transition:border-color .18s ease, color .18s ease, transform .18s var(--ease-spring);
+  transition:border-color .16s ease, color .16s ease, transform .16s ease;
 }
 .site-footer-links a:hover{
   border-color:var(--sky);
   color:#cffafe;
   text-decoration:none;
-  transform:translateY(-2px);
+  transform:translateY(-1px);
 }
-.site-footer-links a.footer-promo-btn{
-  background:linear-gradient(135deg,rgba(34,211,238,0.18),rgba(139,92,246,0.2));
-  border-color:rgba(34,211,238,0.48);
-  color:#cffafe;
+.admin-notify-btn{
+  border-color:rgba(34,211,238,0.48)!important;
+  color:#67e8f9!important;
 }
-.site-footer-links a.footer-promo-btn:hover{
-  border-color:var(--sky);
-  color:#fff;
-}
-
-.inline-promo-section{
-  margin-top:28px;
-  padding:22px 20px;
-  background:var(--glass-card);
-  border:1px solid rgba(34,211,238,0.3);
-  border-radius:26px;
-  box-shadow:var(--glass-highlight), 0 18px 42px rgba(0,0,0,0.42);
-}
-.inline-promo-grid{
-  display:grid;
-  grid-template-columns:1fr;
-  gap:22px;
-  align-items:center;
-}
-@media(min-width:860px){
-  .inline-promo-grid{
-    grid-template-columns:auto 1fr;
-    gap:28px;
-  }
-}
-.inline-promo-player-wrap{
-  display:flex;
-  justify-content:center;
-}
-.inline-promo-stage{
-  width:min(320px, 84vw);
-  aspect-ratio:9/16;
-  background:#050816;
-  border-radius:20px;
-  overflow:hidden;
-  border:1px solid rgba(34,211,238,0.42);
-  box-shadow:0 18px 40px rgba(0,0,0,0.55);
-}
-.inline-promo-stage.landscape{
-  width:min(540px, 100%);
-  aspect-ratio:16/9;
-}
-.inline-promo-stage video{
-  width:100%;
-  height:100%;
-  display:block;
-  object-fit:contain;
-  background:#050816;
-}
-.inline-promo-info{
-  display:grid;
-  gap:12px;
+.admin-modal-box{
+  width:min(640px, 95vw)!important;
+  max-height:88vh;
+  overflow-y:auto;
   text-align:start;
 }
-.inline-promo-kicker{
-  font-size:12px;
-  font-weight:800;
-  color:var(--sky);
-  letter-spacing:.4px;
+.admin-status-box{
+  padding:10px 12px;
+  border-radius:14px;
+  background:rgba(34,211,238,0.09);
+  border:1px solid rgba(34,211,238,0.34);
+  color:#cffafe;
+  font-size:12.5px;
+  line-height:1.65;
+  margin-bottom:12px;
 }
-.inline-promo-title{
-  margin:0;
-  font-size:clamp(1.25rem, 2.5vw, 1.7rem);
+.admin-status-box.warn{
+  background:rgba(167,139,250,0.12);
+  border-color:rgba(167,139,250,0.44);
+  color:#ede9fe;
+}
+.admin-form-grid{
+  display:grid;
+  gap:10px;
+}
+.admin-field-label{
+  display:block;
+  font-size:12px;
+  font-weight:700;
+  color:#cbd5e1;
+  margin-bottom:4px;
+}
+.admin-textarea{
+  width:100%;
+  min-height:86px;
+  padding:11px 12px;
+  border-radius:14px;
+  border:1px solid var(--border-strong);
+  background:rgba(7,10,26,0.74);
+  color:#fff;
+  font-family:inherit;
+  font-size:14px;
+  resize:vertical;
+  box-shadow:var(--glass-highlight);
+}
+.admin-logs-list{
+  display:grid;
+  gap:8px;
+  margin-top:10px;
+  max-height:240px;
+  overflow-y:auto;
+}
+.admin-log-item{
+  padding:10px 12px;
+  border-radius:14px;
+  background:var(--glass-option);
+  border:1px solid var(--border);
+  font-size:12.5px;
+  display:grid;
+  gap:4px;
+  box-shadow:var(--glass-highlight);
+}
+.admin-log-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
   font-weight:800;
   color:#fff;
 }
-.inline-promo-desc{
-  margin:0;
-  color:#cbd5e1;
-  font-size:14px;
-  line-height:1.75;
-  max-width:60ch;
+.admin-log-status{
+  font-size:11px;
+  padding:2px 8px;
+  border-radius:8px;
+  background:rgba(45,212,191,0.16);
+  color:#5eead4;
 }
-.inline-promo-tabs{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-}
-.inline-promo-tab{
-  min-height:40px;
-  padding:8px 14px;
-  border-radius:12px;
-  background:var(--glass-option);
-  border:1px solid var(--border-strong);
-  color:var(--muted);
-  font-size:13px;
-  font-weight:700;
-}
-.inline-promo-tab.active{
-  background:linear-gradient(135deg,#22d3ee,#818cf8);
-  color:#040d21;
-  border-color:rgba(224,242,254,0.72);
-}
-.inline-promo-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:4px;
-}
+.admin-log-status.partial{background:rgba(167,139,250,0.18);color:#ddd6fe}
+.admin-log-status.failed{background:rgba(239,68,68,0.18);color:#fca5a5}
 </style>
 </head>
 
@@ -2274,8 +2346,7 @@ html.android-app #authScreen .card{
       <button id="topNavOnlineBtn" class="nav-text-btn active" type="button">ONLINE GAMES</button>
       <button id="topNavAllBtn" class="nav-text-btn" type="button">ALL GAMES</button>
       <button id="topNavMultiBtn" class="nav-text-btn" type="button">MULTIPLAYER</button>
-      <a id="topNavPromoLink" class="nav-text-btn" href="/promo-video.html">فيديو 4K</a>
-      <a id="topNavPrivacyLink" class="nav-text-btn" href="/privacy.html">الخصوصية</a>
+      <a id="topNavPrivacyLink" class="nav-text-btn" href="/privacy.html">الخصوصية والأحكام</a>
     </nav>
 
     <div class="header-actions">
@@ -2293,7 +2364,13 @@ html.android-app #authScreen .card{
         <span id="musicBtnLabel" class="hide-xs">مفتوح</span>
       </button>
 
-      <button id="langToggleBtn" class="icon-pill-btn" type="button">EN</button>
+      <button id="headerAdminNotifyBtn" class="icon-pill-btn admin-notify-btn" type="button" hidden>
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+        </svg>
+        <span id="headerAdminNotifyLabel" class="hide-xs">إشعارات Android</span>
+      </button>
       <button id="headerAccountBtn" class="account-cta-btn" type="button">تسجيل الدخول</button>
     </div>
   </div>
@@ -2322,7 +2399,7 @@ html.android-app #authScreen .card{
         <button id="drawerCloseBtn" class="drawer-close" type="button" aria-label="Close">✕</button>
       </div>
 
-      <!-- القسمان الرئيسيان المطلوبان فقط -->
+      <!-- أقسام القائمة الرئيسية المنظمة بتصميم زجاجي -->
       <div id="drawerGroupNav" class="drawer-group-label">الأقسام الرئيسية</div>
       <div class="drawer-nav">
         <button id="drawerOnlineBtn" class="drawer-nav-item active" type="button">
@@ -2380,21 +2457,6 @@ html.android-app #authScreen .card{
           <span>›</span>
         </button>
 
-        <a id="drawerPromoLink" class="drawer-nav-item" href="/promo-video.html" style="text-decoration:none">
-          <div class="drawer-nav-main">
-            <div class="drawer-nav-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-              </svg>
-            </div>
-            <div>
-              <div id="drawerPromoTitle" class="drawer-nav-title">الفيديو الترويجي 4K</div>
-              <div id="drawerPromoSub" class="drawer-nav-sub">مشاهدة وتحميل الفيديو التعريفي</div>
-            </div>
-          </div>
-          <span>›</span>
-        </a>
-
         <a id="drawerPrivacyLink" class="drawer-nav-item" href="/privacy.html" style="text-decoration:none">
           <div class="drawer-nav-main">
             <div class="drawer-nav-icon">
@@ -2403,13 +2465,52 @@ html.android-app #authScreen .card{
               </svg>
             </div>
             <div>
-              <div id="drawerPrivacyTitle" class="drawer-nav-title">سياسة الخصوصية</div>
-              <div id="drawerPrivacySub" class="drawer-nav-sub">حماية الحسابات والبيانات</div>
+              <div id="drawerPrivacyTitle" class="drawer-nav-title">الخصوصية والأحكام</div>
+              <div id="drawerPrivacySub" class="drawer-nav-sub">سياسة الخصوصية واتفاقية الاستخدام</div>
             </div>
           </div>
           <span>›</span>
         </a>
+
+        <button id="drawerAdminNotifyBtn" class="drawer-nav-item" type="button" hidden>
+          <div class="drawer-nav-main">
+            <div class="drawer-nav-icon" style="color:var(--sky)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+            <div>
+              <div id="drawerAdminNotifyTitle" class="drawer-nav-title">إشعارات Android</div>
+              <div id="drawerAdminNotifySub" class="drawer-nav-sub">لوحة إرسال إشعارات APK فقط</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
       </div>
+
+      <div id="drawerGroupPrefs" class="drawer-group-label">اللغة والتخصيص</div>
+      <section class="drawer-lang-box" aria-labelledby="drawerLangTitle">
+        <div class="drawer-lang-head">
+          <div class="drawer-lang-meta">
+            <div class="drawer-lang-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <div>
+              <div id="drawerLangTitle" class="drawer-lang-title">اللغة / Language</div>
+              <div id="drawerLangSub" class="drawer-lang-sub">تبديل لغة الموقع والاتجاه</div>
+            </div>
+          </div>
+        </div>
+        <div class="drawer-lang-switch" role="group" aria-label="Language selection">
+          <button id="drawerLangArBtn" class="drawer-lang-btn active" type="button">العربية (RTL)</button>
+          <button id="drawerLangEnBtn" class="drawer-lang-btn" type="button">English (LTR)</button>
+        </div>
+      </section>
     </div>
 
     <div class="drawer-footer">
@@ -2455,8 +2556,6 @@ html.android-app #authScreen .card{
           <button id="ssrHeroPlayBtn" class="play-primary-btn" type="button">▶ PLAY الآن</button>
           <button id="ssrHeroMultiBtn" class="ghost-action-btn" type="button">MULTIPLAYER</button>
           <button id="ssrHeroNextBtn" class="ghost-action-btn" type="button">↻ لعبة أخرى</button>
-          <button id="ssrHeroPromoBtn" class="ghost-action-btn" type="button">▶ الفيديو الترويجي 4K</button>
-          <a id="ssrHeroPrivacyBtn" class="ghost-action-btn" href="/privacy.html">سياسة الخصوصية</a>
         </div>
       </div>
       <div class="hero-media">
@@ -2489,7 +2588,20 @@ html.android-app #authScreen .card{
         </div>
       </div>
 
-      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Game categories"></div>
+      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Game categories">
+        <button type="button" class="cat-tab active" role="tab" aria-selected="true" data-cat-id="all">جميع الألعاب</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Featured">المميزة</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Popular">الألعاب الشائعة</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="New">الألعاب الجديدة</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Puzzle">ألغاز</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Action">أكشن</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Adventure">مغامرات</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Arcade">أركيد</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Racing">سباقات</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Sports">رياضة</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Casual">خفيفة</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Strategy">استراتيجية</button>
+      </div>
     </div>
 
     <!-- نتائج البحث/التصفية عند تفعيلها -->
@@ -2515,33 +2627,6 @@ html.android-app #authScreen .card{
 
     <!-- صفوف الاكتشاف الأفقية القابلة للتمرير -->
     <div id="discoveryRowsContainer"></div>
-
-    <!-- عرض الفيديو الترويجي التعريفي داخل الموقع (9:16 تيك توك + 4K) -->
-    <section id="promoVideoSection" class="inline-promo-section" aria-labelledby="inlinePromoTitle">
-      <div class="inline-promo-grid">
-        <div class="inline-promo-player-wrap">
-          <div id="inlinePromoStage" class="inline-promo-stage">
-            <video id="homePromoVideo" controls playsinline preload="none" src="/PROMO_VIDEO/zunvora-tiktok-9x16.mp4">
-              متصفحك لا يدعم تشغيل الفيديو مباشرة.
-            </video>
-          </div>
-        </div>
-        <div class="inline-promo-info">
-          <div id="inlinePromoKicker" class="inline-promo-kicker">ZUNVORA · لقطات من داخل الموقع + تعليق صوتي</div>
-          <h2 id="inlinePromoTitle" class="inline-promo-title">شاهد الفيديو الترويجي لمنصة ZUNVORA (9:16 تيك توك و4K)</h2>
-          <p id="inlinePromoDesc" class="inline-promo-desc">فيديو تعريفي بمقاس تيك توك (9:16) يعرض لقطات حقيقية من داخل الموقع والألعاب والغرف الجماعية مع تعليق صوتي عربي كامل، مع خيار التبديل لنسخة 4K الأفقية.</p>
-          <div class="inline-promo-tabs" role="tablist" aria-label="Video format">
-            <button id="homePromoTabTiktok" class="inline-promo-tab active" type="button" role="tab" aria-selected="true">تيك توك / ريلز (9:16)</button>
-            <button id="homePromoTab4k" class="inline-promo-tab" type="button" role="tab" aria-selected="false">شاشة كاملة 4K (16:9)</button>
-          </div>
-          <div class="inline-promo-actions">
-            <button id="homePromoPlayBtn" class="play-primary-btn" type="button">▶ تشغيل الفيديو بالصوت الآن</button>
-            <a id="homePromoDownloadLink" class="ghost-action-btn" href="/PROMO_VIDEO/zunvora-tiktok-9x16.mp4" download="ZUNVORA-TikTok-9x16.mp4">تنزيل نسخة تيك توك (9:16)</a>
-            <a id="homePromoFullPageLink" class="ghost-action-btn" href="/promo-video.html">صفحة الفيديو الكاملة</a>
-          </div>
-        </div>
-      </div>
-    </section>
   </section>
 
   <!-- 1B. قسم ALL GAMES (المكتبة الكاملة مع البحث والفرز والترقيم التدريجي) -->
@@ -2815,6 +2900,18 @@ html.android-app #authScreen .card{
       </div>
     </section>
   </section>
+
+  <noscript>
+    <section class="card" style="text-align:start;margin-top:20px" aria-label="ZUNVORA Overview">
+      <h2>ZUNVORA — منصة ألعاب المتصفح والألعاب الجماعية</h2>
+      <p class="small">تتيح منصة ZUNVORA لعب مئات ألعاب HTML5 الأونلاين في الألغاز والأكشن والسباقات وألعاب الورق والطاولة مثل Moto X3M و2048 وسوليتير وسودوكو، إلى جانب الغرف الجماعية الفورية مثل XO وConnect 4 والسلم والثعبان ولودو عبر الويب وAndroid وiPhone. يرجى تفعيل JavaScript لتصفح المكتبة الكاملة وتشغيل الألعاب مباشرة.</p>
+      <p class="small" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:10px">
+        <a href="/download-apk.html" style="color:#22d3ee">تحميل تطبيق Android (APK)</a>
+        <a href="/download-ios.html" style="color:#22d3ee">تثبيت نسخة iPhone / iPad (iOS)</a>
+        <a href="/privacy.html" style="color:#22d3ee">سياسة الخصوصية واتفاقية الاستخدام</a>
+      </p>
+    </section>
+  </noscript>
 </main>
 
 <!-- شريط التنقل الزجاجي السريع للهواتف وAndroid APK -->
@@ -2846,7 +2943,7 @@ html.android-app #authScreen .card{
     <span id="dockMultiLabel">جماعي</span>
   </button>
   <button id="dockMenuBtn" class="dock-btn" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
       <line x1="3" y1="6" x2="21" y2="6"></line>
       <line x1="3" y1="12" x2="21" y2="12"></line>
       <line x1="3" y1="18" x2="21" y2="18"></line>
@@ -2858,8 +2955,7 @@ html.android-app #authScreen .card{
 <footer id="appFooter" class="site-footer">
   <div id="appFooterBrand">ZUNVORA • YOUR WORLD OF GAMES</div>
   <div class="site-footer-links">
-    <a id="footerPromoLink" class="footer-promo-btn" href="/promo-video.html">▶ الفيديو الترويجي 4K</a>
-    <a id="footerPrivacyLink" href="/privacy.html">سياسة الخصوصية</a>
+    <a id="footerPrivacyLink" href="/privacy.html">الخصوصية والأحكام (Legal &amp; Policies)</a>
   </div>
 </footer>
 
@@ -2934,11 +3030,76 @@ html.android-app #authScreen .card{
   </div>
 </div>
 
+<!-- لوحة تحكم المدير: إشعارات Android APK فقط (تظهر للمدير فقط) -->
+<div id="adminNotifyBackdrop" class="modal-backdrop" hidden>
+  <div class="modal-box admin-modal-box" role="dialog" aria-modal="true" aria-labelledby="adminNotifyModalTitle">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+      <h2 id="adminNotifyModalTitle" style="margin:0;color:var(--sky)">إشعارات Android (APK فقط)</h2>
+      <button id="closeAdminNotifyModalBtn" class="drawer-close" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div id="adminNotifyStatusBox" class="admin-status-box"></div>
+
+    <details style="margin-bottom:12px">
+      <summary id="adminNotifyEndpointToggle" style="cursor:pointer;font-size:12.5px;font-weight:700;color:var(--gold)">إعدادات ربط Firebase Realtime Database وCloud Functions</summary>
+      <div class="admin-form-grid" style="margin-top:8px">
+        <div>
+          <label id="adminRtdbUrlLabel" class="admin-field-label" for="adminRtdbUrlInput">رابط Firebase Realtime Database (databaseURL)</label>
+          <input id="adminRtdbUrlInput" class="auth-field" type="url" dir="ltr" placeholder="https://zunvora-63adf-default-rtdb.firebaseio.com">
+        </div>
+        <div>
+          <label id="adminFnUrlLabel" class="admin-field-label" for="adminFnUrlInput">رابط دالة الإرسال (Cloud Function URL)</label>
+          <input id="adminFnUrlInput" class="auth-field" type="url" dir="ltr" placeholder="https://us-central1-zunvora-63adf.cloudfunctions.net/sendAndroidApkNotification">
+        </div>
+        <button id="adminSaveEndpointsBtn" class="secondary" type="button" style="min-height:40px">حفظ إعدادات الربط</button>
+      </div>
+    </details>
+
+    <form id="adminNotifyForm" class="admin-form-grid" novalidate>
+      <div>
+        <label id="adminNotifyTitleLabel" class="admin-field-label" for="adminNotifyTitleInput">عنوان الإشعار</label>
+        <input id="adminNotifyTitleInput" class="auth-field" type="text" maxlength="100" required placeholder="مثال: تحديث جديد في ZUNVORA">
+      </div>
+      <div>
+        <label id="adminNotifyBodyLabel" class="admin-field-label" for="adminNotifyBodyInput">نص الرسالة</label>
+        <textarea id="adminNotifyBodyInput" class="admin-textarea" maxlength="500" required placeholder="اكتب رسالة الإشعار لمستخدمي تطبيق Android APK..."></textarea>
+      </div>
+      <div>
+        <label id="adminNotifyLinkLabel" class="admin-field-label" for="adminNotifyLinkInput">رابط اختياري عند الضغط على الإشعار</label>
+        <input id="adminNotifyLinkInput" class="auth-field" type="text" dir="ltr" maxlength="300" placeholder="https://zunvora.pages.dev/#multiplayer">
+      </div>
+      <div>
+        <label id="adminNotifyTargetLabel" class="admin-field-label" for="adminNotifyTargetSelect">نطاق الإرسال</label>
+        <select id="adminNotifyTargetSelect" class="sort-select" style="width:100%">
+          <option value="all">جميع مستخدمي تطبيق Android APK</option>
+          <option value="specific">مستخدم محدد (Android APK فقط)</option>
+        </select>
+      </div>
+      <div id="adminNotifyUserWrap" hidden>
+        <label id="adminNotifyUserLabel" class="admin-field-label" for="adminNotifyUserSelect">اختر جهاز المستخدم (Android APK)</label>
+        <select id="adminNotifyUserSelect" class="sort-select" style="width:100%"></select>
+      </div>
+      <div id="adminNotifyFeedback" class="auth-feedback" role="alert" hidden></div>
+      <button id="adminNotifySendBtn" type="submit">إرسال إشعار Android APK الآن</button>
+    </form>
+
+    <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <strong id="adminNotifyLogsHeading" style="font-size:13.5px;color:#fff">سجل الإشعارات المرسلة</strong>
+        <button id="adminNotifyRefreshBtn" class="compact-btn secondary" type="button">تحديث السجل</button>
+      </div>
+      <div id="adminNotifyLogsList" class="admin-logs-list"></div>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 let initializeApp;
 let getFirestore, doc, getDoc, getDocFromServer, runTransaction, onSnapshot, collection, query, limit, getDocs, serverTimestamp;
 let getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence;
+let getDatabase, rtdbRef, rtdbSet, rtdbGet, onValue, rtdbQuery, limitToLast, rtdbServerTimestamp;
 let firebaseSdksPromise = null;
+let rtdbSdkPromise = null;
 
 function loadFirebaseSdks(){
   if(firebaseSdksPromise) return firebaseSdksPromise;
@@ -2950,8 +3111,32 @@ function loadFirebaseSdks(){
     initializeApp = appMod.initializeApp;
     ({ getFirestore, doc, getDoc, getDocFromServer, runTransaction, onSnapshot, collection, query, limit, getDocs, serverTimestamp } = fsMod);
     ({ getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence } = authMod);
+  }).catch(err => {
+    firebaseSdksPromise = null;
+    throw err;
   });
   return firebaseSdksPromise;
+}
+
+function loadRtdbSdk(){
+  if(typeof getDatabase === "function") return Promise.resolve();
+  if(rtdbSdkPromise) return rtdbSdkPromise;
+  rtdbSdkPromise = import("https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js")
+    .then(dbMod => {
+      getDatabase = dbMod.getDatabase;
+      rtdbRef = dbMod.ref;
+      rtdbSet = dbMod.set;
+      rtdbGet = dbMod.get;
+      onValue = dbMod.onValue;
+      rtdbQuery = dbMod.query;
+      limitToLast = dbMod.limitToLast;
+      rtdbServerTimestamp = dbMod.serverTimestamp;
+    })
+    .catch(err => {
+      rtdbSdkPromise = null;
+      throw err;
+    });
+  return rtdbSdkPromise;
 }
 
 const OperationType = {
@@ -3886,6 +4071,7 @@ function mapCompactFamobiEntry(raw, idx){
     descriptionAr: String(raw.d || (title + " — لعبة HTML5 سريعة وممتعة من Famobi.")),
     slug: "famobi-" + id,
     image: raw.img || raw.ico || "",
+    thumb: raw.ico || raw.img || "",
     icon: raw.ico || raw.img || "",
     providerId: "famobi",
     provider: "Famobi",
@@ -3972,9 +4158,11 @@ function mapCompactIdevEntry(raw, idx){
 function syncHydratedCatalogViews(){
   CATALOG_GAMES = dedupeCatalogGames([...CATALOG_GAMES_RAW, ...famobiMappedCache, ...idevMappedCache]);
   invalidateCatalogCaches();
-  renderHeroSpotlight();
+  if(heroSpotlightIndex !== 0 || !$("heroSpotlight")?.dataset?.ssrGame){
+    renderHeroSpotlight();
+  }
   renderCategoryTabs();
-  if(activeSection === "online") renderOnlineGamesCatalog();
+  if(activeSection === "online") renderOnlineGamesCatalog({ incrementalHydrate: true });
   if(activeSection === "all") renderAllGamesCatalog();
   if(activeSection === "multiplayer") renderHtml5MultiplayerSlot();
   if((window.location.hash || "").startsWith("#game/") && activeSection !== "player"){
@@ -4138,8 +4326,10 @@ const I18N = {
     musicSubReady: "متكرر تلقائيًا",
     musicOpen: "مفتوح",
     musicClosed: "مكتوم",
-    langBtn: "EN",
+    drawerLangTitle: "اللغة / Language",
+    drawerLangSub: "تبديل لغة الموقع والاتجاه",
     drawerGroupNav: "الأقسام الرئيسية",
+    drawerGroupPrefs: "اللغة والتخصيص",
     drawerGroupPlatforms: "الصوت والنسخ",
     dockOnline: "الألعاب",
     dockAll: "الكل",
@@ -4149,21 +4339,12 @@ const I18N = {
     drawerOnlineSub: "اكتشف والعب أونلاين فورًا",
     drawerAllSub: "تصفح مكتبة الألعاب الكاملة",
     drawerMultiSub: "ألعاب جماعية مع الأصدقاء",
-    drawerPromoTitle: "الفيديو الترويجي 4K",
-    drawerPromoSub: "مشاهدة وتحميل الفيديو التعريفي",
-    drawerPrivacyTitle: "سياسة الخصوصية",
-    drawerPrivacySub: "حماية الحسابات والبيانات",
-    topNavPromo: "فيديو 4K",
-    topNavPrivacy: "الخصوصية",
-    inlinePromoKicker: "ZUNVORA · لقطات من داخل الموقع + تعليق صوتي",
-    inlinePromoTitle: "شاهد الفيديو الترويجي لمنصة ZUNVORA (9:16 تيك توك و4K)",
-    inlinePromoDesc: "فيديو تعريفي بمقاس تيك توك (9:16) يعرض لقطات حقيقية من داخل الموقع والألعاب والغرف الجماعية مع تعليق صوتي عربي كامل، مع خيار التبديل لنسخة 4K الأفقية.",
-    inlinePromoTabTiktok: "تيك توك / ريلز (9:16)",
-    inlinePromoTab4k: "شاشة كاملة 4K (16:9)",
-    inlinePromoPlay: "▶ تشغيل الفيديو بالصوت الآن",
-    inlinePromoDlTiktok: "تنزيل نسخة تيك توك (9:16)",
-    inlinePromoDl4k: "تنزيل نسخة 4K (16:9)",
-    inlinePromoFullPage: "صفحة الفيديو الكاملة",
+    drawerPrivacyTitle: "الخصوصية والأحكام",
+    drawerPrivacySub: "سياسة الخصوصية واتفاقية الاستخدام",
+    drawerAdminNotifyTitle: "إشعارات Android",
+    drawerAdminNotifySub: "لوحة إرسال إشعارات APK فقط",
+    topNavPrivacy: "الخصوصية والأحكام",
+    adminNotifyBtn: "إشعارات Android",
     installApkBtn: "تثبيت نسخة التطبيق (APK)",
     installIosBtn: "تثبيت نسخة الآيفون (iOS)",
     visitWebsiteBtn: "الدخول على الموقع",
@@ -4303,8 +4484,7 @@ const I18N = {
     rematch: "إعادة اللعب (مباراة جديدة)",
     backToLobby: "العودة للقائمة",
     footer: "ZUNVORA • YOUR WORLD OF GAMES",
-    privacyLink: "سياسة الخصوصية",
-    promoLink: "الفيديو الترويجي 4K",
+    privacyLink: "الخصوصية والأحكام (Legal & Policies)",
     profileModalTitle: "التقييم وسجل المباريات",
     close: "إغلاق",
     ok: "موافق",
@@ -4346,8 +4526,10 @@ const I18N = {
     musicSubReady: "Looping • Ready",
     musicOpen: "Sound On",
     musicClosed: "Muted",
-    langBtn: "عربي",
+    drawerLangTitle: "Language / اللغة",
+    drawerLangSub: "Switch interface language & direction",
     drawerGroupNav: "Navigation",
+    drawerGroupPrefs: "Language & Theme",
     drawerGroupPlatforms: "Audio & Apps",
     dockOnline: "Online",
     dockAll: "All Games",
@@ -4357,21 +4539,12 @@ const I18N = {
     drawerOnlineSub: "Browse & play games instantly",
     drawerAllSub: "Explore the full game library",
     drawerMultiSub: "Real-time rooms with friends",
-    drawerPromoTitle: "4K Promo Video",
-    drawerPromoSub: "Watch & download intro video",
-    drawerPrivacyTitle: "Privacy Policy",
-    drawerPrivacySub: "Accounts & data protection",
-    topNavPromo: "4K Promo",
-    topNavPrivacy: "Privacy",
-    inlinePromoKicker: "ZUNVORA · INSIDE THE SITE + VOICEOVER",
-    inlinePromoTitle: "Watch ZUNVORA Promo Video (9:16 TikTok & 4K)",
-    inlinePromoDesc: "Vertical 9:16 TikTok showcase featuring real scenes from inside ZUNVORA games and multiplayer rooms with Arabic voiceover commentary, plus 4K widescreen mode.",
-    inlinePromoTabTiktok: "TikTok / Reels (9:16)",
-    inlinePromoTab4k: "4K Widescreen (16:9)",
-    inlinePromoPlay: "▶ Play Video With Sound",
-    inlinePromoDlTiktok: "Download TikTok (9:16)",
-    inlinePromoDl4k: "Download 4K (16:9)",
-    inlinePromoFullPage: "Full Video Page",
+    drawerPrivacyTitle: "Legal & Policies",
+    drawerPrivacySub: "Privacy Policy & Terms of Service",
+    drawerAdminNotifyTitle: "Android Notifications",
+    drawerAdminNotifySub: "APK-only push notifications dashboard",
+    topNavPrivacy: "Legal & Policies",
+    adminNotifyBtn: "Android Notify",
     installApkBtn: "Install Android App (APK)",
     installIosBtn: "Install iPhone App (iOS)",
     visitWebsiteBtn: "Visit Website",
@@ -4511,8 +4684,7 @@ const I18N = {
     rematch: "Rematch (New Round)",
     backToLobby: "Back to Lobby",
     footer: "ZUNVORA • YOUR WORLD OF GAMES",
-    privacyLink: "Privacy Policy",
-    promoLink: "4K Promo Video",
+    privacyLink: "Legal & Policies",
     profileModalTitle: "Rank Tiers & Match History",
     close: "Close",
     ok: "OK",
@@ -4636,7 +4808,14 @@ function sortCatalogList(list, sortMode = activeSort){
 }
 
 /* حالة Firebase والغرف */
-let app, db, auth, googleProvider;
+let app, db, auth, googleProvider, rtdb = null, loadedFirebaseConfig = null;
+const ADMIN_EMAIL = "ahmedkhaled976324@gmail.com";
+const RTDB_URL_KEY = "zunvora_rtdb_url";
+const FN_URL_KEY = "zunvora_fn_url";
+let isAdminSession = false;
+let latestAndroidFcmToken = "";
+let unsubscribeApkDevices = null;
+let unsubscribeNotifyLogs = null;
 let uid = null;
 let myDisplayName = "Player";
 let userProfile = null;
@@ -4654,6 +4833,7 @@ let authBusy = false;
 let roomBusy = false;
 let dialogResolve = null;
 let authReadyPromise = null;
+let isCompletingSignup = false;
 const inFlightProfileLoads = new Map();
 
 let toastTimer = null;
@@ -4864,6 +5044,7 @@ function syncMobileGlassDock(){
   const modalOpen =
     !$("authModalBackdrop")?.hidden ||
     !$("profileBackdrop")?.hidden ||
+    !$("adminNotifyBackdrop")?.hidden ||
     !$("dialogBackdrop")?.hidden;
   const hideDock = activeSection === "player" || (activeSection === "multiplayer" && currentScreen === "game") || Boolean(isPseudoFullscreen) || modalOpen;
   dock.hidden = hideDock;
@@ -4922,6 +5103,10 @@ function setActivePortalSection(section, options = {}){
     ensureExternalCatalogsHydrated();
     renderAllGamesCatalog();
   }else if(section === "multiplayer"){
+    if(!auth?.currentUser && currentScreen !== "game"){
+      showScreen("auth");
+    }
+    triggerAuthBoot();
     ensureExternalCatalogsHydrated();
     renderHtml5MultiplayerSlot();
     renderGamesGrid();
@@ -5163,7 +5348,7 @@ function createPortalGameCard(game){
   thumb.onclick = () => launchPortalGame(game);
 
   const img = document.createElement("img");
-  img.src = game.image || game.icon;
+  img.src = game.thumb || game.image || game.icon;
   img.alt = gameDisplayTitle(game);
   img.width = 480;
   img.height = 300;
@@ -5171,6 +5356,10 @@ function createPortalGameCard(game){
   img.decoding = "async";
   img.referrerPolicy = "no-referrer";
   img.onerror = () => {
+    if(game.image && img.src !== game.image){
+      img.src = game.image;
+      return;
+    }
     if(game.imageFallback && img.src !== game.imageFallback){
       img.src = game.imageFallback;
       return;
@@ -5253,13 +5442,6 @@ function renderHeroSpotlight(){
         renderHeroSpotlight();
       };
     }
-    const promoBtn = $("ssrHeroPromoBtn");
-    if(promoBtn){
-      promoBtn.onclick = () => {
-        const sec = $("promoVideoSection");
-        if(sec) sec.scrollIntoView({ behavior: "smooth", block: "center" });
-      };
-    }
     return;
   }
 
@@ -5321,23 +5503,6 @@ function renderHeroSpotlight(){
     };
     actions.appendChild(nextHeroBtn);
   }
-
-  const promoJumpBtn = document.createElement("button");
-  promoJumpBtn.type = "button";
-  promoJumpBtn.className = "ghost-action-btn";
-  promoJumpBtn.textContent = "▶ " + t("promoLink");
-  promoJumpBtn.onclick = () => {
-    const sec = $("promoVideoSection");
-    if(sec) sec.scrollIntoView({ behavior: "smooth", block: "center" });
-  };
-
-  const privacyJumpBtn = document.createElement("a");
-  privacyJumpBtn.className = "ghost-action-btn";
-  privacyJumpBtn.href = "/privacy.html";
-  privacyJumpBtn.textContent = t("privacyLink");
-
-  actions.appendChild(promoJumpBtn);
-  actions.appendChild(privacyJumpBtn);
 
   content.appendChild(kicker);
   content.appendChild(h1);
@@ -5497,9 +5662,10 @@ function renderPaginationControls(barEl, totalCount, visibleCount, onLoadMore){
   barEl.appendChild(btn);
 }
 
-function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all"){
+function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all", lazyLoadCards = false){
   const sec = document.createElement("section");
   sec.className = "game-section";
+  sec.dataset.catId = catIdForViewAll;
 
   const head = document.createElement("div");
   head.className = "section-header";
@@ -5538,33 +5704,51 @@ function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all"){
     prevBtn.className = "scroll-arrow-btn";
     prevBtn.setAttribute("aria-label", "Scroll back");
     prevBtn.textContent = currentLang === "ar" ? "›" : "‹";
-    prevBtn.onclick = () => track.scrollBy({ left: currentLang === "ar" ? 280 : -280, behavior: "smooth" });
 
     const nextBtn = document.createElement("button");
     nextBtn.type = "button";
     nextBtn.className = "scroll-arrow-btn";
     nextBtn.setAttribute("aria-label", "Scroll forward");
     nextBtn.textContent = currentLang === "ar" ? "‹" : "›";
-    nextBtn.onclick = () => track.scrollBy({ left: currentLang === "ar" ? -280 : 280, behavior: "smooth" });
 
     controls.appendChild(prevBtn);
     controls.appendChild(nextBtn);
     head.appendChild(controls);
 
-    const initialBatch = games.slice(0, 10);
-    initialBatch.forEach(g => track.appendChild(createPortalGameCard(g)));
-    if(games.length > 10){
-      let expanded = false;
-      const expandTrack = () => {
-        if(expanded) return;
-        expanded = true;
-        const frag = document.createDocumentFragment();
-        games.slice(10, 24).forEach(g => frag.appendChild(createPortalGameCard(g)));
-        track.appendChild(frag);
-      };
+    let initialMounted = false;
+    let expanded = false;
+    const mountInitialCards = () => {
+      if(initialMounted) return;
+      initialMounted = true;
+      const frag = document.createDocumentFragment();
+      games.slice(0, 6).forEach(g => frag.appendChild(createPortalGameCard(g)));
+      track.appendChild(frag);
+    };
+    const expandTrack = () => {
+      mountInitialCards();
+      if(expanded || games.length <= 6) return;
+      expanded = true;
+      const frag = document.createDocumentFragment();
+      games.slice(6, 24).forEach(g => frag.appendChild(createPortalGameCard(g)));
+      track.appendChild(frag);
+    };
+
+    prevBtn.onclick = () => {
+      expandTrack();
+      track.scrollBy({ left: currentLang === "ar" ? 280 : -280, behavior: "smooth" });
+    };
+    nextBtn.onclick = () => {
+      expandTrack();
+      track.scrollBy({ left: currentLang === "ar" ? -280 : 280, behavior: "smooth" });
+    };
+
+    if(!lazyLoadCards){
+      mountInitialCards();
+    }else{
+      sec._mountCards = mountInitialCards;
+    }
+    if(games.length > 6){
       track.addEventListener("scroll", expandTrack, { passive: true, once: true });
-      nextBtn.addEventListener("click", expandTrack, { once: true });
-      prevBtn.addEventListener("click", expandTrack, { once: true });
     }
   }
 
@@ -5573,7 +5757,30 @@ function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all"){
   return sec;
 }
 
-function renderOnlineGamesCatalog(){
+let carouselRowObserver = null;
+function observeLazyCarouselSection(sec){
+  if(!sec || typeof sec._mountCards !== "function") return;
+  if(typeof IntersectionObserver !== "function"){
+    sec._mountCards();
+    return;
+  }
+  if(!carouselRowObserver){
+    carouselRowObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        const target = entry.target;
+        carouselRowObserver.unobserve(target);
+        if(typeof target._mountCards === "function"){
+          target._mountCards();
+          delete target._mountCards;
+        }
+      });
+    }, { rootMargin: "320px 0px" });
+  }
+  carouselRowObserver.observe(sec);
+}
+
+function renderOnlineGamesCatalog(options = {}){
   const rowsWrap = $("discoveryRowsContainer");
   const onlineKey = `${currentLang}|${activeCategory}|${searchQuery}|${activeSort}|${searchVisibleLimit}|${CATALOG_GAMES.length}`;
   if(lastOnlineCatalogRenderKey === onlineKey && rowsWrap.children.length > 0){
@@ -5640,31 +5847,50 @@ function renderOnlineGamesCatalog(){
   ];
 
   const nonEmptySections = sections.filter(s => s.list.length > 0);
-  const renderToken = (renderOnlineGamesCatalog._token = (renderOnlineGamesCatalog._token || 0) + 1);
-  const firstBatch = nonEmptySections.slice(0, 3);
-  const restSections = nonEmptySections.slice(3);
+  if(options.incrementalHydrate && rowsWrap.children.length > 0 && !hasFilter){
+    const existingByCat = new Map();
+    Array.from(rowsWrap.children).forEach(el => {
+      if(el.dataset?.catId) existingByCat.set(el.dataset.catId, el);
+    });
+    const appendFrag = document.createDocumentFragment();
+    nonEmptySections.forEach((s, idx) => {
+      const existing = existingByCat.get(s.catId);
+      if(existing){
+        const cntEl = existing.querySelector(".section-count");
+        if(cntEl) cntEl.textContent = "(" + s.list.length.toLocaleString() + ")";
+        if(existing._mountCards){
+          const track = existing.querySelector(".games-carousel");
+          existing._mountCards = () => {
+            if(!track || track.children.length > 0) return;
+            const frag = document.createDocumentFragment();
+            s.list.slice(0, 6).forEach(g => frag.appendChild(createPortalGameCard(g)));
+            track.appendChild(frag);
+          };
+        }
+      }else{
+        const sec = buildCarouselSection(s.ar, s.en, s.list, s.catId, idx >= 3);
+        appendFrag.appendChild(sec);
+        if(idx >= 3) observeLazyCarouselSection(sec);
+      }
+    });
+    if(appendFrag.childNodes.length) rowsWrap.appendChild(appendFrag);
+    return;
+  }
 
+  if(carouselRowObserver){
+    carouselRowObserver.disconnect();
+  }
   const rowsFrag = document.createDocumentFragment();
-  firstBatch.forEach(s => rowsFrag.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.catId)));
+  const lazySections = [];
+  nonEmptySections.forEach((s, idx) => {
+    const isLazy = idx >= 3;
+    const sec = buildCarouselSection(s.ar, s.en, s.list, s.catId, isLazy);
+    rowsFrag.appendChild(sec);
+    if(isLazy) lazySections.push(sec);
+  });
   rowsWrap.innerHTML = "";
   rowsWrap.appendChild(rowsFrag);
-
-  if(restSections.length){
-    const appendBatch = (startIdx) => {
-      if(renderOnlineGamesCatalog._token !== renderToken) return;
-      const chunkFrag = document.createDocumentFragment();
-      const endIdx = Math.min(startIdx + 5, restSections.length);
-      for(let i = startIdx; i < endIdx; i++){
-        const s = restSections[i];
-        chunkFrag.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.catId));
-      }
-      rowsWrap.appendChild(chunkFrag);
-      if(endIdx < restSections.length){
-        requestAnimationFrame(() => appendBatch(endIdx));
-      }
-    };
-    requestAnimationFrame(() => appendBatch(0));
-  }
+  lazySections.forEach(observeLazyCarouselSection);
 }
 
 function renderAllGamesCatalog(){
@@ -6211,8 +6437,12 @@ function applyLanguage(){
   document.documentElement.lang = currentLang;
   document.documentElement.dir = currentLang === "ar" ? "rtl" : "ltr";
 
-  $("langToggleBtn").textContent = t("langBtn");
+  $("drawerLangArBtn")?.classList.toggle("active", currentLang === "ar");
+  $("drawerLangEnBtn")?.classList.toggle("active", currentLang === "en");
+  if($("drawerLangTitle")) $("drawerLangTitle").textContent = t("drawerLangTitle");
+  if($("drawerLangSub")) $("drawerLangSub").textContent = t("drawerLangSub");
   if($("drawerGroupNav")) $("drawerGroupNav").textContent = t("drawerGroupNav");
+  if($("drawerGroupPrefs")) $("drawerGroupPrefs").textContent = t("drawerGroupPrefs");
   if($("drawerGroupPlatforms")) $("drawerGroupPlatforms").textContent = t("drawerGroupPlatforms");
   if($("dockOnlineLabel")) $("dockOnlineLabel").textContent = t("dockOnline");
   if($("dockAllLabel")) $("dockAllLabel").textContent = t("dockAll");
@@ -6222,20 +6452,12 @@ function applyLanguage(){
   $("drawerOnlineSub").textContent = t("drawerOnlineSub");
   $("drawerAllSub").textContent = t("drawerAllSub");
   $("drawerMultiSub").textContent = t("drawerMultiSub");
-  if($("drawerPromoTitle")) $("drawerPromoTitle").textContent = t("drawerPromoTitle");
-  if($("drawerPromoSub")) $("drawerPromoSub").textContent = t("drawerPromoSub");
   if($("drawerPrivacyTitle")) $("drawerPrivacyTitle").textContent = t("drawerPrivacyTitle");
   if($("drawerPrivacySub")) $("drawerPrivacySub").textContent = t("drawerPrivacySub");
-  if($("topNavPromoLink")) $("topNavPromoLink").textContent = t("topNavPromo");
+  if($("drawerAdminNotifyTitle")) $("drawerAdminNotifyTitle").textContent = t("drawerAdminNotifyTitle");
+  if($("drawerAdminNotifySub")) $("drawerAdminNotifySub").textContent = t("drawerAdminNotifySub");
   if($("topNavPrivacyLink")) $("topNavPrivacyLink").textContent = t("topNavPrivacy");
-  if($("inlinePromoKicker")) $("inlinePromoKicker").textContent = t("inlinePromoKicker");
-  if($("inlinePromoTitle")) $("inlinePromoTitle").textContent = t("inlinePromoTitle");
-  if($("inlinePromoDesc")) $("inlinePromoDesc").textContent = t("inlinePromoDesc");
-  if($("homePromoTabTiktok")) $("homePromoTabTiktok").textContent = t("inlinePromoTabTiktok");
-  if($("homePromoTab4k")) $("homePromoTab4k").textContent = t("inlinePromoTab4k");
-  if($("homePromoPlayBtn")) $("homePromoPlayBtn").textContent = t("inlinePromoPlay");
-  if($("homePromoFullPageLink")) $("homePromoFullPageLink").textContent = t("inlinePromoFullPage");
-  if(typeof syncInlinePromoMode === "function") syncInlinePromoMode();
+  if($("headerAdminNotifyLabel")) $("headerAdminNotifyLabel").textContent = t("adminNotifyBtn");
   $("apkInstallLink").textContent = t("installApkBtn");
   $("iosInstallLink").textContent = t("installIosBtn");
   $("visitWebsiteBtn").textContent = t("visitWebsiteBtn");
@@ -6355,7 +6577,6 @@ function applyLanguage(){
 
   $("appFooterBrand").textContent = t("footer");
   $("footerPrivacyLink").textContent = t("privacyLink");
-  $("footerPromoLink").textContent = "▶ " + t("promoLink");
   $("profileModalTitle").textContent = t("profileModalTitle");
   $("closeProfileModalBtn").textContent = t("close");
 
@@ -6377,8 +6598,10 @@ function applyLanguage(){
   }
 }
 
-$("langToggleBtn").addEventListener("click", () => {
-  currentLang = currentLang === "ar" ? "en" : "ar";
+function setSiteLanguage(nextLang){
+  const normalized = nextLang === "en" ? "en" : "ar";
+  if(currentLang === normalized) return;
+  currentLang = normalized;
   try{
     localStorage.setItem(LANG_KEY, currentLang);
   }catch(_){}
@@ -6386,7 +6609,9 @@ $("langToggleBtn").addEventListener("click", () => {
   if(!$("profileBackdrop").hidden){
     renderProfileModal();
   }
-});
+}
+if($("drawerLangArBtn")) $("drawerLangArBtn").addEventListener("click", () => setSiteLanguage("ar"));
+if($("drawerLangEnBtn")) $("drawerLangEnBtn").addEventListener("click", () => setSiteLanguage("en"));
 
 /* الشاشات والاتصال */
 function updateConnectionBanner(){
@@ -6398,8 +6623,8 @@ function showScreen(name){
   $("authScreen").hidden = name !== "auth";
   $("lobby").hidden = name !== "lobby";
   $("game").hidden = name !== "game";
-  updateDynamicSeoMeta();
   syncMobileGlassDock();
+  updateDynamicSeoMeta();
 }
 
 /* نوافذ التنبيه والتأكيد */
@@ -6479,7 +6704,7 @@ function errorText(error){
   const arMessages = {
     "auth/invalid-api-key": "مفتاح Firebase API غير صحيح.",
     "auth/api-key-not-valid": "مفتاح Firebase API غير صالح.",
-    "auth/operation-not-allowed": "تسجيل الدخول بالبريد الإلكتروني غير مفعّل حاليًا في إعدادات Firebase Authentication. فعّل Email/Password من Firebase Console ثم أعد المحاولة.",
+    "auth/operation-not-allowed": "طريقة تسجيل الدخول هذه غير مفعّلة حاليًا في إعدادات Firebase Authentication.",
     "auth/admin-restricted-operation": "الدخول المجهول مقيد في Firebase Console.",
     "auth/too-many-requests": "محاولات كثيرة متتالية، انتظر دقيقة ثم حاول مجددًا.",
     "auth/network-request-failed": "تحقق من اتصال الإنترنت ثم أعد المحاولة.",
@@ -6489,23 +6714,27 @@ function errorText(error){
     "auth/cancelled-popup-request": "تم إلغاء الطلب السابق، يرجى المحاولة مجددًا.",
     "auth/popup-blocked": "المتصفح منع النافذة المنبثقة. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.",
     "auth/credential-already-in-use": "حساب Google هذا مرتبط بحساب آخر بالفعل.",
-    "auth/account-exists-with-different-credential": "يوجد حساب بهذا البريد الإلكتروني مسجل بطريقة دخول مختلفة.",
+    "auth/account-exists-with-different-credential": "يوجد حساب مسجل بهذا البريد الإلكتروني بطريقة دخول أخرى (مثل البريد وكلمة المرور). سجّل الدخول بالطريقة الأصلية أولًا.",
     "auth/email-already-in-use": "هذا البريد الإلكتروني مسجل بالفعل. سجّل الدخول بدلًا من إنشاء حساب.",
     "auth/invalid-email": "صيغة البريد الإلكتروني غير صحيحة.",
     "auth/missing-email": "يرجى إدخال البريد الإلكتروني أولًا.",
     "auth/user-not-found": "لا يوجد حساب مسجل بهذا البريد الإلكتروني.",
     "auth/wrong-password": "كلمة المرور غير صحيحة.",
     "auth/invalid-credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+    "auth/invalid-login-credentials": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
     "auth/weak-password": "كلمة المرور ضعيفة؛ استخدم 6 أحرف أو أرقام على الأقل.",
     "auth/missing-password": "يرجى إدخال كلمة المرور.",
     "auth/user-disabled": "تم تعطيل هذا الحساب.",
+    "auth/user-mismatch": "الحساب المختار لا يطابق المستخدم الحالي.",
+    "auth/expired-action-code": "انتهت صلاحية رابط التحقق أو إعادة التعيين. اطلب رابطًا جديدًا.",
+    "auth/invalid-action-code": "رابط التحقق أو إعادة التعيين غير صالح أو تم استخدامه مسبقًا.",
     "auth/requires-recent-login": "يرجى تسجيل الدخول مجددًا لإتمام هذه العملية.",
     "permission-denied": "لا توجد صلاحية لتنفيذ العملية في قاعدة البيانات."
   };
   const enMessages = {
     "auth/invalid-api-key": "Invalid Firebase API key.",
     "auth/api-key-not-valid": "Firebase API key is not valid.",
-    "auth/operation-not-allowed": "Email/Password sign-in is not enabled yet in Firebase Authentication. Enable Email/Password in Firebase Console and try again.",
+    "auth/operation-not-allowed": "This sign-in method is not enabled yet in Firebase Authentication.",
     "auth/admin-restricted-operation": "Anonymous sign-in is restricted in Firebase Console.",
     "auth/too-many-requests": "Too many attempts. Please wait a minute and try again.",
     "auth/network-request-failed": "Network error. Check your internet connection.",
@@ -6515,16 +6744,20 @@ function errorText(error){
     "auth/cancelled-popup-request": "Previous sign-in request was cancelled. Please try again.",
     "auth/popup-blocked": "Browser blocked the sign-in popup. Allow popups and try again.",
     "auth/credential-already-in-use": "This Google account is already linked to another user.",
-    "auth/account-exists-with-different-credential": "An account already exists with the same email under a different sign-in method.",
+    "auth/account-exists-with-different-credential": "An account already exists with this email using a different sign-in method (such as Email/Password). Sign in with that method first.",
     "auth/email-already-in-use": "This email address is already registered. Sign in instead.",
     "auth/invalid-email": "Invalid email address format.",
     "auth/missing-email": "Please enter your email address first.",
     "auth/user-not-found": "No account found with this email address.",
     "auth/wrong-password": "Incorrect password.",
     "auth/invalid-credential": "Incorrect email address or password.",
+    "auth/invalid-login-credentials": "Incorrect email address or password.",
     "auth/weak-password": "Password is too weak. Use at least 6 characters.",
     "auth/missing-password": "Please enter your password.",
     "auth/user-disabled": "This account has been disabled.",
+    "auth/user-mismatch": "Selected account does not match the current user.",
+    "auth/expired-action-code": "This verification or reset link has expired. Request a new one.",
+    "auth/invalid-action-code": "This verification or reset link is invalid or already used.",
     "auth/requires-recent-login": "Please sign in again to complete this action.",
     "permission-denied": "Permission denied in Firestore."
   };
@@ -6547,7 +6780,10 @@ async function loadOrCreateUserProfile(targetUid){
   }
   const userPath = "users/" + targetUid;
   const userRef = doc(db, "users", targetUid);
-  const safeName = (myDisplayName || "Player").trim().slice(0, 60) || "Player";
+  const currentAuthUser = auth?.currentUser?.uid === targetUid ? auth.currentUser : null;
+  const authDisplayName = String(currentAuthUser?.displayName || "").trim().slice(0, 60);
+  const safeName = (authDisplayName || myDisplayName || "Player").trim().slice(0, 60) || "Player";
+  const safeEmail = String(currentAuthUser?.email || "").trim().slice(0, 160);
 
   const task = (async () => {
     try{
@@ -6555,19 +6791,32 @@ async function loadOrCreateUserProfile(targetUid){
         const snap = await tx.get(userRef);
         if(snap.exists()){
           const data = snap.data();
-          if(data.displayName !== safeName){
-            tx.update(userRef, {
-              displayName: safeName,
-              updatedAt: serverTimestamp()
-            });
+          const existingName = String(data.displayName || "").trim().slice(0, 60);
+          const nextName = authDisplayName || existingName || safeName;
+          const nextEmail = safeEmail || String(data.email || "").trim().slice(0, 160);
+          const patch = {};
+          if(nextName && nextName !== existingName){
+            patch.displayName = nextName;
           }
-          return { ...data, displayName: safeName };
+          if(nextEmail && nextEmail !== String(data.email || "").trim()){
+            patch.email = nextEmail;
+          }
+          if(Object.keys(patch).length > 0){
+            patch.updatedAt = serverTimestamp();
+            tx.update(userRef, patch);
+          }
+          return {
+            ...data,
+            displayName: nextName,
+            ...(nextEmail ? { email: nextEmail } : {})
+          };
         }
 
         const fresh = {
           uid: targetUid,
           playerCode: generateRandomPlayerCode(),
           displayName: safeName,
+          ...(safeEmail ? { email: safeEmail } : {}),
           xp: 0,
           wins: 0,
           losses: 0,
@@ -6582,11 +6831,17 @@ async function loadOrCreateUserProfile(targetUid){
 
       if(uid === targetUid){
         userProfile = profile;
+        if(profile?.displayName){
+          myDisplayName = String(profile.displayName).trim().slice(0, 60) || myDisplayName;
+        }
         renderProfileBadge();
       }
       return profile;
     }catch(error){
       handleFirestoreError(error, OperationType.WRITE, userPath);
+      if(uid === targetUid){
+        showToast(errorText(error), 4500, true);
+      }
       return null;
     }finally{
       inFlightProfileLoads.delete(targetUid);
@@ -6646,6 +6901,7 @@ async function recordFinishedRound(room, roomCode){
       const hSnap = await tx.get(histRef);
       if(hSnap.exists()) return null;
 
+      const safeEmail = String(auth?.currentUser?.email || "").trim().slice(0, 160);
       const uSnap = await tx.get(userRef);
       let baseProfile;
       if(!uSnap.exists()){
@@ -6653,6 +6909,7 @@ async function recordFinishedRound(room, roomCode){
           uid,
           playerCode: userProfile?.playerCode || generateRandomPlayerCode(),
           displayName: myDisplayName.slice(0, 60) || "Player",
+          ...(safeEmail ? { email: safeEmail } : {}),
           xp: 0, wins: 0, losses: 0, draws: 0, totalMatches: 0,
           createdAt: serverTimestamp(),
           updatedAt: serverTimestamp()
@@ -6980,12 +7237,19 @@ function setAuthControlsDisabled(disabled){
 
 async function ensureAuthReady(){
   if(auth) return auth;
+  if(!navigator.onLine){
+    throw new Error(t("offlineBanner"));
+  }
   if(!authReadyPromise){
     authReadyPromise = startApp();
   }
   await authReadyPromise;
   if(!auth){
-    throw new Error(currentLang === "ar" ? "خدمات المصادقة قيد التحميل، حاول بعد لحظة." : "Authentication is still initializing, please retry.");
+    authReadyPromise = startApp();
+    await authReadyPromise;
+  }
+  if(!auth){
+    throw new Error(currentLang === "ar" ? "تعذر تهيئة خدمات المصادقة حاليًا، تحقق من الإنترنت وأعد المحاولة." : "Could not initialize authentication right now. Check connection and retry.");
   }
   return auth;
 }
@@ -7003,6 +7267,10 @@ function updateEmailVerifyBanner(user){
 
 function syncAuthUi(user){
   uid = user ? user.uid : null;
+  try{
+    if(user) localStorage.setItem("zunvora_has_session", "1");
+    else localStorage.removeItem("zunvora_has_session");
+  }catch(_){}
 
   if(user){
     clearAuthFeedback();
@@ -7022,6 +7290,10 @@ function syncAuthUi(user){
     renderProfileBadge();
 
     loadOrCreateUserProfile(user.uid).then(() => loadMatchHistory(user.uid));
+    if(IS_ANDROID_APP){
+      syncAndroidApkFcmToken(user);
+    }
+    refreshAdminRoleState(user);
 
     if(pendingLoginToast){
       const msg = pendingLoginToast;
@@ -7034,6 +7306,7 @@ function syncAuthUi(user){
     userProfile = null;
     historyItems = [];
     pendingLoginToast = "";
+    refreshAdminRoleState(null);
     stopMatchmakingListener();
     if(unsubscribeRoom){
       unsubscribeRoom();
@@ -7048,6 +7321,7 @@ function syncAuthUi(user){
     $("matchmakingBox").hidden = true;
     $("quickMatchBtn").disabled = false;
     $("profileBackdrop").hidden = true;
+    if($("adminNotifyBackdrop")) $("adminNotifyBackdrop").hidden = true;
     showScreen("auth");
     renderProfileBadge();
   }
@@ -7107,7 +7381,31 @@ async function webGoogleSignInFlow(isUpgrade){
   }
 }
 
+let nativeSignInWatchdog = null;
+function clearNativeSignInWatchdog(){
+  if(nativeSignInWatchdog){
+    clearTimeout(nativeSignInWatchdog);
+    nativeSignInWatchdog = null;
+  }
+}
+function armNativeSignInWatchdog(isUpgrade){
+  clearNativeSignInWatchdog();
+  nativeSignInWatchdog = setTimeout(() => {
+    nativeSignInWatchdog = null;
+    if(!isSigningIn && !authBusy) return;
+    isSigningIn = false;
+    authBusy = false;
+    setAuthControlsDisabled(false);
+    const timeoutMsg = currentLang === "ar"
+      ? "انتهى وقت استجابة Google، يمكنك المحاولة مجددًا أو الدخول كضيف."
+      : "Google Sign-In timed out. Please retry or sign in as Guest.";
+    if(isUpgrade) showNoticeDialog(timeoutMsg);
+    else showAuthFeedback(timeoutMsg, "error");
+  }, 45000);
+}
+
 window.__onNativeGoogleSignIn = async (idToken, accessTokenOrUpgrade, maybeUpgrade) => {
+  clearNativeSignInWatchdog();
   let accessToken = "";
   let isUpgrade = false;
   if(typeof accessTokenOrUpgrade === "boolean"){
@@ -7159,6 +7457,7 @@ window.__onNativeGoogleSignIn = async (idToken, accessTokenOrUpgrade, maybeUpgra
 };
 
 window.__onNativeGoogleSignInCancel = () => {
+  clearNativeSignInWatchdog();
   pendingLoginToast = "";
   isSigningIn = false;
   authBusy = false;
@@ -7166,20 +7465,30 @@ window.__onNativeGoogleSignInCancel = () => {
 };
 
 window.__onNativeGoogleSignInFallback = async (_reason, isUpgrade) => {
+  clearNativeSignInWatchdog();
   await webGoogleSignInFlow(Boolean(isUpgrade));
 };
 
 async function googleSignIn(){
   if(authBusy || isSigningIn) return;
+  if(!navigator.onLine){
+    const msg = t("offlineBanner");
+    showAuthFeedback(msg, "error");
+    showToast(msg, 3500, true);
+    return;
+  }
   clearAuthFeedback();
   isSigningIn = true;
   authBusy = true;
   setAuthControlsDisabled(true);
   if(IS_ANDROID_APP && window.XOAndroidBridge && typeof window.XOAndroidBridge.signInWithGoogle === "function"){
     try{
+      armNativeSignInWatchdog(false);
       window.XOAndroidBridge.signInWithGoogle(false);
       return;
-    }catch(_){}
+    }catch(_){
+      clearNativeSignInWatchdog();
+    }
   }
   await webGoogleSignInFlow(false);
 }
@@ -7221,17 +7530,29 @@ async function emailPasswordAuth({ emailInputEl, passInputEl, confirmInputEl, na
     setAuthControlsDisabled(true);
     await ensureAuthReady();
     if(mode === "signup"){
-      pendingLoginToast = t("signedUpEmail");
-      const cred = await createUserWithEmailAndPassword(auth, email, pass);
-      if(playerName){
-        try{
-          await updateProfile(cred.user, { displayName: playerName.slice(0, 60) });
-        }catch(_){}
-      }
+      isCompletingSignup = true;
       try{
-        await sendEmailVerification(cred.user);
-      }catch(_){}
-      syncAuthUi(cred.user);
+        const cred = await createUserWithEmailAndPassword(auth, email, pass);
+        if(playerName){
+          try{
+            await updateProfile(cred.user, { displayName: playerName.slice(0, 60) });
+          }catch(_){}
+        }
+        let verificationSent = false;
+        try{
+          await sendEmailVerification(cred.user);
+          verificationSent = true;
+        }catch(_){}
+        pendingLoginToast = verificationSent
+          ? (currentLang === "ar"
+              ? "تم إنشاء الحساب بنجاح! تم إرسال رابط تأكيد البريد الإلكتروني."
+              : "Account created! Verification link sent to your email.")
+          : t("signedUpEmail");
+        isCompletingSignup = false;
+        syncAuthUi(cred.user);
+      }finally{
+        isCompletingSignup = false;
+      }
     }else{
       pendingLoginToast = t("signedInEmail");
       await signInWithEmailAndPassword(auth, email, pass);
@@ -7306,6 +7627,12 @@ async function refreshVerificationStatus(){
 
 async function guestLogin(){
   if(authBusy) return;
+  if(!navigator.onLine){
+    const msg = t("offlineBanner");
+    showAuthFeedback(msg, "error");
+    showToast(msg, 3500, true);
+    return;
+  }
   clearAuthFeedback();
   try{
     authBusy = true;
@@ -7316,7 +7643,10 @@ async function guestLogin(){
       syncAuthUi(auth.currentUser);
       return;
     }
-    await signInAnonymously(auth);
+    const cred = await signInAnonymously(auth);
+    if(cred?.user){
+      syncAuthUi(cred.user);
+    }
   }catch(error){
     pendingLoginToast = "";
     const msg = errorText(error);
@@ -7335,9 +7665,12 @@ async function upgradeGuestWithGoogle(){
   setAuthControlsDisabled(true);
   if(IS_ANDROID_APP && window.XOAndroidBridge && typeof window.XOAndroidBridge.signInWithGoogle === "function"){
     try{
+      armNativeSignInWatchdog(true);
       window.XOAndroidBridge.signInWithGoogle(true);
       return;
-    }catch(_){}
+    }catch(_){
+      clearNativeSignInWatchdog();
+    }
   }
   await webGoogleSignInFlow(true);
 }
@@ -8625,7 +8958,11 @@ async function changeAccount(){
     roomData = null;
     sessionStorage.removeItem(LAST_ROOM_KEY);
 
+    inFlightProfileLoads.clear();
     await signOut(auth);
+    if(IS_ANDROID_APP && window.XOAndroidBridge && typeof window.XOAndroidBridge.signOut === "function"){
+      try{ window.XOAndroidBridge.signOut(); }catch(_){}
+    }
     showScreen("auth");
     showToast(t("signedOutToast"), 3000);
   }catch(error){
@@ -8641,6 +8978,10 @@ window.__xoHandleBack = function(){
   }
   if(isPseudoFullscreen || document.fullscreenElement){
     exitFullscreenMode();
+    return true;
+  }
+  if(!$("adminNotifyBackdrop").hidden){
+    closeAdminNotifyModal();
     return true;
   }
   if(!$("profileBackdrop").hidden){
@@ -8687,6 +9028,10 @@ document.addEventListener("keydown", e => {
   }
   if(isPseudoFullscreen || document.fullscreenElement){
     exitFullscreenMode();
+    return;
+  }
+  if($("adminNotifyBackdrop") && !$("adminNotifyBackdrop").hidden){
+    closeAdminNotifyModal();
     return;
   }
   if($("profileBackdrop") && !$("profileBackdrop").hidden){
@@ -8860,69 +9205,350 @@ $("roomCode").addEventListener("keydown", e => {
 window.addEventListener("online", updateConnectionBanner);
 window.addEventListener("offline", updateConnectionBanner);
 
-/* مشغل الفيديو الترويجي داخل الموقع (9:16 تيك توك + 4K) + تحسين SEO الديناميكي */
-let homePromoFormat = "tiktok";
-function syncInlinePromoMode(shouldPlay = false){
-  const stage = $("inlinePromoStage");
-  const vid = $("homePromoVideo");
-  const tabTt = $("homePromoTabTiktok");
-  const tab4k = $("homePromoTab4k");
-  const dlLink = $("homePromoDownloadLink");
-  if(!stage || !vid) return;
-
-  const is4k = homePromoFormat === "4k";
-  const relSrc = is4k ? "/PROMO_VIDEO/zunvora-promo-4k.mp4" : "/PROMO_VIDEO/zunvora-tiktok-9x16.mp4";
-  const dlName = is4k ? "ZUNVORA-Promo-4K.mp4" : "ZUNVORA-TikTok-9x16.mp4";
-  stage.classList.toggle("landscape", is4k);
-  if(tabTt){
-    tabTt.classList.toggle("active", !is4k);
-    tabTt.setAttribute("aria-selected", !is4k ? "true" : "false");
-  }
-  if(tab4k){
-    tab4k.classList.toggle("active", is4k);
-    tab4k.setAttribute("aria-selected", is4k ? "true" : "false");
-  }
-  if(dlLink){
-    dlLink.href = relSrc;
-    dlLink.setAttribute("download", dlName);
-    dlLink.textContent = is4k ? t("inlinePromoDl4k") : t("inlinePromoDlTiktok");
-  }
-  if(vid.getAttribute("src") !== relSrc){
-    vid.pause();
-    vid.setAttribute("src", relSrc);
-    vid.load();
-  }
-  if(shouldPlay){
-    vid.play().catch(() => {});
+/* إدارة إشعارات Android APK فقط (FCM + RTDB + Admin Dashboard) + تحسين SEO الديناميكي */
+function getConfiguredRtdbUrl(){
+  const cfgUrl = String(loadedFirebaseConfig?.databaseURL || "").trim();
+  if(cfgUrl) return cfgUrl;
+  try{
+    return String(localStorage.getItem(RTDB_URL_KEY) || "").trim();
+  }catch(_){
+    return "";
   }
 }
 
-if($("homePromoTabTiktok")){
-  $("homePromoTabTiktok").onclick = () => { homePromoFormat = "tiktok"; syncInlinePromoMode(false); };
+function getConfiguredFnUrl(){
+  const cfgFn = String(loadedFirebaseConfig?.notificationFunctionUrl || "").trim();
+  if(cfgFn) return cfgFn;
+  try{
+    return String(localStorage.getItem(FN_URL_KEY) || "").trim();
+  }catch(_){
+    return "";
+  }
 }
-if($("homePromoTab4k")){
-  $("homePromoTab4k").onclick = () => { homePromoFormat = "4k"; syncInlinePromoMode(false); };
+
+async function initRtdbSafely(){
+  if(rtdb) return rtdb;
+  if(!app) return null;
+  const dbUrl = getConfiguredRtdbUrl();
+  if(!dbUrl) return null;
+  try{
+    await loadRtdbSdk();
+    rtdb = getDatabase(app, dbUrl);
+    return rtdb;
+  }catch(err){
+    console.warn("RTDB init skipped:", err);
+    return null;
+  }
 }
-if($("homePromoPlayBtn")){
-  $("homePromoPlayBtn").onclick = () => {
-    const vid = $("homePromoVideo");
-    if(vid){
-      vid.scrollIntoView({ behavior: "smooth", block: "center" });
-      vid.play().catch(() => {});
+
+async function syncAndroidApkFcmToken(user, tokenOverride = ""){
+  if(!IS_ANDROID_APP || !user || !user.uid) return;
+  const bridge = window.XOAndroidBridge;
+  let token = String(tokenOverride || latestAndroidFcmToken || "").trim();
+  if(!token && bridge && typeof bridge.getFcmToken === "function"){
+    try{ token = String(bridge.getFcmToken() || "").trim(); }catch(_){}
+  }
+  if(!token || token.length < 20 || token.length > 512) return;
+  latestAndroidFcmToken = token;
+
+  const database = await initRtdbSafely();
+  if(!database) return;
+
+  const appVersion = (bridge && typeof bridge.getAppVersion === "function")
+    ? String(bridge.getAppVersion() || "1.0.0").slice(0, 32)
+    : "1.0.0";
+
+  try{
+    await rtdbSet(rtdbRef(database, "apkDevices/" + user.uid), {
+      uid: user.uid,
+      fcmToken: token,
+      platform: "android_apk",
+      packageName: "com.xoonline.game",
+      appVersion,
+      displayName: String(myDisplayName || user.displayName || "APK Player").slice(0, 60),
+      email: user.email ? String(user.email).slice(0, 120) : "",
+      enabled: true,
+      updatedAt: rtdbServerTimestamp()
+    });
+  }catch(err){
+    console.warn("APK FCM token registration error:", err);
+  }
+}
+
+window.__onAndroidFcmToken = token => {
+  latestAndroidFcmToken = String(token || "").trim();
+  if(IS_ANDROID_APP && auth?.currentUser){
+    syncAndroidApkFcmToken(auth.currentUser, latestAndroidFcmToken);
+  }
+};
+
+window.__onAndroidNotificationLink = rawUrl => {
+  const link = String(rawUrl || "").trim();
+  if(!link) return;
+  try{
+    const parsed = new URL(link, window.location.origin);
+    if(parsed.origin === window.location.origin || parsed.hostname === "zunvora.pages.dev"){
+      if(parsed.pathname === "/" || parsed.pathname === "/index.html"){
+        if(parsed.hash){
+          window.location.hash = parsed.hash;
+          routeFromHash();
+        }
+        return;
+      }
+      window.location.href = parsed.pathname + parsed.search + parsed.hash;
+    }
+  }catch(_){}
+};
+
+async function checkIsAdminUser(user){
+  if(!user || user.isAnonymous) return false;
+  try{
+    const tokenRes = await user.getIdTokenResult();
+    if(tokenRes?.claims?.admin === true) return true;
+  }catch(_){}
+  const email = String(user.email || "").trim().toLowerCase();
+  return Boolean(user.emailVerified && email === ADMIN_EMAIL);
+}
+
+async function refreshAdminRoleState(user){
+  const isAdmin = await checkIsAdminUser(user);
+  isAdminSession = isAdmin;
+  if($("headerAdminNotifyBtn")) $("headerAdminNotifyBtn").hidden = !isAdmin;
+  if($("drawerAdminNotifyBtn")) $("drawerAdminNotifyBtn").hidden = !isAdmin;
+  if(!isAdmin){
+    if(unsubscribeApkDevices){ unsubscribeApkDevices(); unsubscribeApkDevices = null; }
+    if(unsubscribeNotifyLogs){ unsubscribeNotifyLogs(); unsubscribeNotifyLogs = null; }
+    if($("adminNotifyBackdrop")) $("adminNotifyBackdrop").hidden = true;
+  }
+}
+
+function updateAdminStatusBox(){
+  const box = $("adminNotifyStatusBox");
+  if(!box) return;
+  const rtdbUrl = getConfiguredRtdbUrl();
+  const fnUrl = getConfiguredFnUrl();
+  if($("adminRtdbUrlInput")) $("adminRtdbUrlInput").value = rtdbUrl;
+  if($("adminFnUrlInput")) $("adminFnUrlInput").value = fnUrl;
+
+  const missing = [];
+  if(!rtdbUrl) missing.push("رابط Firebase Realtime Database (databaseURL)");
+  if(!fnUrl) missing.push("رابط Cloud Function للإرسال الآمن (sendAndroidApkNotification)");
+  if(missing.length === 0){
+    box.className = "admin-status-box";
+    box.textContent = "النظام متصل: يتم الإرسال عبر Firebase Cloud Functions (Admin SDK) إلى أجهزة تطبيق Android APK فقط المسجلة في Realtime Database.";
+  }else{
+    box.className = "admin-status-box warn";
+    box.textContent = "ملاحظة التهيئة المطلوبة قبل الإرسال الفعلي: ينقص " + missing.join(" و ") + ". أدخلها في إعدادات الربط أدناه بعد نشر Realtime Database وCloud Functions.";
+  }
+}
+
+function showAdminNotifyFeedback(message, isError = false){
+  const box = $("adminNotifyFeedback");
+  if(!box) return;
+  box.textContent = message;
+  box.className = "auth-feedback " + (isError ? "error" : "success");
+  box.hidden = false;
+}
+
+function renderApkDevicesOptions(devicesObj){
+  const select = $("adminNotifyUserSelect");
+  if(!select) return;
+  select.innerHTML = "";
+  const entries = Object.values(devicesObj || {}).filter(d => d && d.platform === "android_apk" && d.fcmToken && d.enabled !== false);
+  if(entries.length === 0){
+    const opt = document.createElement("option");
+    opt.value = "";
+    opt.textContent = "لا توجد أجهزة Android APK مسجلة حاليًا";
+    select.appendChild(opt);
+    return;
+  }
+  entries.sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0));
+  for(const dev of entries){
+    const opt = document.createElement("option");
+    opt.value = dev.uid;
+    const labelName = dev.displayName || dev.email || dev.uid.slice(0, 10);
+    opt.textContent = `${labelName} (${dev.uid.slice(0, 8)} • v${dev.appVersion || "1.0"})`;
+    select.appendChild(opt);
+  }
+}
+
+function renderAdminNotificationLogs(logsObj){
+  const list = $("adminNotifyLogsList");
+  if(!list) return;
+  list.innerHTML = "";
+  const items = Object.entries(logsObj || {}).map(([id, val]) => ({ id, ...(val || {}) }));
+  if(items.length === 0){
+    const empty = document.createElement("div");
+    empty.className = "small";
+    empty.textContent = "لا يوجد سجل إشعارات مرسلة بعد.";
+    list.appendChild(empty);
+    return;
+  }
+  items.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+  for(const item of items){
+    const card = document.createElement("div");
+    card.className = "admin-log-item";
+    const top = document.createElement("div");
+    top.className = "admin-log-top";
+    const titleEl = document.createElement("span");
+    titleEl.textContent = String(item.title || "-");
+    const statusEl = document.createElement("span");
+    const st = String(item.status || "sent");
+    statusEl.className = "admin-log-status " + (st === "partial" ? "partial" : (st === "failed" ? "failed" : ""));
+    statusEl.textContent = `${st} (${Number(item.successCount || 0)}/${Number(item.totalTargets || 0)})`;
+    top.appendChild(titleEl);
+    top.appendChild(statusEl);
+
+    const bodyEl = document.createElement("div");
+    bodyEl.style.color = "#cbd5e1";
+    bodyEl.textContent = String(item.body || "");
+
+    const metaEl = document.createElement("div");
+    metaEl.className = "small";
+    const when = item.createdAt ? new Date(Number(item.createdAt)).toLocaleString() : "";
+    const scope = item.targetType === "specific" ? ("مستخدم محدد: " + String(item.targetUid || "").slice(0, 10)) : "جميع أجهزة APK";
+    metaEl.textContent = `${scope} • ${when}`;
+
+    card.appendChild(top);
+    card.appendChild(bodyEl);
+    card.appendChild(metaEl);
+    list.appendChild(card);
+  }
+}
+
+async function startAdminRtdbListeners(){
+  const database = await initRtdbSafely();
+  if(!database || !isAdminSession) return;
+  if(!unsubscribeApkDevices){
+    unsubscribeApkDevices = onValue(rtdbRef(database, "apkDevices"), snap => {
+      renderApkDevicesOptions(snap.val() || {});
+    }, err => {
+      console.warn("apkDevices listen error:", err);
+    });
+  }
+  if(!unsubscribeNotifyLogs){
+    const logsQ = rtdbQuery(rtdbRef(database, "notificationLogs"), limitToLast(25));
+    unsubscribeNotifyLogs = onValue(logsQ, snap => {
+      renderAdminNotificationLogs(snap.val() || {});
+    }, err => {
+      console.warn("notificationLogs listen error:", err);
+    });
+  }
+}
+
+async function openAdminNotifyModal(){
+  if(!isAdminSession) return;
+  closeDrawer();
+  if($("adminNotifyFeedback")) $("adminNotifyFeedback").hidden = true;
+  updateAdminStatusBox();
+  startAdminRtdbListeners();
+  $("adminNotifyBackdrop").hidden = false;
+  syncMobileGlassDock();
+  updateDynamicSeoMeta();
+}
+
+function closeAdminNotifyModal(){
+  if($("adminNotifyBackdrop")) $("adminNotifyBackdrop").hidden = true;
+  syncMobileGlassDock();
+  updateDynamicSeoMeta();
+}
+
+if($("headerAdminNotifyBtn")) $("headerAdminNotifyBtn").onclick = openAdminNotifyModal;
+if($("drawerAdminNotifyBtn")) $("drawerAdminNotifyBtn").onclick = openAdminNotifyModal;
+if($("closeAdminNotifyModalBtn")) $("closeAdminNotifyModalBtn").onclick = closeAdminNotifyModal;
+if($("adminNotifyBackdrop")){
+  $("adminNotifyBackdrop").onclick = e => {
+    if(e.target === $("adminNotifyBackdrop")) closeAdminNotifyModal();
+  };
+}
+if($("adminNotifyTargetSelect")){
+  $("adminNotifyTargetSelect").onchange = () => {
+    $("adminNotifyUserWrap").hidden = $("adminNotifyTargetSelect").value !== "specific";
+  };
+}
+if($("adminSaveEndpointsBtn")){
+  $("adminSaveEndpointsBtn").onclick = () => {
+    const rtdbVal = ($("adminRtdbUrlInput")?.value || "").trim();
+    const fnVal = ($("adminFnUrlInput")?.value || "").trim();
+    try{
+      if(rtdbVal) localStorage.setItem(RTDB_URL_KEY, rtdbVal);
+      else localStorage.removeItem(RTDB_URL_KEY);
+      if(fnVal) localStorage.setItem(FN_URL_KEY, fnVal);
+      else localStorage.removeItem(FN_URL_KEY);
+    }catch(_){}
+    rtdb = null;
+    if(unsubscribeApkDevices){ unsubscribeApkDevices(); unsubscribeApkDevices = null; }
+    if(unsubscribeNotifyLogs){ unsubscribeNotifyLogs(); unsubscribeNotifyLogs = null; }
+    updateAdminStatusBox();
+    startAdminRtdbListeners();
+    showAdminNotifyFeedback("تم حفظ إعدادات الربط محليًا.");
+  };
+}
+if($("adminNotifyRefreshBtn")){
+  $("adminNotifyRefreshBtn").onclick = async () => {
+    const database = await initRtdbSafely();
+    if(!database){
+      showAdminNotifyFeedback("أدخل رابط Firebase Realtime Database أولًا.", true);
+      return;
+    }
+    try{
+      const snap = await rtdbGet(rtdbQuery(rtdbRef(database, "notificationLogs"), limitToLast(25)));
+      renderAdminNotificationLogs(snap.val() || {});
+    }catch(err){
+      showAdminNotifyFeedback(errorText(err), true);
     }
   };
 }
-if($("homePromoVideo")){
-  let triedInlineFallback = false;
-  $("homePromoVideo").addEventListener("error", () => {
-    const vid = $("homePromoVideo");
-    if(!triedInlineFallback && vid && !location.hostname.includes("zunvora.pages.dev")){
-      triedInlineFallback = true;
-      const is4k = homePromoFormat === "4k";
-      vid.src = "https://zunvora.pages.dev/PROMO_VIDEO/" + (is4k ? "zunvora-promo-4k.mp4" : "zunvora-tiktok-9x16.mp4");
-      vid.load();
+if($("adminNotifyForm")){
+  $("adminNotifyForm").onsubmit = async e => {
+    e.preventDefault();
+    if(!isAdminSession || !auth?.currentUser) return;
+    const title = ($("adminNotifyTitleInput")?.value || "").trim();
+    const body = ($("adminNotifyBodyInput")?.value || "").trim();
+    const link = ($("adminNotifyLinkInput")?.value || "").trim();
+    const targetType = $("adminNotifyTargetSelect")?.value === "specific" ? "specific" : "all";
+    const targetUid = targetType === "specific" ? ($("adminNotifyUserSelect")?.value || "").trim() : "";
+
+    if(!title || !body){
+      showAdminNotifyFeedback("يرجى إدخال عنوان الإشعار ونص الرسالة.", true);
+      return;
     }
-  });
+    if(targetType === "specific" && !targetUid){
+      showAdminNotifyFeedback("اختر مستخدم Android APK مستهدف أو بدّل إلى الإرسال للجميع.", true);
+      return;
+    }
+    const fnUrl = getConfiguredFnUrl();
+    if(!fnUrl || !fnUrl.startsWith("https://")){
+      showAdminNotifyFeedback("أدخل رابط Cloud Function الآمن (https://...) بعد نشر functions/ إلى Firebase أولًا.", true);
+      return;
+    }
+
+    const sendBtn = $("adminNotifySendBtn");
+    if(sendBtn) sendBtn.disabled = true;
+    try{
+      const idToken = await auth.currentUser.getIdToken();
+      const resp = await fetch(fnUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + idToken
+        },
+        body: JSON.stringify({ title, body, link, targetType, targetUid })
+      });
+      const payload = await resp.json().catch(() => ({}));
+      if(!resp.ok || !payload.ok){
+        throw new Error(payload.error || ("HTTP " + resp.status));
+      }
+      showAdminNotifyFeedback(`تم الإرسال بنجاح: ${payload.successCount || 0} من أصل ${payload.totalTargets || 0} جهاز Android APK.`);
+      $("adminNotifyTitleInput").value = "";
+      $("adminNotifyBodyInput").value = "";
+      $("adminNotifyLinkInput").value = "";
+    }catch(err){
+      showAdminNotifyFeedback("تعذر الإرسال: " + (err?.message || String(err)), true);
+    }finally{
+      if(sendBtn) sendBtn.disabled = false;
+    }
+  };
 }
 
 function setMetaAttr(selector, content){
@@ -8938,7 +9564,7 @@ function updateDynamicSeoMeta(){
   const defaultImg = "https://zunvora.pages.dev/assets/icons/pwa-512x512.png";
   const params = new URLSearchParams(window.location.search || "");
   const isPrivateParam = params.has("room") || params.has("code") || params.has("auth") || params.has("account");
-  const isAuthOpen = ($("authModalBackdrop") && !$("authModalBackdrop").hidden) || ($("profileBackdrop") && !$("profileBackdrop").hidden);
+  const isAuthOpen = ($("authModalBackdrop") && !$("authModalBackdrop").hidden) || ($("profileBackdrop") && !$("profileBackdrop").hidden) || ($("adminNotifyBackdrop") && !$("adminNotifyBackdrop").hidden);
   const isPrivateScreen = activeSection === "multiplayer" && (currentScreen === "game" || currentScreen === "auth");
 
   let nextTitle = defaultTitle;
@@ -9033,9 +9659,18 @@ function schedulePostPaintWork(){
   if(IS_ANDROID_APP){
     setTimeout(() => startMusicIfAllowed(), 900);
   }
-  setTimeout(() => {
+  const triggerCatalogOnce = () => {
+    window.removeEventListener("scroll", triggerCatalogOnce);
+    window.removeEventListener("pointerdown", triggerCatalogOnce);
     ensureExternalCatalogsHydrated();
-  }, 900);
+  };
+  window.addEventListener("scroll", triggerCatalogOnce, { passive: true, once: true });
+  window.addEventListener("pointerdown", triggerCatalogOnce, { passive: true, once: true });
+  if(typeof window.requestIdleCallback === "function"){
+    setTimeout(() => window.requestIdleCallback(() => ensureExternalCatalogsHydrated(), { timeout: 2500 }), 2600);
+  }else{
+    setTimeout(() => ensureExternalCatalogsHydrated(), 4200);
+  }
   setTimeout(() => {
     if(activeSection === "all") renderAllGamesCatalog();
     if(activeSection === "multiplayer") renderHtml5MultiplayerSlot();
@@ -9067,9 +9702,11 @@ async function startApp(){
       throw new Error("firebase-applet-config.json unavailable.");
     }
     const firebaseConfig = await res.json();
+    loadedFirebaseConfig = firebaseConfig;
 
     app = initializeApp(firebaseConfig);
     db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+    if(getConfiguredRtdbUrl()) initRtdbSafely().catch(() => {});
     auth = getAuth(app);
     auth.languageCode = currentLang;
 
@@ -9077,16 +9714,21 @@ async function startApp(){
     googleProvider.setCustomParameters({ prompt: "select_account" });
 
     try{
-      await setPersistence(auth, browserLocalPersistence);
+      await Promise.race([
+        setPersistence(auth, browserLocalPersistence),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("PERSISTENCE_TIMEOUT")), 1400))
+      ]);
     }catch(_){
       try{
-        await setPersistence(auth, browserSessionPersistence);
-      }catch(__){
-        try{ await setPersistence(auth, inMemoryPersistence); }catch(___){}
-      }
+        await Promise.race([
+          setPersistence(auth, browserSessionPersistence),
+          new Promise(res => setTimeout(res, 600))
+        ]);
+      }catch(__){}
     }
 
     onAuthStateChanged(auth, user => {
+      if(isCompletingSignup) return;
       syncAuthUi(user);
     }, error => {
       showToast(errorText(error), 4000, true);
@@ -9099,22 +9741,28 @@ async function startApp(){
         showToast(msg, 4000, true);
       }
     });
-
-    testConnection().catch(() => {});
   }catch(error){
-    showToast(errorText(error), 0, true);
+    authReadyPromise = null;
+    auth = null;
+    showToast(errorText(error), 4000, true);
     console.error("Firebase startup error:", error);
   }
 }
 
 const triggerAuthBoot = () => {
   if(!authReadyPromise) authReadyPromise = startApp();
+  return authReadyPromise;
 };
-if(IS_ANDROID_APP || window.location.hash === "#multiplayer" || window.location.search.includes("room=") || window.location.search.includes("auth=")){
-  setTimeout(triggerAuthBoot, 120);
-}else{
-  window.addEventListener("pointerdown", triggerAuthBoot, { passive: true, once: true });
-  setTimeout(triggerAuthBoot, 1600);
+["headerAccountBtn", "openRankHistoryBtn", "topNavMultiBtn", "drawerMultiBtn", "dockMultiBtn", "ssrHeroMultiBtn"].forEach(id => {
+  const el = $(id);
+  if(el) el.addEventListener("pointerdown", triggerAuthBoot, { passive: true, once: true });
+});
+let hasSavedSessionHint = false;
+try{
+  hasSavedSessionHint = localStorage.getItem("zunvora_has_session") === "1";
+}catch(_){}
+if(IS_ANDROID_APP || window.location.hash === "#multiplayer" || window.location.search.includes("room=") || window.location.search.includes("auth=") || window.location.search.includes("account=") || hasSavedSessionHint){
+  setTimeout(triggerAuthBoot, 150);
 }
 </script>
 </body>

@@ -5,6 +5,7 @@ import android.annotation.SuppressLint
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.ContextWrapper
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -255,9 +256,15 @@ internal object XoNativeAuthBus {
   }
 }
 
+private tailrec fun Context?.findComponentActivity(): ComponentActivity? = when (this) {
+  is ComponentActivity -> this
+  is ContextWrapper -> baseContext.findComponentActivity()
+  else -> null
+}
+
 object XoAppConfig {
   const val APP_URL = "https://zunvora.pages.dev/"
-  const val USER_AGENT_SUFFIX = "XOOnlineAndroidApp/1.0 ZUNVORAAndroidApp/1.0"
+  const val USER_AGENT_SUFFIX = "XOOnlineAndroidApp/1.0 ZUNVORAAndroidApp/1.2"
   private val BUNDLED_HOSTS = setOf("zunvora.pages.dev", "xo-online-game.pages.dev")
   private val IN_APP_HOSTS =
     setOf(
@@ -496,10 +503,13 @@ class MainActivity : ComponentActivity() {
   override fun onResume() {
     super.onResume()
     XoNativeAuthBus.deliverToWebView(this)
-    if (XoNativeAuthBus.pendingCustomTabState != null) {
+    val waitingState = XoNativeAuthBus.pendingCustomTabState
+    if (waitingState != null) {
       lifecycleScope.launch {
-        delay(700)
-        if (XoNativeAuthBus.pendingCustomTabState != null) {
+        delay(1600)
+        if (XoNativeAuthBus.pendingCustomTabState == waitingState &&
+          XoNativeAuthBus.pendingCallbackResult == null
+        ) {
           XoNativeAuthBus.pendingCustomTabState = null
           XoNativeAuthBus.pendingCancelled = true
           XoNativeAuthBus.deliverToWebView(this@MainActivity)
@@ -519,7 +529,7 @@ private class XOAndroidBridge(
   private val webViewProvider: () -> WebView?,
 ) {
   private fun evalJsOnUiThread(script: String) {
-    val activity = context as? ComponentActivity
+    val activity = context.findComponentActivity()
     val runnable = Runnable {
       webViewProvider()?.evaluateJavascript(script, null)
     }
@@ -552,7 +562,7 @@ private class XOAndroidBridge(
     if (clean.isEmpty() || clean.length > 200) return
     val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     clipboard.setPrimaryClip(ClipData.newPlainText("ZUNVORA", clean))
-    (context as? ComponentActivity)?.runOnUiThread {
+    context.findComponentActivity()?.runOnUiThread {
       Toast.makeText(context, "تم النسخ: $clean", Toast.LENGTH_SHORT).show()
     }
   }
@@ -631,7 +641,7 @@ private class XOAndroidBridge(
 
   @JavascriptInterface
   fun signInWithGoogle(isUpgrade: Boolean = false) {
-    val activity = context as? ComponentActivity
+    val activity = context.findComponentActivity()
     if (activity == null) {
       evalJsOnUiThread("window.__onNativeGoogleSignInFallback && window.__onNativeGoogleSignInFallback('NO_ACTIVITY', $isUpgrade);")
       return
@@ -721,7 +731,7 @@ private class XOAndroidBridge(
 
   @JavascriptInterface
   fun signOut() {
-    val activity = context as? ComponentActivity ?: return
+    val activity = context.findComponentActivity() ?: return
     activity.lifecycleScope.launch {
       withContext(NonCancellable) {
         try {
@@ -970,7 +980,7 @@ fun XOOnlineAppScreen() {
                 CookieManager.getInstance().flush()
                 XoNativeAuthBus.webView = view
                 XoNativeAuthBus.isPageLoaded = true
-                XoNativeAuthBus.deliverToWebView(ctx as? ComponentActivity)
+                XoNativeAuthBus.deliverToWebView(ctx.findComponentActivity())
               }
 
               override fun onReceivedError(
@@ -1078,7 +1088,7 @@ fun XOOnlineAppScreen() {
         Button(
           onClick = {
             showExitDialog = false
-            (context as? ComponentActivity)?.finish()
+            context.findComponentActivity()?.finish()
           },
           colors = ButtonDefaults.buttonColors(containerColor = XoGold, contentColor = XoGoldText),
           shape = RoundedCornerShape(12.dp),

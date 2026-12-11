@@ -123,6 +123,7 @@ async function initApkAuth(){
       }catch(err){
         continueBtn.disabled = false;
         if(err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment"){
+          statusEl.textContent = "جارٍ التحويل إلى صفحة حسابات Google...";
           await signInWithRedirect(auth, provider);
           return;
         }
@@ -130,22 +131,18 @@ async function initApkAuth(){
       }
     };
 
-    const redirectRes = await getRedirectResult(auth);
-    if(redirectRes && redirectRes.user){
-      const cred = GoogleAuthProvider.credentialFromResult(redirectRes);
-      finishToApp(cred);
-      return;
-    }
+    try{
+      const redirectRes = await getRedirectResult(auth);
+      if(redirectRes && redirectRes.user){
+        const cred = GoogleAuthProvider.credentialFromResult(redirectRes);
+        if(cred && (cred.idToken || cred.accessToken)){
+          finishToApp(cred);
+          return;
+        }
+      }
+    }catch(_){}
 
-    const startedKey = "zunvora_apk_started_" + (state || "default");
-    if(!sessionStorage.getItem(startedKey)){
-      sessionStorage.setItem(startedKey, "1");
-      statusEl.textContent = "جارٍ فتح قائمة حسابات Google...";
-      await signInWithRedirect(auth, provider);
-      return;
-    }
-
-    statusEl.textContent = "اضغط الزر بالأسفل لاختيار حساب Google الخاص بك:";
+    statusEl.textContent = "اضغط الزر بالأسفل لاختيار حساب Google الخاص بك والعودة للتطبيق:";
     continueBtn.hidden = false;
   }catch(err){
     statusEl.textContent = "تعذر تجهيز الدخول: " + (err?.message || "تحقق من الإنترنت");

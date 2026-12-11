@@ -43,41 +43,44 @@ const STATIC_ROUTES = new Map([
   ['/robots.txt', { file: 'robots.txt', type: 'text/plain; charset=utf-8', cache: 'public, max-age=300', compressible: true }],
   ['/promo-video', { file: 'promo-video.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
   ['/promo-video.html', { file: 'promo-video.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true }],
-  ['/PROMO_VIDEO/zunvora-promo-4k.mp4', { file: 'PROMO_VIDEO/zunvora-promo-4k.mp4', type: 'video/mp4', cache: 'public, max-age=3600', binary: true }],
-  ['/assets/promo/zunvora-promo-4k.mp4', { file: 'PROMO_VIDEO/zunvora-promo-4k.mp4', type: 'video/mp4', cache: 'public, max-age=3600', binary: true }],
-  ['/PROMO_VIDEO/zunvora-tiktok-9x16.mp4', { file: 'PROMO_VIDEO/zunvora-tiktok-9x16.mp4', type: 'video/mp4', cache: 'public, max-age=3600', binary: true }],
-  ['/assets/promo/zunvora-tiktok-9x16.mp4', { file: 'PROMO_VIDEO/zunvora-tiktok-9x16.mp4', type: 'video/mp4', cache: 'public, max-age=3600', binary: true }],
+  ['/PROMO_VIDEO/zunvora-promo-4k.mp4', { file: 'PROMO_VIDEO/zunvora-promo-4k.mp4', type: 'video/mp4', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/promo/zunvora-promo-4k.mp4', { file: 'PROMO_VIDEO/zunvora-promo-4k.mp4', type: 'video/mp4', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/PROMO_VIDEO/zunvora-tiktok-9x16.mp4', { file: 'PROMO_VIDEO/zunvora-tiktok-9x16.mp4', type: 'video/mp4', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/promo/zunvora-tiktok-9x16.mp4', { file: 'PROMO_VIDEO/zunvora-tiktok-9x16.mp4', type: 'video/mp4', cache: 'public, max-age=31536000, immutable', binary: true }],
   ['/apk-auth', { file: 'apk-auth.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true, xRobots: 'noindex, nofollow, noarchive' }],
   ['/apk-auth.html', { file: 'apk-auth.html', type: 'text/html; charset=utf-8', cache: 'no-cache', compressible: true, xRobots: 'noindex, nofollow, noarchive' }],
-  ['/manifest.webmanifest', { file: 'manifest.webmanifest', type: 'application/manifest+json; charset=utf-8', cache: 'no-cache', compressible: true }],
+  ['/manifest.webmanifest', { file: 'manifest.webmanifest', type: 'application/manifest+json; charset=utf-8', cache: 'public, max-age=604800', compressible: true }],
   ['/sw.js', { file: 'sw.js', type: 'application/javascript; charset=utf-8', cache: 'no-cache', compressible: true }],
   ['/IOS_DOWNLOAD/ZUNVORA-iOS.mobileconfig', { file: 'IOS_DOWNLOAD/ZUNVORA-iOS.mobileconfig', type: 'application/x-apple-aspen-config', cache: 'no-cache', binary: true, downloadName: 'ZUNVORA-iOS.mobileconfig' }],
   ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8', cache: 'no-cache', compressible: true, xRobots: 'noindex, nofollow, noarchive' }],
-  ['/assets/catalog-idev.json', { file: 'assets/catalog-idev.json', type: 'application/json; charset=utf-8', cache: 'public, max-age=3600', compressible: true }],
-  ['/assets/catalog-famobi.json', { file: 'assets/catalog-famobi.json', type: 'application/json; charset=utf-8', cache: 'public, max-age=3600', compressible: true }],
-  ['/assets/royalty.mp3', { file: 'assets/royalty.mp3', type: 'audio/mpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/hero_moto_x3m.webp', { file: 'assets/icons/hero_moto_x3m.webp', type: 'image/webp', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/apple-touch-icon.png', { file: 'assets/icons/apple-touch-icon.png', type: 'image/png', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/pwa-192x192.png', { file: 'assets/icons/pwa-192x192.png', type: 'image/png', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/pwa-512x512.png', { file: 'assets/icons/pwa-512x512.png', type: 'image/png', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/pwa-maskable-512x512.png', { file: 'assets/icons/pwa-maskable-512x512.png', type: 'image/png', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/icon_game_xo_1796138713267.jpg', { file: 'assets/icons/icon_game_xo_1796138713267.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/icon_game_connect4_1796138714197.jpg', { file: 'assets/icons/icon_game_connect4_1796138714197.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/icon_game_snakes_1796138715321.jpg', { file: 'assets/icons/icon_game_snakes_1796138715321.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/icon_game_ludo_1796138715950.jpg', { file: 'assets/icons/icon_game_ludo_1796138715950.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/game_2048_puzzle_1796225658824.jpg', { file: 'assets/icons/game_2048_puzzle_1796225658824.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/game_tictactoe_tibo_1796226470562.jpg', { file: 'assets/icons/game_tictactoe_tibo_1796226470562.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/game_snake_tibo_1796226470760.jpg', { file: 'assets/icons/game_snake_tibo_1796226470760.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/game_bubblenado_tibo_1796226470418.jpg', { file: 'assets/icons/game_bubblenado_tibo_1796226470418.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/game_solitaire_tibo_1796227517697.jpg', { file: 'assets/icons/game_solitaire_tibo_1796227517697.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/game_minesweeper_tibo_1796227516284.jpg', { file: 'assets/icons/game_minesweeper_tibo_1796227516284.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/game_sudoku_tibo_1796227516248.jpg', { file: 'assets/icons/game_sudoku_tibo_1796227516248.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/game_mahjong_tibo_1796227515297.jpg', { file: 'assets/icons/game_mahjong_tibo_1796227515297.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', { file: 'assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/assets/icons/game_brickbreaker_tibo_1796227516650.jpg', { file: 'assets/icons/game_brickbreaker_tibo_1796227516650.jpg', type: 'image/jpeg', cache: 'public, max-age=86400', binary: true }],
-  ['/APK_DOWNLOAD/app-debug.apk', { file: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'ZUNVORA-app-debug.apk' }],
-  ['/app-debug.apk', { file: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'ZUNVORA-app-debug.apk' }],
-  ['/download/app-debug.apk', { file: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'ZUNVORA-app-debug.apk' }],
+  ['/assets/catalog-idev.json', { file: 'assets/catalog-idev.json', type: 'application/json; charset=utf-8', cache: 'public, max-age=604800, stale-while-revalidate=2592000', compressible: true }],
+  ['/assets/catalog-famobi.json', { file: 'assets/catalog-famobi.json', type: 'application/json; charset=utf-8', cache: 'public, max-age=604800, stale-while-revalidate=2592000', compressible: true }],
+  ['/assets/royalty.mp3', { file: 'assets/royalty.mp3', type: 'audio/mpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/hero_moto_x3m.webp', { file: 'assets/icons/hero_moto_x3m.webp', type: 'image/webp', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/apple-touch-icon.png', { file: 'assets/icons/apple-touch-icon.png', type: 'image/png', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/pwa-192x192.png', { file: 'assets/icons/pwa-192x192.png', type: 'image/png', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/pwa-512x512.png', { file: 'assets/icons/pwa-512x512.png', type: 'image/png', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/pwa-maskable-512x512.png', { file: 'assets/icons/pwa-maskable-512x512.png', type: 'image/png', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/icon_game_xo_1796138713267.jpg', { file: 'assets/icons/icon_game_xo_1796138713267.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/icon_game_connect4_1796138714197.jpg', { file: 'assets/icons/icon_game_connect4_1796138714197.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/icon_game_snakes_1796138715321.jpg', { file: 'assets/icons/icon_game_snakes_1796138715321.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/icon_game_ludo_1796138715950.jpg', { file: 'assets/icons/icon_game_ludo_1796138715950.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/game_2048_puzzle_1796225658824.jpg', { file: 'assets/icons/game_2048_puzzle_1796225658824.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/game_tictactoe_tibo_1796226470562.jpg', { file: 'assets/icons/game_tictactoe_tibo_1796226470562.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/game_snake_tibo_1796226470760.jpg', { file: 'assets/icons/game_snake_tibo_1796226470760.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/game_bubblenado_tibo_1796226470418.jpg', { file: 'assets/icons/game_bubblenado_tibo_1796226470418.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/game_solitaire_tibo_1796227517697.jpg', { file: 'assets/icons/game_solitaire_tibo_1796227517697.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/game_minesweeper_tibo_1796227516284.jpg', { file: 'assets/icons/game_minesweeper_tibo_1796227516284.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/game_sudoku_tibo_1796227516248.jpg', { file: 'assets/icons/game_sudoku_tibo_1796227516248.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/game_mahjong_tibo_1796227515297.jpg', { file: 'assets/icons/game_mahjong_tibo_1796227515297.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', { file: 'assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/icons/game_brickbreaker_tibo_1796227516650.jpg', { file: 'assets/icons/game_brickbreaker_tibo_1796227516650.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/zunvora.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
+  ['/APK_DOWNLOAD/zunvora.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
+  ['/download/zunvora.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
+  ['/APK_DOWNLOAD/app-debug.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
+  ['/app-debug.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
+  ['/download/app-debug.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
 ]);
 
 const GAME_CAPACITY = new Map([
@@ -189,14 +192,18 @@ function serveBinaryWithRanges(req, res, filePath, route) {
     }
 
     const chunkSize = end - start + 1;
-    res.writeHead(206, {
+    const rangeHeaders = {
       'Content-Range': `bytes ${start}-${end}/${totalSize}`,
       'Accept-Ranges': 'bytes',
       'Content-Length': chunkSize,
       'Content-Type': route.type,
       'Cache-Control': route.cache || 'public, max-age=86400',
       'X-Content-Type-Options': 'nosniff',
-    });
+    };
+    if (route.downloadName) {
+      rangeHeaders['Content-Disposition'] = `attachment; filename="${route.downloadName}"`;
+    }
+    res.writeHead(206, rangeHeaders);
 
     if (req.method === 'HEAD') {
       res.end();
@@ -407,7 +414,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const filePath = resolveStaticPath(route.file);
+    const filePath = resolveStaticPath(route.file) || (route.fallbackFile ? resolveStaticPath(route.fallbackFile) : null);
     if (!filePath) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('404 Not Found');

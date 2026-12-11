@@ -1031,9 +1031,13 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 .category-tabs{
   display:flex;
   align-items:center;
+  flex-wrap:nowrap;
   gap:8px;
+  height:46px;
   min-height:46px;
+  max-height:46px;
   overflow-x:auto;
+  overflow-y:hidden;
   padding:2px 2px 4px;
   scrollbar-width:none;
 }
@@ -1048,6 +1052,7 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   font-weight:700;
   white-space:nowrap;
   flex-shrink:0;
+  height:40px;
   min-height:40px;
   box-shadow:var(--glass-highlight);
 }
@@ -1064,13 +1069,20 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 }
 
 /* صفوف الألعاب الأفقية القابلة للتمرير */
-#discoveryRowsContainer:empty{
+#discoveryRowsContainer{
   min-height:760px;
 }
 .game-section{
   margin-bottom:26px;
+  min-height:326px;
   content-visibility:auto;
-  contain-intrinsic-size:320px;
+  contain-intrinsic-size:326px;
+}
+@media(max-width:480px){
+  .game-section{
+    min-height:298px;
+    contain-intrinsic-size:298px;
+  }
 }
 .section-header{
   display:flex;
@@ -1119,11 +1131,15 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 .games-carousel{
   display:flex;
   gap:14px;
+  min-height:268px;
   overflow-x:auto;
   scroll-snap-type:x proximity;
   padding:4px 2px 10px;
   scrollbar-width:thin;
   scrollbar-color:rgba(34,211,238,0.32) transparent;
+}
+@media(max-width:480px){
+  .games-carousel{min-height:244px}
 }
 .games-carousel::-webkit-scrollbar{height:6px}
 .games-carousel::-webkit-scrollbar-thumb{
@@ -1146,6 +1162,7 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 .portal-card{
   position:relative;
   flex:0 0 228px;
+  height:254px;
   scroll-snap-align:start;
   background:var(--glass-card);
   border:1px solid rgba(165,180,252,0.16);
@@ -1158,7 +1175,7 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   contain:layout style;
 }
 @media(max-width:480px){
-  .portal-card{flex:0 0 185px;border-radius:20px}
+  .portal-card{flex:0 0 185px;height:232px;border-radius:20px}
 }
 .games-results-grid .portal-card{
   flex:none;
@@ -2571,7 +2588,20 @@ html.android-app #authScreen .card{
         </div>
       </div>
 
-      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Game categories"></div>
+      <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Game categories">
+        <button type="button" class="cat-tab active" role="tab" aria-selected="true" data-cat-id="all">جميع الألعاب</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Featured">المميزة</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Popular">الألعاب الشائعة</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="New">الألعاب الجديدة</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Puzzle">ألغاز</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Action">أكشن</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Adventure">مغامرات</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Arcade">أركيد</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Racing">سباقات</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Sports">رياضة</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Casual">خفيفة</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Strategy">استراتيجية</button>
+      </div>
     </div>
 
     <!-- نتائج البحث/التصفية عند تفعيلها -->
@@ -3069,28 +3099,44 @@ let getFirestore, doc, getDoc, getDocFromServer, runTransaction, onSnapshot, col
 let getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence;
 let getDatabase, rtdbRef, rtdbSet, rtdbGet, onValue, rtdbQuery, limitToLast, rtdbServerTimestamp;
 let firebaseSdksPromise = null;
+let rtdbSdkPromise = null;
 
 function loadFirebaseSdks(){
   if(firebaseSdksPromise) return firebaseSdksPromise;
   firebaseSdksPromise = Promise.all([
     import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
     import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js"),
-    import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js"),
-    import("https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js")
-  ]).then(([appMod, fsMod, authMod, dbMod]) => {
+    import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js")
+  ]).then(([appMod, fsMod, authMod]) => {
     initializeApp = appMod.initializeApp;
     ({ getFirestore, doc, getDoc, getDocFromServer, runTransaction, onSnapshot, collection, query, limit, getDocs, serverTimestamp } = fsMod);
     ({ getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence } = authMod);
-    getDatabase = dbMod.getDatabase;
-    rtdbRef = dbMod.ref;
-    rtdbSet = dbMod.set;
-    rtdbGet = dbMod.get;
-    onValue = dbMod.onValue;
-    rtdbQuery = dbMod.query;
-    limitToLast = dbMod.limitToLast;
-    rtdbServerTimestamp = dbMod.serverTimestamp;
+  }).catch(err => {
+    firebaseSdksPromise = null;
+    throw err;
   });
   return firebaseSdksPromise;
+}
+
+function loadRtdbSdk(){
+  if(typeof getDatabase === "function") return Promise.resolve();
+  if(rtdbSdkPromise) return rtdbSdkPromise;
+  rtdbSdkPromise = import("https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js")
+    .then(dbMod => {
+      getDatabase = dbMod.getDatabase;
+      rtdbRef = dbMod.ref;
+      rtdbSet = dbMod.set;
+      rtdbGet = dbMod.get;
+      onValue = dbMod.onValue;
+      rtdbQuery = dbMod.query;
+      limitToLast = dbMod.limitToLast;
+      rtdbServerTimestamp = dbMod.serverTimestamp;
+    })
+    .catch(err => {
+      rtdbSdkPromise = null;
+      throw err;
+    });
+  return rtdbSdkPromise;
 }
 
 const OperationType = {
@@ -4025,6 +4071,7 @@ function mapCompactFamobiEntry(raw, idx){
     descriptionAr: String(raw.d || (title + " — لعبة HTML5 سريعة وممتعة من Famobi.")),
     slug: "famobi-" + id,
     image: raw.img || raw.ico || "",
+    thumb: raw.ico || raw.img || "",
     icon: raw.ico || raw.img || "",
     providerId: "famobi",
     provider: "Famobi",
@@ -4111,9 +4158,11 @@ function mapCompactIdevEntry(raw, idx){
 function syncHydratedCatalogViews(){
   CATALOG_GAMES = dedupeCatalogGames([...CATALOG_GAMES_RAW, ...famobiMappedCache, ...idevMappedCache]);
   invalidateCatalogCaches();
-  renderHeroSpotlight();
+  if(heroSpotlightIndex !== 0 || !$("heroSpotlight")?.dataset?.ssrGame){
+    renderHeroSpotlight();
+  }
   renderCategoryTabs();
-  if(activeSection === "online") renderOnlineGamesCatalog();
+  if(activeSection === "online") renderOnlineGamesCatalog({ incrementalHydrate: true });
   if(activeSection === "all") renderAllGamesCatalog();
   if(activeSection === "multiplayer") renderHtml5MultiplayerSlot();
   if((window.location.hash || "").startsWith("#game/") && activeSection !== "player"){
@@ -5054,6 +5103,10 @@ function setActivePortalSection(section, options = {}){
     ensureExternalCatalogsHydrated();
     renderAllGamesCatalog();
   }else if(section === "multiplayer"){
+    if(!auth?.currentUser && currentScreen !== "game"){
+      showScreen("auth");
+    }
+    triggerAuthBoot();
     ensureExternalCatalogsHydrated();
     renderHtml5MultiplayerSlot();
     renderGamesGrid();
@@ -5295,7 +5348,7 @@ function createPortalGameCard(game){
   thumb.onclick = () => launchPortalGame(game);
 
   const img = document.createElement("img");
-  img.src = game.image || game.icon;
+  img.src = game.thumb || game.image || game.icon;
   img.alt = gameDisplayTitle(game);
   img.width = 480;
   img.height = 300;
@@ -5303,6 +5356,10 @@ function createPortalGameCard(game){
   img.decoding = "async";
   img.referrerPolicy = "no-referrer";
   img.onerror = () => {
+    if(game.image && img.src !== game.image){
+      img.src = game.image;
+      return;
+    }
     if(game.imageFallback && img.src !== game.imageFallback){
       img.src = game.imageFallback;
       return;
@@ -5605,9 +5662,10 @@ function renderPaginationControls(barEl, totalCount, visibleCount, onLoadMore){
   barEl.appendChild(btn);
 }
 
-function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all"){
+function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all", lazyLoadCards = false){
   const sec = document.createElement("section");
   sec.className = "game-section";
+  sec.dataset.catId = catIdForViewAll;
 
   const head = document.createElement("div");
   head.className = "section-header";
@@ -5646,33 +5704,51 @@ function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all"){
     prevBtn.className = "scroll-arrow-btn";
     prevBtn.setAttribute("aria-label", "Scroll back");
     prevBtn.textContent = currentLang === "ar" ? "›" : "‹";
-    prevBtn.onclick = () => track.scrollBy({ left: currentLang === "ar" ? 280 : -280, behavior: "smooth" });
 
     const nextBtn = document.createElement("button");
     nextBtn.type = "button";
     nextBtn.className = "scroll-arrow-btn";
     nextBtn.setAttribute("aria-label", "Scroll forward");
     nextBtn.textContent = currentLang === "ar" ? "‹" : "›";
-    nextBtn.onclick = () => track.scrollBy({ left: currentLang === "ar" ? -280 : 280, behavior: "smooth" });
 
     controls.appendChild(prevBtn);
     controls.appendChild(nextBtn);
     head.appendChild(controls);
 
-    const initialBatch = games.slice(0, 10);
-    initialBatch.forEach(g => track.appendChild(createPortalGameCard(g)));
-    if(games.length > 10){
-      let expanded = false;
-      const expandTrack = () => {
-        if(expanded) return;
-        expanded = true;
-        const frag = document.createDocumentFragment();
-        games.slice(10, 24).forEach(g => frag.appendChild(createPortalGameCard(g)));
-        track.appendChild(frag);
-      };
+    let initialMounted = false;
+    let expanded = false;
+    const mountInitialCards = () => {
+      if(initialMounted) return;
+      initialMounted = true;
+      const frag = document.createDocumentFragment();
+      games.slice(0, 6).forEach(g => frag.appendChild(createPortalGameCard(g)));
+      track.appendChild(frag);
+    };
+    const expandTrack = () => {
+      mountInitialCards();
+      if(expanded || games.length <= 6) return;
+      expanded = true;
+      const frag = document.createDocumentFragment();
+      games.slice(6, 24).forEach(g => frag.appendChild(createPortalGameCard(g)));
+      track.appendChild(frag);
+    };
+
+    prevBtn.onclick = () => {
+      expandTrack();
+      track.scrollBy({ left: currentLang === "ar" ? 280 : -280, behavior: "smooth" });
+    };
+    nextBtn.onclick = () => {
+      expandTrack();
+      track.scrollBy({ left: currentLang === "ar" ? -280 : 280, behavior: "smooth" });
+    };
+
+    if(!lazyLoadCards){
+      mountInitialCards();
+    }else{
+      sec._mountCards = mountInitialCards;
+    }
+    if(games.length > 6){
       track.addEventListener("scroll", expandTrack, { passive: true, once: true });
-      nextBtn.addEventListener("click", expandTrack, { once: true });
-      prevBtn.addEventListener("click", expandTrack, { once: true });
     }
   }
 
@@ -5681,7 +5757,30 @@ function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all"){
   return sec;
 }
 
-function renderOnlineGamesCatalog(){
+let carouselRowObserver = null;
+function observeLazyCarouselSection(sec){
+  if(!sec || typeof sec._mountCards !== "function") return;
+  if(typeof IntersectionObserver !== "function"){
+    sec._mountCards();
+    return;
+  }
+  if(!carouselRowObserver){
+    carouselRowObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if(!entry.isIntersecting) return;
+        const target = entry.target;
+        carouselRowObserver.unobserve(target);
+        if(typeof target._mountCards === "function"){
+          target._mountCards();
+          delete target._mountCards;
+        }
+      });
+    }, { rootMargin: "320px 0px" });
+  }
+  carouselRowObserver.observe(sec);
+}
+
+function renderOnlineGamesCatalog(options = {}){
   const rowsWrap = $("discoveryRowsContainer");
   const onlineKey = `${currentLang}|${activeCategory}|${searchQuery}|${activeSort}|${searchVisibleLimit}|${CATALOG_GAMES.length}`;
   if(lastOnlineCatalogRenderKey === onlineKey && rowsWrap.children.length > 0){
@@ -5748,31 +5847,50 @@ function renderOnlineGamesCatalog(){
   ];
 
   const nonEmptySections = sections.filter(s => s.list.length > 0);
-  const renderToken = (renderOnlineGamesCatalog._token = (renderOnlineGamesCatalog._token || 0) + 1);
-  const firstBatch = nonEmptySections.slice(0, 3);
-  const restSections = nonEmptySections.slice(3);
+  if(options.incrementalHydrate && rowsWrap.children.length > 0 && !hasFilter){
+    const existingByCat = new Map();
+    Array.from(rowsWrap.children).forEach(el => {
+      if(el.dataset?.catId) existingByCat.set(el.dataset.catId, el);
+    });
+    const appendFrag = document.createDocumentFragment();
+    nonEmptySections.forEach((s, idx) => {
+      const existing = existingByCat.get(s.catId);
+      if(existing){
+        const cntEl = existing.querySelector(".section-count");
+        if(cntEl) cntEl.textContent = "(" + s.list.length.toLocaleString() + ")";
+        if(existing._mountCards){
+          const track = existing.querySelector(".games-carousel");
+          existing._mountCards = () => {
+            if(!track || track.children.length > 0) return;
+            const frag = document.createDocumentFragment();
+            s.list.slice(0, 6).forEach(g => frag.appendChild(createPortalGameCard(g)));
+            track.appendChild(frag);
+          };
+        }
+      }else{
+        const sec = buildCarouselSection(s.ar, s.en, s.list, s.catId, idx >= 3);
+        appendFrag.appendChild(sec);
+        if(idx >= 3) observeLazyCarouselSection(sec);
+      }
+    });
+    if(appendFrag.childNodes.length) rowsWrap.appendChild(appendFrag);
+    return;
+  }
 
+  if(carouselRowObserver){
+    carouselRowObserver.disconnect();
+  }
   const rowsFrag = document.createDocumentFragment();
-  firstBatch.forEach(s => rowsFrag.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.catId)));
+  const lazySections = [];
+  nonEmptySections.forEach((s, idx) => {
+    const isLazy = idx >= 3;
+    const sec = buildCarouselSection(s.ar, s.en, s.list, s.catId, isLazy);
+    rowsFrag.appendChild(sec);
+    if(isLazy) lazySections.push(sec);
+  });
   rowsWrap.innerHTML = "";
   rowsWrap.appendChild(rowsFrag);
-
-  if(restSections.length){
-    const appendBatch = (startIdx) => {
-      if(renderOnlineGamesCatalog._token !== renderToken) return;
-      const chunkFrag = document.createDocumentFragment();
-      const endIdx = Math.min(startIdx + 5, restSections.length);
-      for(let i = startIdx; i < endIdx; i++){
-        const s = restSections[i];
-        chunkFrag.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.catId));
-      }
-      rowsWrap.appendChild(chunkFrag);
-      if(endIdx < restSections.length){
-        requestAnimationFrame(() => appendBatch(endIdx));
-      }
-    };
-    requestAnimationFrame(() => appendBatch(0));
-  }
+  lazySections.forEach(observeLazyCarouselSection);
 }
 
 function renderAllGamesCatalog(){
@@ -6586,7 +6704,7 @@ function errorText(error){
   const arMessages = {
     "auth/invalid-api-key": "مفتاح Firebase API غير صحيح.",
     "auth/api-key-not-valid": "مفتاح Firebase API غير صالح.",
-    "auth/operation-not-allowed": "تسجيل الدخول بالبريد الإلكتروني غير مفعّل حاليًا في إعدادات Firebase Authentication. فعّل Email/Password من Firebase Console ثم أعد المحاولة.",
+    "auth/operation-not-allowed": "طريقة تسجيل الدخول هذه غير مفعّلة حاليًا في إعدادات Firebase Authentication.",
     "auth/admin-restricted-operation": "الدخول المجهول مقيد في Firebase Console.",
     "auth/too-many-requests": "محاولات كثيرة متتالية، انتظر دقيقة ثم حاول مجددًا.",
     "auth/network-request-failed": "تحقق من اتصال الإنترنت ثم أعد المحاولة.",
@@ -6616,7 +6734,7 @@ function errorText(error){
   const enMessages = {
     "auth/invalid-api-key": "Invalid Firebase API key.",
     "auth/api-key-not-valid": "Firebase API key is not valid.",
-    "auth/operation-not-allowed": "Email/Password sign-in is not enabled yet in Firebase Authentication. Enable Email/Password in Firebase Console and try again.",
+    "auth/operation-not-allowed": "This sign-in method is not enabled yet in Firebase Authentication.",
     "auth/admin-restricted-operation": "Anonymous sign-in is restricted in Firebase Console.",
     "auth/too-many-requests": "Too many attempts. Please wait a minute and try again.",
     "auth/network-request-failed": "Network error. Check your internet connection.",
@@ -7119,12 +7237,19 @@ function setAuthControlsDisabled(disabled){
 
 async function ensureAuthReady(){
   if(auth) return auth;
+  if(!navigator.onLine){
+    throw new Error(t("offlineBanner"));
+  }
   if(!authReadyPromise){
     authReadyPromise = startApp();
   }
   await authReadyPromise;
   if(!auth){
-    throw new Error(currentLang === "ar" ? "خدمات المصادقة قيد التحميل، حاول بعد لحظة." : "Authentication is still initializing, please retry.");
+    authReadyPromise = startApp();
+    await authReadyPromise;
+  }
+  if(!auth){
+    throw new Error(currentLang === "ar" ? "تعذر تهيئة خدمات المصادقة حاليًا، تحقق من الإنترنت وأعد المحاولة." : "Could not initialize authentication right now. Check connection and retry.");
   }
   return auth;
 }
@@ -7142,6 +7267,10 @@ function updateEmailVerifyBanner(user){
 
 function syncAuthUi(user){
   uid = user ? user.uid : null;
+  try{
+    if(user) localStorage.setItem("zunvora_has_session", "1");
+    else localStorage.removeItem("zunvora_has_session");
+  }catch(_){}
 
   if(user){
     clearAuthFeedback();
@@ -7252,7 +7381,31 @@ async function webGoogleSignInFlow(isUpgrade){
   }
 }
 
+let nativeSignInWatchdog = null;
+function clearNativeSignInWatchdog(){
+  if(nativeSignInWatchdog){
+    clearTimeout(nativeSignInWatchdog);
+    nativeSignInWatchdog = null;
+  }
+}
+function armNativeSignInWatchdog(isUpgrade){
+  clearNativeSignInWatchdog();
+  nativeSignInWatchdog = setTimeout(() => {
+    nativeSignInWatchdog = null;
+    if(!isSigningIn && !authBusy) return;
+    isSigningIn = false;
+    authBusy = false;
+    setAuthControlsDisabled(false);
+    const timeoutMsg = currentLang === "ar"
+      ? "انتهى وقت استجابة Google، يمكنك المحاولة مجددًا أو الدخول كضيف."
+      : "Google Sign-In timed out. Please retry or sign in as Guest.";
+    if(isUpgrade) showNoticeDialog(timeoutMsg);
+    else showAuthFeedback(timeoutMsg, "error");
+  }, 45000);
+}
+
 window.__onNativeGoogleSignIn = async (idToken, accessTokenOrUpgrade, maybeUpgrade) => {
+  clearNativeSignInWatchdog();
   let accessToken = "";
   let isUpgrade = false;
   if(typeof accessTokenOrUpgrade === "boolean"){
@@ -7304,6 +7457,7 @@ window.__onNativeGoogleSignIn = async (idToken, accessTokenOrUpgrade, maybeUpgra
 };
 
 window.__onNativeGoogleSignInCancel = () => {
+  clearNativeSignInWatchdog();
   pendingLoginToast = "";
   isSigningIn = false;
   authBusy = false;
@@ -7311,20 +7465,30 @@ window.__onNativeGoogleSignInCancel = () => {
 };
 
 window.__onNativeGoogleSignInFallback = async (_reason, isUpgrade) => {
+  clearNativeSignInWatchdog();
   await webGoogleSignInFlow(Boolean(isUpgrade));
 };
 
 async function googleSignIn(){
   if(authBusy || isSigningIn) return;
+  if(!navigator.onLine){
+    const msg = t("offlineBanner");
+    showAuthFeedback(msg, "error");
+    showToast(msg, 3500, true);
+    return;
+  }
   clearAuthFeedback();
   isSigningIn = true;
   authBusy = true;
   setAuthControlsDisabled(true);
   if(IS_ANDROID_APP && window.XOAndroidBridge && typeof window.XOAndroidBridge.signInWithGoogle === "function"){
     try{
+      armNativeSignInWatchdog(false);
       window.XOAndroidBridge.signInWithGoogle(false);
       return;
-    }catch(_){}
+    }catch(_){
+      clearNativeSignInWatchdog();
+    }
   }
   await webGoogleSignInFlow(false);
 }
@@ -7463,6 +7627,12 @@ async function refreshVerificationStatus(){
 
 async function guestLogin(){
   if(authBusy) return;
+  if(!navigator.onLine){
+    const msg = t("offlineBanner");
+    showAuthFeedback(msg, "error");
+    showToast(msg, 3500, true);
+    return;
+  }
   clearAuthFeedback();
   try{
     authBusy = true;
@@ -7473,7 +7643,10 @@ async function guestLogin(){
       syncAuthUi(auth.currentUser);
       return;
     }
-    await signInAnonymously(auth);
+    const cred = await signInAnonymously(auth);
+    if(cred?.user){
+      syncAuthUi(cred.user);
+    }
   }catch(error){
     pendingLoginToast = "";
     const msg = errorText(error);
@@ -7492,9 +7665,12 @@ async function upgradeGuestWithGoogle(){
   setAuthControlsDisabled(true);
   if(IS_ANDROID_APP && window.XOAndroidBridge && typeof window.XOAndroidBridge.signInWithGoogle === "function"){
     try{
+      armNativeSignInWatchdog(true);
       window.XOAndroidBridge.signInWithGoogle(true);
       return;
-    }catch(_){}
+    }catch(_){
+      clearNativeSignInWatchdog();
+    }
   }
   await webGoogleSignInFlow(true);
 }
@@ -9050,12 +9226,13 @@ function getConfiguredFnUrl(){
   }
 }
 
-function initRtdbSafely(){
+async function initRtdbSafely(){
   if(rtdb) return rtdb;
-  if(!app || typeof getDatabase !== "function") return null;
+  if(!app) return null;
   const dbUrl = getConfiguredRtdbUrl();
   if(!dbUrl) return null;
   try{
+    await loadRtdbSdk();
     rtdb = getDatabase(app, dbUrl);
     return rtdb;
   }catch(err){
@@ -9074,7 +9251,7 @@ async function syncAndroidApkFcmToken(user, tokenOverride = ""){
   if(!token || token.length < 20 || token.length > 512) return;
   latestAndroidFcmToken = token;
 
-  const database = initRtdbSafely();
+  const database = await initRtdbSafely();
   if(!database) return;
 
   const appVersion = (bridge && typeof bridge.getAppVersion === "function")
@@ -9239,8 +9416,8 @@ function renderAdminNotificationLogs(logsObj){
   }
 }
 
-function startAdminRtdbListeners(){
-  const database = initRtdbSafely();
+async function startAdminRtdbListeners(){
+  const database = await initRtdbSafely();
   if(!database || !isAdminSession) return;
   if(!unsubscribeApkDevices){
     unsubscribeApkDevices = onValue(rtdbRef(database, "apkDevices"), snap => {
@@ -9309,7 +9486,7 @@ if($("adminSaveEndpointsBtn")){
 }
 if($("adminNotifyRefreshBtn")){
   $("adminNotifyRefreshBtn").onclick = async () => {
-    const database = initRtdbSafely();
+    const database = await initRtdbSafely();
     if(!database){
       showAdminNotifyFeedback("أدخل رابط Firebase Realtime Database أولًا.", true);
       return;
@@ -9482,9 +9659,18 @@ function schedulePostPaintWork(){
   if(IS_ANDROID_APP){
     setTimeout(() => startMusicIfAllowed(), 900);
   }
-  setTimeout(() => {
+  const triggerCatalogOnce = () => {
+    window.removeEventListener("scroll", triggerCatalogOnce);
+    window.removeEventListener("pointerdown", triggerCatalogOnce);
     ensureExternalCatalogsHydrated();
-  }, 900);
+  };
+  window.addEventListener("scroll", triggerCatalogOnce, { passive: true, once: true });
+  window.addEventListener("pointerdown", triggerCatalogOnce, { passive: true, once: true });
+  if(typeof window.requestIdleCallback === "function"){
+    setTimeout(() => window.requestIdleCallback(() => ensureExternalCatalogsHydrated(), { timeout: 2500 }), 2600);
+  }else{
+    setTimeout(() => ensureExternalCatalogsHydrated(), 4200);
+  }
   setTimeout(() => {
     if(activeSection === "all") renderAllGamesCatalog();
     if(activeSection === "multiplayer") renderHtml5MultiplayerSlot();
@@ -9520,7 +9706,7 @@ async function startApp(){
 
     app = initializeApp(firebaseConfig);
     db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
-    initRtdbSafely();
+    if(getConfiguredRtdbUrl()) initRtdbSafely().catch(() => {});
     auth = getAuth(app);
     auth.languageCode = currentLang;
 
@@ -9528,13 +9714,17 @@ async function startApp(){
     googleProvider.setCustomParameters({ prompt: "select_account" });
 
     try{
-      await setPersistence(auth, browserLocalPersistence);
+      await Promise.race([
+        setPersistence(auth, browserLocalPersistence),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("PERSISTENCE_TIMEOUT")), 1400))
+      ]);
     }catch(_){
       try{
-        await setPersistence(auth, browserSessionPersistence);
-      }catch(__){
-        try{ await setPersistence(auth, inMemoryPersistence); }catch(___){}
-      }
+        await Promise.race([
+          setPersistence(auth, browserSessionPersistence),
+          new Promise(res => setTimeout(res, 600))
+        ]);
+      }catch(__){}
     }
 
     onAuthStateChanged(auth, user => {
@@ -9551,22 +9741,28 @@ async function startApp(){
         showToast(msg, 4000, true);
       }
     });
-
-    testConnection().catch(() => {});
   }catch(error){
-    showToast(errorText(error), 0, true);
+    authReadyPromise = null;
+    auth = null;
+    showToast(errorText(error), 4000, true);
     console.error("Firebase startup error:", error);
   }
 }
 
 const triggerAuthBoot = () => {
   if(!authReadyPromise) authReadyPromise = startApp();
+  return authReadyPromise;
 };
-if(IS_ANDROID_APP || window.location.hash === "#multiplayer" || window.location.search.includes("room=") || window.location.search.includes("auth=")){
-  setTimeout(triggerAuthBoot, 120);
-}else{
-  window.addEventListener("pointerdown", triggerAuthBoot, { passive: true, once: true });
-  setTimeout(triggerAuthBoot, 1600);
+["headerAccountBtn", "openRankHistoryBtn", "topNavMultiBtn", "drawerMultiBtn", "dockMultiBtn", "ssrHeroMultiBtn"].forEach(id => {
+  const el = $(id);
+  if(el) el.addEventListener("pointerdown", triggerAuthBoot, { passive: true, once: true });
+});
+let hasSavedSessionHint = false;
+try{
+  hasSavedSessionHint = localStorage.getItem("zunvora_has_session") === "1";
+}catch(_){}
+if(IS_ANDROID_APP || window.location.hash === "#multiplayer" || window.location.search.includes("room=") || window.location.search.includes("auth=") || window.location.search.includes("account=") || hasSavedSessionHint){
+  setTimeout(triggerAuthBoot, 150);
 }
 </script>
 </body>

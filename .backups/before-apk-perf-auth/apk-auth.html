@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#060913">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>ZUNVORA — Google Sign-In</title>
+<style>
+  body{
+    margin:0;
+    min-height:100vh;
+    display:grid;
+    place-items:center;
+    padding:18px;
+    background:radial-gradient(circle at 50% 0%,#162544 0,#060913 65%);
+    color:#f8fafc;
+    font-family:Arial,sans-serif;
+    text-align:center;
+  }
+  .box{
+    width:100%;
+    max-width:410px;
+    background:rgba(15,23,42,0.95);
+    border:1px solid #263452;
+    border-radius:22px;
+    padding:24px 18px;
+    box-shadow:0 20px 55px rgba(0,0,0,0.55);
+  }
+  h1{margin:6px 0;color:#fbbf24;font-size:24px;letter-spacing:1.5px}
+  p{color:#cbd5e1;font-size:14px;line-height:1.7;margin:8px 0 16px}
+  .btn{
+    display:block;
+    width:100%;
+    padding:14px 16px;
+    margin:8px 0;
+    border:0;
+    border-radius:13px;
+    font-size:15px;
+    font-weight:bold;
+    text-decoration:none;
+    cursor:pointer;
+    background:linear-gradient(135deg,#f59e0b,#fbbf24);
+    color:#0f172a;
+  }
+  .btn.secondary{
+    background:#1e293b;
+    color:#f8fafc;
+    border:1px solid #334155;
+  }
+</style>
+</head>
+<body>
+  <div class="box">
+    <h1>ZUNVORA</h1>
+    <p id="statusMsg">جارٍ الاتصال بحساب Google الخاص بك وإرجاعك إلى التطبيق...</p>
+    <button id="continueGoogleBtn" class="btn" type="button" hidden>متابعة الدخول بحساب Google</button>
+    <a id="returnAppBtn" class="btn" href="zunvora://auth-callback" hidden>العودة إلى تطبيق ZUNVORA</a>
+    <a class="btn secondary" href="zunvora://auth-callback?cancelled=1">إلغاء والعودة للتطبيق</a>
+  </div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  signInWithRedirect,
+  getRedirectResult
+} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+
+const statusEl = document.getElementById("statusMsg");
+const continueBtn = document.getElementById("continueGoogleBtn");
+const returnBtn = document.getElementById("returnAppBtn");
+
+const params = new URLSearchParams(window.location.search);
+const state = params.get("state") || sessionStorage.getItem("zunvora_apk_auth_state") || "";
+const upgrade = params.get("upgrade") || sessionStorage.getItem("zunvora_apk_auth_upgrade") || "0";
+if(state) sessionStorage.setItem("zunvora_apk_auth_state", state);
+sessionStorage.setItem("zunvora_apk_auth_upgrade", upgrade);
+
+function buildCallbackUrl(idToken, accessToken){
+  const q = new URLSearchParams();
+  if(state) q.set("state", state);
+  if(idToken) q.set("idToken", idToken);
+  if(accessToken) q.set("accessToken", accessToken);
+  q.set("upgrade", upgrade);
+  return "zunvora://auth-callback?" + q.toString();
+}
+
+function finishToApp(cred){
+  const idToken = cred?.idToken || "";
+  const accessToken = cred?.accessToken || "";
+  if(!idToken && !accessToken){
+    statusEl.textContent = "تعذر استلام رمز المصادقة من Google. اضغط الزر بالأسفل لإعادة المحاولة.";
+    continueBtn.hidden = false;
+    return;
+  }
+  const cb = buildCallbackUrl(idToken, accessToken);
+  statusEl.textContent = "تم اختيار حساب Google بنجاح! جارٍ فتح تطبيق ZUNVORA...";
+  returnBtn.href = cb;
+  returnBtn.hidden = false;
+  continueBtn.hidden = true;
+  window.location.replace(cb);
+}
+
+async function initApkAuth(){
+  try{
+    const res = await fetch("/firebase-applet-config.json", { cache: "no-store" });
+    const firebaseConfig = await res.json();
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+
+    continueBtn.onclick = async () => {
+      continueBtn.disabled = true;
+      statusEl.textContent = "يرجى اختيار حساب Google للمتابعة...";
+      try{
+        const popupRes = await signInWithPopup(auth, provider);
+        const cred = GoogleAuthProvider.credentialFromResult(popupRes);
+        finishToApp(cred);
+      }catch(err){
+        continueBtn.disabled = false;
+        if(err?.code === "auth/popup-blocked" || err?.code === "auth/operation-not-supported-in-this-environment"){
+          await signInWithRedirect(auth, provider);
+          return;
+        }
+        statusEl.textContent = "حدث خطأ: " + (err?.message || err?.code || "تعذر إكمال الدخول");
+      }
+    };
+
+    const redirectRes = await getRedirectResult(auth);
+    if(redirectRes && redirectRes.user){
+      const cred = GoogleAuthProvider.credentialFromResult(redirectRes);
+      finishToApp(cred);
+      return;
+    }
+
+    const startedKey = "zunvora_apk_started_" + (state || "default");
+    if(!sessionStorage.getItem(startedKey)){
+      sessionStorage.setItem(startedKey, "1");
+      statusEl.textContent = "جارٍ فتح قائمة حسابات Google...";
+      await signInWithRedirect(auth, provider);
+      return;
+    }
+
+    statusEl.textContent = "اضغط الزر بالأسفل لاختيار حساب Google الخاص بك:";
+    continueBtn.hidden = false;
+  }catch(err){
+    statusEl.textContent = "تعذر تجهيز الدخول: " + (err?.message || "تحقق من الإنترنت");
+    continueBtn.hidden = false;
+  }
+}
+
+initApkAuth();
+</script>
+</body>
+</html>

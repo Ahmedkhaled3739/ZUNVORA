@@ -31,13 +31,25 @@
   X-Content-Type-Options: nosniff
 
 /assets/*.json
-  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
   X-Content-Type-Options: nosniff
 
 /manifest.webmanifest
-  Cache-Control: public, max-age=86400
+  Cache-Control: public, max-age=604800
   X-Content-Type-Options: nosniff
 
 /PROMO_VIDEO/*
-  Cache-Control: public, max-age=604800
+  Cache-Control: public, max-age=31536000, immutable
+  X-Content-Type-Options: nosniff
+
+/zunvora.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="zunvora.apk"
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+
+/APK_DOWNLOAD/zunvora.apk
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment; filename="zunvora.apk"
+  Cache-Control: no-cache
   X-Content-Type-Options: nosniff
