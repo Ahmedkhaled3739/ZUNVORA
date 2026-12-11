@@ -200,7 +200,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
   text-decoration:none;
   white-space:nowrap;
   flex-shrink:0;
-  animation:zunvoraEntrance .7s var(--ease) both;
 }
 .brand-svg-emblem{
   width:38px;
@@ -254,6 +253,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
 @keyframes zunvoraSheen{
   0%,100%{background-position:100% 50%}
   50%{background-position:0% 50%}
+}
+@media(prefers-reduced-motion:reduce){
+  .brand-svg-emblem,.brand-wordmark{animation:none!important}
 }
 @media(max-width:460px){
   .brand-svg-emblem{width:32px;height:32px}
@@ -1924,7 +1926,7 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 .gsi-material-button-icon{width:20px;height:20px;flex-shrink:0}
 
 .modal-backdrop{
-  position:fixed;inset:0;background:rgba(3,5,16,0.78);backdrop-filter:blur(10px);
+  position:fixed;inset:0;background:rgba(3,5,16,0.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   display:grid;place-items:center;padding:16px;z-index:999;
   animation:fadeOverlayIn .2s var(--ease);
 }
@@ -1939,7 +1941,7 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   from{opacity:0;transform:translateY(14px) scale(0.95)}
   to{opacity:1;transform:translateY(0) scale(1)}
 }
-.modal-box h3{margin:0 0 8px;color:#e0e7ff;font-size:18px}
+.modal-box h2,.modal-box h3{margin:0 0 8px;color:#e0e7ff;font-size:18px}
 .modal-box p{margin:0 0 14px;color:var(--text);font-size:14px;line-height:1.7}
 .modal-actions{display:flex;gap:8px}
 .modal-actions button{margin:0}
@@ -2060,7 +2062,7 @@ html.android-app .modal-box.auth-box{
   padding:16px 14px;
   border-radius:22px;
 }
-html.android-app .modal-box.auth-box h3{
+html.android-app .modal-box.auth-box h2,html.android-app .modal-box.auth-box h3{
   font-size:17px;
   margin-bottom:4px;
 }
@@ -2277,13 +2279,13 @@ html.android-app #authScreen .card{
     </nav>
 
     <div class="header-actions">
-      <button id="musicToggleBtn" class="icon-pill-btn" type="button" aria-pressed="false" title="Egzod - Royalty">
-        <svg id="musicIconOn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+      <button id="musicToggleBtn" class="icon-pill-btn" type="button" aria-pressed="false" aria-label="تبديل موسيقى الخلفية" title="Egzod - Royalty">
+        <svg id="musicIconOn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
           <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
           <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
         </svg>
-        <svg id="musicIconOff" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" hidden>
+        <svg id="musicIconOff" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <line x1="23" y1="9" x2="17" y2="15"></line>
           <line x1="17" y1="9" x2="23" y2="15"></line>
@@ -2472,7 +2474,7 @@ html.android-app #authScreen .card{
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </span>
-          <input id="gameSearchInput" class="search-input" type="search" placeholder="ابحث عن لعبة بالاسم أو التصنيف...">
+          <input id="gameSearchInput" class="search-input" type="search" aria-label="ابحث عن لعبة بالاسم أو التصنيف" placeholder="ابحث عن لعبة بالاسم أو التصنيف...">
           <button id="searchClearBtn" class="search-clear-btn" type="button" hidden aria-label="Clear search">✕</button>
         </div>
 
@@ -2529,8 +2531,8 @@ html.android-app #authScreen .card{
           <h2 id="inlinePromoTitle" class="inline-promo-title">شاهد الفيديو الترويجي لمنصة ZUNVORA (9:16 تيك توك و4K)</h2>
           <p id="inlinePromoDesc" class="inline-promo-desc">فيديو تعريفي بمقاس تيك توك (9:16) يعرض لقطات حقيقية من داخل الموقع والألعاب والغرف الجماعية مع تعليق صوتي عربي كامل، مع خيار التبديل لنسخة 4K الأفقية.</p>
           <div class="inline-promo-tabs" role="tablist" aria-label="Video format">
-            <button id="homePromoTabTiktok" class="inline-promo-tab active" type="button">تيك توك / ريلز (9:16)</button>
-            <button id="homePromoTab4k" class="inline-promo-tab" type="button">شاشة كاملة 4K (16:9)</button>
+            <button id="homePromoTabTiktok" class="inline-promo-tab active" type="button" role="tab" aria-selected="true">تيك توك / ريلز (9:16)</button>
+            <button id="homePromoTab4k" class="inline-promo-tab" type="button" role="tab" aria-selected="false">شاشة كاملة 4K (16:9)</button>
           </div>
           <div class="inline-promo-actions">
             <button id="homePromoPlayBtn" class="play-primary-btn" type="button">▶ تشغيل الفيديو بالصوت الآن</button>
@@ -2561,7 +2563,7 @@ html.android-app #authScreen .card{
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </span>
-          <input id="allGamesSearchInput" class="search-input" type="search" placeholder="ابحث داخل جميع الألعاب بالاسم أو التصنيف أو المطور...">
+          <input id="allGamesSearchInput" class="search-input" type="search" aria-label="ابحث داخل جميع الألعاب" placeholder="ابحث داخل جميع الألعاب بالاسم أو التصنيف أو المطور...">
           <button id="allGamesClearBtn" class="search-clear-btn" type="button" hidden aria-label="Clear search">✕</button>
         </div>
 
@@ -2690,14 +2692,14 @@ html.android-app #authScreen .card{
             <button id="lobbyModeSignIn" class="auth-mode-btn active" type="button">تسجيل الدخول</button>
             <button id="lobbyModeSignUp" class="auth-mode-btn" type="button">إنشاء حساب</button>
           </div>
-          <input id="lobbyNameInput" class="auth-field" type="text" maxlength="40" autocomplete="name" placeholder="اسم اللاعب (اختياري)" hidden>
-          <input id="lobbyEmailInput" class="auth-field" type="email" autocomplete="email" placeholder="البريد الإلكتروني" dir="ltr" required>
+          <input id="lobbyNameInput" class="auth-field" type="text" maxlength="40" autocomplete="name" aria-label="اسم اللاعب" placeholder="اسم اللاعب (اختياري)" hidden>
+          <input id="lobbyEmailInput" class="auth-field" type="email" autocomplete="email" aria-label="البريد الإلكتروني" placeholder="البريد الإلكتروني" dir="ltr" required>
           <div id="lobbyPassWrap" class="auth-field-wrap">
-            <input id="lobbyPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
+            <input id="lobbyPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" aria-label="كلمة المرور" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
             <button id="lobbyPassToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
           </div>
           <div id="lobbyPassConfirmWrap" class="auth-field-wrap" hidden>
-            <input id="lobbyPassConfirmInput" class="auth-field" type="password" autocomplete="new-password" minlength="6" placeholder="تأكيد كلمة المرور" dir="ltr">
+            <input id="lobbyPassConfirmInput" class="auth-field" type="password" autocomplete="new-password" minlength="6" aria-label="تأكيد كلمة المرور" placeholder="تأكيد كلمة المرور" dir="ltr">
             <button id="lobbyPassConfirmToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
           </div>
           <p id="lobbyResetHint" class="auth-reset-hint" hidden>أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.</p>
@@ -2766,7 +2768,7 @@ html.android-app #authScreen .card{
       <div id="rejoinCard" class="card" hidden>
         <h2 id="rejoinTitle">غرفتك السابقة</h2>
         <p class="small" id="rejoinHint"></p>
-        <button id="rejoinRoom" type="button"></button>
+        <button id="rejoinRoom" type="button" aria-label="العودة إلى الغرفة السابقة"></button>
       </div>
 
       <div class="card">
@@ -2776,7 +2778,7 @@ html.android-app #authScreen .card{
 
         <div id="joinDivider" class="divider">أو الانضمام بكود</div>
         <div class="join-row">
-          <input id="roomCode" inputmode="numeric" maxlength="12" placeholder="اكتب كود الغرفة" dir="ltr">
+          <input id="roomCode" inputmode="numeric" maxlength="12" aria-label="كود الغرفة" placeholder="اكتب كود الغرفة" dir="ltr">
           <button id="join" type="button">دخول</button>
         </div>
       </div>
@@ -2864,7 +2866,7 @@ html.android-app #authScreen .card{
 <!-- نافذة تسجيل الدخول السريعة من الشريط العلوي -->
 <div id="authModalBackdrop" class="modal-backdrop" hidden>
   <div class="modal-box auth-box" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
-    <h3 id="authModalTitle">حسابك في ZUNVORA</h3>
+    <h2 id="authModalTitle">حسابك في ZUNVORA</h2>
     <p id="authModalDesc" class="small">ادخل بحساب Google أو البريد الإلكتروني لحفظ الآيدي والتقييم وسجل المباريات، أو ادخل كضيف.</p>
     <div id="modalAuthFeedback" class="auth-feedback" role="alert" hidden></div>
 
@@ -2888,14 +2890,14 @@ html.android-app #authScreen .card{
         <button id="modalModeSignIn" class="auth-mode-btn active" type="button">تسجيل الدخول</button>
         <button id="modalModeSignUp" class="auth-mode-btn" type="button">إنشاء حساب</button>
       </div>
-      <input id="modalNameInput" class="auth-field" type="text" maxlength="40" autocomplete="name" placeholder="اسم اللاعب (اختياري)" hidden>
-      <input id="modalEmailInput" class="auth-field" type="email" autocomplete="email" placeholder="البريد الإلكتروني" dir="ltr" required>
+      <input id="modalNameInput" class="auth-field" type="text" maxlength="40" autocomplete="name" aria-label="اسم اللاعب" placeholder="اسم اللاعب (اختياري)" hidden>
+      <input id="modalEmailInput" class="auth-field" type="email" autocomplete="email" aria-label="البريد الإلكتروني" placeholder="البريد الإلكتروني" dir="ltr" required>
       <div id="modalPassWrap" class="auth-field-wrap">
-        <input id="modalPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
+        <input id="modalPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" aria-label="كلمة المرور" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
         <button id="modalPassToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
       </div>
       <div id="modalPassConfirmWrap" class="auth-field-wrap" hidden>
-        <input id="modalPassConfirmInput" class="auth-field" type="password" autocomplete="new-password" minlength="6" placeholder="تأكيد كلمة المرور" dir="ltr">
+        <input id="modalPassConfirmInput" class="auth-field" type="password" autocomplete="new-password" minlength="6" aria-label="تأكيد كلمة المرور" placeholder="تأكيد كلمة المرور" dir="ltr">
         <button id="modalPassConfirmToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
       </div>
       <p id="modalResetHint" class="auth-reset-hint" hidden>أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.</p>
@@ -2912,7 +2914,7 @@ html.android-app #authScreen .card{
 <!-- نافذة التنبيهات والتأكيد -->
 <div id="dialogBackdrop" class="modal-backdrop" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
-    <h3 id="dialogTitle">تنبيه</h3>
+    <h2 id="dialogTitle">تنبيه</h2>
     <p id="dialogText"></p>
     <div class="modal-actions">
       <button id="dialogConfirm" type="button">موافق</button>
@@ -2924,7 +2926,7 @@ html.android-app #authScreen .card{
 <!-- نافذة التقييم والمستويات وسجل المباريات -->
 <div id="profileBackdrop" class="modal-backdrop" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
-    <h3 id="profileModalTitle">التقييم وسجل المباريات</h3>
+    <h2 id="profileModalTitle">التقييم وسجل المباريات</h2>
     <div id="profileModalBody"></div>
     <div class="modal-actions">
       <button id="closeProfileModalBtn" class="secondary" type="button">إغلاق</button>
@@ -4756,6 +4758,7 @@ function updateMusicUi(){
   const stateTxt = isMusicMuted ? t("musicClosed") : t("musicOpen");
   label.textContent = stateTxt;
   drawerBtn.textContent = stateTxt;
+  btn.setAttribute("aria-label", (currentLang === "ar" ? "موسيقى الخلفية: " : "Background music: ") + stateTxt);
   sub.textContent = isMusicMuted
     ? t("musicSubMuted")
     : (activePlaying ? t("musicSubPlaying") : t("musicSubReady"));
@@ -5380,7 +5383,10 @@ function renderCategoryTabs(){
   defs.forEach(cat => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "cat-tab" + (activeCategory === cat.id ? " active" : "");
+    const isSel = activeCategory === cat.id;
+    btn.className = "cat-tab" + (isSel ? " active" : "");
+    btn.setAttribute("role", "tab");
+    btn.setAttribute("aria-selected", isSel ? "true" : "false");
     btn.textContent = currentLang === "ar" ? cat.ar : cat.en;
     btn.onclick = () => {
       activeCategory = cat.id;
@@ -5398,7 +5404,10 @@ function renderCategoryTabs(){
     defs.forEach(cat => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "cat-tab" + (allGamesCategory === cat.id ? " active" : "");
+      const isSelAll = allGamesCategory === cat.id;
+      btn.className = "cat-tab" + (isSelAll ? " active" : "");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", isSelAll ? "true" : "false");
       btn.textContent = currentLang === "ar" ? cat.ar : cat.en;
       btn.onclick = () => {
         allGamesCategory = cat.id;
@@ -5630,14 +5639,32 @@ function renderOnlineGamesCatalog(){
     { ar: "جميع الألعاب", en: "All Games", list: sortedAll, catId: "all" }
   ];
 
+  const nonEmptySections = sections.filter(s => s.list.length > 0);
+  const renderToken = (renderOnlineGamesCatalog._token = (renderOnlineGamesCatalog._token || 0) + 1);
+  const firstBatch = nonEmptySections.slice(0, 3);
+  const restSections = nonEmptySections.slice(3);
+
   const rowsFrag = document.createDocumentFragment();
-  sections.forEach(s => {
-    if(s.list.length > 0){
-      rowsFrag.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.catId));
-    }
-  });
+  firstBatch.forEach(s => rowsFrag.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.catId)));
   rowsWrap.innerHTML = "";
   rowsWrap.appendChild(rowsFrag);
+
+  if(restSections.length){
+    const appendBatch = (startIdx) => {
+      if(renderOnlineGamesCatalog._token !== renderToken) return;
+      const chunkFrag = document.createDocumentFragment();
+      const endIdx = Math.min(startIdx + 5, restSections.length);
+      for(let i = startIdx; i < endIdx; i++){
+        const s = restSections[i];
+        chunkFrag.appendChild(buildCarouselSection(s.ar, s.en, s.list, s.catId));
+      }
+      rowsWrap.appendChild(chunkFrag);
+      if(endIdx < restSections.length){
+        requestAnimationFrame(() => appendBatch(endIdx));
+      }
+    };
+    requestAnimationFrame(() => appendBatch(0));
+  }
 }
 
 function renderAllGamesCatalog(){
@@ -6216,6 +6243,7 @@ function applyLanguage(){
   $("allGamesTitle").textContent = t("allGamesTitle");
   $("allGamesSubtitle").textContent = t("allGamesSubtitle");
   $("allGamesSearchInput").placeholder = t("allGamesSearchPlaceholder");
+  $("allGamesSearchInput").setAttribute("aria-label", t("allGamesSearchPlaceholder"));
   $("allGamesSortLabel").textContent = t("sortLabel");
   const allSortSel = $("allGamesSortSelect");
   if(allSortSel && allSortSel.options.length >= 5){
@@ -6227,6 +6255,7 @@ function applyLanguage(){
   }
 
   $("gameSearchInput").placeholder = t("searchPlaceholder");
+  $("gameSearchInput").setAttribute("aria-label", t("searchPlaceholder"));
   $("sortLabel").textContent = t("sortLabel");
   const sortSel = $("sortSelect");
   if(sortSel && sortSel.options.length >= 4){
@@ -6256,9 +6285,13 @@ function applyLanguage(){
   $("lobbyModeSignIn").textContent = t("emailSignInTab");
   $("lobbyModeSignUp").textContent = t("emailSignUpTab");
   $("lobbyNameInput").placeholder = t("namePlaceholder");
+  $("lobbyNameInput").setAttribute("aria-label", t("namePlaceholder"));
   $("lobbyEmailInput").placeholder = t("emailPlaceholder");
+  $("lobbyEmailInput").setAttribute("aria-label", t("emailPlaceholder"));
   $("lobbyPassInput").placeholder = t("passPlaceholder");
+  $("lobbyPassInput").setAttribute("aria-label", t("passPlaceholder"));
   $("lobbyPassConfirmInput").placeholder = t("passConfirmPlaceholder");
+  $("lobbyPassConfirmInput").setAttribute("aria-label", t("passConfirmPlaceholder"));
   $("lobbyResetHint").textContent = t("resetHintText");
   $("lobbyResetPassBtn").textContent = lobbyEmailMode === "reset" ? t("backToSignIn") : t("forgotPass");
   $("lobbyEmailSubmitBtn").textContent = lobbyEmailMode === "signup"
@@ -6274,9 +6307,13 @@ function applyLanguage(){
   $("modalModeSignIn").textContent = t("emailSignInTab");
   $("modalModeSignUp").textContent = t("emailSignUpTab");
   $("modalNameInput").placeholder = t("namePlaceholder");
+  $("modalNameInput").setAttribute("aria-label", t("namePlaceholder"));
   $("modalEmailInput").placeholder = t("emailPlaceholder");
+  $("modalEmailInput").setAttribute("aria-label", t("emailPlaceholder"));
   $("modalPassInput").placeholder = t("passPlaceholder");
+  $("modalPassInput").setAttribute("aria-label", t("passPlaceholder"));
   $("modalPassConfirmInput").placeholder = t("passConfirmPlaceholder");
+  $("modalPassConfirmInput").setAttribute("aria-label", t("passConfirmPlaceholder"));
   $("modalResetHint").textContent = t("resetHintText");
   $("modalResetPassBtn").textContent = modalEmailMode === "reset" ? t("backToSignIn") : t("forgotPass");
   $("modalEmailSubmitBtn").textContent = modalEmailMode === "signup"
@@ -6300,11 +6337,13 @@ function applyLanguage(){
   $("cancelMatchBtn").textContent = t("cancelSearch");
 
   $("rejoinTitle").textContent = t("rejoinTitle");
+  $("rejoinRoom")?.setAttribute("aria-label", t("rejoinTitle"));
   $("privateRoomHeading").textContent = t("privateRoom");
   $("privateRoomDesc").textContent = t("privateRoomDesc");
   $("create").textContent = t("createRoom");
   $("joinDivider").textContent = t("joinOr");
   $("roomCode").placeholder = t("roomCodePlaceholder");
+  $("roomCode").setAttribute("aria-label", t("roomCodePlaceholder"));
   $("join").textContent = t("joinBtn");
 
   $("gameScreenTitle").textContent = t("gameScreenTitle");
@@ -8835,8 +8874,14 @@ function syncInlinePromoMode(shouldPlay = false){
   const relSrc = is4k ? "/PROMO_VIDEO/zunvora-promo-4k.mp4" : "/PROMO_VIDEO/zunvora-tiktok-9x16.mp4";
   const dlName = is4k ? "ZUNVORA-Promo-4K.mp4" : "ZUNVORA-TikTok-9x16.mp4";
   stage.classList.toggle("landscape", is4k);
-  if(tabTt) tabTt.classList.toggle("active", !is4k);
-  if(tab4k) tab4k.classList.toggle("active", is4k);
+  if(tabTt){
+    tabTt.classList.toggle("active", !is4k);
+    tabTt.setAttribute("aria-selected", !is4k ? "true" : "false");
+  }
+  if(tab4k){
+    tab4k.classList.toggle("active", is4k);
+    tab4k.setAttribute("aria-selected", is4k ? "true" : "false");
+  }
   if(dlLink){
     dlLink.href = relSrc;
     dlLink.setAttribute("download", dlName);
@@ -8971,6 +9016,11 @@ function routeFromHash(){
     }
   }
   setActivePortalSection("online", { skipHash: true });
+  if(qParam){
+    lastOnlineCatalogRenderKey = "";
+    renderOnlineGamesCatalog();
+    ensureExternalCatalogsHydrated();
+  }
 }
 
 window.addEventListener("hashchange", routeFromHash);
