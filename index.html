@@ -43,9 +43,12 @@
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='55%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1120'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M18 20h28L24 44h22' fill='none' stroke='url(%23g)' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" as="image" href="/assets/icons/hero_moto_x3m.webp" fetchpriority="high" type="image/webp">
+<link rel="dns-prefetch" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="dns-prefetch" href="https://www.gstatic.com">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=optional" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Outfit:wght@600;700;800&display=optional"></noscript>
 
 <style>
 :root{
@@ -98,30 +101,22 @@ body{
 body::before,body::after{
   content:"";
   position:fixed;
-  width:440px;
-  height:440px;
+  width:420px;
+  height:420px;
   border-radius:50%;
-  filter:blur(100px);
-  opacity:0.24;
+  opacity:0.20;
   pointer-events:none;
   z-index:0;
-  animation:auroraFloat 18s ease-in-out infinite alternate;
 }
 body::before{
-  top:-150px;
-  inset-inline-start:-110px;
-  background:radial-gradient(circle, rgba(34,211,238,0.82), rgba(167,139,250,0.32) 55%, transparent 72%);
+  top:-140px;
+  inset-inline-start:-100px;
+  background:radial-gradient(circle, rgba(34,211,238,0.42), rgba(167,139,250,0.16) 52%, transparent 72%);
 }
 body::after{
-  bottom:-160px;
-  inset-inline-end:-120px;
-  background:radial-gradient(circle, rgba(167,139,250,0.75), rgba(45,212,191,0.26) 55%, transparent 72%);
-  animation-delay:-7s;
-}
-@keyframes auroraFloat{
-  0%{transform:translate3d(0,0,0) scale(1)}
-  50%{transform:translate3d(26px,-18px,0) scale(1.08)}
-  100%{transform:translate3d(-18px,22px,0) scale(0.95)}
+  bottom:-150px;
+  inset-inline-end:-110px;
+  background:radial-gradient(circle, rgba(167,139,250,0.38), rgba(45,212,191,0.14) 52%, transparent 72%);
 }
 header,main,footer{position:relative;z-index:1}
 
@@ -812,12 +807,12 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   overflow:hidden;
   margin-bottom:20px;
   box-shadow:var(--glass-highlight), 0 24px 56px rgba(0,0,0,0.48), 0 0 32px rgba(167,139,250,0.1);
-  animation:cardReveal .45s var(--ease);
 }
 @media(min-width:860px){
   .hero-spotlight{
     grid-template-columns:1.05fr 1fr;
     align-items:stretch;
+    min-height:310px;
   }
 }
 .hero-content{
@@ -913,9 +908,16 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 
 .hero-media{
   position:relative;
-  min-height:220px;
+  aspect-ratio:16/9;
+  min-height:190px;
   background:#070b1e;
   overflow:hidden;
+}
+@media(min-width:860px){
+  .hero-media{
+    aspect-ratio:auto;
+    min-height:310px;
+  }
 }
 .hero-media img{
   width:100%;
@@ -1028,6 +1030,7 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   display:flex;
   align-items:center;
   gap:8px;
+  min-height:46px;
   overflow-x:auto;
   padding:2px 2px 4px;
   scrollbar-width:none;
@@ -1059,6 +1062,9 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 }
 
 /* صفوف الألعاب الأفقية القابلة للتمرير */
+#discoveryRowsContainer:empty{
+  min-height:760px;
+}
 .game-section{
   margin-bottom:26px;
   content-visibility:auto;
@@ -2351,7 +2357,7 @@ html.android-app #authScreen .card{
   </div>
 </header>
 
-<audio id="bgMusic" loop preload="auto" playsinline>
+<audio id="bgMusic" loop preload="none" playsinline>
   <source src="/assets/royalty.mp3" type="audio/mpeg">
   <source src="https://audio.ncs.io/royalty/original-34b6a41e.mp3" type="audio/mpeg">
 </audio>
@@ -2521,7 +2527,22 @@ html.android-app #authScreen .card{
   <!-- 1. قسم ONLINE GAMES (يفتح افتراضيًا عند دخول الموقع) -->
   <section id="onlineGamesView">
     <!-- لعبة مميزة في أعلى الصفحة -->
-    <div id="heroSpotlight" class="hero-spotlight"></div>
+    <div id="heroSpotlight" class="hero-spotlight" data-ssr-game="playgama-moto-x3m">
+      <div class="hero-content">
+        <div class="hero-kicker">ZUNVORA · YOUR WORLD OF GAMES</div>
+        <h1 class="hero-title">موتو إكس 3 إم (Moto X3M)</h1>
+        <p class="hero-desc">انطلق بدراجتك النارية عبر مسارات العقبات والقفزات المثيرة، ونفّذ حركات بهلوانية في الهواء لتحقيق أسرع وقت!</p>
+        <div class="hero-meta">Playgama · Racing · Action · Arcade · فردية · قد تتضمن إعلانات المزوّد · أفقي (16:9)</div>
+        <div class="hero-actions">
+          <button id="ssrHeroPlayBtn" class="play-primary-btn" type="button">▶ PLAY الآن</button>
+          <button id="ssrHeroMultiBtn" class="ghost-action-btn" type="button">MULTIPLAYER</button>
+          <button id="ssrHeroNextBtn" class="ghost-action-btn" type="button">↻ لعبة أخرى</button>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="/assets/icons/hero_moto_x3m.webp" alt="موتو إكس 3 إم (Moto X3M)" width="640" height="360" fetchpriority="high" loading="eager" decoding="sync" onerror="this.onerror=null;this.src='https://static.playgama.com/p-img/pg/moto-x3m/big_preview/6863e1c77f624087bae1d217cdf4c240_og.jpg'">
+      </div>
+    </div>
 
     <!-- مربع البحث والفرز والتصنيفات داخل ONLINE GAMES -->
     <div class="discovery-toolbar">
@@ -3029,56 +3050,34 @@ html.android-app #authScreen .card{
 </div>
 
 <script type="module">
-import { initializeApp }
-from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+let initializeApp;
+let getFirestore, doc, getDoc, getDocFromServer, runTransaction, onSnapshot, collection, query, limit, getDocs, serverTimestamp;
+let getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence;
+let getDatabase, rtdbRef, rtdbSet, rtdbGet, onValue, rtdbQuery, limitToLast, rtdbServerTimestamp;
+let firebaseSdksPromise = null;
 
-import {
-  getFirestore,
-  doc,
-  getDoc,
-  getDocFromServer,
-  runTransaction,
-  onSnapshot,
-  collection,
-  query,
-  limit,
-  getDocs,
-  serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-import {
-  getAuth,
-  onAuthStateChanged,
-  signInAnonymously,
-  GoogleAuthProvider,
-  signInWithPopup,
-  signInWithRedirect,
-  getRedirectResult,
-  linkWithPopup,
-  signInWithCredential,
-  linkWithCredential,
-  createUserWithEmailAndPassword,
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail,
-  sendEmailVerification,
-  updateProfile,
-  signOut,
-  setPersistence,
-  browserLocalPersistence,
-  browserSessionPersistence,
-  inMemoryPersistence
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-
-import {
-  getDatabase,
-  ref as rtdbRef,
-  set as rtdbSet,
-  get as rtdbGet,
-  onValue,
-  query as rtdbQuery,
-  limitToLast,
-  serverTimestamp as rtdbServerTimestamp
-} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js";
+function loadFirebaseSdks(){
+  if(firebaseSdksPromise) return firebaseSdksPromise;
+  firebaseSdksPromise = Promise.all([
+    import("https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js"),
+    import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js"),
+    import("https://www.gstatic.com/firebasejs/11.6.0/firebase-database.js")
+  ]).then(([appMod, fsMod, authMod, dbMod]) => {
+    initializeApp = appMod.initializeApp;
+    ({ getFirestore, doc, getDoc, getDocFromServer, runTransaction, onSnapshot, collection, query, limit, getDocs, serverTimestamp } = fsMod);
+    ({ getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence } = authMod);
+    getDatabase = dbMod.getDatabase;
+    rtdbRef = dbMod.ref;
+    rtdbSet = dbMod.set;
+    rtdbGet = dbMod.get;
+    onValue = dbMod.onValue;
+    rtdbQuery = dbMod.query;
+    limitToLast = dbMod.limitToLast;
+    rtdbServerTimestamp = dbMod.serverTimestamp;
+  });
+  return firebaseSdksPromise;
+}
 
 const OperationType = {
   CREATE: "create",
@@ -3635,8 +3634,9 @@ const CATALOG_GAMES_RAW = [
     description: "Race through thrilling off-road stunt circuits, dodge traps, flip in midair, and beat the clock across dozens of action-packed levels.",
     descriptionAr: "انطلق بدراجتك النارية عبر مسارات العقبات والقفزات المثيرة، ونفّذ حركات بهلوانية في الهواء لتحقيق أسرع وقت!",
     slug: "moto-x3m",
-    image: "https://static.playgama.com/p-img/pg/moto-x3m/big_preview/6863e1c77f624087bae1d217cdf4c240_og.jpg",
-    icon: "https://static.playgama.com/p-img/pg/moto-x3m/big_preview/6863e1c77f624087bae1d217cdf4c240_og.jpg",
+    image: "/assets/icons/hero_moto_x3m.webp",
+    icon: "/assets/icons/hero_moto_x3m.webp",
+    imageFallback: "https://static.playgama.com/p-img/pg/moto-x3m/big_preview/6863e1c77f624087bae1d217cdf4c240_og.jpg",
     providerId: "playgama",
     provider: "Playgama",
     developerName: "MadPuffers",
@@ -4107,7 +4107,9 @@ function syncHydratedCatalogViews(){
   }
 }
 
-async function hydrateFamobiGamesCatalog(){
+let externalCatalogsHydrationPromise = null;
+
+async function hydrateFamobiGamesCatalog(skipSync = false){
   if(famobiCatalogLoaded) return;
   try{
     const res = await fetch("/assets/catalog-famobi.json", { cache: "force-cache" });
@@ -4116,11 +4118,11 @@ async function hydrateFamobiGamesCatalog(){
     if(!Array.isArray(rows) || !rows.length) return;
     famobiMappedCache = rows.map(mapCompactFamobiEntry).filter(g => g.embedURL && g.title);
     famobiCatalogLoaded = true;
-    syncHydratedCatalogViews();
+    if(!skipSync) syncHydratedCatalogViews();
   }catch(_){}
 }
 
-async function hydrateIdevGamesCatalog(){
+async function hydrateIdevGamesCatalog(skipSync = false){
   if(idevCatalogLoaded) return;
   try{
     const res = await fetch("/assets/catalog-idev.json", { cache: "force-cache" });
@@ -4129,8 +4131,20 @@ async function hydrateIdevGamesCatalog(){
     if(!Array.isArray(rows) || !rows.length) return;
     idevMappedCache = rows.map(mapCompactIdevEntry).filter(g => g.embedURL && g.title);
     idevCatalogLoaded = true;
-    syncHydratedCatalogViews();
+    if(!skipSync) syncHydratedCatalogViews();
   }catch(_){}
+}
+
+function ensureExternalCatalogsHydrated(){
+  if(famobiCatalogLoaded && idevCatalogLoaded) return Promise.resolve();
+  if(externalCatalogsHydrationPromise) return externalCatalogsHydrationPromise;
+  externalCatalogsHydrationPromise = Promise.allSettled([
+    hydrateFamobiGamesCatalog(true),
+    hydrateIdevGamesCatalog(true)
+  ]).then(() => {
+    syncHydratedCatalogViews();
+  });
+  return externalCatalogsHydrationPromise;
 }
 
 /* الألعاب الجماعية الداخلية (تغذي غرفة Firebase الحالية) */
@@ -5022,9 +5036,12 @@ function setActivePortalSection(section, options = {}){
   if(section === "online"){
     renderOnlineGamesCatalog();
   }else if(section === "all"){
+    ensureExternalCatalogsHydrated();
     renderAllGamesCatalog();
   }else if(section === "multiplayer"){
+    ensureExternalCatalogsHydrated();
     renderHtml5MultiplayerSlot();
+    renderGamesGrid();
   }
 
   syncHomeAdSlot(section);
@@ -5265,10 +5282,16 @@ function createPortalGameCard(game){
   const img = document.createElement("img");
   img.src = game.image || game.icon;
   img.alt = gameDisplayTitle(game);
+  img.width = 480;
+  img.height = 300;
   img.loading = "lazy";
   img.decoding = "async";
   img.referrerPolicy = "no-referrer";
   img.onerror = () => {
+    if(game.imageFallback && img.src !== game.imageFallback){
+      img.src = game.imageFallback;
+      return;
+    }
     if(game.icon && img.src !== game.icon){
       img.src = game.icon;
       return;
@@ -5336,6 +5359,21 @@ function renderHeroSpotlight(){
   if(heroSpotlightIndex >= pool.length) heroSpotlightIndex = 0;
   const featured = pool[heroSpotlightIndex] || pool[0];
 
+  if(host.dataset.ssrGame === featured.id && currentLang === "ar" && host.querySelector("#ssrHeroPlayBtn")){
+    $("ssrHeroPlayBtn").onclick = () => launchPortalGame(featured);
+    $("ssrHeroMultiBtn").onclick = () => setActivePortalSection("multiplayer");
+    const nextBtn = $("ssrHeroNextBtn");
+    if(nextBtn){
+      nextBtn.hidden = pool.length <= 1;
+      nextBtn.onclick = () => {
+        heroSpotlightIndex = (heroSpotlightIndex + 1) % pool.length;
+        renderHeroSpotlight();
+      };
+    }
+    return;
+  }
+
+  delete host.dataset.ssrGame;
   host.innerHTML = "";
 
   const content = document.createElement("div");
@@ -5405,8 +5443,16 @@ function renderHeroSpotlight(){
   const img = document.createElement("img");
   img.src = featured.image || featured.icon;
   img.alt = gameDisplayTitle(featured);
+  img.width = 640;
+  img.height = 360;
+  img.fetchPriority = "high";
+  img.decoding = "sync";
   img.referrerPolicy = "no-referrer";
   img.onerror = () => {
+    if(featured.imageFallback && img.src !== featured.imageFallback){
+      img.src = featured.imageFallback;
+      return;
+    }
     img.remove();
     media.appendChild(createThumbFallbackEl(gameDisplayTitle(featured)));
   };
@@ -5592,7 +5638,21 @@ function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all"){
     controls.appendChild(nextBtn);
     head.appendChild(controls);
 
-    games.slice(0, 24).forEach(g => track.appendChild(createPortalGameCard(g)));
+    const initialBatch = games.slice(0, 10);
+    initialBatch.forEach(g => track.appendChild(createPortalGameCard(g)));
+    if(games.length > 10){
+      let expanded = false;
+      const expandTrack = () => {
+        if(expanded) return;
+        expanded = true;
+        const frag = document.createDocumentFragment();
+        games.slice(10, 24).forEach(g => frag.appendChild(createPortalGameCard(g)));
+        track.appendChild(frag);
+      };
+      track.addEventListener("scroll", expandTrack, { passive: true, once: true });
+      nextBtn.addEventListener("click", expandTrack, { once: true });
+      prevBtn.addEventListener("click", expandTrack, { once: true });
+    }
   }
 
   sec.appendChild(head);
@@ -6354,10 +6414,12 @@ function applyLanguage(){
   updateMusicUi();
   renderHeroSpotlight();
   renderCategoryTabs();
-  renderOnlineGamesCatalog();
-  renderAllGamesCatalog();
-  renderHtml5MultiplayerSlot();
-  renderGamesGrid();
+  if(activeSection === "online") renderOnlineGamesCatalog();
+  if(activeSection === "all") renderAllGamesCatalog();
+  if(activeSection === "multiplayer"){
+    renderHtml5MultiplayerSlot();
+    renderGamesGrid();
+  }
   renderProfileBadge();
   if(activePortalGame){
     renderPlayerMetadata(activePortalGame);
@@ -7006,9 +7068,10 @@ function setAuthControlsDisabled(disabled){
 
 async function ensureAuthReady(){
   if(auth) return auth;
-  if(authReadyPromise){
-    await authReadyPromise;
+  if(!authReadyPromise){
+    authReadyPromise = startApp();
   }
+  await authReadyPromise;
   if(!auth){
     throw new Error(currentLang === "ar" ? "خدمات المصادقة قيد التحميل، حاول بعد لحظة." : "Authentication is still initializing, please retry.");
   }
@@ -8938,7 +9001,7 @@ function getConfiguredFnUrl(){
 
 function initRtdbSafely(){
   if(rtdb) return rtdb;
-  if(!app) return null;
+  if(!app || typeof getDatabase !== "function") return null;
   const dbUrl = getConfiguredRtdbUrl();
   if(!dbUrl) return null;
   try{
@@ -9358,17 +9421,41 @@ window.addEventListener("hashchange", routeFromHash);
 applyLanguage();
 routeFromHash();
 updateDynamicSeoMeta();
-startMusicIfAllowed();
-hydrateFamobiGamesCatalog();
-hydrateIdevGamesCatalog();
-setTimeout(() => {
-  renderAllGamesCatalog();
-  renderHtml5MultiplayerSlot();
-}, 60);
+
+function schedulePostPaintWork(){
+  if(IS_ANDROID_APP){
+    setTimeout(() => startMusicIfAllowed(), 900);
+  }
+  setTimeout(() => {
+    ensureExternalCatalogsHydrated();
+  }, 900);
+  setTimeout(() => {
+    if(activeSection === "all") renderAllGamesCatalog();
+    if(activeSection === "multiplayer") renderHtml5MultiplayerSlot();
+  }, 60);
+}
+
+if(document.readyState === "complete"){
+  schedulePostPaintWork();
+}else{
+  window.addEventListener("load", schedulePostPaintWork, { once: true });
+}
+
+if((window.location.hash || "").startsWith("#game/") || window.location.hash === "#all-games"){
+  ensureExternalCatalogsHydrated();
+}
+
+["gameSearchInput", "allGamesSearchInput"].forEach(id => {
+  const el = $(id);
+  if(el) el.addEventListener("focus", () => ensureExternalCatalogsHydrated(), { once: true });
+});
 
 async function startApp(){
   try{
-    const res = await fetch("/firebase-applet-config.json", { cache: "no-store" });
+    const [, res] = await Promise.all([
+      loadFirebaseSdks(),
+      fetch("/firebase-applet-config.json", { cache: "force-cache" })
+    ]);
     if(!res.ok){
       throw new Error("firebase-applet-config.json unavailable.");
     }
@@ -9416,7 +9503,15 @@ async function startApp(){
   }
 }
 
-authReadyPromise = startApp();
+const triggerAuthBoot = () => {
+  if(!authReadyPromise) authReadyPromise = startApp();
+};
+if(IS_ANDROID_APP || window.location.hash === "#multiplayer" || window.location.search.includes("room=") || window.location.search.includes("auth=")){
+  setTimeout(triggerAuthBoot, 120);
+}else{
+  window.addEventListener("pointerdown", triggerAuthBoot, { passive: true, once: true });
+  setTimeout(triggerAuthBoot, 1600);
+}
 </script>
 </body>
 </html>

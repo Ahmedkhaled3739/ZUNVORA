@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zunvora-pwa-v5';
+const CACHE_NAME = 'zunvora-pwa-v6';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -6,6 +6,7 @@ const STATIC_ASSETS = [
   '/download-apk.html',
   '/privacy.html',
   '/manifest.webmanifest',
+  '/assets/icons/hero_moto_x3m.webp',
   '/assets/icons/apple-touch-icon.png',
   '/assets/icons/pwa-192x192.png',
   '/assets/icons/pwa-512x512.png'
@@ -56,6 +57,21 @@ self.addEventListener('fetch', event => {
           return res;
         })
         .catch(() => caches.match(req).then(cached => cached || caches.match('/index.html')))
+    );
+    return;
+  }
+
+  if (url.pathname.startsWith('/assets/catalog-') && url.pathname.endsWith('.json')) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then(cache =>
+        cache.match(req).then(cached => {
+          const networkPromise = fetch(req).then(res => {
+            if (res && res.ok) cache.put(req, res.clone()).catch(() => undefined);
+            return res;
+          });
+          return cached || networkPromise;
+        })
+      )
     );
     return;
   }
