@@ -1,6 +1,6 @@
 {
-  "name": "XO ONLINE",
-  "description": "لعبة XO ONLINE متعددة اللاعبين عبر الإنترنت وتطبيق أندرويد متصل بـ Firebase Realtime Database.",
+  "name": "ZUNVORA",
+  "description": "منصة ZUNVORA الأصلية لألعاب الأندرويد (Kotlin/Compose وlibGDX) مع ألعاب مفتوحة المصدر دون إنترنت وغرف أونلاين.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }
