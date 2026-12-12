@@ -2350,7 +2350,7 @@ html.android-app #authScreen .card{
     </nav>
 
     <div class="header-actions">
-      <button id="musicToggleBtn" class="icon-pill-btn" type="button" aria-pressed="false" aria-label="تبديل موسيقى الخلفية" title="Egzod - Royalty">
+      <button id="musicToggleBtn" class="icon-pill-btn" type="button" aria-pressed="false" aria-label="تبديل موسيقى الخلفية" title="ZUNVORA Music">
         <svg id="musicIconOn" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
           <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
@@ -2376,10 +2376,7 @@ html.android-app #authScreen .card{
   </div>
 </header>
 
-<audio id="bgMusic" loop preload="none" playsinline>
-  <source src="/assets/royalty.mp3" type="audio/mpeg">
-  <source src="https://audio.ncs.io/royalty/original-34b6a41e.mp3" type="audio/mpeg">
-</audio>
+<audio id="bgMusic" preload="none" playsinline></audio>
 
 <!-- ========= القائمة الجانبية المنزلقة (☰) بقسمين فقط ========= -->
 <div id="drawerBackdrop" class="drawer-backdrop" hidden>
@@ -4645,9 +4642,9 @@ const SNAKE_HEADS   = { 16: 6, 24: 12, 31: 19, 34: 20 };
 
 const I18N = {
   ar: {
-    musicSubPlaying: "متكرر تلقائيًا • شغّال",
+    musicSubPlaying: "عشوائي تلقائيًا • شغّال",
     musicSubMuted: "مكتوم • اضغط السماعة",
-    musicSubReady: "متكرر تلقائيًا",
+    musicSubReady: "عشوائي تلقائيًا",
     musicOpen: "مفتوح",
     musicClosed: "مكتوم",
     drawerLangTitle: "اللغة / Language",
@@ -4845,9 +4842,9 @@ const I18N = {
     choosePawnHint: "اختر أحد بيادقك للتحرك خطوات النرد:"
   },
   en: {
-    musicSubPlaying: "Looping • Playing",
+    musicSubPlaying: "Shuffled • Playing",
     musicSubMuted: "Muted • Tap speaker",
-    musicSubReady: "Looping • Ready",
+    musicSubReady: "Shuffled • Ready",
     musicOpen: "Sound On",
     musicClosed: "Muted",
     drawerLangTitle: "Language / اللغة",
@@ -5190,10 +5187,58 @@ function hideToast(){
   $("globalMessage").hidden = true;
 }
 
-/* ========= مؤثرات صوتية وموسيقى الخلفية Egzod - Royalty ========= */
+/* ========= مؤثرات صوتية وموسيقى الخلفية (تشغيل عشوائي بين الأغنيتين) ========= */
 let audioCtx = null;
 const bgMusic = $("bgMusic");
+const BG_MUSIC_PLAYLIST = [
+  {
+    id: "zunvora-theme",
+    title: "ZUNVORA Theme",
+    sources: ["/assets/zunvora-theme.mp3"]
+  },
+  {
+    id: "royalty",
+    title: "Egzod - Royalty",
+    sources: ["/assets/royalty.mp3", "https://audio.ncs.io/royalty/original-34b6a41e.mp3"]
+  }
+];
+let musicShuffleBag = [];
+let currentTrackIndex = 0;
+let currentSourceIndex = 0;
 let isMusicMuted = false;
+
+function refillMusicShuffleBag(lastPlayedIdx = -1){
+  const indices = BG_MUSIC_PLAYLIST.map((_, idx) => idx);
+  for(let i = indices.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  if(indices.length > 1 && lastPlayedIdx >= 0 && indices[0] === lastPlayedIdx){
+    const swapIdx = 1 + Math.floor(Math.random() * (indices.length - 1));
+    [indices[0], indices[swapIdx]] = [indices[swapIdx], indices[0]];
+  }
+  musicShuffleBag = indices;
+}
+
+function drawRandomMusicTrack(excludeCurrent = false){
+  if(!musicShuffleBag.length){
+    refillMusicShuffleBag(excludeCurrent ? currentTrackIndex : -1);
+  }
+  const nextIdx = musicShuffleBag.shift();
+  return typeof nextIdx === "number" ? nextIdx : 0;
+}
+
+function loadMusicTrack(trackIdx, sourceIdx = 0){
+  if(!bgMusic || !BG_MUSIC_PLAYLIST.length) return;
+  currentTrackIndex = ((trackIdx % BG_MUSIC_PLAYLIST.length) + BG_MUSIC_PLAYLIST.length) % BG_MUSIC_PLAYLIST.length;
+  const track = BG_MUSIC_PLAYLIST[currentTrackIndex];
+  currentSourceIndex = Math.max(0, Math.min(sourceIdx, track.sources.length - 1));
+  const nextSrc = track.sources[currentSourceIndex];
+  if(bgMusic.getAttribute("src") !== nextSrc){
+    bgMusic.src = nextSrc;
+    try{ bgMusic.load(); }catch(_){}
+  }
+}
 
 try{
   isMusicMuted = localStorage.getItem(MUSIC_MUTED_KEY) === "1";
@@ -5204,6 +5249,7 @@ try{
 if(bgMusic){
   bgMusic.volume = 0.4;
   bgMusic.muted = isMusicMuted;
+  loadMusicTrack(drawRandomMusicTrack(false), 0);
 }
 
 function playSfx(kind){
@@ -5251,11 +5297,13 @@ function updateMusicUi(){
   const label = $("musicBtnLabel");
   const sub = $("musicStatusText");
   const activePlaying = Boolean(bgMusic && !bgMusic.paused && !isMusicMuted);
+  const currentTrack = BG_MUSIC_PLAYLIST[currentTrackIndex];
 
   btn.classList.toggle("muted", isMusicMuted);
   btn.classList.toggle("playing", activePlaying);
   if(drawerMusicBox) drawerMusicBox.classList.toggle("playing", activePlaying);
   btn.setAttribute("aria-pressed", isMusicMuted ? "true" : "false");
+  if(currentTrack) btn.title = currentTrack.title;
   iconOn.hidden = isMusicMuted;
   iconOff.hidden = !isMusicMuted;
 
@@ -5270,6 +5318,9 @@ function updateMusicUi(){
 
 async function startMusicIfAllowed(){
   if(!bgMusic || isMusicMuted) return;
+  if(!bgMusic.getAttribute("src")){
+    loadMusicTrack(drawRandomMusicTrack(false), 0);
+  }
   bgMusic.muted = false;
   if(!bgMusic.paused){
     updateMusicUi();
@@ -5301,8 +5352,23 @@ function toggleMusic(){
 if(bgMusic){
   bgMusic.addEventListener("ended", () => {
     if(!isMusicMuted){
-      bgMusic.currentTime = 0;
+      loadMusicTrack(drawRandomMusicTrack(true), 0);
       bgMusic.play().catch(() => {});
+    }
+  });
+  bgMusic.addEventListener("error", () => {
+    const track = BG_MUSIC_PLAYLIST[currentTrackIndex];
+    if(track && currentSourceIndex + 1 < track.sources.length){
+      loadMusicTrack(currentTrackIndex, currentSourceIndex + 1);
+      if(!isMusicMuted) bgMusic.play().catch(() => {});
+      return;
+    }
+    if(BG_MUSIC_PLAYLIST.length > 1){
+      const nextTrack = (currentTrackIndex + 1) % BG_MUSIC_PLAYLIST.length;
+      if(nextTrack !== currentTrackIndex){
+        loadMusicTrack(nextTrack, 0);
+        if(!isMusicMuted) bgMusic.play().catch(() => {});
+      }
     }
   });
   bgMusic.addEventListener("play", updateMusicUi);

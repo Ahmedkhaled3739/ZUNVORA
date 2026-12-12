@@ -40,7 +40,7 @@ if (fs.existsSync(fbConfigSrc)) {
 const distAssetsDir = path.join(distDir, 'assets');
 fs.mkdirSync(distAssetsDir, { recursive: true });
 
-for (const assetFile of ['royalty.mp3', 'catalog-idev.json', 'catalog-famobi.json']) {
+for (const assetFile of ['royalty.mp3', 'zunvora-theme.mp3', 'catalog-idev.json', 'catalog-famobi.json']) {
   const src = path.join(root, 'assets', assetFile);
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, path.join(distAssetsDir, assetFile));
@@ -72,7 +72,7 @@ if (fs.existsSync(path.join(root, 'app', 'src', 'main'))) {
   }
   const androidAssetsDir = path.join(androidWwwDir, 'assets');
   fs.mkdirSync(androidAssetsDir, { recursive: true });
-  for (const androidCatalog of ['catalog-idev.json', 'catalog-famobi.json']) {
+  for (const androidCatalog of ['zunvora-theme.mp3', 'catalog-idev.json', 'catalog-famobi.json']) {
     const catalogSrc = path.join(distAssetsDir, androidCatalog);
     if (fs.existsSync(catalogSrc)) {
       fs.copyFileSync(catalogSrc, path.join(androidAssetsDir, androidCatalog));

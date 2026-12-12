@@ -56,6 +56,7 @@ const STATIC_ROUTES = new Map([
   ['/assets/catalog-idev.json', { file: 'assets/catalog-idev.json', type: 'application/json; charset=utf-8', cache: 'public, max-age=604800, stale-while-revalidate=2592000', compressible: true }],
   ['/assets/catalog-famobi.json', { file: 'assets/catalog-famobi.json', type: 'application/json; charset=utf-8', cache: 'public, max-age=604800, stale-while-revalidate=2592000', compressible: true }],
   ['/assets/royalty.mp3', { file: 'assets/royalty.mp3', type: 'audio/mpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
+  ['/assets/zunvora-theme.mp3', { file: 'assets/zunvora-theme.mp3', type: 'audio/mpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
   ['/assets/icons/hero_moto_x3m.webp', { file: 'assets/icons/hero_moto_x3m.webp', type: 'image/webp', cache: 'public, max-age=31536000, immutable', binary: true }],
   ['/assets/icons/adv_knight_legend.webp', { file: 'assets/icons/adv_knight_legend.webp', type: 'image/webp', cache: 'public, max-age=31536000, immutable', binary: true }],
   ['/assets/icons/adv_survival_island.webp', { file: 'assets/icons/adv_survival_island.webp', type: 'image/webp', cache: 'public, max-age=31536000, immutable', binary: true }],
