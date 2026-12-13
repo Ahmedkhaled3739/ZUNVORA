@@ -2420,6 +2420,11 @@ html.android-app #authScreen .card{
   border-color:rgba(34,211,238,0.36);
   color:#a5f3fc;
 }
+.apk-badge.source{
+  background:rgba(139,92,246,0.18);
+  border-color:rgba(167,139,250,0.42);
+  color:#ddd6fe;
+}
 .apk-card-actions{
   margin-top:auto;
   display:flex;
@@ -2909,7 +2914,7 @@ html.android-app #authScreen .card{
 
     <div class="apk-trust-banner">
       <div id="offlineApkTrustText" class="apk-trust-text">
-        <strong>مصادر حقيقية وموثقة:</strong> جميع الألعاب هنا تطبيقات Android أصلية مفتوحة المصدر من مستودع F-Droid، تحتوي كل لعبة على رابط المستودع، الترخيص، وبصمة التحقق SHA-256.
+        <strong>مصادر حقيقية وموثقة (8 مصادر):</strong> جميع الألعاب تطبيقات Android أصلية مفحوصة بملفات APK عبر F-Droid وPlayFDroid وGitHub وGitLab وCodeberg وitch.io مع استبعاد ألعاب الويب وHTML5 والألعاب المعتمدة على خوادم خارجية.
       </div>
       <a id="offlineZunvoraAppLink" class="apk-btn apk-install-btn" style="width:auto;min-width:210px" href="/download-apk.html">تحميل تطبيق ZUNVORA APK</a>
     </div>
@@ -2923,8 +2928,15 @@ html.android-app #authScreen .card{
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
           </span>
-          <input id="offlineApkSearchInput" class="search-input" type="search" aria-label="ابحث في ألعاب APK بدون نت" placeholder="ابحث باسم اللعبة أو التصنيف أو الترخيص (مثال: Pixel, Sudoku, MIT, GPL)...">
+          <input id="offlineApkSearchInput" class="search-input" type="search" aria-label="ابحث في ألعاب APK بدون نت" placeholder="ابحث باسم اللعبة أو التصنيف أو المصدر أو الترخيص (مثال: Pixel, PlayFDroid, GitLab, MIT)...">
           <button id="offlineApkClearBtn" class="search-clear-btn" type="button" hidden aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="sort-wrap">
+          <label id="offlineApkSourceLabel" class="sort-label" for="offlineApkSourceSelect">المصدر:</label>
+          <select id="offlineApkSourceSelect" class="sort-select" aria-label="Filter offline APK games by source">
+            <option value="all">جميع المصادر (8)</option>
+          </select>
         </div>
 
         <div class="sort-wrap">
@@ -5157,14 +5169,19 @@ const I18N = {
     choosePawnHint: "اختر أحد بيادقك للتحرك خطوات النرد:",
     offlineNavLabel: "ألعاب APK بدون نت",
     offlineTitle: "مكتبة ألعاب Android APK بدون نت",
-    offlineSubtitle: "ألعاب أندرويد أصلية حقيقية مفتوحة المصدر بملفات APK موثقة المصدر وتعمل 100% دون إنترنت",
-    offlineTrustHtml: "<strong>مصادر حقيقية وموثقة:</strong> جميع الألعاب هنا تطبيقات Android أصلية مفتوحة المصدر من مستودع F-Droid، تحتوي كل لعبة على رابط المستودع، الترخيص، وبصمة التحقق SHA-256.",
+    offlineSubtitle: "ألعاب أندرويد أصلية حقيقية مفتوحة المصدر بملفات APK موثقة عبر 8 مصادر وتعمل دون إنترنت",
+    offlineTrustHtml: "<strong>مصادر حقيقية وموثقة (8 مصادر):</strong> تم فحص كل حزمة APK فعليًا عبر F-Droid وPlayFDroid وGitHub وGitLab وCodeberg وitch.io للتحقق من أنها أصلية بدون WebView/HTML5 وذات ترخيص يسمح بإعادة التوزيع.",
     offlineAppCta: "تحميل تطبيق ZUNVORA APK",
-    offlineSearchPlaceholder: "ابحث باسم اللعبة أو التصنيف أو الترخيص (مثال: Pixel, Sudoku, MIT, GPL)...",
+    offlineSearchPlaceholder: "ابحث باسم اللعبة أو التصنيف أو المصدر أو الترخيص (مثال: Pixel, PlayFDroid, GitLab, MIT)...",
+    offlineSourceLabel: "المصدر:",
+    offlineAllSources: "جميع المصادر (8)",
     offlineSortFeatured: "المميزة",
     offlineSortSizeAsc: "الأصغر حجمًا",
     offlineSortNameAsc: "الاسم (A-Z)",
-    offlineBadgeLabel: "بدون نت 100%",
+    offlineBadgeLabel: "أوفلاين موثق",
+    offlineVerifyKey: "فحص الحزمة (APK)",
+    offlineVerifyValue: "أصلي بدون WebView • SHA-256 موثق",
+    offlineDiscoveredSourcesKey: "المصادر الموثقة",
     offlineDetailsBtn: "التفاصيل والتثبيت",
     offlineDownloadBtn: "تحميل APK",
     offlineDirectDownloadBtn: "تحميل ملف APK المباشر",
@@ -5386,14 +5403,19 @@ const I18N = {
     choosePawnHint: "Select one of your pawns to move:",
     offlineNavLabel: "OFFLINE APKS",
     offlineTitle: "Offline Android APK Games Library",
-    offlineSubtitle: "Genuine open-source native Android APK games with verified checksums, repositories, and 100% offline play",
-    offlineTrustHtml: "<strong>Verified Authentic Sources:</strong> Every title listed is a genuine native open-source Android game from the official F-Droid repository with verifiable SHA-256 checksums and source links.",
+    offlineSubtitle: "Genuine open-source native Android APK games verified across 8 sources with offline-ready builds",
+    offlineTrustHtml: "<strong>Verified Across 8 Real Sources:</strong> Every APK binary is checked via F-Droid, PlayFDroid, GitHub, GitLab, Codeberg, and itch.io for native DEX/manifest structure (WebView/HTML5 & server-locked games excluded), SHA-256, and open-source redistribution rights.",
     offlineAppCta: "Download ZUNVORA App APK",
-    offlineSearchPlaceholder: "Search by game name, category, or license (e.g. Pixel, Sudoku, MIT, GPL)...",
+    offlineSearchPlaceholder: "Search by game name, category, source, or license (e.g. Pixel, PlayFDroid, GitLab, MIT)...",
+    offlineSourceLabel: "Source:",
+    offlineAllSources: "All Sources (8)",
     offlineSortFeatured: "Featured",
     offlineSortSizeAsc: "Smallest Size",
     offlineSortNameAsc: "Name (A-Z)",
-    offlineBadgeLabel: "100% Offline",
+    offlineBadgeLabel: "Offline Ready",
+    offlineVerifyKey: "APK Binary Check",
+    offlineVerifyValue: "Native WebView-Free • SHA-256 Verified",
+    offlineDiscoveredSourcesKey: "Discovery Sources",
     offlineDetailsBtn: "Details & Install",
     offlineDownloadBtn: "Download APK",
     offlineDirectDownloadBtn: "Download Direct APK",
@@ -5827,8 +5849,10 @@ let lastCategoryTabsKey = "";
 let lastMultiSlotRenderKey = "";
 
 let offlineApkGames = [];
+let offlineApkSourcesRegistry = [];
 let offlineApkLoadPromise = null;
 let offlineApkCategory = "all";
+let offlineApkSourceFilter = "all";
 let offlineApkSort = "featured";
 let offlineApkSearch = "";
 let activeOfflineApkItem = null;
@@ -5844,6 +5868,38 @@ const OFFLINE_APK_CATEGORIES = [
   { id: "Board & Card", ar: "طاولة وورق", en: "Board & Card" }
 ];
 
+const OFFLINE_SOURCE_OPTIONS = [
+  { id: "all", labelAr: "جميع المصادر (8)", labelEn: "All Sources (8)" },
+  { id: "F-Droid", labelAr: "F-Droid", labelEn: "F-Droid" },
+  { id: "PlayFDroid", labelAr: "PlayFDroid", labelEn: "PlayFDroid" },
+  { id: "GitHub (android-game)", labelAr: "GitHub: android-game", labelEn: "GitHub: android-game" },
+  { id: "Open-Source Android Apps", labelAr: "Open-Source Android Apps", labelEn: "Open-Source Android Apps" },
+  { id: "itch.io Android", labelAr: "itch.io Android", labelEn: "itch.io Android" },
+  { id: "GitLab (android-game)", labelAr: "GitLab: android-game", labelEn: "GitLab: android-game" },
+  { id: "Codeberg (android-game)", labelAr: "Codeberg: android-game", labelEn: "Codeberg: android-game" },
+  { id: "GitHub (offline-games)", labelAr: "GitHub: offline-games", labelEn: "GitHub: offline-games" }
+];
+
+function renderOfflineApkSourceOptions(){
+  const sel = $("offlineApkSourceSelect");
+  if(!sel) return;
+  const prev = offlineApkSourceFilter || "all";
+  sel.innerHTML = "";
+  OFFLINE_SOURCE_OPTIONS.forEach(opt => {
+    const o = document.createElement("option");
+    o.value = opt.id;
+    if(opt.id === "all"){
+      o.textContent = currentLang === "ar" ? opt.labelAr : opt.labelEn;
+    }else{
+      const count = offlineApkGames.filter(g => Array.isArray(g.sources) && g.sources.includes(opt.id)).length;
+      const base = currentLang === "ar" ? opt.labelAr : opt.labelEn;
+      o.textContent = count > 0 ? `${base} (${count})` : base;
+    }
+    sel.appendChild(o);
+  });
+  sel.value = prev;
+}
+
 function ensureOfflineApkCatalog(){
   if(offlineApkGames.length) return Promise.resolve(offlineApkGames);
   if(offlineApkLoadPromise) return offlineApkLoadPromise;
@@ -5854,6 +5910,8 @@ function ensureOfflineApkCatalog(){
     })
     .then(data => {
       offlineApkGames = Array.isArray(data?.games) ? data.games : [];
+      offlineApkSourcesRegistry = Array.isArray(data?.sourcesRegistry) ? data.sourcesRegistry : [];
+      renderOfflineApkSourceOptions();
       return offlineApkGames;
     })
     .catch(() => {
@@ -5908,11 +5966,16 @@ function openOfflineApkModal(item){
 
   const grid = $("apkModalMetaGrid");
   grid.innerHTML = "";
+  const sourcesStr = Array.isArray(item.sources) && item.sources.length
+    ? item.sources.join(" • ")
+    : (item.primarySource || "F-Droid");
   const entries = [
     [t("offlineVersionKey"), "v" + (item.version || "1.0")],
     [t("offlineAndroidKey"), item.androidCompat || "Android 5.0+"],
     [t("offlineSizeKey"), item.apkSizeLabel || "APK"],
     [t("offlineLicenseKey"), item.license || "Open Source"],
+    [t("offlineVerifyKey"), t("offlineVerifyValue")],
+    [t("offlineDiscoveredSourcesKey"), sourcesStr],
     [t("offlineModeKey"), t("offlineModeValue")],
     [t("offlineSourceKey"), item.sourceRepo || item.fdroidPage || "", true]
   ];
@@ -5962,12 +6025,16 @@ function renderOfflineApkCatalog(){
   let list = offlineApkGames.filter(item => {
     const catOk = offlineApkCategory === "all" || item.category === offlineApkCategory;
     if(!catOk) return false;
+    const itemSources = Array.isArray(item.sources) ? item.sources : [item.primarySource || "F-Droid"];
+    const srcOk = offlineApkSourceFilter === "all" || itemSources.includes(offlineApkSourceFilter);
+    if(!srcOk) return false;
     if(!q) return true;
     return (
       (item.name || "").toLowerCase().includes(q) ||
       (item.category || "").toLowerCase().includes(q) ||
       (item.license || "").toLowerCase().includes(q) ||
       (item.packageName || "").toLowerCase().includes(q) ||
+      itemSources.join(" ").toLowerCase().includes(q) ||
       (item.descriptionEn || "").toLowerCase().includes(q) ||
       (item.descriptionAr || "").toLowerCase().includes(q)
     );
@@ -6033,13 +6100,16 @@ function renderOfflineApkCatalog(){
     const bOffline = document.createElement("span");
     bOffline.className = "apk-badge offline";
     bOffline.textContent = t("offlineBadgeLabel");
+    const bSrc = document.createElement("span");
+    bSrc.className = "apk-badge source";
+    bSrc.textContent = item.primarySource || (Array.isArray(item.sources) && item.sources[0]) || "F-Droid";
     const bLic = document.createElement("span");
     bLic.className = "apk-badge license";
     bLic.textContent = item.license;
     const bSize = document.createElement("span");
     bSize.className = "apk-badge";
     bSize.textContent = item.apkSizeLabel;
-    badges.append(bOffline, bLic, bSize);
+    badges.append(bOffline, bSrc, bLic, bSize);
     card.appendChild(badges);
 
     const actions = document.createElement("div");
@@ -6292,6 +6362,10 @@ $("offlineApkClearBtn")?.addEventListener("click", () => {
   offlineApkSearch = "";
   if($("offlineApkSearchInput")) $("offlineApkSearchInput").value = "";
   if($("offlineApkClearBtn")) $("offlineApkClearBtn").hidden = true;
+  renderOfflineApkCatalog();
+});
+$("offlineApkSourceSelect")?.addEventListener("change", e => {
+  offlineApkSourceFilter = e.target.value || "all";
   renderOfflineApkCatalog();
 });
 $("offlineApkSortSelect")?.addEventListener("change", e => {
@@ -7518,6 +7592,8 @@ function applyLanguage(){
     $("offlineApkSearchInput").placeholder = t("offlineSearchPlaceholder");
     $("offlineApkSearchInput").setAttribute("aria-label", t("offlineSearchPlaceholder"));
   }
+  if($("offlineApkSourceLabel")) $("offlineApkSourceLabel").textContent = t("offlineSourceLabel");
+  renderOfflineApkSourceOptions();
   if($("offlineApkSortLabel")) $("offlineApkSortLabel").textContent = t("sortLabel");
   const offSortSel = $("offlineApkSortSelect");
   if(offSortSel && offSortSel.options.length >= 3){
