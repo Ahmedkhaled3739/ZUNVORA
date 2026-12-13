@@ -10,6 +10,9 @@ import com.vlibrovs.twentyfortyeight.domain.game.model.game_state.SizeFourGameSt
 import kotlin.math.pow
 import kotlin.random.Random
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class Board2048UiState(
     val cells: List<List<Int>> = List(4) { List(4) { 0 } },
     val score: Int = 0,
@@ -27,6 +30,27 @@ class TwentyFortyEightEngine {
 
     init {
         reset()
+    }
+
+    fun restore(saved: Board2048UiState): Board2048UiState {
+        if (saved.cells.size == 4 && saved.cells.all { it.size == 4 }) {
+            val rows = schemeController.getRowScheme()
+            for (r in 0 until 4) {
+                for (c in 0 until 4) {
+                    val v = saved.cells[r][c]
+                    val lvl = if (v <= 0) null else Integer.numberOfTrailingZeros(v).coerceAtLeast(1)
+                    rows[r][c].level.value = lvl
+                    rows[r][c].positionX.value = c
+                    rows[r][c].positionY.value = r
+                    rows[r][c].justCreated.value = false
+                }
+            }
+            score = saved.score
+            moves = saved.moves
+            won = saved.won
+            return snapshot()
+        }
+        return reset()
     }
 
     fun reset(): Board2048UiState {

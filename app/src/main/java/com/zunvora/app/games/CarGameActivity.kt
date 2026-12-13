@@ -19,13 +19,22 @@ class CarGameActivity : AndroidApplication() {
         )
     }
 
+    override fun onPause() {
+        syncCarHighScore()
+        super.onPause()
+    }
+
     override fun onDestroy() {
+        syncCarHighScore()
+        super.onDestroy()
+    }
+
+    private fun syncCarHighScore() {
         runCatching {
             val score = AssetLoader.getHighScore()
             if (score > 0) {
-                GameProgressRepository.recordPlayAsync(this, "car_game", score)
+                GameProgressRepository.recordPlayAsync(this, "car_game", score, incrementPlayCount = false)
             }
         }
-        super.onDestroy()
     }
 }

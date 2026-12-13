@@ -40,7 +40,7 @@ if (fs.existsSync(fbConfigSrc)) {
 const distAssetsDir = path.join(distDir, 'assets');
 fs.mkdirSync(distAssetsDir, { recursive: true });
 
-for (const assetFile of ['royalty.mp3', 'zunvora-theme.mp3', 'catalog-idev.json', 'catalog-famobi.json']) {
+for (const assetFile of ['royalty.mp3', 'zunvora-theme.mp3', 'catalog-idev.json', 'catalog-famobi.json', 'catalog-offline-apks.json']) {
   const src = path.join(root, 'assets', assetFile);
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, path.join(distAssetsDir, assetFile));

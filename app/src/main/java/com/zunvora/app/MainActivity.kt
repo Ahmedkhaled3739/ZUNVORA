@@ -14,8 +14,9 @@ import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,14 +25,13 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Games
 import androidx.compose.material.icons.filled.Settings
@@ -55,14 +55,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
@@ -90,15 +89,17 @@ import com.zunvora.app.games.SuperJumperActivity
 import com.zunvora.app.ui.ZunvoraViewModel
 import com.zunvora.app.ui.appCopy
 import com.zunvora.app.ui.navigation.ZunvoraRoute
-import com.zunvora.app.ui.screens.DiscoverScreen
 import com.zunvora.app.ui.screens.FavoritesScreen
 import com.zunvora.app.ui.screens.GameDetailScreen
-import com.zunvora.app.ui.screens.LibraryScreen
+import com.zunvora.app.ui.screens.GamesHomeScreen
 import com.zunvora.app.ui.screens.SettingsScreen
-import com.zunvora.app.ui.screens.games.ArenaGameScreen
 import com.zunvora.app.ui.screens.games.Game2048Screen
 import com.zunvora.app.ui.screens.games.MinesweeperScreen
+import com.zunvora.app.ui.screens.games.SnakeScreen
+import com.zunvora.app.ui.screens.games.SolitaireScreen
 import com.zunvora.app.ui.screens.games.SudokuNovaScreen
+import com.zunvora.app.ui.screens.games.TetrisScreen
+import com.zunvora.app.ui.screens.games.WordleScreen
 import com.zunvora.app.ui.theme.ZunCyanBright
 import com.zunvora.app.ui.theme.ZunGold
 import com.zunvora.app.ui.theme.ZunvoraTheme
@@ -174,32 +175,27 @@ private fun ZunvoraNativeApp(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val favorites by viewModel.favoriteIds.collectAsStateWithLifecycle()
     val progressMap by viewModel.progressMap.collectAsStateWithLifecycle()
+    val savedStatesMap by viewModel.savedStatesMap.collectAsStateWithLifecycle()
     val filteredGames by viewModel.filteredGames.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
-    val offlineOnly by viewModel.offlineOnlyFilter.collectAsStateWithLifecycle()
-    val isOnline by viewModel.isOnline.collectAsStateWithLifecycle()
-    val authUser by viewModel.authUser.collectAsStateWithLifecycle()
-    val authStatus by viewModel.authStatus.collectAsStateWithLifecycle()
-    val onlineRoom by viewModel.onlineRoom.collectAsStateWithLifecycle()
 
     var showSplash by remember { mutableStateOf(true) }
     var showExitDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        delay(1000)
+        delay(800)
         showSplash = false
     }
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDest = navBackStackEntry?.destination
     val isTopTab = currentDest == null ||
-        currentDest.hasRoute<ZunvoraRoute.Discover>() ||
-        currentDest.hasRoute<ZunvoraRoute.Library>() ||
+        currentDest.hasRoute<ZunvoraRoute.Home>() ||
         currentDest.hasRoute<ZunvoraRoute.Favorites>() ||
         currentDest.hasRoute<ZunvoraRoute.Settings>()
 
-    if (currentDest?.hasRoute<ZunvoraRoute.Discover>() == true) {
+    if (currentDest?.hasRoute<ZunvoraRoute.Home>() == true) {
         BackHandler { showExitDialog = true }
     }
 
@@ -223,13 +219,21 @@ private fun ZunvoraNativeApp(
                 viewModel.recordPlay("sudoku_nova")
                 navController.navigate(ZunvoraRoute.PlaySudoku)
             }
-            GameLaunchTarget.CONNECT_4 -> {
-                viewModel.recordPlay("zunvora_connect4")
-                navController.navigate(ZunvoraRoute.PlayArena(isConnect4 = true))
+            GameLaunchTarget.TETRIS -> {
+                viewModel.recordPlay("tetris_drop")
+                navController.navigate(ZunvoraRoute.PlayTetris)
             }
-            GameLaunchTarget.XO_ARENA -> {
-                viewModel.recordPlay("zunvora_xo")
-                navController.navigate(ZunvoraRoute.PlayArena(isConnect4 = false))
+            GameLaunchTarget.SNAKE -> {
+                viewModel.recordPlay("classic_snake")
+                navController.navigate(ZunvoraRoute.PlaySnake)
+            }
+            GameLaunchTarget.SOLITAIRE -> {
+                viewModel.recordPlay("klondike_solitaire")
+                navController.navigate(ZunvoraRoute.PlaySolitaire)
+            }
+            GameLaunchTarget.WORDLE -> {
+                viewModel.recordPlay("wordle_classic")
+                navController.navigate(ZunvoraRoute.PlayWordle)
             }
         }
     }
@@ -249,34 +253,22 @@ private fun ZunvoraNativeApp(
                     if (isTopTab && !useRail) {
                         NavigationBar {
                             NavigationBarItem(
-                                selected = currentDest?.hasRoute<ZunvoraRoute.Discover>() != false,
+                                selected = currentDest?.hasRoute<ZunvoraRoute.Home>() != false,
                                 onClick = {
-                                    navController.navigate(ZunvoraRoute.Discover) {
-                                        popUpTo<ZunvoraRoute.Discover> { inclusive = false }
+                                    navController.navigate(ZunvoraRoute.Home) {
+                                        popUpTo<ZunvoraRoute.Home> { inclusive = false }
                                         launchSingleTop = true
                                     }
                                 },
-                                icon = { Icon(Icons.Filled.Explore, contentDescription = copy.tabDiscover) },
-                                label = { Text(copy.tabDiscover) },
-                                modifier = Modifier.testTag("nav_discover")
-                            )
-                            NavigationBarItem(
-                                selected = currentDest?.hasRoute<ZunvoraRoute.Library>() == true,
-                                onClick = {
-                                    navController.navigate(ZunvoraRoute.Library) {
-                                        popUpTo<ZunvoraRoute.Discover> { inclusive = false }
-                                        launchSingleTop = true
-                                    }
-                                },
-                                icon = { Icon(Icons.Filled.Games, contentDescription = copy.tabLibrary) },
-                                label = { Text(copy.tabLibrary) },
-                                modifier = Modifier.testTag("nav_library")
+                                icon = { Icon(Icons.Filled.Games, contentDescription = copy.tabGames) },
+                                label = { Text(copy.tabGames) },
+                                modifier = Modifier.testTag("nav_home")
                             )
                             NavigationBarItem(
                                 selected = currentDest?.hasRoute<ZunvoraRoute.Favorites>() == true,
                                 onClick = {
                                     navController.navigate(ZunvoraRoute.Favorites) {
-                                        popUpTo<ZunvoraRoute.Discover> { inclusive = false }
+                                        popUpTo<ZunvoraRoute.Home> { inclusive = false }
                                         launchSingleTop = true
                                     }
                                 },
@@ -288,7 +280,7 @@ private fun ZunvoraNativeApp(
                                 selected = currentDest?.hasRoute<ZunvoraRoute.Settings>() == true,
                                 onClick = {
                                     navController.navigate(ZunvoraRoute.Settings) {
-                                        popUpTo<ZunvoraRoute.Discover> { inclusive = false }
+                                        popUpTo<ZunvoraRoute.Home> { inclusive = false }
                                         launchSingleTop = true
                                     }
                                 },
@@ -304,32 +296,21 @@ private fun ZunvoraNativeApp(
                     if (useRail) {
                         NavigationRail(modifier = Modifier.fillMaxHeight()) {
                             NavigationRailItem(
-                                selected = currentDest?.hasRoute<ZunvoraRoute.Discover>() != false,
+                                selected = currentDest?.hasRoute<ZunvoraRoute.Home>() != false,
                                 onClick = {
-                                    navController.navigate(ZunvoraRoute.Discover) {
-                                        popUpTo<ZunvoraRoute.Discover> { inclusive = false }
+                                    navController.navigate(ZunvoraRoute.Home) {
+                                        popUpTo<ZunvoraRoute.Home> { inclusive = false }
                                         launchSingleTop = true
                                     }
                                 },
-                                icon = { Icon(Icons.Filled.Explore, contentDescription = copy.tabDiscover) },
-                                label = { Text(copy.tabDiscover) }
-                            )
-                            NavigationRailItem(
-                                selected = currentDest?.hasRoute<ZunvoraRoute.Library>() == true,
-                                onClick = {
-                                    navController.navigate(ZunvoraRoute.Library) {
-                                        popUpTo<ZunvoraRoute.Discover> { inclusive = false }
-                                        launchSingleTop = true
-                                    }
-                                },
-                                icon = { Icon(Icons.Filled.Games, contentDescription = copy.tabLibrary) },
-                                label = { Text(copy.tabLibrary) }
+                                icon = { Icon(Icons.Filled.Games, contentDescription = copy.tabGames) },
+                                label = { Text(copy.tabGames) }
                             )
                             NavigationRailItem(
                                 selected = currentDest?.hasRoute<ZunvoraRoute.Favorites>() == true,
                                 onClick = {
                                     navController.navigate(ZunvoraRoute.Favorites) {
-                                        popUpTo<ZunvoraRoute.Discover> { inclusive = false }
+                                        popUpTo<ZunvoraRoute.Home> { inclusive = false }
                                         launchSingleTop = true
                                     }
                                 },
@@ -340,7 +321,7 @@ private fun ZunvoraNativeApp(
                                 selected = currentDest?.hasRoute<ZunvoraRoute.Settings>() == true,
                                 onClick = {
                                     navController.navigate(ZunvoraRoute.Settings) {
-                                        popUpTo<ZunvoraRoute.Discover> { inclusive = false }
+                                        popUpTo<ZunvoraRoute.Home> { inclusive = false }
                                         launchSingleTop = true
                                     }
                                 },
@@ -356,38 +337,24 @@ private fun ZunvoraNativeApp(
                     ) {
                         NavHost(
                             navController = navController,
-                            startDestination = ZunvoraRoute.Discover,
-                            modifier = Modifier.widthIn(max = 920.dp).fillMaxSize()
+                            startDestination = ZunvoraRoute.Home,
+                            modifier = Modifier.widthIn(max = 960.dp).fillMaxSize()
                         ) {
-                            composable<ZunvoraRoute.Discover> {
-                                DiscoverScreen(
-                                    copy = copy,
-                                    isOnline = isOnline,
-                                    onOpenGame = { id -> navController.navigate(ZunvoraRoute.GameDetail(id)) },
-                                    onLaunchQuick = { game -> launchGame(game) },
-                                    onSelectCategoryAndBrowse = { cat ->
-                                        viewModel.selectCategory(cat)
-                                        navController.navigate(ZunvoraRoute.Library) {
-                                            popUpTo<ZunvoraRoute.Discover> { inclusive = false }
-                                            launchSingleTop = true
-                                        }
-                                    }
-                                )
-                            }
-
-                            composable<ZunvoraRoute.Library> {
-                                LibraryScreen(
+                            composable<ZunvoraRoute.Home> {
+                                GamesHomeScreen(
                                     copy = copy,
                                     games = filteredGames,
                                     searchQuery = searchQuery,
                                     selectedCategory = selectedCategory,
-                                    offlineOnly = offlineOnly,
                                     favoriteIds = favorites,
+                                    savedStatesMap = savedStatesMap,
                                     onSearchChange = viewModel::setSearchQuery,
                                     onSelectCategory = viewModel::selectCategory,
-                                    onToggleOfflineOnly = viewModel::toggleOfflineOnly,
+                                    onToggleLanguage = {
+                                        viewModel.setLanguage(if (isArabic) "en" else "ar")
+                                    },
                                     onToggleFavorite = viewModel::toggleFavorite,
-                                    onOpenGame = { id -> navController.navigate(ZunvoraRoute.GameDetail(id)) },
+                                    onOpenDetail = { id -> navController.navigate(ZunvoraRoute.GameDetail(id)) },
                                     onLaunchGame = { game -> launchGame(game) }
                                 )
                             }
@@ -397,12 +364,13 @@ private fun ZunvoraNativeApp(
                                     copy = copy,
                                     favoriteIds = favorites,
                                     progressMap = progressMap,
+                                    savedStatesMap = savedStatesMap,
                                     onToggleFavorite = viewModel::toggleFavorite,
-                                    onOpenGame = { id -> navController.navigate(ZunvoraRoute.GameDetail(id)) },
+                                    onOpenDetail = { id -> navController.navigate(ZunvoraRoute.GameDetail(id)) },
                                     onLaunchGame = { game -> launchGame(game) },
-                                    onBrowseLibrary = {
-                                        navController.navigate(ZunvoraRoute.Library) {
-                                            popUpTo<ZunvoraRoute.Discover> { inclusive = false }
+                                    onBrowseGames = {
+                                        navController.navigate(ZunvoraRoute.Home) {
+                                            popUpTo<ZunvoraRoute.Home> { inclusive = false }
                                             launchSingleTop = true
                                         }
                                     }
@@ -413,14 +381,9 @@ private fun ZunvoraNativeApp(
                                 SettingsScreen(
                                     copy = copy,
                                     settings = settings,
-                                    authUser = authUser,
-                                    authStatus = authStatus,
                                     onToggleDarkMode = viewModel::setDarkMode,
-                                    onToggleArabic = { ar -> viewModel.setLanguage(if (ar) "ar" else "en") },
-                                    onToggleFcm = viewModel::setFcmEnabled,
-                                    onGoogleSignIn = { viewModel.signInWithGoogle(activity) },
-                                    onSignOut = { viewModel.signOut(activity) },
-                                    onDismissAuthStatus = viewModel::clearAuthStatus
+                                    onSelectLanguage = viewModel::setLanguage,
+                                    onToggleFcm = viewModel::setFcmEnabled
                                 )
                             }
 
@@ -433,6 +396,7 @@ private fun ZunvoraNativeApp(
                                         game = game,
                                         isFavorite = game.id in favorites,
                                         progress = progressMap[game.id],
+                                        savedState = savedStatesMap[game.id],
                                         onBack = { navController.popBackStack() },
                                         onToggleFavorite = { viewModel.toggleFavorite(game.id) },
                                         onLaunch = { launchGame(game) }
@@ -444,7 +408,13 @@ private fun ZunvoraNativeApp(
                                 Game2048Screen(
                                     isArabic = isArabic,
                                     bestScore = progressMap["game_2048"]?.bestScore ?: 0,
-                                    onScoreUpdate = { score -> viewModel.recordPlay("game_2048", score) },
+                                    savedStateJson = savedStatesMap["game_2048"]?.stateJson,
+                                    onSaveState = { json, summary ->
+                                        viewModel.saveGameState("game_2048", json, summary)
+                                    },
+                                    onScoreUpdate = { score ->
+                                        viewModel.recordPlay("game_2048", score, incrementPlayCount = false)
+                                    },
                                     onBack = { navController.popBackStack() }
                                 )
                             }
@@ -452,7 +422,13 @@ private fun ZunvoraNativeApp(
                             composable<ZunvoraRoute.PlayMinesweeper> {
                                 MinesweeperScreen(
                                     isArabic = isArabic,
-                                    onWin = { score -> viewModel.recordPlay("minesweeper", score) },
+                                    savedStateJson = savedStatesMap["minesweeper"]?.stateJson,
+                                    onSaveState = { json, summary ->
+                                        viewModel.saveGameState("minesweeper", json, summary)
+                                    },
+                                    onWin = { score ->
+                                        viewModel.recordPlay("minesweeper", score, incrementPlayCount = false)
+                                    },
                                     onBack = { navController.popBackStack() }
                                 )
                             }
@@ -460,27 +436,70 @@ private fun ZunvoraNativeApp(
                             composable<ZunvoraRoute.PlaySudoku> {
                                 SudokuNovaScreen(
                                     isArabic = isArabic,
-                                    onWin = { score -> viewModel.recordPlay("sudoku_nova", score) },
+                                    savedStateJson = savedStatesMap["sudoku_nova"]?.stateJson,
+                                    onSaveState = { json, summary ->
+                                        viewModel.saveGameState("sudoku_nova", json, summary)
+                                    },
+                                    onWin = { score ->
+                                        viewModel.recordPlay("sudoku_nova", score, incrementPlayCount = false)
+                                    },
                                     onBack = { navController.popBackStack() }
                                 )
                             }
 
-                            composable<ZunvoraRoute.PlayArena> { entry ->
-                                val route = entry.toRoute<ZunvoraRoute.PlayArena>()
-                                ArenaGameScreen(
-                                    isConnect4 = route.isConnect4,
+                            composable<ZunvoraRoute.PlayTetris> {
+                                TetrisScreen(
                                     isArabic = isArabic,
-                                    isOnline = isOnline,
-                                    authUser = authUser,
-                                    onlineRoom = onlineRoom,
-                                    onCreateOnlineRoom = viewModel::createOnlineXoRoom,
-                                    onJoinOnlineRoom = viewModel::joinOnlineXoRoom,
-                                    onPlayOnlineCell = viewModel::playOnlineXoCell,
-                                    onLeaveOnlineRoom = viewModel::leaveOnlineRoom,
-                                    onSignInRequested = { viewModel.signInWithGoogle(activity) },
-                                    onRecordWin = { score ->
-                                        val id = if (route.isConnect4) "zunvora_connect4" else "zunvora_xo"
-                                        viewModel.recordPlay(id, score)
+                                    bestScore = progressMap["tetris_drop"]?.bestScore ?: 0,
+                                    savedStateJson = savedStatesMap["tetris_drop"]?.stateJson,
+                                    onSaveState = { json, summary ->
+                                        viewModel.saveGameState("tetris_drop", json, summary)
+                                    },
+                                    onScoreUpdate = { score ->
+                                        viewModel.recordPlay("tetris_drop", score, incrementPlayCount = false)
+                                    },
+                                    onBack = { navController.popBackStack() }
+                                )
+                            }
+
+                            composable<ZunvoraRoute.PlaySnake> {
+                                SnakeScreen(
+                                    isArabic = isArabic,
+                                    bestScore = progressMap["classic_snake"]?.bestScore ?: 0,
+                                    savedStateJson = savedStatesMap["classic_snake"]?.stateJson,
+                                    onSaveState = { json, summary ->
+                                        viewModel.saveGameState("classic_snake", json, summary)
+                                    },
+                                    onScoreUpdate = { score ->
+                                        viewModel.recordPlay("classic_snake", score, incrementPlayCount = false)
+                                    },
+                                    onBack = { navController.popBackStack() }
+                                )
+                            }
+
+                            composable<ZunvoraRoute.PlaySolitaire> {
+                                SolitaireScreen(
+                                    isArabic = isArabic,
+                                    savedStateJson = savedStatesMap["klondike_solitaire"]?.stateJson,
+                                    onSaveState = { json, summary ->
+                                        viewModel.saveGameState("klondike_solitaire", json, summary)
+                                    },
+                                    onWin = { score ->
+                                        viewModel.recordPlay("klondike_solitaire", score, incrementPlayCount = false)
+                                    },
+                                    onBack = { navController.popBackStack() }
+                                )
+                            }
+
+                            composable<ZunvoraRoute.PlayWordle> {
+                                WordleScreen(
+                                    isArabic = isArabic,
+                                    savedStateJson = savedStatesMap["wordle_classic"]?.stateJson,
+                                    onSaveState = { json, summary ->
+                                        viewModel.saveGameState("wordle_classic", json, summary)
+                                    },
+                                    onWin = { score ->
+                                        viewModel.recordPlay("wordle_classic", score, incrementPlayCount = false)
                                     },
                                     onBack = { navController.popBackStack() }
                                 )
@@ -527,40 +546,31 @@ private fun ZunvoraNativeSplash(subtitle: String) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF070B14)),
+            .background(Color(0xFF010A19)),
         contentAlignment = Alignment.Center
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Canvas(modifier = Modifier.size(96.dp)) {
-                val s = size.minDimension / 64f
-                val hex = Path().apply {
-                    moveTo(32f * s, 4f * s)
-                    lineTo(58f * s, 18f * s)
-                    lineTo(58f * s, 46f * s)
-                    lineTo(32f * s, 60f * s)
-                    lineTo(6f * s, 46f * s)
-                    lineTo(6f * s, 18f * s)
-                    close()
-                }
-                val z = Path().apply {
-                    moveTo(20f * s, 22f * s)
-                    lineTo(44f * s, 22f * s)
-                    lineTo(20f * s, 42f * s)
-                    lineTo(44f * s, 42f * s)
-                }
-                drawPath(hex, color = Color(0xFF131E36))
-                drawPath(
-                    hex,
-                    brush = Brush.linearGradient(listOf(ZunGold, ZunCyanBright)),
-                    style = Stroke(width = 3.dp.toPx())
-                )
-                drawPath(
-                    z,
-                    color = ZunGold,
-                    style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
+            Box(
+                modifier = Modifier
+                    .size(116.dp)
+                    .clip(RoundedCornerShape(28.dp))
+                    .background(Color(0xFF0F172A))
+                    .border(
+                        width = 2.dp,
+                        brush = Brush.linearGradient(listOf(ZunGold, ZunCyanBright)),
+                        shape = RoundedCornerShape(28.dp)
+                    )
+                    .padding(10.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Image(
+                    painter = painterResource(id = R.drawable.img_zunvora_logo),
+                    contentDescription = "ZUNVORA",
+                    contentScale = ContentScale.Fit,
+                    modifier = Modifier.fillMaxSize()
                 )
             }
             Text(

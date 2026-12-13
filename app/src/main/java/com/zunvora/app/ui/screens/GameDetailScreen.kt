@@ -6,24 +6,25 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Code
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
-import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.OfflinePin
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Restore
 import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -34,7 +35,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -50,6 +50,7 @@ import androidx.compose.ui.unit.dp
 import com.zunvora.app.R
 import com.zunvora.app.data.catalog.GameItem
 import com.zunvora.app.data.local.GameProgressEntity
+import com.zunvora.app.data.local.SavedGameStateEntity
 import com.zunvora.app.ui.AppCopy
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -59,6 +60,7 @@ fun GameDetailScreen(
     game: GameItem,
     isFavorite: Boolean,
     progress: GameProgressEntity?,
+    savedState: SavedGameStateEntity? = null,
     onBack: () -> Unit,
     onToggleFavorite: () -> Unit,
     onLaunch: () -> Unit
@@ -101,6 +103,7 @@ fun GameDetailScreen(
                 .padding(innerPadding)
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             Image(
@@ -108,43 +111,51 @@ fun GameDetailScreen(
                 contentDescription = game.title(copy.isArabic),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
+                    .widthIn(max = 320.dp)
                     .fillMaxWidth()
-                    .height(210.dp)
-                    .clip(RoundedCornerShape(22.dp))
+                    .aspectRatio(1f)
+                    .clip(RoundedCornerShape(24.dp))
             )
 
-            Text(
-                text = game.subtitle(copy.isArabic),
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.primary
-            )
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                Text(
+                    text = game.subtitle(copy.isArabic),
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary
+                )
 
-            Text(
-                text = game.description(copy.isArabic),
-                style = MaterialTheme.typography.bodyLarge
-            )
+                Text(
+                    text = game.description(copy.isArabic),
+                    style = MaterialTheme.typography.bodyLarge
+                )
+            }
 
             Card(
                 shape = MaterialTheme.shapes.large,
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    DetailRow(Icons.Filled.Code, copy.developerLabel, game.developer)
-                    DetailRow(Icons.Filled.Gavel, copy.licenseLabel, game.license)
                     DetailRow(Icons.Filled.Storage, copy.sizeLabel, game.sizeLabel)
-                    DetailRow(
-                        Icons.Filled.OfflinePin,
-                        copy.modeLabel,
-                        if (game.supportsOnlineMultiplayer) copy.onlineAndOffline else copy.offlineReady
-                    )
+                    DetailRow(Icons.Filled.OfflinePin, copy.modeLabel, copy.offlineReady)
                     if (progress != null) {
                         DetailRow(
                             Icons.Filled.EmojiEvents,
                             copy.bestScoreLabel,
                             "${progress.bestScore} (${copy.playsCountLabel}: ${progress.playCount})"
+                        )
+                    }
+                    if (savedState != null && savedState.summaryLabel.isNotBlank()) {
+                        DetailRow(
+                            Icons.Filled.Restore,
+                            copy.savedProgressTitle,
+                            savedState.summaryLabel
                         )
                     }
                 }
@@ -176,20 +187,8 @@ fun GameDetailScreen(
                 ) {
                     Icon(Icons.Filled.PlayArrow, contentDescription = null)
                     Spacer(Modifier.width(6.dp))
-                    Text(copy.playNow)
+                    Text(if (savedState != null) copy.resumeLabel else copy.playNow)
                 }
-            }
-
-            Surface(
-                shape = MaterialTheme.shapes.medium,
-                color = MaterialTheme.colorScheme.surfaceVariant
-            ) {
-                Text(
-                    text = game.repoUrl,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.fillMaxWidth().padding(12.dp)
-                )
             }
         }
     }

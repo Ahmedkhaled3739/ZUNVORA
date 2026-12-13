@@ -208,7 +208,7 @@ ol{
     <div class="logo">ZUNVORA</div>
     <p class="tagline">YOUR WORLD OF GAMES</p>
   </div>
-  <p class="subtitle">تطبيق ZUNVORA الرسمي لنظام Android — نفس الألعاب والحسابات والغرف الجماعية</p>
+  <p class="subtitle">تطبيق ZUNVORA الأصلي لنظام Android — 13 لعبة حقيقية تعمل 100% بدون إنترنت مع حفظ واستئناف التقدم تلقائيًا</p>
 
   <div id="releaseStatus" class="notice">
     جارٍ تجهيز رابط تحميل أحدث نسخة من تطبيق ZUNVORA...
@@ -300,9 +300,9 @@ async function resolveApkDownload(){
           activateDownload(
             path,
             "zunvora.apk",
-            "ZUNVORA v1.2.3 (الأحدث)",
+            "ZUNVORA v2.1.0 (الأحدث)",
             len,
-            "أحدث نسخة من تطبيق ZUNVORA جاهزة للتحميل المباشر والتثبيت على Android."
+            "أحدث نسخة أصلية من تطبيق ZUNVORA v2.1.0 جاهزة للتحميل المباشر والتثبيت على Android."
           );
           return;
         }
@@ -329,9 +329,9 @@ async function resolveApkDownload(){
         activateDownload(
           apkAsset.browser_download_url,
           "zunvora.apk",
-          release.tag_name || release.name || "ZUNVORA v1.2.3",
+          release.tag_name || release.name || "ZUNVORA v2.1.0",
           Number(apkAsset.size || 0),
-          "أحدث نسخة رسمية من تطبيق ZUNVORA جاهزة للتحميل والتثبيت على Android."
+          "أحدث نسخة رسمية من تطبيق ZUNVORA v2.1.0 جاهزة للتحميل والتثبيت على Android."
         );
         return;
       }
@@ -342,9 +342,9 @@ async function resolveApkDownload(){
   activateDownload(
     GITHUB_RAW_FALLBACK,
     "zunvora.apk",
-    "ZUNVORA v1.2.3 (الأحدث)",
+    "ZUNVORA v2.1.0 (الأحدث)",
     0,
-    "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة من تطبيق ZUNVORA لنظام Android."
+    "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة من تطبيق ZUNVORA v2.1.0 لنظام Android."
   );
 }
 

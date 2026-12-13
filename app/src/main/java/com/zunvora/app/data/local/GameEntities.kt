@@ -16,3 +16,11 @@ data class GameProgressEntity(
     val playCount: Int,
     val lastPlayedEpochMs: Long
 )
+
+@Entity(tableName = "saved_game_states")
+data class SavedGameStateEntity(
+    @PrimaryKey val gameId: String,
+    val stateJson: String,
+    val summaryLabel: String,
+    val updatedAtEpochMs: Long
+)

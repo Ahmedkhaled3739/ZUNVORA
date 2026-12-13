@@ -2308,6 +2308,217 @@ html.android-app #authScreen .card{
 }
 .admin-log-status.partial{background:rgba(167,139,250,0.18);color:#ddd6fe}
 .admin-log-status.failed{background:rgba(239,68,68,0.18);color:#fca5a5}
+
+/* ========= مكتبة ألعاب Android APK الحقيقية بدون إنترنت ========= */
+.apk-trust-banner{
+  background:linear-gradient(135deg,rgba(15,23,42,0.92),rgba(13,44,62,0.85));
+  border:1px solid rgba(45,212,191,0.34);
+  border-radius:20px;
+  padding:14px 18px;
+  margin-bottom:16px;
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  box-shadow:var(--glass-highlight);
+}
+.apk-trust-text{
+  font-size:13px;
+  color:#cbd5e1;
+  line-height:1.6;
+  max-width:740px;
+  text-align:start;
+}
+.apk-trust-text strong{color:#5eead4}
+.apk-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(275px,1fr));
+  gap:16px;
+}
+.apk-lib-card{
+  background:var(--glass-card);
+  border:1px solid rgba(34,211,238,0.22);
+  border-radius:20px;
+  padding:14px;
+  display:flex;
+  flex-direction:column;
+  gap:11px;
+  text-align:start;
+  box-shadow:var(--glass-highlight), 0 12px 30px rgba(0,0,0,0.35);
+  transition:transform .2s ease, border-color .2s ease;
+}
+.apk-lib-card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(34,211,238,0.52);
+}
+.apk-card-head{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.apk-card-icon{
+  width:56px;
+  height:56px;
+  border-radius:14px;
+  object-fit:cover;
+  background:#0f172a;
+  border:1px solid rgba(255,255,255,0.14);
+  flex-shrink:0;
+}
+.apk-card-title{
+  margin:0;
+  font-size:15.5px;
+  font-weight:800;
+  color:#fff;
+  line-height:1.3;
+}
+.apk-card-pkg{
+  font-size:11px;
+  color:var(--muted);
+  direction:ltr;
+  text-align:start;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  max-width:190px;
+}
+.apk-card-desc{
+  margin:0;
+  font-size:12.8px;
+  color:#cbd5e1;
+  line-height:1.55;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.apk-badges-row{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+}
+.apk-badge{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 9px;
+  border-radius:999px;
+  font-size:11px;
+  font-weight:700;
+  background:var(--glass-option);
+  border:1px solid rgba(165,180,252,0.18);
+  color:#e2e8f0;
+}
+.apk-badge.offline{
+  background:rgba(16,185,129,0.16);
+  border-color:rgba(16,185,129,0.4);
+  color:#6ee7b7;
+}
+.apk-badge.license{
+  background:rgba(34,211,238,0.14);
+  border-color:rgba(34,211,238,0.36);
+  color:#a5f3fc;
+}
+.apk-card-actions{
+  margin-top:auto;
+  display:flex;
+  gap:8px;
+}
+.apk-card-actions .apk-dl-btn{
+  flex:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:40px;
+  padding:8px 12px;
+  border-radius:12px;
+  font-size:12.8px;
+  font-weight:800;
+  text-decoration:none;
+  background:linear-gradient(135deg,#22d3ee,#2dd4bf);
+  color:#042022;
+}
+.apk-card-actions .apk-details-btn{
+  min-height:40px;
+  padding:8px 12px;
+  border-radius:12px;
+  font-size:12.5px;
+  font-weight:700;
+  background:var(--glass-option);
+  color:#e2e8f0;
+  border:1px solid var(--border);
+  cursor:pointer;
+}
+.modal-box.apk-modal-box{
+  max-width:680px;
+  text-align:start;
+}
+.apk-shots-row{
+  display:flex;
+  gap:10px;
+  overflow-x:auto;
+  padding:6px 2px 10px;
+  margin:10px 0;
+}
+.apk-shot-img{
+  height:180px;
+  width:auto;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.14);
+  background:#090d1a;
+  flex-shrink:0;
+}
+.apk-meta-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+  gap:8px;
+  margin:12px 0;
+}
+.apk-meta-cell{
+  background:var(--glass-option);
+  border:1px solid rgba(165,180,252,0.15);
+  border-radius:12px;
+  padding:9px 11px;
+  font-size:12px;
+}
+.apk-meta-cell span{
+  display:block;
+  color:var(--muted);
+  font-size:11px;
+  margin-bottom:2px;
+}
+.apk-meta-cell strong,.apk-meta-cell a{
+  color:#f8fafc;
+  font-weight:700;
+  word-break:break-word;
+}
+.apk-sha-box{
+  background:rgba(4,9,24,0.85);
+  border:1px solid rgba(34,211,238,0.25);
+  border-radius:12px;
+  padding:9px 11px;
+  font-size:11.5px;
+  color:#bae6fd;
+  direction:ltr;
+  text-align:left;
+  word-break:break-all;
+  margin:8px 0 12px;
+}
+.apk-install-steps{
+  background:rgba(15,23,42,0.72);
+  border:1px solid rgba(165,180,252,0.18);
+  border-radius:14px;
+  padding:12px 14px;
+  margin:10px 0 14px;
+  font-size:12.5px;
+  color:#e2e8f0;
+  line-height:1.7;
+}
+.apk-install-steps ol{
+  margin:6px 0 0;
+  padding-inline-start:20px;
+}
 </style>
 </head>
 
@@ -2346,6 +2557,7 @@ html.android-app #authScreen .card{
       <button id="topNavOnlineBtn" class="nav-text-btn active" type="button">ONLINE GAMES</button>
       <button id="topNavAllBtn" class="nav-text-btn" type="button">ALL GAMES</button>
       <button id="topNavMultiBtn" class="nav-text-btn" type="button">MULTIPLAYER</button>
+      <button id="topNavOfflineBtn" class="nav-text-btn" type="button">OFFLINE APKS</button>
       <a id="topNavPrivacyLink" class="nav-text-btn" href="/privacy.html">الخصوصية والأحكام</a>
     </nav>
 
@@ -2449,6 +2661,23 @@ html.android-app #authScreen .card{
             <div>
               <div class="drawer-nav-title">MULTIPLAYER</div>
               <div id="drawerMultiSub" class="drawer-nav-sub">ألعاب جماعية مع الأصدقاء</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <button id="drawerOfflineBtn" class="drawer-nav-item" type="button">
+          <div class="drawer-nav-main">
+            <div class="drawer-nav-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </div>
+            <div>
+              <div id="drawerOfflineTitle" class="drawer-nav-title">OFFLINE APKS</div>
+              <div id="drawerOfflineSub" class="drawer-nav-sub">ألعاب Android APK مجانية بدون نت</div>
             </div>
           </div>
           <span>›</span>
@@ -2666,6 +2895,52 @@ html.android-app #authScreen .card{
 
     <div id="allGamesGrid" class="games-results-grid"></div>
     <div id="allGamesPaginationBar" class="pagination-bar" hidden></div>
+  </section>
+
+  <!-- 1C. قسم OFFLINE APKS (مكتبة ألعاب Android APK مفتوحة المصدر بدون نت) -->
+  <section id="offlineApkView" hidden>
+    <div class="all-games-header">
+      <div>
+        <h2 id="offlineApkTitle" class="all-games-title">مكتبة ألعاب Android APK بدون نت</h2>
+        <p id="offlineApkSubtitle" class="all-games-subtitle">ألعاب أندرويد أصلية حقيقية مفتوحة المصدر بملفات APK موثقة المصدر وتعمل 100% دون إنترنت</p>
+      </div>
+      <div id="offlineApkTotalCount" class="all-games-count-line"></div>
+    </div>
+
+    <div class="apk-trust-banner">
+      <div id="offlineApkTrustText" class="apk-trust-text">
+        <strong>مصادر حقيقية وموثقة:</strong> جميع الألعاب هنا تطبيقات Android أصلية مفتوحة المصدر من مستودع F-Droid، تحتوي كل لعبة على رابط المستودع، الترخيص، وبصمة التحقق SHA-256.
+      </div>
+      <a id="offlineZunvoraAppLink" class="apk-btn apk-install-btn" style="width:auto;min-width:210px" href="/download-apk.html">تحميل تطبيق ZUNVORA APK</a>
+    </div>
+
+    <div class="discovery-toolbar">
+      <div class="search-sort-row">
+        <div class="search-bar-wrap">
+          <span class="search-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </span>
+          <input id="offlineApkSearchInput" class="search-input" type="search" aria-label="ابحث في ألعاب APK بدون نت" placeholder="ابحث باسم اللعبة أو التصنيف أو الترخيص (مثال: Pixel, Sudoku, MIT, GPL)...">
+          <button id="offlineApkClearBtn" class="search-clear-btn" type="button" hidden aria-label="Clear search">✕</button>
+        </div>
+
+        <div class="sort-wrap">
+          <label id="offlineApkSortLabel" class="sort-label" for="offlineApkSortSelect">الترتيب:</label>
+          <select id="offlineApkSortSelect" class="sort-select" aria-label="Sort offline APK games">
+            <option value="featured">المميزة</option>
+            <option value="size_asc">الأصغر حجمًا</option>
+            <option value="name_asc">الاسم (A-Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="offlineApkCategoryTabs" class="category-tabs" role="tablist" aria-label="Offline APK categories"></div>
+    </div>
+
+    <div id="offlineApkGrid" class="apk-grid"></div>
   </section>
 
   <!-- 2. صفحة تشغيل اللعبة المستقلة داخل الموقع -->
@@ -2939,6 +3214,14 @@ html.android-app #authScreen .card{
     </svg>
     <span id="dockMultiLabel">جماعي</span>
   </button>
+  <button id="dockOfflineBtn" class="dock-btn" type="button">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+      <polyline points="7 10 12 15 17 10"></polyline>
+      <line x1="12" y1="15" x2="12" y2="3"></line>
+    </svg>
+    <span id="dockOfflineLabel">APK</span>
+  </button>
   <button id="dockMenuBtn" class="dock-btn" type="button">
     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
       <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -3086,6 +3369,38 @@ html.android-app #authScreen .card{
         <button id="adminNotifyRefreshBtn" class="compact-btn secondary" type="button">تحديث السجل</button>
       </div>
       <div id="adminNotifyLogsList" class="admin-logs-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- نافذة تفاصيل وتحميل لعبة Android APK بدون إنترنت -->
+<div id="offlineApkModalBackdrop" class="modal-backdrop" hidden>
+  <div class="modal-box apk-modal-box" role="dialog" aria-modal="true" aria-labelledby="apkModalTitle">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0">
+        <img id="apkModalIcon" class="apk-card-icon" alt="" referrerPolicy="no-referrer">
+        <div style="min-width:0">
+          <h2 id="apkModalTitle" style="margin:0;color:#fff;font-size:18px"></h2>
+          <div id="apkModalPkg" class="apk-card-pkg" style="max-width:none"></div>
+        </div>
+      </div>
+      <button id="closeApkModalBtn" class="drawer-close" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div id="apkModalShots" class="apk-shots-row" hidden></div>
+    <p id="apkModalDesc" style="margin:8px 0 12px;color:#e2e8f0;font-size:13.5px;line-height:1.7"></p>
+    <div id="apkModalMetaGrid" class="apk-meta-grid"></div>
+    <div class="apk-sha-box">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px">
+        <strong id="apkModalShaTitle" style="color:#5eead4">SHA-256 Checksum</strong>
+        <button id="apkCopyShaBtn" class="compact-btn secondary" type="button" style="width:auto;min-height:28px;padding:3px 10px;font-size:11px">نسخ</button>
+      </div>
+      <div id="apkModalShaValue"></div>
+    </div>
+    <div id="apkModalInstallSteps" class="apk-install-steps"></div>
+    <div class="modal-actions" style="flex-wrap:wrap">
+      <a id="apkModalDownloadLink" class="apk-btn apk-install-btn" style="flex:1;min-width:200px" href="#" target="_blank" rel="noopener noreferrer">تحميل ملف APK المباشر</a>
+      <a id="apkModalRepoLink" class="apk-btn" style="width:auto;min-width:150px" href="#" target="_blank" rel="noopener noreferrer">المستودع المصدري</a>
     </div>
   </div>
 </div>
@@ -4839,7 +5154,36 @@ const I18N = {
     leaveConfirm: "المباراة ما زالت جارية. هل تريد مغادرة الغرفة؟",
     signOutGuestConfirm: "أنت تستخدم حساب ضيف. تسجيل الخروج سينشئ حساب ضيف جديد عند الدخول لاحقًا. هل تريد المتابعة؟",
     signOutConfirm: "هل تريد تسجيل الخروج؟",
-    choosePawnHint: "اختر أحد بيادقك للتحرك خطوات النرد:"
+    choosePawnHint: "اختر أحد بيادقك للتحرك خطوات النرد:",
+    offlineNavLabel: "ألعاب APK بدون نت",
+    offlineTitle: "مكتبة ألعاب Android APK بدون نت",
+    offlineSubtitle: "ألعاب أندرويد أصلية حقيقية مفتوحة المصدر بملفات APK موثقة المصدر وتعمل 100% دون إنترنت",
+    offlineTrustHtml: "<strong>مصادر حقيقية وموثقة:</strong> جميع الألعاب هنا تطبيقات Android أصلية مفتوحة المصدر من مستودع F-Droid، تحتوي كل لعبة على رابط المستودع، الترخيص، وبصمة التحقق SHA-256.",
+    offlineAppCta: "تحميل تطبيق ZUNVORA APK",
+    offlineSearchPlaceholder: "ابحث باسم اللعبة أو التصنيف أو الترخيص (مثال: Pixel, Sudoku, MIT, GPL)...",
+    offlineSortFeatured: "المميزة",
+    offlineSortSizeAsc: "الأصغر حجمًا",
+    offlineSortNameAsc: "الاسم (A-Z)",
+    offlineBadgeLabel: "بدون نت 100%",
+    offlineDetailsBtn: "التفاصيل والتثبيت",
+    offlineDownloadBtn: "تحميل APK",
+    offlineDirectDownloadBtn: "تحميل ملف APK المباشر",
+    offlineRepoBtn: "المستودع المصدري",
+    offlineVersionKey: "الإصدار",
+    offlineAndroidKey: "توافق Android",
+    offlineSizeKey: "حجم APK",
+    offlineLicenseKey: "الترخيص",
+    offlineModeKey: "وضع التشغيل",
+    offlineModeValue: "يعمل بدون إنترنت بعد التثبيت",
+    offlineSourceKey: "المستودع الرسمي",
+    offlineCopyBtn: "نسخ",
+    offlineCopiedSha: "تم نسخ بصمة التحقق SHA-256.",
+    offlineInstallHtml: "<strong>تعليمات التثبيت على Android:</strong><ol><li>اضغط <strong>تحميل ملف APK المباشر</strong> لحفظ الحزمة من المصدر الرسمي.</li><li>افتح الملف من الإشعارات أو مدير الملفات، واسمح خيار <strong>التثبيت من مصادر غير معروفة</strong> عند الطلب.</li><li>اضغط <strong>تثبيت (Install)</strong> ثم شغّل اللعبة واستمتع باللعب دون اتصال بالإنترنت.</li></ol>",
+    offlineCountSuffix: "تطبيق APK موثق",
+    offlineEmptyMsg: "لا توجد ألعاب APK مطابقة لبحثك حاليًا.",
+    drawerOfflineTitle: "OFFLINE APKS",
+    drawerOfflineSub: "ألعاب Android APK مجانية بدون نت",
+    dockOffline: "APK"
   },
   en: {
     musicSubPlaying: "Shuffled • Playing",
@@ -5039,7 +5383,36 @@ const I18N = {
     leaveConfirm: "Match is still active. Leave this room?",
     signOutGuestConfirm: "You are signed in as a Guest. Signing out will create a new guest ID next time. Continue?",
     signOutConfirm: "Do you want to sign out?",
-    choosePawnHint: "Select one of your pawns to move:"
+    choosePawnHint: "Select one of your pawns to move:",
+    offlineNavLabel: "OFFLINE APKS",
+    offlineTitle: "Offline Android APK Games Library",
+    offlineSubtitle: "Genuine open-source native Android APK games with verified checksums, repositories, and 100% offline play",
+    offlineTrustHtml: "<strong>Verified Authentic Sources:</strong> Every title listed is a genuine native open-source Android game from the official F-Droid repository with verifiable SHA-256 checksums and source links.",
+    offlineAppCta: "Download ZUNVORA App APK",
+    offlineSearchPlaceholder: "Search by game name, category, or license (e.g. Pixel, Sudoku, MIT, GPL)...",
+    offlineSortFeatured: "Featured",
+    offlineSortSizeAsc: "Smallest Size",
+    offlineSortNameAsc: "Name (A-Z)",
+    offlineBadgeLabel: "100% Offline",
+    offlineDetailsBtn: "Details & Install",
+    offlineDownloadBtn: "Download APK",
+    offlineDirectDownloadBtn: "Download Direct APK",
+    offlineRepoBtn: "Source Repository",
+    offlineVersionKey: "Version",
+    offlineAndroidKey: "Android Support",
+    offlineSizeKey: "APK Size",
+    offlineLicenseKey: "License",
+    offlineModeKey: "Play Mode",
+    offlineModeValue: "Works 100% Offline After Install",
+    offlineSourceKey: "Official Source",
+    offlineCopyBtn: "Copy",
+    offlineCopiedSha: "SHA-256 checksum copied.",
+    offlineInstallHtml: "<strong>Android Installation Guide:</strong><ol><li>Tap <strong>Download Direct APK</strong> to download the verified package.</li><li>Open the downloaded <code>.apk</code> from your notifications or Files app and enable <strong>Install unknown apps</strong> for your browser when prompted.</li><li>Tap <strong>Install</strong>, launch the game, and play completely offline.</li></ol>",
+    offlineCountSuffix: "Verified APKs",
+    offlineEmptyMsg: "No offline APK games match your search right now.",
+    drawerOfflineTitle: "OFFLINE APKS",
+    drawerOfflineSub: "Verified offline Android APK games",
+    dockOffline: "APK"
   }
 };
 
@@ -5444,6 +5817,7 @@ function syncMobileGlassDock(){
   $("dockOnlineBtn")?.classList.toggle("active", onlineHighlighted && !drawerOpen);
   $("dockAllBtn")?.classList.toggle("active", allHighlighted && !drawerOpen);
   $("dockMultiBtn")?.classList.toggle("active", activeSection === "multiplayer" && !drawerOpen);
+  $("dockOfflineBtn")?.classList.toggle("active", activeSection === "offline" && !drawerOpen);
   $("dockMenuBtn")?.classList.toggle("active", drawerOpen);
 }
 
@@ -5451,6 +5825,243 @@ let lastOnlineCatalogRenderKey = "";
 let lastAllGamesRenderKey = "";
 let lastCategoryTabsKey = "";
 let lastMultiSlotRenderKey = "";
+
+let offlineApkGames = [];
+let offlineApkLoadPromise = null;
+let offlineApkCategory = "all";
+let offlineApkSort = "featured";
+let offlineApkSearch = "";
+let activeOfflineApkItem = null;
+
+const OFFLINE_APK_CATEGORIES = [
+  { id: "all", ar: "الكل", en: "All" },
+  { id: "Adventure", ar: "مغامرات", en: "Adventure" },
+  { id: "Strategy", ar: "استراتيجية", en: "Strategy" },
+  { id: "Puzzle", ar: "ألغاز", en: "Puzzle" },
+  { id: "Racing", ar: "سباقات", en: "Racing" },
+  { id: "Arcade", ar: "أركيد", en: "Arcade" },
+  { id: "Action", ar: "أكشن", en: "Action" },
+  { id: "Board & Card", ar: "طاولة وورق", en: "Board & Card" }
+];
+
+function ensureOfflineApkCatalog(){
+  if(offlineApkGames.length) return Promise.resolve(offlineApkGames);
+  if(offlineApkLoadPromise) return offlineApkLoadPromise;
+  offlineApkLoadPromise = fetch("/assets/catalog-offline-apks.json", { cache: "no-store" })
+    .then(r => {
+      if(!r.ok) throw new Error("Failed to load offline APK catalog");
+      return r.json();
+    })
+    .then(data => {
+      offlineApkGames = Array.isArray(data?.games) ? data.games : [];
+      return offlineApkGames;
+    })
+    .catch(() => {
+      offlineApkLoadPromise = null;
+      return [];
+    });
+  return offlineApkLoadPromise;
+}
+
+function renderOfflineApkCategoryTabs(){
+  const wrap = $("offlineApkCategoryTabs");
+  if(!wrap) return;
+  wrap.innerHTML = "";
+  OFFLINE_APK_CATEGORIES.forEach(cat => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "cat-tab" + (offlineApkCategory === cat.id ? " active" : "");
+    btn.textContent = currentLang === "ar" ? cat.ar : cat.en;
+    btn.onclick = () => {
+      offlineApkCategory = cat.id;
+      renderOfflineApkCatalog();
+    };
+    wrap.appendChild(btn);
+  });
+}
+
+function openOfflineApkModal(item){
+  if(!item) return;
+  activeOfflineApkItem = item;
+  $("apkModalIcon").src = item.icon || "/assets/icons/pwa-512x512.png";
+  $("apkModalIcon").alt = item.name;
+  $("apkModalTitle").textContent = item.name;
+  $("apkModalPkg").textContent = item.packageName;
+
+  const shotsWrap = $("apkModalShots");
+  shotsWrap.innerHTML = "";
+  const shots = Array.isArray(item.screenshots) ? item.screenshots : [];
+  shotsWrap.hidden = shots.length === 0;
+  shots.forEach(url => {
+    const img = document.createElement("img");
+    img.className = "apk-shot-img";
+    img.src = url;
+    img.alt = item.name + " screenshot";
+    img.loading = "lazy";
+    img.referrerPolicy = "no-referrer";
+    shotsWrap.appendChild(img);
+  });
+
+  $("apkModalDesc").textContent = currentLang === "ar"
+    ? (item.descriptionAr || item.descriptionEn || "")
+    : (item.descriptionEn || item.summaryEn || "");
+
+  const grid = $("apkModalMetaGrid");
+  grid.innerHTML = "";
+  const entries = [
+    [t("offlineVersionKey"), "v" + (item.version || "1.0")],
+    [t("offlineAndroidKey"), item.androidCompat || "Android 5.0+"],
+    [t("offlineSizeKey"), item.apkSizeLabel || "APK"],
+    [t("offlineLicenseKey"), item.license || "Open Source"],
+    [t("offlineModeKey"), t("offlineModeValue")],
+    [t("offlineSourceKey"), item.sourceRepo || item.fdroidPage || "", true]
+  ];
+  entries.forEach(([lbl, val, isLink]) => {
+    const cell = document.createElement("div");
+    cell.className = "apk-meta-cell";
+    const span = document.createElement("span");
+    span.textContent = lbl;
+    cell.appendChild(span);
+    if(isLink && val){
+      const a = document.createElement("a");
+      a.href = val;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = val.replace(/^https?:\/\//, "").slice(0, 44);
+      cell.appendChild(a);
+    }else{
+      const strong = document.createElement("strong");
+      strong.textContent = val;
+      cell.appendChild(strong);
+    }
+    grid.appendChild(cell);
+  });
+
+  $("apkModalShaValue").textContent = item.sha256 || "—";
+  $("apkCopyShaBtn").textContent = t("offlineCopyBtn");
+  $("apkModalInstallSteps").innerHTML = t("offlineInstallHtml");
+
+  const dlLink = $("apkModalDownloadLink");
+  dlLink.href = item.apkUrl;
+  dlLink.textContent = `${t("offlineDirectDownloadBtn")} (${item.apkSizeLabel})`;
+
+  const repoLink = $("apkModalRepoLink");
+  repoLink.href = item.sourceRepo || item.fdroidPage;
+  repoLink.textContent = t("offlineRepoBtn");
+
+  $("offlineApkModalBackdrop").hidden = false;
+}
+
+function renderOfflineApkCatalog(){
+  renderOfflineApkCategoryTabs();
+  const grid = $("offlineApkGrid");
+  const countEl = $("offlineApkTotalCount");
+  if(!grid) return;
+
+  const q = offlineApkSearch.trim().toLowerCase();
+  let list = offlineApkGames.filter(item => {
+    const catOk = offlineApkCategory === "all" || item.category === offlineApkCategory;
+    if(!catOk) return false;
+    if(!q) return true;
+    return (
+      (item.name || "").toLowerCase().includes(q) ||
+      (item.category || "").toLowerCase().includes(q) ||
+      (item.license || "").toLowerCase().includes(q) ||
+      (item.packageName || "").toLowerCase().includes(q) ||
+      (item.descriptionEn || "").toLowerCase().includes(q) ||
+      (item.descriptionAr || "").toLowerCase().includes(q)
+    );
+  });
+
+  if(offlineApkSort === "size_asc"){
+    list = [...list].sort((a, b) => (a.apkSizeBytes || 0) - (b.apkSizeBytes || 0));
+  }else if(offlineApkSort === "name_asc"){
+    list = [...list].sort((a, b) => (a.name || "").localeCompare(b.name || ""));
+  }
+
+  if(countEl){
+    countEl.textContent = `${list.length} ${t("offlineCountSuffix")}`;
+  }
+
+  grid.innerHTML = "";
+  if(!list.length){
+    const note = document.createElement("div");
+    note.className = "section-empty-note";
+    note.textContent = offlineApkGames.length ? t("offlineEmptyMsg") : "...";
+    grid.appendChild(note);
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  list.forEach(item => {
+    const card = document.createElement("article");
+    card.className = "apk-lib-card";
+
+    const head = document.createElement("div");
+    head.className = "apk-card-head";
+
+    const icon = document.createElement("img");
+    icon.className = "apk-card-icon";
+    icon.src = item.icon || "/assets/icons/pwa-512x512.png";
+    icon.alt = item.name;
+    icon.loading = "lazy";
+    icon.referrerPolicy = "no-referrer";
+    head.appendChild(icon);
+
+    const titleWrap = document.createElement("div");
+    titleWrap.style.minWidth = "0";
+    const h3 = document.createElement("h3");
+    h3.className = "apk-card-title";
+    h3.textContent = item.name;
+    const pkgDiv = document.createElement("div");
+    pkgDiv.className = "apk-card-pkg";
+    pkgDiv.textContent = `v${item.version} • ${item.androidCompat}`;
+    titleWrap.appendChild(h3);
+    titleWrap.appendChild(pkgDiv);
+    head.appendChild(titleWrap);
+    card.appendChild(head);
+
+    const desc = document.createElement("p");
+    desc.className = "apk-card-desc";
+    desc.textContent = currentLang === "ar"
+      ? (item.descriptionAr || item.descriptionEn || "")
+      : (item.descriptionEn || item.summaryEn || "");
+    card.appendChild(desc);
+
+    const badges = document.createElement("div");
+    badges.className = "apk-badges-row";
+    const bOffline = document.createElement("span");
+    bOffline.className = "apk-badge offline";
+    bOffline.textContent = t("offlineBadgeLabel");
+    const bLic = document.createElement("span");
+    bLic.className = "apk-badge license";
+    bLic.textContent = item.license;
+    const bSize = document.createElement("span");
+    bSize.className = "apk-badge";
+    bSize.textContent = item.apkSizeLabel;
+    badges.append(bOffline, bLic, bSize);
+    card.appendChild(badges);
+
+    const actions = document.createElement("div");
+    actions.className = "apk-card-actions";
+    const dlA = document.createElement("a");
+    dlA.className = "apk-dl-btn";
+    dlA.href = item.apkUrl;
+    dlA.target = "_blank";
+    dlA.rel = "noopener noreferrer";
+    dlA.textContent = t("offlineDownloadBtn");
+    const detBtn = document.createElement("button");
+    detBtn.type = "button";
+    detBtn.className = "apk-details-btn";
+    detBtn.textContent = t("offlineDetailsBtn");
+    detBtn.onclick = () => openOfflineApkModal(item);
+    actions.append(dlA, detBtn);
+    card.appendChild(actions);
+
+    frag.appendChild(card);
+  });
+  grid.appendChild(frag);
+}
 
 function invalidateCatalogCaches(){
   lastOnlineCatalogRenderKey = "";
@@ -5467,13 +6078,14 @@ function setActivePortalSection(section, options = {}){
   if(section !== "player"){
     teardownEmbeddedPlayer();
   }
-  if(section === "online" || section === "all" || section === "multiplayer"){
+  if(section === "online" || section === "all" || section === "multiplayer" || section === "offline"){
     lastCatalogReturnSection = section;
   }
   activeSection = section;
 
   $("onlineGamesView").hidden = section !== "online";
   $("allGamesView").hidden = section !== "all";
+  if($("offlineApkView")) $("offlineApkView").hidden = section !== "offline";
   $("gamePlayerView").hidden = section !== "player";
   $("multiplayerView").hidden = section !== "multiplayer";
 
@@ -5482,9 +6094,11 @@ function setActivePortalSection(section, options = {}){
   $("topNavOnlineBtn").classList.toggle("active", onlineHighlighted);
   $("topNavAllBtn").classList.toggle("active", allHighlighted);
   $("topNavMultiBtn").classList.toggle("active", section === "multiplayer");
+  $("topNavOfflineBtn")?.classList.toggle("active", section === "offline");
   $("drawerOnlineBtn").classList.toggle("active", onlineHighlighted);
   $("drawerAllBtn").classList.toggle("active", allHighlighted);
   $("drawerMultiBtn").classList.toggle("active", section === "multiplayer");
+  $("drawerOfflineBtn")?.classList.toggle("active", section === "offline");
   syncMobileGlassDock();
 
   if(section === "online"){
@@ -5492,6 +6106,11 @@ function setActivePortalSection(section, options = {}){
   }else if(section === "all"){
     ensureExternalCatalogsHydrated();
     renderAllGamesCatalog();
+  }else if(section === "offline"){
+    renderOfflineApkCatalog();
+    ensureOfflineApkCatalog().then(() => {
+      if(activeSection === "offline") renderOfflineApkCatalog();
+    });
   }else if(section === "multiplayer"){
     if(!auth?.currentUser && currentScreen !== "game"){
       showScreen("auth");
@@ -5509,7 +6128,9 @@ function setActivePortalSection(section, options = {}){
   }
 
   if(!options.skipHash){
-    const targetHash = section === "online" ? "#online-games" : (section === "all" ? "#all-games" : (section === "multiplayer" ? "#multiplayer" : ""));
+    const targetHash = section === "online"
+      ? "#online-games"
+      : (section === "all" ? "#all-games" : (section === "offline" ? "#offline-apks" : (section === "multiplayer" ? "#multiplayer" : "")));
     if(targetHash && window.location.hash !== targetHash){
       history.replaceState(null, "", targetHash);
     }
@@ -5638,6 +6259,7 @@ $("brandHomeLink").onclick = e => {
 $("topNavOnlineBtn").onclick = () => setActivePortalSection("online");
 $("topNavAllBtn").onclick = () => setActivePortalSection("all");
 $("topNavMultiBtn").onclick = () => setActivePortalSection("multiplayer");
+$("topNavOfflineBtn")?.addEventListener("click", () => setActivePortalSection("offline"));
 $("drawerOnlineBtn").onclick = () => {
   closeDrawer();
   setActivePortalSection("online");
@@ -5650,11 +6272,48 @@ $("drawerMultiBtn").onclick = () => {
   closeDrawer();
   setActivePortalSection("multiplayer");
 };
+$("drawerOfflineBtn")?.addEventListener("click", () => {
+  closeDrawer();
+  setActivePortalSection("offline");
+});
 $("dockOnlineBtn")?.addEventListener("click", () => setActivePortalSection("online"));
 $("dockAllBtn")?.addEventListener("click", () => setActivePortalSection("all"));
 $("dockMultiBtn")?.addEventListener("click", () => setActivePortalSection("multiplayer"));
+$("dockOfflineBtn")?.addEventListener("click", () => setActivePortalSection("offline"));
 $("dockMenuBtn")?.addEventListener("click", () => openDrawer());
 $("mpToOnlineBtn").onclick = () => setActivePortalSection("online");
+
+$("offlineApkSearchInput")?.addEventListener("input", e => {
+  offlineApkSearch = e.target.value || "";
+  if($("offlineApkClearBtn")) $("offlineApkClearBtn").hidden = !offlineApkSearch.trim();
+  renderOfflineApkCatalog();
+});
+$("offlineApkClearBtn")?.addEventListener("click", () => {
+  offlineApkSearch = "";
+  if($("offlineApkSearchInput")) $("offlineApkSearchInput").value = "";
+  if($("offlineApkClearBtn")) $("offlineApkClearBtn").hidden = true;
+  renderOfflineApkCatalog();
+});
+$("offlineApkSortSelect")?.addEventListener("change", e => {
+  offlineApkSort = e.target.value || "featured";
+  renderOfflineApkCatalog();
+});
+$("closeApkModalBtn")?.addEventListener("click", () => {
+  $("offlineApkModalBackdrop").hidden = true;
+});
+$("offlineApkModalBackdrop")?.addEventListener("click", e => {
+  if(e.target === $("offlineApkModalBackdrop")){
+    $("offlineApkModalBackdrop").hidden = true;
+  }
+});
+$("apkCopyShaBtn")?.addEventListener("click", async () => {
+  const val = $("apkModalShaValue")?.textContent?.trim() || "";
+  if(!val || val === "—") return;
+  try{
+    await navigator.clipboard.writeText(val);
+    showToast(t("offlineCopiedSha"));
+  }catch(_){}
+});
 
 /* ========= عرض بوابة ONLINE GAMES والصفوف الأفقية والبحث ========= */
 function gameDisplayTitle(g){
@@ -6847,6 +7506,25 @@ function applyLanguage(){
   if($("drawerAdminNotifyTitle")) $("drawerAdminNotifyTitle").textContent = t("drawerAdminNotifyTitle");
   if($("drawerAdminNotifySub")) $("drawerAdminNotifySub").textContent = t("drawerAdminNotifySub");
   if($("topNavPrivacyLink")) $("topNavPrivacyLink").textContent = t("topNavPrivacy");
+  if($("topNavOfflineBtn")) $("topNavOfflineBtn").textContent = t("offlineNavLabel");
+  if($("drawerOfflineTitle")) $("drawerOfflineTitle").textContent = t("drawerOfflineTitle");
+  if($("drawerOfflineSub")) $("drawerOfflineSub").textContent = t("drawerOfflineSub");
+  if($("dockOfflineLabel")) $("dockOfflineLabel").textContent = t("dockOffline");
+  if($("offlineApkTitle")) $("offlineApkTitle").textContent = t("offlineTitle");
+  if($("offlineApkSubtitle")) $("offlineApkSubtitle").textContent = t("offlineSubtitle");
+  if($("offlineApkTrustText")) $("offlineApkTrustText").innerHTML = t("offlineTrustHtml");
+  if($("offlineZunvoraAppLink")) $("offlineZunvoraAppLink").textContent = t("offlineAppCta");
+  if($("offlineApkSearchInput")){
+    $("offlineApkSearchInput").placeholder = t("offlineSearchPlaceholder");
+    $("offlineApkSearchInput").setAttribute("aria-label", t("offlineSearchPlaceholder"));
+  }
+  if($("offlineApkSortLabel")) $("offlineApkSortLabel").textContent = t("sortLabel");
+  const offSortSel = $("offlineApkSortSelect");
+  if(offSortSel && offSortSel.options.length >= 3){
+    offSortSel.options[0].textContent = t("offlineSortFeatured");
+    offSortSel.options[1].textContent = t("offlineSortSizeAsc");
+    offSortSel.options[2].textContent = t("offlineSortNameAsc");
+  }
   if($("headerAdminNotifyLabel")) $("headerAdminNotifyLabel").textContent = t("adminNotifyBtn");
   $("apkInstallLink").textContent = t("installApkBtn");
   $("iosInstallLink").textContent = t("installIosBtn");
@@ -6975,6 +7653,7 @@ function applyLanguage(){
   renderCategoryTabs();
   if(activeSection === "online") renderOnlineGamesCatalog();
   if(activeSection === "all") renderAllGamesCatalog();
+  if(activeSection === "offline") renderOfflineApkCatalog();
   if(activeSection === "multiplayer"){
     renderHtml5MultiplayerSlot();
     renderGamesGrid();
@@ -6982,6 +7661,9 @@ function applyLanguage(){
   renderProfileBadge();
   if(activePortalGame){
     renderPlayerMetadata(activePortalGame);
+  }
+  if(activeOfflineApkItem && $("offlineApkModalBackdrop") && !$("offlineApkModalBackdrop").hidden){
+    openOfflineApkModal(activeOfflineApkItem);
   }
   if(currentScreen === "game" && roomData){
     drawRoom();
@@ -9985,6 +10667,13 @@ function updateDynamicSeoMeta(){
     nextDesc = currentLang === "ar"
       ? "استكشف مكتبة ألعاب ZUNVORA الكاملة: ألعاب ألغاز، أكشن، ورق، كلاسيك، وألعاب متصفح مجانية بدون تحميل."
       : "Explore the complete ZUNVORA catalog of instant HTML5 puzzle, arcade, card, and classic browser games.";
+  }else if(activeSection === "offline"){
+    nextTitle = currentLang === "ar"
+      ? "ألعاب Android APK بدون نت - ZUNVORA"
+      : "Offline Android APK Games - ZUNVORA";
+    nextDesc = currentLang === "ar"
+      ? "تحميل ألعاب أندرويد APK حقيقية ومفتوحة المصدر تعمل بدون إنترنت مع التحقق عبر SHA-256."
+      : "Download genuine verified open-source Android APK games that work 100% offline after installation.";
   }else if(activeSection === "multiplayer"){
     nextTitle = isPrivateScreen
       ? "ZUNVORA - Private Match & Account"
@@ -10021,6 +10710,10 @@ function routeFromHash(){
   }
   if(h === "#all-games"){
     setActivePortalSection("all", { skipHash: true });
+    return;
+  }
+  if(h === "#offline-apks"){
+    setActivePortalSection("offline", { skipHash: true });
     return;
   }
   if(h.startsWith("#game/")){

@@ -252,7 +252,25 @@ class GameScreen(
         })
     }
 
+    private fun saveProgressOnExit() {
+        if (gameOver) return
+        runCatching {
+            engine.entities.forEach { entity ->
+                if (entity[PlayerComponent.mapper] != null) {
+                    entity.add(engine.createComponent(com.github.quillraven.quillysadventure.ecs.component.SaveComponent::class.java))
+                }
+            }
+            saveSystem.update(0f)
+        }
+    }
+
+    override fun pause() {
+        saveProgressOnExit()
+        super.pause()
+    }
+
     override fun hide() {
+        saveProgressOnExit()
         super.hide()
         gameEventManager.removeInputListener(this)
         gameEventManager.removeMapChangeListener(this)

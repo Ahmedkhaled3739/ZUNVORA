@@ -4,10 +4,7 @@ import kotlinx.serialization.Serializable
 
 sealed interface ZunvoraRoute {
     @Serializable
-    data object Discover : ZunvoraRoute
-
-    @Serializable
-    data object Library : ZunvoraRoute
+    data object Home : ZunvoraRoute
 
     @Serializable
     data object Favorites : ZunvoraRoute
@@ -28,5 +25,14 @@ sealed interface ZunvoraRoute {
     data object PlaySudoku : ZunvoraRoute
 
     @Serializable
-    data class PlayArena(val isConnect4: Boolean) : ZunvoraRoute
+    data object PlayTetris : ZunvoraRoute
+
+    @Serializable
+    data object PlaySnake : ZunvoraRoute
+
+    @Serializable
+    data object PlaySolitaire : ZunvoraRoute
+
+    @Serializable
+    data object PlayWordle : ZunvoraRoute
 }

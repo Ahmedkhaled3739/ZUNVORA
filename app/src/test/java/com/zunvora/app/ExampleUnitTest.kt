@@ -12,9 +12,7 @@ import com.sanskar.sudokunova.engine.SudokuSolver
 import com.vlibrovs.twentyfortyeight.domain.game.TwentyFortyEightEngine
 import com.vlibrovs.twentyfortyeight.domain.game.model.Direction
 import com.zunvora.app.data.catalog.GameCatalog
-import com.zunvora.app.games.arena.ArenaLogic
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -22,47 +20,14 @@ import org.junit.Test
 class ExampleUnitTest {
 
     @Test
-    fun catalog_hasUniqueIdsAndAllGames() {
+    fun catalog_hasUniqueIdsAndAllSoloGames() {
         val ids = GameCatalog.allGames.map { it.id }
-        assertEquals(11, ids.size)
+        assertEquals(13, ids.size)
         assertEquals(ids.size, ids.toSet().size)
     }
 
     @Test
-    fun xoMinimax_blocksImmediateThreatAndDetectsWin() {
-        val threateningBoard = listOf(
-            "X", "X", "",
-            "", "O", "",
-            "", "", ""
-        )
-        val bestMove = ArenaLogic.bestXoMoveMinimax(threateningBoard)
-        assertEquals(2, bestMove)
-
-        val winningBoard = listOf(
-            "X", "X", "X",
-            "O", "O", "",
-            "", "", ""
-        )
-        val result = ArenaLogic.checkXoWinner(winningBoard)
-        assertNotNull(result)
-        assertEquals("X", result?.first)
-        assertEquals(listOf(0, 1, 2), result?.second)
-    }
-
-    @Test
-    fun connect4_detectsVerticalFourInARow() {
-        var board = ArenaLogic.emptyConnect4Board()
-        repeat(4) {
-            board = ArenaLogic.dropConnect4Disc(board, col = 3, player = 1)!!.first
-        }
-        val winner = ArenaLogic.checkConnect4Winner(board)
-        assertNotNull(winner)
-        assertEquals(1, winner?.first)
-        assertEquals(4, winner?.second?.size)
-    }
-
-    @Test
-    fun engine2048_initializesWithTwoTilesAndRespondsToMoves() {
+    fun engine2048_initializesWithTwoTilesAndRestoresState() {
         val engine = TwentyFortyEightEngine()
         val initial = engine.snapshot()
         val nonZeroCount = initial.cells.flatten().count { it > 0 }
@@ -72,6 +37,10 @@ class ExampleUnitTest {
         val afterRight = engine.move(Direction.RIGHT)
         assertTrue(afterLeft.cells.flatten().sum() >= initial.cells.flatten().sum())
         assertTrue(afterRight.cells.flatten().sum() >= 4)
+
+        val restoredEngine = TwentyFortyEightEngine()
+        restoredEngine.restore(afterRight)
+        assertEquals(afterRight, restoredEngine.snapshot())
     }
 
     @Test
@@ -96,5 +65,21 @@ class ExampleUnitTest {
         assertEquals(81, generated.solution.toIntArray().size)
         assertTrue(generated.solution.isComplete)
         assertTrue(generated.solution.toIntArray().all { it in 1..9 })
+    }
+
+    @Test
+    fun newGamesEngines_initializeCleanly() {
+        val tetris = com.jetgame.tetris.logic.TetrisEngine.newGame()
+        assertEquals(com.jetgame.tetris.logic.TetrisStatus.RUNNING, tetris.status)
+
+        val snake = com.mukeshsolanki.snake.SnakeEngine.step(
+            com.mukeshsolanki.snake.SnakeGameState(),
+            com.mukeshsolanki.snake.SnakeDirection.RIGHT
+        )
+        assertTrue(snake.snake.isNotEmpty())
+
+        val solitaire = org.arhan.solitaire.game.GameLogic.createInitialGameState()
+        assertEquals(7, solitaire.tableau.size)
+        assertEquals(52, solitaire.stock.size + solitaire.tableau.sumOf { it.size })
     }
 }

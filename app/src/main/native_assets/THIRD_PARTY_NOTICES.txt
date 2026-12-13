@@ -1,0 +1,15 @@
+ZUNVORA Android App — Third-Party Open-Source Notices
+
+1. Quilly's Adventure — Simon Klausner (Quillraven), MIT License
+2. CarGame — Isaías Santana, MIT License
+3. Martian Run! — William Mora (gamestudio24), Apache License 2.0
+4. Ashley Super Jumper — Mario Zechner & David Saltares, Apache License 2.0
+5. libGDX 3D Invaders — Mario Zechner & Nathan Sweet, Apache License 2.0
+6. Air Hockey — David Kaluta, MIT License
+7. 2048 — Vladyslav Librovskyi, MIT License
+8. Minesweeper — Arkadii Ivanov, Apache License 2.0
+9. SudokuNova — Sanskar, MIT License
+10. Compose Tetris — vitaviva (vitaviva/compose-tetris), MIT License
+11. Snake Game Android — Mukesh Solanki (mukeshsolanki/snake-game-android), MIT License
+12. Compose Solitaire — Anton Arhipov (antonarhipov/compose-solitaire), MIT License
+13. Wordle KT — Olivier Patry (opatry/wordle-kt), MIT License

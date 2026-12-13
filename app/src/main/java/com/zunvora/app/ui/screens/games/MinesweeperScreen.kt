@@ -48,8 +48,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.DisposableEffect
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import com.arkivanov.minesweeper.game.CellStatus
 import com.arkivanov.minesweeper.game.CellValue
+import com.arkivanov.minesweeper.game.GameState
 import com.arkivanov.minesweeper.game.GameStatus
 import com.arkivanov.minesweeper.game.MinesweeperEngine
 import com.arkivanov.minesweeper.game.MinesweeperIntent
@@ -61,28 +66,67 @@ import com.arkivanov.minesweeper.game.isOver
 import com.zunvora.app.R
 import kotlinx.coroutines.delay
 
+@Serializable
+private data class MinesweeperSaveData(
+    val presetIndex: Int,
+    val state: GameState
+)
+
+private val minesweeperJson = Json {
+    allowStructuredMapKeys = true
+    ignoreUnknownKeys = true
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MinesweeperScreen(
     isArabic: Boolean,
+    savedStateJson: String?,
+    onSaveState: (stateJson: String, summary: String) -> Unit,
     onWin: (Int) -> Unit,
     onBack: () -> Unit
 ) {
     BackHandler(onBack = onBack)
 
-    var presetIndex by remember { mutableStateOf(0) }
     val presets = listOf(
         Triple(8, 8, 10),
         Triple(9, 11, 18),
         Triple(10, 12, 26)
     )
-    var state by remember { mutableStateOf(MinesweeperEngine.newGameState(8, 8, 10)) }
+    val restored = remember {
+        savedStateJson?.takeIf { it.isNotBlank() }?.let { raw ->
+            runCatching { minesweeperJson.decodeFromString<MinesweeperSaveData>(raw) }.getOrNull()
+        }
+    }
+    var presetIndex by remember { mutableStateOf(restored?.presetIndex?.coerceIn(0, presets.lastIndex) ?: 0) }
+    var state by remember { mutableStateOf(restored?.state ?: MinesweeperEngine.newGameState(8, 8, 10)) }
     var flagMode by remember { mutableStateOf(false) }
+
+    fun persistNow(curPreset: Int, curState: GameState) {
+        if (curState.gameStatus == GameStatus.INITIALIZED) return
+        val opened = curState.grid.values.count { it.status.isOpen }
+        val summary = if (isArabic) "${opened} مربع • ${curState.timer}ث" else "$opened cleared • ${curState.timer}s"
+        runCatching {
+            onSaveState(minesweeperJson.encodeToString(MinesweeperSaveData(curPreset, curState)), summary)
+        }
+    }
 
     LaunchedEffect(state.gameStatus) {
         while (state.gameStatus == GameStatus.STARTED) {
             delay(1000)
             state = MinesweeperEngine.reduce(state, MinesweeperIntent.TickTimer)
+        }
+    }
+
+    LaunchedEffect(state) {
+        if (state.gameStatus == GameStatus.STARTED) {
+            persistNow(presetIndex, state)
+        }
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            persistNow(presetIndex, state)
         }
     }
 

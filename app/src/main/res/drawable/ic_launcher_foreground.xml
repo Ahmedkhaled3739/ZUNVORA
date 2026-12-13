@@ -6,66 +6,43 @@
     android:viewportWidth="108"
     android:viewportHeight="108">
 
-    <!-- Outer ZUNVORA hexagon -->
+    <!-- Original ZUNVORA Hexagon Emblem inside adaptive 72dp safe zone -->
     <path
-        android:pathData="M54,23 L82,38.5 L82,69.5 L54,85 L26,69.5 L26,38.5 Z"
-        android:strokeWidth="2.8"
+        android:fillColor="#0F172A"
+        android:pathData="M54,23 L81,38.5 L81,69.5 L54,85 L27,69.5 L27,38.5 Z"
+        android:strokeWidth="3.5"
         android:strokeLineJoin="round">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:startX="54"
-                android:startY="23"
-                android:endX="54"
-                android:endY="85"
-                android:type="linear">
-                <item android:color="#FF1E293B" android:offset="0.0" />
-                <item android:color="#FF090E1C" android:offset="1.0" />
-            </gradient>
-        </aapt:attr>
         <aapt:attr name="android:strokeColor">
             <gradient
-                android:startX="26"
-                android:startY="23"
-                android:endX="82"
+                android:endX="81"
                 android:endY="85"
+                android:startX="27"
+                android:startY="23"
                 android:type="linear">
-                <item android:color="#FFF59E0B" android:offset="0.0" />
-                <item android:color="#FFFBBF24" android:offset="0.5" />
-                <item android:color="#FF38BDF8" android:offset="1.0" />
+                <item android:color="#FFFBBF24" android:offset="0.0" />
+                <item android:color="#FFF59E0B" android:offset="0.5" />
+                <item android:color="#FF22D3EE" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
 
-    <!-- Inner subtle glass hexagon border -->
+    <!-- Crisp Z monogram -->
     <path
         android:fillColor="#00000000"
-        android:pathData="M54,29.5 L75.5,41.5 L75.5,66.5 L54,78.5 L32.5,66.5 L32.5,41.5 Z"
-        android:strokeWidth="1.2"
-        android:strokeColor="#26FFFFFF" />
-
-    <!-- ZUNVORA Z emblem -->
-    <path
-        android:fillColor="#00000000"
-        android:pathData="M41,43 H67 L43,65 H66"
-        android:strokeWidth="5.6"
+        android:pathData="M40,42 L68,42 L40,66 L68,66"
         android:strokeLineCap="round"
-        android:strokeLineJoin="round">
+        android:strokeLineJoin="round"
+        android:strokeWidth="6.5">
         <aapt:attr name="android:strokeColor">
             <gradient
-                android:startX="41"
-                android:startY="43"
-                android:endX="67"
-                android:endY="65"
+                android:endX="68"
+                android:endY="66"
+                android:startX="40"
+                android:startY="42"
                 android:type="linear">
-                <item android:color="#FFF59E0B" android:offset="0.0" />
-                <item android:color="#FFFBBF24" android:offset="0.5" />
+                <item android:color="#FFFBBF24" android:offset="0.0" />
                 <item android:color="#FF38BDF8" android:offset="1.0" />
             </gradient>
         </aapt:attr>
     </path>
-
-    <!-- Sky-blue accent dot -->
-    <path
-        android:fillColor="#FF38BDF8"
-        android:pathData="M68.5,40.5 A3,3 0 1,1 68.49,40.5 Z" />
 </vector>

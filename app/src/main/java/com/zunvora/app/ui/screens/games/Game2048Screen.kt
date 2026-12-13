@@ -53,6 +53,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.DisposableEffect
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import com.vlibrovs.twentyfortyeight.domain.game.Board2048UiState
 import com.vlibrovs.twentyfortyeight.domain.game.TwentyFortyEightEngine
 import com.vlibrovs.twentyfortyeight.domain.game.model.Direction
 import com.zunvora.app.R
@@ -63,17 +67,44 @@ import kotlin.math.abs
 fun Game2048Screen(
     isArabic: Boolean,
     bestScore: Int,
+    savedStateJson: String?,
+    onSaveState: (stateJson: String, summary: String) -> Unit,
     onScoreUpdate: (Int) -> Unit,
     onBack: () -> Unit
 ) {
     BackHandler(onBack = onBack)
 
-    val engine = remember { TwentyFortyEightEngine() }
+    val engine = remember {
+        TwentyFortyEightEngine().apply {
+            if (!savedStateJson.isNullOrBlank()) {
+                runCatching {
+                    val decoded = Json.decodeFromString<Board2048UiState>(savedStateJson)
+                    restore(decoded)
+                }
+            }
+        }
+    }
     var boardState by remember { mutableStateOf(engine.snapshot()) }
 
-    LaunchedEffect(boardState.score) {
+    fun persistNow(state: Board2048UiState) {
+        val label = if (isArabic) "نقاط ${state.score} • ${state.moves} حركة" else "Score ${state.score} • ${state.moves} moves"
+        runCatching { onSaveState(Json.encodeToString(state), label) }
+    }
+
+    LaunchedEffect(boardState) {
+        if (boardState.moves > 0 || boardState.score > 0) {
+            persistNow(boardState)
+        }
         if (boardState.score > 0) {
             onScoreUpdate(boardState.score)
+        }
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            if (boardState.moves > 0 || boardState.score > 0) {
+                persistNow(boardState)
+            }
         }
     }
 
@@ -88,7 +119,10 @@ fun Game2048Screen(
                 },
                 actions = {
                     IconButton(
-                        onClick = { boardState = engine.reset() },
+                        onClick = {
+                            boardState = engine.reset()
+                            persistNow(boardState)
+                        },
                         modifier = Modifier.testTag("game2048_reset_button")
                     ) {
                         Icon(Icons.Filled.Refresh, contentDescription = stringResource(R.string.cd_restart))

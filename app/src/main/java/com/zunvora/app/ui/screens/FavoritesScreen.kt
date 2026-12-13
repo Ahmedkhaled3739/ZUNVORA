@@ -10,8 +10,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.FavoriteBorder
@@ -31,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import com.zunvora.app.data.catalog.GameCatalog
 import com.zunvora.app.data.catalog.GameItem
 import com.zunvora.app.data.local.GameProgressEntity
+import com.zunvora.app.data.local.SavedGameStateEntity
 import com.zunvora.app.ui.AppCopy
 
 @Composable
@@ -38,23 +41,34 @@ fun FavoritesScreen(
     copy: AppCopy,
     favoriteIds: Set<String>,
     progressMap: Map<String, GameProgressEntity>,
+    savedStatesMap: Map<String, SavedGameStateEntity> = emptyMap(),
     onToggleFavorite: (String) -> Unit,
-    onOpenGame: (String) -> Unit,
+    onOpenDetail: (String) -> Unit,
     onLaunchGame: (GameItem) -> Unit,
-    onBrowseLibrary: () -> Unit
+    onBrowseGames: () -> Unit
 ) {
     val favoriteGames = GameCatalog.allGames.filter { it.id in favoriteIds }
     val recentProgress = progressMap.values
         .sortedByDescending { it.lastPlayedEpochMs }
         .mapNotNull { entity -> GameCatalog.byId(entity.gameId)?.let { it to entity } }
 
-    LazyColumn(
+    LazyVerticalGrid(
+        columns = GridCells.Adaptive(minSize = 156.dp),
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
+        item(span = { GridItemSpan(maxLineSpan) }) {
+            Text(
+                text = copy.tabFavorites,
+                style = MaterialTheme.typography.headlineSmall,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
         if (favoriteGames.isEmpty()) {
-            item {
+            item(span = { GridItemSpan(maxLineSpan) }) {
                 Card(
                     shape = MaterialTheme.shapes.large,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
@@ -86,36 +100,37 @@ fun FavoritesScreen(
                         )
                         Spacer(Modifier.height(4.dp))
                         Button(
-                            onClick = onBrowseLibrary,
+                            onClick = onBrowseGames,
                             modifier = Modifier.testTag("favorites_browse_button")
                         ) {
-                            Text(copy.exploreAll)
+                            Text(copy.browseGames)
                         }
                     }
                 }
             }
         } else {
             items(favoriteGames, key = { "fav_${it.id}" }) { game ->
-                GameListCard(
+                SquareGameTile(
                     copy = copy,
                     game = game,
                     isFavorite = true,
+                    hasSavedState = game.id in savedStatesMap,
                     onToggleFavorite = { onToggleFavorite(game.id) },
-                    onOpen = { onOpenGame(game.id) },
+                    onOpenDetail = { onOpenDetail(game.id) },
                     onPlay = { onLaunchGame(game) }
                 )
             }
         }
 
         if (recentProgress.isNotEmpty()) {
-            item {
+            item(span = { GridItemSpan(maxLineSpan) }) {
                 Text(
                     text = copy.recentTitle,
                     style = MaterialTheme.typography.titleLarge,
                     modifier = Modifier.padding(top = 8.dp)
                 )
             }
-            items(recentProgress, key = { "prog_${it.first.id}" }) { (game, prog) ->
+            items(recentProgress, key = { "prog_${it.first.id}" }, span = { GridItemSpan(maxLineSpan) }) { (game, prog) ->
                 Card(
                     shape = MaterialTheme.shapes.medium,
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
@@ -124,28 +139,31 @@ fun FavoritesScreen(
                     Row(
                         modifier = Modifier.padding(14.dp),
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.SpaceBetween
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(10.dp),
-                            modifier = Modifier.weight(1f)
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.EmojiEvents,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.primary
+                        Icon(
+                            imageVector = Icons.Filled.EmojiEvents,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Column {
+                            Text(
+                                text = game.title(copy.isArabic),
+                                style = MaterialTheme.typography.titleMedium
                             )
-                            Column {
+                            Text(
+                                text = "${copy.playsCountLabel}: ${prog.playCount}  •  ${copy.bestScoreLabel}: ${prog.bestScore}",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                fontWeight = FontWeight.Medium
+                            )
+                            val savedSummary = savedStatesMap[game.id]?.summaryLabel
+                            if (!savedSummary.isNullOrBlank()) {
                                 Text(
-                                    text = game.title(copy.isArabic),
-                                    style = MaterialTheme.typography.titleMedium
-                                )
-                                Text(
-                                    text = "${copy.playsCountLabel}: ${prog.playCount}  •  ${copy.bestScoreLabel}: ${prog.bestScore}",
-                                    style = MaterialTheme.typography.bodySmall,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    fontWeight = FontWeight.Medium
+                                    text = "${copy.savedProgressTitle}: $savedSummary",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MaterialTheme.colorScheme.primary,
+                                    fontWeight = FontWeight.SemiBold
                                 )
                             }
                         }

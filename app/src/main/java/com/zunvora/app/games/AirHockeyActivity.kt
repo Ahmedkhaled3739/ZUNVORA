@@ -112,7 +112,7 @@ class AirHockeyActivity : ComponentActivity() {
                                 modifier = Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
                             ) {
-                                listOf("Easy", "Medium", "Hard", "2 Players").forEach { mode ->
+                                listOf("Easy", "Medium", "Hard").forEach { mode ->
                                     FilterChip(
                                         selected = difficulty == mode,
                                         onClick = {
@@ -137,11 +137,12 @@ class AirHockeyActivity : ComponentActivity() {
                                         setScoreListener { red, blue, redWon, _ ->
                                             redScore = red
                                             blueScore = blue
-                                            if (redWon) {
+                                            if (redWon || red > 0) {
                                                 GameProgressRepository.recordPlayAsync(
                                                     ctx,
                                                     "air_hockey",
-                                                    red * 100
+                                                    red * 100,
+                                                    incrementPlayCount = false
                                                 )
                                             }
                                         }

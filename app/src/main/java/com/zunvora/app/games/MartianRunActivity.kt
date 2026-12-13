@@ -22,12 +22,22 @@ class MartianRunActivity : AndroidApplication(), GameEventListener {
         )
     }
 
+    override fun onPause() {
+        runCatching {
+            val best = GameManager.getInstance().maxScore
+            if (best > 0) {
+                GameProgressRepository.recordPlayAsync(this, "martian_run", best, incrementPlayCount = false)
+            }
+        }
+        super.onPause()
+    }
+
     override fun displayAd() {}
     override fun hideAd() {}
 
     override fun submitScore(score: Int) {
         GameManager.getInstance().saveScore(score)
-        GameProgressRepository.recordPlayAsync(this, "martian_run", score)
+        GameProgressRepository.recordPlayAsync(this, "martian_run", score, incrementPlayCount = false)
     }
 
     override fun displayLeaderboard() {

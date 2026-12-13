@@ -20,12 +20,22 @@ class SuperJumperActivity : AndroidApplication() {
         )
     }
 
+    override fun onPause() {
+        runCatching {
+            val topScore = Settings.highscores?.firstOrNull() ?: 0
+            if (topScore > 0) {
+                GameProgressRepository.recordPlayAsync(this, "super_jumper", topScore, incrementPlayCount = false)
+            }
+        }
+        super.onPause()
+    }
+
     override fun onDestroy() {
         runCatching {
             Assets.music?.stop()
             val topScore = Settings.highscores?.firstOrNull() ?: 0
             if (topScore > 0) {
-                GameProgressRepository.recordPlayAsync(this, "super_jumper", topScore)
+                GameProgressRepository.recordPlayAsync(this, "super_jumper", topScore, incrementPlayCount = false)
             }
         }
         super.onDestroy()

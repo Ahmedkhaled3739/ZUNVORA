@@ -52,6 +52,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.runtime.DisposableEffect
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
 import com.sanskar.sudokunova.engine.Difficulty
 import com.sanskar.sudokunova.engine.HintEngine
 import com.sanskar.sudokunova.engine.SudokuBoard
@@ -61,10 +65,19 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+@Serializable
+private data class SudokuSaveData(
+    val difficultyOrdinal: Int,
+    val initialPuzzle: String,
+    val currentPuzzle: String
+)
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SudokuNovaScreen(
     isArabic: Boolean,
+    savedStateJson: String?,
+    onSaveState: (stateJson: String, summary: String) -> Unit,
     onWin: (Int) -> Unit,
     onBack: () -> Unit
 ) {
@@ -74,12 +87,44 @@ fun SudokuNovaScreen(
     val hintEngine = remember { HintEngine() }
     val scope = rememberCoroutineScope()
 
-    var difficulty by remember { mutableStateOf(Difficulty.BEGINNER) }
-    var initialBoard by remember { mutableStateOf<SudokuBoard?>(null) }
-    var currentBoard by remember { mutableStateOf<SudokuBoard?>(null) }
+    val restored = remember {
+        savedStateJson?.takeIf { it.isNotBlank() }?.let { raw ->
+            runCatching { Json.decodeFromString<SudokuSaveData>(raw) }.getOrNull()
+        }
+    }
+
+    var difficulty by remember {
+        mutableStateOf(
+            restored?.difficultyOrdinal?.let { Difficulty.entries.getOrNull(it) } ?: Difficulty.BEGINNER
+        )
+    }
+    var initialBoard by remember {
+        mutableStateOf(
+            restored?.initialPuzzle?.let { runCatching { SudokuBoard.parse(it) }.getOrNull() }
+        )
+    }
+    var currentBoard by remember {
+        mutableStateOf(
+            restored?.currentPuzzle?.let { runCatching { SudokuBoard.parse(it) }.getOrNull() }
+        )
+    }
     var selectedCell by remember { mutableIntStateOf(-1) }
-    var isGenerating by remember { mutableStateOf(true) }
+    var isGenerating by remember { mutableStateOf(initialBoard == null || currentBoard == null) }
     var hintMessage by remember { mutableStateOf<String?>(null) }
+
+    fun persistNow(diff: Difficulty, given: SudokuBoard?, board: SudokuBoard?) {
+        if (given == null || board == null) return
+        val filled = board.clueCount
+        val summary = if (isArabic) "${diff.displayName} • $filled/81" else "${diff.displayName} • $filled/81"
+        runCatching {
+            val payload = SudokuSaveData(
+                difficultyOrdinal = diff.ordinal,
+                initialPuzzle = given.toPuzzleString(),
+                currentPuzzle = board.toPuzzleString()
+            )
+            onSaveState(Json.encodeToString(payload), summary)
+        }
+    }
 
     fun loadPuzzle(diff: Difficulty) {
         isGenerating = true
@@ -92,11 +137,24 @@ fun SudokuNovaScreen(
             initialBoard = generated.puzzle
             currentBoard = generated.puzzle
             isGenerating = false
+            persistNow(diff, generated.puzzle, generated.puzzle)
         }
     }
 
     LaunchedEffect(Unit) {
-        loadPuzzle(difficulty)
+        if (initialBoard == null || currentBoard == null) {
+            loadPuzzle(difficulty)
+        }
+    }
+
+    LaunchedEffect(currentBoard, initialBoard, difficulty) {
+        persistNow(difficulty, initialBoard, currentBoard)
+    }
+
+    DisposableEffect(Unit) {
+        onDispose {
+            persistNow(difficulty, initialBoard, currentBoard)
+        }
     }
 
     LaunchedEffect(currentBoard?.isComplete) {

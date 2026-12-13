@@ -27,8 +27,8 @@ android {
     applicationId = "com.zunvora.app"
     minSdk = 24
     targetSdk = 36
-    versionCode = 12
-    versionName = "2.0.0"
+    versionCode = 13
+    versionName = "2.1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -120,14 +120,13 @@ dependencies {
   implementation(libs.androidx.room.runtime)
   implementation(libs.kotlinx.serialization.json)
   implementation(libs.firebase.messaging)
-  implementation(libs.firebase.firestore)
-  implementation(libs.firebase.database)
-
-  // Android Credential Manager + Google Sign-In for optional online multiplayer profile
-  implementation(libs.firebase.auth)
-  implementation(libs.androidx.credentials)
-  implementation(libs.androidx.credentials.play.services)
-  implementation(libs.googleid)
+  // Commented out unused multiplayer/sign-in dependencies to keep APK lean:
+  // implementation(libs.firebase.firestore)
+  // implementation(libs.firebase.database)
+  // implementation(libs.firebase.auth)
+  // implementation(libs.androidx.credentials)
+  // implementation(libs.androidx.credentials.play.services)
+  // implementation(libs.googleid)
   implementation(libs.kotlinx.coroutines.android)
   implementation(libs.kotlinx.coroutines.core)
 

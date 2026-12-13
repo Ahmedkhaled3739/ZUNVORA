@@ -28,4 +28,16 @@ interface GameLibraryDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun upsertProgress(entity: GameProgressEntity)
+
+    @Query("SELECT * FROM saved_game_states ORDER BY updatedAtEpochMs DESC")
+    fun observeAllSavedStates(): Flow<List<SavedGameStateEntity>>
+
+    @Query("SELECT * FROM saved_game_states WHERE gameId = :gameId")
+    suspend fun getSavedState(gameId: String): SavedGameStateEntity?
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSavedState(entity: SavedGameStateEntity)
+
+    @Query("DELETE FROM saved_game_states WHERE gameId = :gameId")
+    suspend fun deleteSavedState(gameId: String)
 }
