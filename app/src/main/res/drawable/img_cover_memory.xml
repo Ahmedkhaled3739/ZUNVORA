@@ -1,0 +1,31 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="512dp"
+    android:height="512dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path android:pathData="M0,0h512v512h-512z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="512"
+                android:endY="512"
+                android:startX="0"
+                android:startY="0"
+                android:type="linear">
+                <item android:color="#FF1E103C" android:offset="0" />
+                <item android:color="#FF09152E" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- Four symmetric memory cards -->
+    <path android:fillColor="#FF312E81" android:pathData="M78,78 h152 a24,24 0 0 1 24,24 v136 a24,24 0 0 1 -24,24 h-152 a24,24 0 0 1 -24,-24 v-136 a24,24 0 0 1 24,-24 z" android:strokeWidth="6" android:strokeColor="#FF818CF8"/>
+    <path android:fillColor="#FF0F766E" android:pathData="M282,78 h152 a24,24 0 0 1 24,24 v136 a24,24 0 0 1 -24,24 h-152 a24,24 0 0 1 -24,-24 v-136 a24,24 0 0 1 24,-24 z" android:strokeWidth="6" android:strokeColor="#FF2DD4BF"/>
+    <path android:fillColor="#FF0F766E" android:pathData="M78,282 h152 a24,24 0 0 1 24,24 v136 a24,24 0 0 1 -24,24 h-152 a24,24 0 0 1 -24,-24 v-136 a24,24 0 0 1 24,-24 z" android:strokeWidth="6" android:strokeColor="#FF2DD4BF"/>
+    <path android:fillColor="#FF312E81" android:pathData="M282,282 h152 a24,24 0 0 1 24,24 v136 a24,24 0 0 1 -24,24 h-152 a24,24 0 0 1 -24,-24 v-136 a24,24 0 0 1 24,-24 z" android:strokeWidth="6" android:strokeColor="#FF818CF8"/>
+    <!-- Diamond symbol on matching teal pair -->
+    <path android:fillColor="#FFFBBF24" android:pathData="M358,118 L398,170 L358,222 L318,170 Z" />
+    <path android:fillColor="#FFFBBF24" android:pathData="M154,322 L194,374 L154,426 L114,374 Z" />
+    <!-- Star spark on hidden indigo cards -->
+    <path android:fillColor="#FFC7D2FE" android:pathData="M154,132 L166,158 L194,162 L173,182 L178,210 L154,196 L130,210 L135,182 L114,162 L142,158 Z"/>
+    <path android:fillColor="#FFC7D2FE" android:pathData="M358,336 L370,362 L398,366 L377,386 L382,414 L358,400 L334,414 L339,386 L318,366 L346,362 Z"/>
+</vector>

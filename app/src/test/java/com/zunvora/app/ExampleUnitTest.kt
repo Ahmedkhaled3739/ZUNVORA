@@ -20,10 +20,24 @@ import org.junit.Test
 class ExampleUnitTest {
 
     @Test
-    fun catalog_hasUniqueIdsAndAllSoloGames() {
-        val ids = GameCatalog.allGames.map { it.id }
-        assertEquals(13, ids.size)
+    fun catalog_hasUniqueIdsAllCategoriesAndCovers() {
+        val games = GameCatalog.allGames
+        val ids = games.map { it.id }
+        assertEquals(57, ids.size)
         assertEquals(ids.size, ids.toSet().size)
+
+        val categoriesPresent = games.map { it.category }.toSet()
+        val expectedCategories = com.zunvora.app.data.catalog.GameCategory.entries
+            .filter { it != com.zunvora.app.data.catalog.GameCategory.ALL }
+            .toSet()
+        assertEquals(expectedCategories, categoriesPresent)
+
+        games.forEach { game ->
+            assertTrue("Empty EN title for ${game.id}", game.titleEn.isNotBlank())
+            assertTrue("Empty AR title for ${game.id}", game.titleAr.isNotBlank())
+            assertTrue("Empty license for ${game.id}", game.licenseNotice.isNotBlank())
+            assertTrue("Zero cover res for ${game.id}", game.coverResId != 0)
+        }
     }
 
     @Test

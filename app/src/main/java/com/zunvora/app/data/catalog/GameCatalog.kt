@@ -5,12 +5,20 @@ import com.zunvora.app.R
 
 enum class GameCategory {
     ALL,
-    ADVENTURE,
+    PUZZLE_BRAIN,
     RACING,
+    CARS,
     PLATFORMER,
     ARCADE,
+    ADVENTURE,
     SPORTS,
-    PUZZLE
+    BALL,
+    MATCHING,
+    MEMORY,
+    BOARD,
+    SKILL,
+    CLASSIC,
+    STRATEGY
 }
 
 enum class GameLaunchTarget {
@@ -26,7 +34,8 @@ enum class GameLaunchTarget {
     TETRIS,
     SNAKE,
     SOLITAIRE,
-    WORDLE
+    WORDLE,
+    MINI_GAME
 }
 
 data class GameItem(
@@ -40,7 +49,8 @@ data class GameItem(
     val sizeLabel: String,
     val category: GameCategory,
     @param:DrawableRes val coverResId: Int,
-    val launchTarget: GameLaunchTarget
+    val launchTarget: GameLaunchTarget = GameLaunchTarget.MINI_GAME,
+    val licenseNotice: String = "MIT License"
 ) {
     fun title(isArabic: Boolean): String = if (isArabic) titleAr else titleEn
     fun subtitle(isArabic: Boolean): String = if (isArabic) subtitleAr else subtitleEn
@@ -49,6 +59,7 @@ data class GameItem(
 
 object GameCatalog {
     val allGames: List<GameItem> = listOf(
+        // === 13 Original Native ZUNVORA Games (Preserved) ===
         GameItem(
             id = "quilly_adventure",
             titleEn = "Quilly's Adventure",
@@ -60,7 +71,8 @@ object GameCatalog {
             sizeLabel = "15 MB",
             category = GameCategory.ADVENTURE,
             coverResId = R.drawable.img_cover_quilly,
-            launchTarget = GameLaunchTarget.QUILLY
+            launchTarget = GameLaunchTarget.QUILLY,
+            licenseNotice = "Simon Klausner (Quillraven) • MIT"
         ),
         GameItem(
             id = "car_game",
@@ -73,7 +85,8 @@ object GameCatalog {
             sizeLabel = "3.1 MB",
             category = GameCategory.RACING,
             coverResId = R.drawable.img_cover_cargame,
-            launchTarget = GameLaunchTarget.CAR_GAME
+            launchTarget = GameLaunchTarget.CAR_GAME,
+            licenseNotice = "Isaías Santana • MIT"
         ),
         GameItem(
             id = "martian_run",
@@ -86,7 +99,8 @@ object GameCatalog {
             sizeLabel = "1.0 MB",
             category = GameCategory.PLATFORMER,
             coverResId = R.drawable.img_cover_martianrun,
-            launchTarget = GameLaunchTarget.MARTIAN_RUN
+            launchTarget = GameLaunchTarget.MARTIAN_RUN,
+            licenseNotice = "William Mora • Apache-2.0"
         ),
         GameItem(
             id = "super_jumper",
@@ -99,7 +113,8 @@ object GameCatalog {
             sizeLabel = "1.5 MB",
             category = GameCategory.PLATFORMER,
             coverResId = R.drawable.img_cover_superjumper,
-            launchTarget = GameLaunchTarget.SUPER_JUMPER
+            launchTarget = GameLaunchTarget.SUPER_JUMPER,
+            licenseNotice = "Mario Zechner & David Saltares • Apache-2.0"
         ),
         GameItem(
             id = "gdx_invaders",
@@ -112,7 +127,8 @@ object GameCatalog {
             sizeLabel = "1.8 MB",
             category = GameCategory.ARCADE,
             coverResId = R.drawable.img_cover_invaders,
-            launchTarget = GameLaunchTarget.INVADERS
+            launchTarget = GameLaunchTarget.INVADERS,
+            licenseNotice = "libGDX Contributors • Apache-2.0"
         ),
         GameItem(
             id = "air_hockey",
@@ -125,46 +141,50 @@ object GameCatalog {
             sizeLabel = "0.6 MB",
             category = GameCategory.SPORTS,
             coverResId = R.drawable.img_cover_airhockey,
-            launchTarget = GameLaunchTarget.AIR_HOCKEY
+            launchTarget = GameLaunchTarget.AIR_HOCKEY,
+            licenseNotice = "David Kaluta • MIT"
         ),
         GameItem(
             id = "tetris_drop",
             titleEn = "Block Drop (Tetris)",
             titleAr = "تتريس الكلاسيكية",
             subtitleEn = "Classic Arcade Blocks",
-            subtitleAr = "أركيد وتكديس الكتل",
+            subtitleAr = "كلاسيكية وتكديس الكتل",
             descriptionEn = "Stack falling tetrominoes, clear lines to level up, and resume your active board anytime offline.",
             descriptionAr = "رتّب الكتل المتساقطة وامسح الصفوف لرفع مستواك مع حفظ اللوحة والعودة لنفس التقدم دون نت.",
             sizeLabel = "0.3 MB",
-            category = GameCategory.ARCADE,
+            category = GameCategory.CLASSIC,
             coverResId = R.drawable.img_cover_tetris,
-            launchTarget = GameLaunchTarget.TETRIS
+            launchTarget = GameLaunchTarget.TETRIS,
+            licenseNotice = "vitaviva • MIT"
         ),
         GameItem(
             id = "classic_snake",
             titleEn = "Classic Snake",
             titleAr = "الثعبان الكلاسيكي",
             subtitleEn = "Retro Arcade Reflex",
-            subtitleAr = "أركيد كلاسيكي",
+            subtitleAr = "كلاسيكية كلاسيك",
             descriptionEn = "Steer across the grid, eat fruit to grow longer, and automatically save & resume your run offline.",
             descriptionAr = "وجّه الثعبان لالتقاط الطعام وزيادة طولك، مع حفظ تلقائي لاستئناف جولتك في أي وقت دون نت.",
             sizeLabel = "0.2 MB",
-            category = GameCategory.ARCADE,
+            category = GameCategory.CLASSIC,
             coverResId = R.drawable.img_cover_snake,
-            launchTarget = GameLaunchTarget.SNAKE
+            launchTarget = GameLaunchTarget.SNAKE,
+            licenseNotice = "Mukesh Solanki • MIT"
         ),
         GameItem(
             id = "klondike_solitaire",
             titleEn = "Klondike Solitaire",
             titleAr = "سوليتير كلوندايك",
             subtitleEn = "Classic Card Patience",
-            subtitleAr = "ألعاب الورق",
+            subtitleAr = "ألعاب الورق والطاولة",
             descriptionEn = "Arrange all 52 cards into ascending suit foundations with auto-save so every hand resumes where you left off.",
             descriptionAr = "رتّب أوراق اللعب في 4 مجموعات متصاعدة مع حفظ تلقائي للجولة لمتابعتها عند العودة دون نت.",
             sizeLabel = "0.3 MB",
-            category = GameCategory.PUZZLE,
+            category = GameCategory.BOARD,
             coverResId = R.drawable.img_cover_solitaire,
-            launchTarget = GameLaunchTarget.SOLITAIRE
+            launchTarget = GameLaunchTarget.SOLITAIRE,
+            licenseNotice = "Anton Arhipov • MIT"
         ),
         GameItem(
             id = "wordle_classic",
@@ -175,22 +195,24 @@ object GameCatalog {
             descriptionEn = "Guess the hidden 5-letter word in six tries using an offline English dictionary with persistent board progress.",
             descriptionAr = "خمن الكلمة الإنجليزية المكونة من 5 أحرف خلال 6 محاولات باستخدام قاموس محلي بدون إنترنت.",
             sizeLabel = "0.4 MB",
-            category = GameCategory.PUZZLE,
+            category = GameCategory.PUZZLE_BRAIN,
             coverResId = R.drawable.img_cover_wordle,
-            launchTarget = GameLaunchTarget.WORDLE
+            launchTarget = GameLaunchTarget.WORDLE,
+            licenseNotice = "Olivier Patry • MIT"
         ),
         GameItem(
             id = "game_2048",
             titleEn = "2048 Classic",
             titleAr = "لغز 2048",
             subtitleEn = "Number Merge Puzzle",
-            subtitleAr = "ألغاز الأرقام",
+            subtitleAr = "ألغاز الأرقام والذكاء",
             descriptionEn = "Slide numbered tiles across the 4×4 grid to combine matching powers of two and resume anytime offline.",
             descriptionAr = "اسحب المربعات في أربعة اتجاهات لدمج الأرقام المتطابقة مع حفظ كامل للوحة دون نت.",
             sizeLabel = "0.3 MB",
-            category = GameCategory.PUZZLE,
+            category = GameCategory.PUZZLE_BRAIN,
             coverResId = R.drawable.img_cover_2048,
-            launchTarget = GameLaunchTarget.GAME_2048
+            launchTarget = GameLaunchTarget.GAME_2048,
+            licenseNotice = "Vladyslav Librovskyi / uberspot • MIT"
         ),
         GameItem(
             id = "minesweeper",
@@ -201,9 +223,10 @@ object GameCatalog {
             descriptionEn = "Uncover safe squares, place flags accurately, and resume active boards across Beginner, Medium, and Hard tiers.",
             descriptionAr = "اكشف المربعات الآمنة وحدد مواقع الألغام بدقة مع حفظ اللوحة والمؤقت عند الخروج والعودة.",
             sizeLabel = "0.2 MB",
-            category = GameCategory.PUZZLE,
+            category = GameCategory.PUZZLE_BRAIN,
             coverResId = R.drawable.img_cover_minesweeper,
-            launchTarget = GameLaunchTarget.MINESWEEPER
+            launchTarget = GameLaunchTarget.MINESWEEPER,
+            licenseNotice = "Arkadii Ivanov • Apache-2.0"
         ),
         GameItem(
             id = "sudoku_nova",
@@ -214,9 +237,584 @@ object GameCatalog {
             descriptionEn = "Solve uniquely generated Sudoku boards offline across 4 calibrated difficulty tiers with smart hints and auto-save.",
             descriptionAr = "حل ألغاز سودوكو قابلة للحل الفريد محليًا مع تلميحات ذكية وحفظ تلقائي لتقدمك دون إنترنت.",
             sizeLabel = "0.3 MB",
-            category = GameCategory.PUZZLE,
+            category = GameCategory.PUZZLE_BRAIN,
             coverResId = R.drawable.img_cover_sudoku,
-            launchTarget = GameLaunchTarget.SUDOKU_NOVA
+            launchTarget = GameLaunchTarget.SUDOKU_NOVA,
+            licenseNotice = "Sanskar • MIT"
+        ),
+
+        // === 44 New Native Open-Source Offline Games (Total = 57) ===
+        GameItem(
+            id = "block_blast",
+            titleEn = "Block Blast",
+            titleAr = "بلوك بلاست",
+            subtitleEn = "8×8 Block Matching",
+            subtitleAr = "مطابقة وترتيب الكتل",
+            descriptionEn = "Place polyomino pieces onto an 8×8 grid, clear full rows and columns simultaneously, and build combo streaks.",
+            descriptionAr = "اسحب الكتل الملونة إلى شبكة 8×8 وأكمل الصفوف والأعمدة لتفجيرها ومضاعفة نقاطك دون إنترنت.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.MATCHING,
+            coverResId = R.drawable.img_cover_blockblast,
+            licenseNotice = "yet300/funfolio • MIT"
+        ),
+        GameItem(
+            id = "fruit_merge",
+            titleEn = "Fruit Merge",
+            titleAr = "دمج الفواكه",
+            subtitleEn = "Physics Fruit Drop",
+            subtitleAr = "إسقاط ودمج الفواكه",
+            descriptionEn = "Drop fruits into the container and collide identical fruits to evolve them all the way up to giant watermelon.",
+            descriptionAr = "أسقط الفواكه وادمج المتطابقة منها لصنع فواكه أكبر وصولًا إلى البطيخة العملاقة.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.MATCHING,
+            coverResId = R.drawable.img_cover_fruitmerge,
+            licenseNotice = "yet300/funfolio • MIT"
+        ),
+        GameItem(
+            id = "brick_blast",
+            titleEn = "Brick Blast",
+            titleAr = "تحطيم الطوب",
+            subtitleEn = "Paddle & Ball Breaker",
+            subtitleAr = "كرات وتكسير الكتل",
+            descriptionEn = "Slide the paddle to deflect the energy ball, smash armored bricks across stages, and catch power-ups offline.",
+            descriptionAr = "حرّك المضرب لصد الكرة وتحطيم صفوف الطوب عبر مراحل متصاعدة دون إنترنت.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.BALL,
+            coverResId = R.drawable.img_cover_brickblast,
+            licenseNotice = "Mostafa/Brick-Blast • MIT"
+        ),
+        GameItem(
+            id = "checkers_classic",
+            titleEn = "Checkers",
+            titleAr = "الداما الكلاسيكية",
+            subtitleEn = "8×8 Board vs AI",
+            subtitleAr = "ألعاب الطاولة والداما",
+            descriptionEn = "Classic 8×8 Checkers with forced captures, multi-jump combos, king promotions, and smart offline CPU play.",
+            descriptionAr = "لعبة الداما الكلاسيكية 8×8 مع القفزات المتعددة والترقية إلى ملك ضد الذكاء الاصطناعي.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.BOARD,
+            coverResId = R.drawable.img_cover_checkers,
+            licenseNotice = "yet300/funfolio • MIT"
+        ),
+        GameItem(
+            id = "chess_arena",
+            titleEn = "Chess Arena",
+            titleAr = "ساحة الشطرنج",
+            subtitleEn = "Full Chess vs AI",
+            subtitleAr = "شطرنج استراتيجي ضد AI",
+            descriptionEn = "Play full-rule offline chess with legal move highlights, pawn promotion, check detection, and a 2-ply tactical AI.",
+            descriptionAr = "شطرنج كامل القواعد مع إظهار الحركات القانونية وكشف الكش وتحدي الذكاء الاصطناعي دون نت.",
+            sizeLabel = "0.3 MB",
+            category = GameCategory.STRATEGY,
+            coverResId = R.drawable.img_cover_chess,
+            licenseNotice = "yet300/funfolio • MIT"
+        ),
+        GameItem(
+            id = "backgammon_pro",
+            titleEn = "Backgammon",
+            titleAr = "الطاولة (الزهر)",
+            subtitleEn = "24-Point Board vs AI",
+            subtitleAr = "طاولة الزهر الكلاسيكية",
+            descriptionEn = "Roll dice, move checkers across 24 points, hit opponent blots, and bear off all 15 pieces before the CPU.",
+            descriptionAr = "ارمِ النرد وحرّك القطع عبر 24 خانة واضرب قطع الخصم وأخرج جميع قطعك للفوز.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.BOARD,
+            coverResId = R.drawable.img_cover_backgammon,
+            licenseNotice = "yet300/funfolio • MIT"
+        ),
+        GameItem(
+            id = "dominoes_classic",
+            titleEn = "Dominoes",
+            titleAr = "الدومينو الكلاسيكية",
+            subtitleEn = "Double-6 Chain Match",
+            subtitleAr = "لعبة الدومينو ضد AI",
+            descriptionEn = "Match open tile pips on the board ends, draw from the boneyard, and empty your hand first offline.",
+            descriptionAr = "طابق الأرقام على طرفي السلسلة واسحب من الاحتياطي وتخلص من قطعك أولًا.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.BOARD,
+            coverResId = R.drawable.img_cover_dominoes,
+            licenseNotice = "yet300/funfolio • MIT"
+        ),
+        GameItem(
+            id = "battleship_fleet",
+            titleEn = "Battleship",
+            titleAr = "معركة السفن",
+            subtitleEn = "10×10 Naval Strategy",
+            subtitleAr = "استراتيجية الأسطول البحري",
+            descriptionEn = "Deploy your 5-ship fleet and launch targeted strikes against the hidden enemy navy using hunt-and-sink tactics.",
+            descriptionAr = "انشر أسطولك البحري وأطلق الضربات لتحديد وإغراق سفن الخصم المخفية.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.STRATEGY,
+            coverResId = R.drawable.img_cover_battleship,
+            licenseNotice = "Battleship • Apache-2.0"
+        ),
+        GameItem(
+            id = "fifteen_puzzle",
+            titleEn = "15 Puzzle",
+            titleAr = "لغز الـ 15 رقم",
+            subtitleEn = "Solvable Tile Slider",
+            subtitleAr = "ترتيب الأرقام المنزلقة",
+            descriptionEn = "Slide numbered tiles into ascending order across 3×3, 4×4, and 5×5 mathematically guaranteed solvable boards.",
+            descriptionAr = "حرّك المربعات المرقمة بالترتيب التصاعدي في ألواح قابلة للحل 100% بمقاسات متعددة.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.PUZZLE_BRAIN,
+            coverResId = R.drawable.img_cover_fifteen,
+            licenseNotice = "Igor Talankin / Simon Tatham • MIT"
+        ),
+        GameItem(
+            id = "memory_match",
+            titleEn = "Memory Match",
+            titleAr = "مطابقة الذاكرة",
+            subtitleEn = "Visual Pair Flip",
+            subtitleAr = "اختبار الذاكرة البصرية",
+            descriptionEn = "Flip cards, memorize icons across 4×3, 4×4, and 6×4 layouts, and clear every matching pair in minimal flips.",
+            descriptionAr = "اقلب البطاقات وتذكر أماكن الرموز المتطابقة لإكمال اللوحة بأقل عدد من المحاولات.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.MEMORY,
+            coverResId = R.drawable.img_cover_memory,
+            licenseNotice = "sromku/memory-game • Apache-2.0"
+        ),
+        GameItem(
+            id = "tic_tac_toe",
+            titleEn = "Tic-Tac-Toe",
+            titleAr = "إكس أو (XO)",
+            subtitleEn = "Classic XO vs Minimax",
+            subtitleAr = "كلاسيكية إكس أو",
+            descriptionEn = "Challenge Casual or Unbeatable Minimax AI on the classic 3×3 XO grid with instant win-line detection.",
+            descriptionAr = "تحدَّ الذكاء الاصطناعي في المستويين المتوسط والتي لا تُهزم في لعبة XO الشهيرة.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.CLASSIC,
+            coverResId = R.drawable.img_cover_tictactoe,
+            licenseNotice = "ItsFRZ/TicTacToe • MIT"
+        ),
+        GameItem(
+            id = "verbus_words",
+            titleEn = "Verbus Word Guess",
+            titleAr = "تخمين الكلمات (Verbus)",
+            subtitleEn = "Timed Word Challenge",
+            subtitleAr = "تحدي الكلمات والمعلومات",
+            descriptionEn = "Guess rapid-fire words across offline bilingual categories (Animals, Sports, Tech, Countries) against the clock.",
+            descriptionAr = "خمن الكلمات السريعة ضمن تصنيفات متنوعة باللغتين العربية والإنجليزية قبل انتهاء الوقت.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.PUZZLE_BRAIN,
+            coverResId = R.drawable.img_cover_verbus,
+            licenseNotice = "omnitekton/verbus • MIT"
+        ),
+        GameItem(
+            id = "color_flood",
+            titleEn = "Open Flood",
+            titleAr = "فيضان الألوان",
+            subtitleEn = "Color Territory Strategy",
+            subtitleAr = "استراتيجية توحيد الألوان",
+            descriptionEn = "Expand from the top-left corner by flooding adjacent matching colors until the entire 12×12 board unifies.",
+            descriptionAr = "وسّع منطقتك من الزاوية العلوية عبر اختيار الألوان المجاورة لتوحيد اللوحة في أقل خطوات.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.STRATEGY,
+            coverResId = R.drawable.img_cover_colorflood,
+            licenseNotice = "GunshipPenguin/open_flood • MIT"
+        ),
+        GameItem(
+            id = "lights_out",
+            titleEn = "Lights Out",
+            titleAr = "إطفاء الأنوار",
+            subtitleEn = "Binary Matrix Logic",
+            subtitleAr = "لغز المصفوفة الضوئية",
+            descriptionEn = "Every tap flips a cell and its orthogonal neighbors. Turn every glowing bulb off using pure logic.",
+            descriptionAr = "كل ضغطة تعكس حالة المصباح والمصابيح المجاورة له. أطفئ جميع الأنوار بذكاء.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.PUZZLE_BRAIN,
+            coverResId = R.drawable.img_cover_lightsout,
+            licenseNotice = "Simon Tatham Puzzles (flip) • MIT"
+        ),
+        GameItem(
+            id = "same_game",
+            titleEn = "SameGame",
+            titleAr = "تطابق المجموعات",
+            subtitleEn = "Chain Cluster Clear",
+            subtitleAr = "تصفية المجموعات المتجاورة",
+            descriptionEn = "Tap groups of 2+ matching tiles to burst them for quadratic points while columns collapse together.",
+            descriptionAr = "اضغط على مجموعات الألوان المتصلة لتدميرها وجمع نقاط مضاعفة مع انهيار الأعمدة.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.MATCHING,
+            coverResId = R.drawable.img_cover_samegame,
+            licenseNotice = "Simon Tatham Puzzles (samegame) • MIT"
+        ),
+        GameItem(
+            id = "peg_solitaire",
+            titleEn = "Peg Solitaire",
+            titleAr = "سوليتير الأوتاد",
+            subtitleEn = "33-Hole Cross Board",
+            subtitleAr = "لغز القفز التقليدي",
+            descriptionEn = "Jump one peg over an adjacent peg into an empty hole to remove it. Aim for a single center peg victory.",
+            descriptionAr = "اقفز بوتد فوق وتد مجاور إلى خانة فارغة لإزالته، وحاول إنهاء اللوحة بوتد واحد فقط.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.BOARD,
+            coverResId = R.drawable.img_cover_pegsolitaire,
+            licenseNotice = "Simon Tatham Puzzles (pegs) • MIT"
+        ),
+        GameItem(
+            id = "tower_of_hanoi",
+            titleEn = "Tower of Hanoi",
+            titleAr = "برج هانوي",
+            subtitleEn = "Disc Stack Brain Teaser",
+            subtitleAr = "لغز نقل الأقراص",
+            descriptionEn = "Transfer the entire stack of discs to the rightmost peg without ever placing a larger disc over a smaller one.",
+            descriptionAr = "انقل جميع الأقراص إلى العمود الأخير دون وضع قرص كبير فوق آخر أصغر منه.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.PUZZLE_BRAIN,
+            coverResId = R.drawable.img_cover_hanoi,
+            licenseNotice = "ZUNVORA Classic Logic • MIT"
+        ),
+        GameItem(
+            id = "untangle_web",
+            titleEn = "Untangle Graph",
+            titleAr = "فك العقد المتشابكة",
+            subtitleEn = "Planar Graph Puzzle",
+            subtitleAr = "لغز الخطوط والروابط",
+            descriptionEn = "Drag glowing graph vertices around the canvas until zero connecting lines cross each other.",
+            descriptionAr = "اسحب النقاط المضيئة لتحريكها حتى تصبح جميع الخطوط المتصلة غير متقاطعة تمامًا.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.PUZZLE_BRAIN,
+            coverResId = R.drawable.img_cover_untangle,
+            licenseNotice = "Simon Tatham Puzzles (untangle) • MIT"
+        ),
+        GameItem(
+            id = "net_pipes",
+            titleEn = "Net Pipes",
+            titleAr = "توصيل الشبكة",
+            subtitleEn = "Rotating Circuit Puzzle",
+            subtitleAr = "تدوير الأنابيب والطاقة",
+            descriptionEn = "Rotate network segments so every terminal node connects seamlessly back to the central power core.",
+            descriptionAr = "أدر قطع الأنابيب لتوصيل جميع نقاط الشبكة بمصدر الطاقة المركزي دون انقطاع.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.PUZZLE_BRAIN,
+            coverResId = R.drawable.img_cover_netpipes,
+            licenseNotice = "Simon Tatham Puzzles (net) • MIT"
+        ),
+        GameItem(
+            id = "bridges_hashi",
+            titleEn = "Bridges (Hashi)",
+            titleAr = "الجسور الذكية",
+            subtitleEn = "Island Connection Logic",
+            subtitleAr = "توصيل الجزر بالجسور",
+            descriptionEn = "Build single or double orthogonal bridges between islands so each island matches its target bridge count.",
+            descriptionAr = "اربط الجزر بجسر واحد أو جسرين دون تقاطع ليطابق عدد الجسور الرقم داخل كل جزيرة.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.STRATEGY,
+            coverResId = R.drawable.img_cover_bridges,
+            licenseNotice = "Simon Tatham Puzzles (bridges) • MIT"
+        ),
+        GameItem(
+            id = "mastermind_guess",
+            titleEn = "Code Breaker",
+            titleAr = "كاسر الشفرة",
+            subtitleEn = "4-Color Logic Deduction",
+            subtitleAr = "استنتاج الألوان السرية",
+            descriptionEn = "Crack the secret 4-color sequence using exact-position and color-match clue pegs in up to 10 guesses.",
+            descriptionAr = "اكتشف تسلسل الألوان الأربعة السري بالاعتماد على مؤشرات التطابق والموضع الصحيح.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.PUZZLE_BRAIN,
+            coverResId = R.drawable.img_cover_mastermind,
+            licenseNotice = "Simon Tatham Puzzles (guess) • MIT"
+        ),
+        GameItem(
+            id = "unruly_binary",
+            titleEn = "Binary Grid",
+            titleAr = "الشبكة الثنائية",
+            subtitleEn = "Balance Parity Logic",
+            subtitleAr = "توازن الأبيض والأسود",
+            descriptionEn = "Fill every square dark or light so no three adjacent tiles match and every row/column stays evenly balanced.",
+            descriptionAr = "املأ المربعات بالأبيض والأسود بحيث لا يتجاور 3 متطابقين وتتساوى الأعداد في كل صف وعمود.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.PUZZLE_BRAIN,
+            coverResId = R.drawable.img_cover_unruly,
+            licenseNotice = "Simon Tatham Puzzles (unruly) • MIT"
+        ),
+        GameItem(
+            id = "nonogram_picross",
+            titleEn = "Nonogram Picross",
+            titleAr = "نونوجرام الصور",
+            subtitleEn = "Clue Grid Pixel Art",
+            subtitleAr = "رسم الشبكة بالأرقام",
+            descriptionEn = "Use numeric row and column group clues to paint pixel patterns accurately across curated levels.",
+            descriptionAr = "استخدم دلائل الأرقام للأعمدة والصفوف لتلوين المربعات الصحيحة وكشف الصورة المخفية.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.PUZZLE_BRAIN,
+            coverResId = R.drawable.img_cover_nonogram,
+            licenseNotice = "Simon Tatham Puzzles (pattern) • MIT"
+        ),
+        GameItem(
+            id = "connect_four",
+            titleEn = "Connect Four",
+            titleAr = "أربعة على التوالي",
+            subtitleEn = "7×6 Strategy vs AI",
+            subtitleAr = "إسقاط الأقراص ضد AI",
+            descriptionEn = "Drop colored discs into the 7×6 rack and link four in a row horizontally, vertically, or diagonally before the AI.",
+            descriptionAr = "أسقط أقراصك في اللوحة وكوّن خطًا من 4 أقراص متصلة أفقيًا أو رأسيًا أو قطريًا قبل الخصم.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.BOARD,
+            coverResId = R.drawable.img_cover_connectfour,
+            licenseNotice = "ZUNVORA Classic Board • MIT"
+        ),
+        GameItem(
+            id = "reversi_othello",
+            titleEn = "Reversi (Othello)",
+            titleAr = "ريفيرسي (أوثيلو)",
+            subtitleEn = "8×8 Territory Flip",
+            subtitleAr = "اقلب قطع الخصم",
+            descriptionEn = "Sandwich enemy discs to flip them to your color and dominate the corners against a positional AI.",
+            descriptionAr = "حاصر أقراص الخصم بين أقراصك لقلبها لصالحك والسيطرة على زوايا اللوحة.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.STRATEGY,
+            coverResId = R.drawable.img_cover_reversi,
+            licenseNotice = "ZUNVORA Classic Strategy • MIT"
+        ),
+        GameItem(
+            id = "video_poker",
+            titleEn = "Lucky Draw Poker",
+            titleAr = "بوكر الأوراق",
+            subtitleEn = "5-Card Classic Draw",
+            subtitleAr = "تحدي أوراق البوكر",
+            descriptionEn = "Hold your strongest cards, redraw the rest, and score Pairs, Straights, Flushes, and Full Houses offline.",
+            descriptionAr = "احتفظ بأقوى الأوراق وأعد سحب البقية لتحقيق مجموعات الفوز الكلاسيكية دون نت.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.CLASSIC,
+            coverResId = R.drawable.img_cover_videopoker,
+            licenseNotice = "yet300/funfolio • MIT"
+        ),
+        GameItem(
+            id = "turbo_drift_cars",
+            titleEn = "Turbo Drift Rally",
+            titleAr = "سباق الانجراف",
+            subtitleEn = "Top-Down Drift Racer",
+            subtitleAr = "سيارات وانجراف على الحلبة",
+            descriptionEn = "Steer around tight neon circuit corners, hit checkpoints, activate nitro boost, and set fast lap times.",
+            descriptionAr = "تحكم بالسيارة عبر المنعطفات الحادة، التقط نقاط التفتيش، واستخدم التيربو لتحطيم أرقام اللفات.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.CARS,
+            coverResId = R.drawable.img_cover_turbodrift,
+            licenseNotice = "ZUNVORA Native Canvas • MIT"
+        ),
+        GameItem(
+            id = "neon_gp_racing",
+            titleEn = "Neon Grand Prix",
+            titleAr = "الجائزة الكبرى",
+            subtitleEn = "4-Lane Speed Circuit",
+            subtitleAr = "سباق السرعة الفائقة",
+            descriptionEn = "Dodge rival racers across 4 high-speed lanes, grab nitro pads & fuel canisters, and survive endless distance.",
+            descriptionAr = "ناور بين السيارات في 4 مسارات سريعة والتقط شحنات النيترو والوقود لمواصلة السباق.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.RACING,
+            coverResId = R.drawable.img_cover_neongp,
+            licenseNotice = "ZUNVORA Native Canvas • MIT"
+        ),
+        GameItem(
+            id = "hill_climb_buggy",
+            titleEn = "Hill Climb Buggy",
+            titleAr = "تسلق التلال",
+            subtitleEn = "2D Physics Off-Road Car",
+            subtitleAr = "قيادة السيارات على التلال",
+            descriptionEn = "Balance throttle and brake over rolling hills, manage fuel reserves, land safely, and collect coins.",
+            descriptionAr = "وازن بين البنزين والفرامل فوق التلال المتعرجة واجمع الوقود والعملات دون انقلاب السيارة.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.CARS,
+            coverResId = R.drawable.img_cover_hillclimb,
+            licenseNotice = "ZUNVORA Native Physics • MIT"
+        ),
+        GameItem(
+            id = "sky_flap_dash",
+            titleEn = "Sky Flap Dash",
+            titleAr = "تحليق السماء",
+            subtitleEn = "Tap-to-Fly Platformer",
+            subtitleAr = "قفز وتحليق عبر العقبات",
+            descriptionEn = "Tap rhythmically to thread your glider through narrow sky pillars, collect stars, and chase gold medals.",
+            descriptionAr = "انقر بإيقاع متزن لتوجيه الطائر بين الأعمدة دون الاصطدام وجمع أعلى النقاط.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.PLATFORMER,
+            coverResId = R.drawable.img_cover_skyflap,
+            licenseNotice = "ZUNVORA Native Canvas • MIT"
+        ),
+        GameItem(
+            id = "dungeon_quest",
+            titleEn = "Dungeon Quest",
+            titleAr = "مغامرة الزنزانة",
+            subtitleEn = "Grid Action Adventure",
+            subtitleAr = "مغامرات واستكشاف متاهات",
+            descriptionEn = "Navigate multi-floor dungeons, grab golden keys, dodge patrolling slimes, open chests, and reach exit stairs.",
+            descriptionAr = "استكشف طوابق الزنزانة، اجمع المفاتيح والكنوز، وتفادَ الوحوش للوصول إلى بوابة الخروج.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.ADVENTURE,
+            coverResId = R.drawable.img_cover_dungeonquest,
+            licenseNotice = "ZUNVORA Native Adventure • MIT"
+        ),
+        GameItem(
+            id = "temple_relic_run",
+            titleEn = "Temple Relic Run",
+            titleAr = "هروب المعبد",
+            subtitleEn = "Relic Chase Adventure",
+            subtitleAr = "مغامرة الجري والآثار",
+            descriptionEn = "Swipe lanes and leap over ancient traps while collecting golden relics through endless temple corridors.",
+            descriptionAr = "بدّل المسارات واقفز فوق الفخاخ الأثرية لجمع التماثيل الذهبية بأقصى سرعة.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.ADVENTURE,
+            coverResId = R.drawable.img_cover_templerun,
+            licenseNotice = "ZUNVORA Native Adventure • MIT"
+        ),
+        GameItem(
+            id = "penalty_striker",
+            titleEn = "Penalty Striker",
+            titleAr = "ركلات الترجيح",
+            subtitleEn = "Swipe Soccer Shootout",
+            subtitleAr = "كرة قدم وركلات جزاء",
+            descriptionEn = "Swipe toward the top corners to bend shots past the diving goalkeeper and win 5-kick championship rounds.",
+            descriptionAr = "اسحب بالإصبع لتسديد الكرة نحو الزوايا وتجاوز حارس المرمى في تحدي الركلات.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.SPORTS,
+            coverResId = R.drawable.img_cover_penalty,
+            licenseNotice = "ZUNVORA Native Sports • MIT"
+        ),
+        GameItem(
+            id = "hoop_swish",
+            titleEn = "Hoop Swish",
+            titleAr = "رميات السلة",
+            subtitleEn = "Arc Basketball Physics",
+            subtitleAr = "تحدي كرة السلة",
+            descriptionEn = "Pull back to aim your basketball arc, sink clean swishes for combo bonuses, and master moving hoops.",
+            descriptionAr = "اسحب لتحديد زاوية وقوة الرمية وسجل الأهداف المتتالية داخل السلة المتحركة.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.SPORTS,
+            coverResId = R.drawable.img_cover_hoopswish,
+            licenseNotice = "ZUNVORA Native Sports • MIT"
+        ),
+        GameItem(
+            id = "strike_bowling",
+            titleEn = "Strike Bowling",
+            titleAr = "صالة البولينج",
+            subtitleEn = "10-Pin Lane Physics",
+            subtitleAr = "كرة البولينج وإسقاط القوارير",
+            descriptionEn = "Aim position and swipe spin to bowl strikes and spares across a full 10-frame bowling match.",
+            descriptionAr = "حدد زاوية الرمي وادفع الكرة لإسقاط جميع القوارير وتحقيق الضربات القاضية.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.BALL,
+            coverResId = R.drawable.img_cover_bowling,
+            licenseNotice = "ZUNVORA Native Ball Physics • MIT"
+        ),
+        GameItem(
+            id = "mini_golf_putt",
+            titleEn = "Mini Golf Putt",
+            titleAr = "جولف مصغر",
+            subtitleEn = "Multi-Hole Ball Putt",
+            subtitleAr = "توجيه الكرة للحفرة",
+            descriptionEn = "Drag to set shot angle and power, bounce off angled walls and hazards, and sink each hole under par.",
+            descriptionAr = "اسحب لتحديد الاتجاه والقوة وارتد بالكرة عن الجدران لإدخالها في الحفرة بأقل ضربات.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.BALL,
+            coverResId = R.drawable.img_cover_minigolf,
+            licenseNotice = "ZUNVORA Native Ball Physics • MIT"
+        ),
+        GameItem(
+            id = "neon_pinball",
+            titleEn = "Neon Pinball",
+            titleAr = "بينبول نيون",
+            subtitleEn = "Flippers & Bumpers",
+            subtitleAr = "كرة البينبول والمصدات",
+            descriptionEn = "Control left and right flippers, bounce off glowing neon bumpers for multipliers, and keep 3 balls alive.",
+            descriptionAr = "تحكم بالمضارب اليسرى واليمنى واصطدم بالمصدات المضيئة لتحقيق أعلى النقاط.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.BALL,
+            coverResId = R.drawable.img_cover_pinball,
+            licenseNotice = "ZUNVORA Native Ball Physics • MIT"
+        ),
+        GameItem(
+            id = "simon_echo",
+            titleEn = "Simon Echo",
+            titleAr = "ذاكرة الأضواء",
+            subtitleEn = "Color & Tone Sequence",
+            subtitleAr = "تذكر التسلسل الصوتي والبصري",
+            descriptionEn = "Watch and listen to the glowing 4-quadrant sequence, then repeat it back accurately as patterns lengthen.",
+            descriptionAr = "راقب تسلسل الألوان والنغمات ثم كرره بدقة مع زيادة الطول في كل جولة.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.MEMORY,
+            coverResId = R.drawable.img_cover_simonecho,
+            licenseNotice = "ZUNVORA Native Memory • MIT"
+        ),
+        GameItem(
+            id = "whack_critters",
+            titleEn = "Whack-A-Critter",
+            titleAr = "سرعة النقر",
+            subtitleEn = "Fast Tap Reflex",
+            subtitleAr = "مهارة ورد فعل سريع",
+            descriptionEn = "Tap popping critters and golden stars quickly within 45 seconds while avoiding bomb decoys.",
+            descriptionAr = "انقر بسرعة على الأهداف الظاهرة والنجوم الذهبية خلال 45 ثانية مع تجنب القنابل.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.SKILL,
+            coverResId = R.drawable.img_cover_whack,
+            licenseNotice = "ZUNVORA Native Skill • MIT"
+        ),
+        GameItem(
+            id = "reaction_dash",
+            titleEn = "Reflex Rush",
+            titleAr = "اختبار رد الفعل",
+            subtitleEn = "Reaction & Focus Speed",
+            subtitleAr = "قياس سرعة البديهة",
+            descriptionEn = "Measure millisecond reaction bursts and tackle rapid color-target rounds to sharpen focus.",
+            descriptionAr = "اختبر سرعة استجابتك بالميلي ثانية عبر جولات تركيز وأهداف متسارعة.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.SKILL,
+            coverResId = R.drawable.img_cover_reaction,
+            licenseNotice = "ZUNVORA Native Skill • MIT"
+        ),
+        GameItem(
+            id = "cyber_pong",
+            titleEn = "Cyber Pong",
+            titleAr = "بونج الكلاسيكي",
+            subtitleEn = "Retro Paddle Rally",
+            subtitleAr = "تنس الطاولة الكلاسيكي",
+            descriptionEn = "Drag your cyber paddle to return angled shots past an adaptive AI opponent in a first-to-7 showdown.",
+            descriptionAr = "حرّك المضرب لرد الكرة بزوايا حادة والتغلب على الخصم في تحدي الـ 7 نقاط.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.CLASSIC,
+            coverResId = R.drawable.img_cover_pong,
+            licenseNotice = "ZUNVORA Classic Arcade • MIT"
+        ),
+        GameItem(
+            id = "bubble_shooter",
+            titleEn = "Bubble Shooter",
+            titleAr = "مطلق الفقاعات",
+            subtitleEn = "Aim & Pop Clusters",
+            subtitleAr = "توجيه ومطابقة الفقاعات",
+            descriptionEn = "Aim your cannon, bounce shots off the walls, connect 3+ matching bubbles, and drop detached clusters.",
+            descriptionAr = "وجّه المدفع وارتد عن الجدران لربط 3 فقاعات متشابهة وإسقاط المجموعات المعلقة.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.MATCHING,
+            coverResId = R.drawable.img_cover_bubbleshooter,
+            licenseNotice = "ZUNVORA Native Matching • MIT"
+        ),
+        GameItem(
+            id = "gem_match3",
+            titleEn = "Gem Swap Match-3",
+            titleAr = "مطابقة الجواهر",
+            subtitleEn = "8×8 Jewel Cascades",
+            subtitleAr = "تبديل ومطابقة الأحجار",
+            descriptionEn = "Swap adjacent jewels to form rows or columns of 3+ matching gems and trigger chain-reaction cascades.",
+            descriptionAr = "بدّل الجواهر المتجاورة لتكوين صفوف من 3 أو أكثر وإطلاق سلاسل انفجار متتالية.",
+            sizeLabel = "0.1 MB",
+            category = GameCategory.MATCHING,
+            coverResId = R.drawable.img_cover_gemmatch3,
+            licenseNotice = "ZUNVORA Native Matching • MIT"
+        ),
+        GameItem(
+            id = "asteroid_blaster",
+            titleEn = "Asteroid Blaster",
+            titleAr = "مدمر الكويكبات",
+            subtitleEn = "Vector Space Arcade",
+            subtitleAr = "أركيد فضاء كلاسيكي",
+            descriptionEn = "Pilot your starfighter with thrust, rotation, and twin laser cannons to shatter drifting asteroid waves.",
+            descriptionAr = "قُد مركبتك الفضائية بالدفع والدوران وأطلق الليزر لتحطيم موجات الكويكبات.",
+            sizeLabel = "0.2 MB",
+            category = GameCategory.ARCADE,
+            coverResId = R.drawable.img_cover_asteroids,
+            licenseNotice = "ZUNVORA Native Arcade • MIT"
         )
     )
 

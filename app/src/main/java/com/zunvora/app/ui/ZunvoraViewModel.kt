@@ -29,10 +29,6 @@ class ZunvoraViewModel(application: Application) : AndroidViewModel(application)
     val settings: StateFlow<UserSettings> = prefsRepo.settingsFlow
         .stateIn(viewModelScope, SharingStarted.Eagerly, UserSettings())
 
-    val favoriteIds: StateFlow<Set<String>> = progressRepo.favorites
-        .map { list -> list.map { it.gameId }.toSet() }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, emptySet())
-
     val progressMap: StateFlow<Map<String, GameProgressEntity>> = progressRepo.progress
         .map { list -> list.associateBy { it.gameId } }
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
@@ -71,12 +67,6 @@ class ZunvoraViewModel(application: Application) : AndroidViewModel(application)
         _selectedCategory.value = category
     }
 
-    fun toggleFavorite(gameId: String) {
-        viewModelScope.launch {
-            progressRepo.toggleFavorite(gameId)
-        }
-    }
-
     fun recordPlay(gameId: String, score: Int = 0, incrementPlayCount: Boolean = true) {
         viewModelScope.launch {
             progressRepo.recordSession(gameId, score, incrementPlayCount)
@@ -95,6 +85,14 @@ class ZunvoraViewModel(application: Application) : AndroidViewModel(application)
 
     fun setDarkMode(enabled: Boolean) {
         viewModelScope.launch { prefsRepo.setDarkMode(enabled) }
+    }
+
+    fun setSoundEnabled(enabled: Boolean) {
+        viewModelScope.launch { prefsRepo.setSoundEnabled(enabled) }
+    }
+
+    fun setVibrationEnabled(enabled: Boolean) {
+        viewModelScope.launch { prefsRepo.setVibrationEnabled(enabled) }
     }
 
     fun setFcmEnabled(enabled: Boolean) {

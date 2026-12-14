@@ -15,6 +15,8 @@ private val Context.zunvoraPrefsDataStore: DataStore<Preferences> by preferences
 data class UserSettings(
     val languageCode: String = "ar",
     val darkMode: Boolean = true,
+    val soundEnabled: Boolean = true,
+    val vibrationEnabled: Boolean = true,
     val fcmEnabled: Boolean = true
 )
 
@@ -22,6 +24,8 @@ class PreferencesRepository(private val context: Context) {
     private object Keys {
         val LANGUAGE = stringPreferencesKey("language_code")
         val DARK_MODE = booleanPreferencesKey("dark_mode")
+        val SOUND_ENABLED = booleanPreferencesKey("sound_enabled")
+        val VIBRATION_ENABLED = booleanPreferencesKey("vibration_enabled")
         val FCM_ENABLED = booleanPreferencesKey("fcm_enabled")
     }
 
@@ -29,6 +33,8 @@ class PreferencesRepository(private val context: Context) {
         UserSettings(
             languageCode = prefs[Keys.LANGUAGE] ?: "ar",
             darkMode = prefs[Keys.DARK_MODE] ?: true,
+            soundEnabled = prefs[Keys.SOUND_ENABLED] ?: true,
+            vibrationEnabled = prefs[Keys.VIBRATION_ENABLED] ?: true,
             fcmEnabled = prefs[Keys.FCM_ENABLED] ?: true
         )
     }
@@ -40,6 +46,14 @@ class PreferencesRepository(private val context: Context) {
 
     suspend fun setDarkMode(enabled: Boolean) {
         context.zunvoraPrefsDataStore.edit { it[Keys.DARK_MODE] = enabled }
+    }
+
+    suspend fun setSoundEnabled(enabled: Boolean) {
+        context.zunvoraPrefsDataStore.edit { it[Keys.SOUND_ENABLED] = enabled }
+    }
+
+    suspend fun setVibrationEnabled(enabled: Boolean) {
+        context.zunvoraPrefsDataStore.edit { it[Keys.VIBRATION_ENABLED] = enabled }
     }
 
     suspend fun setFcmEnabled(enabled: Boolean) {

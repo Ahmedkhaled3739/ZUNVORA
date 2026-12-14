@@ -20,8 +20,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.OfflinePin
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Restore
@@ -33,7 +32,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -58,11 +56,9 @@ import com.zunvora.app.ui.AppCopy
 fun GameDetailScreen(
     copy: AppCopy,
     game: GameItem,
-    isFavorite: Boolean,
     progress: GameProgressEntity?,
     savedState: SavedGameStateEntity? = null,
     onBack: () -> Unit,
-    onToggleFavorite: () -> Unit,
     onLaunch: () -> Unit
 ) {
     BackHandler(onBack = onBack)
@@ -79,18 +75,6 @@ fun GameDetailScreen(
                         Icon(
                             imageVector = Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription = stringResource(R.string.cd_back)
-                        )
-                    }
-                },
-                actions = {
-                    IconButton(
-                        onClick = onToggleFavorite,
-                        modifier = Modifier.testTag("favorite_toggle_button")
-                    ) {
-                        Icon(
-                            imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                            contentDescription = if (isFavorite) copy.favoriteAdded else copy.favoriteAdd,
-                            tint = if (isFavorite) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -144,6 +128,7 @@ fun GameDetailScreen(
                 ) {
                     DetailRow(Icons.Filled.Storage, copy.sizeLabel, game.sizeLabel)
                     DetailRow(Icons.Filled.OfflinePin, copy.modeLabel, copy.offlineReady)
+                    DetailRow(Icons.Filled.Gavel, copy.licenseLabel, game.licenseNotice)
                     if (progress != null) {
                         DetailRow(
                             Icons.Filled.EmojiEvents,
@@ -161,34 +146,17 @@ fun GameDetailScreen(
                 }
             }
 
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            Button(
+                onClick = onLaunch,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(54.dp)
+                    .testTag("play_game_button"),
+                shape = RoundedCornerShape(16.dp)
             ) {
-                OutlinedButton(
-                    onClick = onToggleFavorite,
-                    modifier = Modifier.height(52.dp)
-                ) {
-                    Icon(
-                        imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                        contentDescription = null
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Text(if (isFavorite) copy.favoriteAdded else copy.favoriteAdd)
-                }
-
-                Button(
-                    onClick = onLaunch,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(52.dp)
-                        .testTag("play_game_button"),
-                    shape = RoundedCornerShape(16.dp)
-                ) {
-                    Icon(Icons.Filled.PlayArrow, contentDescription = null)
-                    Spacer(Modifier.width(6.dp))
-                    Text(if (savedState != null) copy.resumeLabel else copy.playNow)
-                }
+                Icon(Icons.Filled.PlayArrow, contentDescription = null)
+                Spacer(Modifier.width(8.dp))
+                Text(if (savedState != null) copy.resumeLabel else copy.playNow)
             }
         }
     }

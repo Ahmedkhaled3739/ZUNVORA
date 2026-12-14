@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="512dp"
+    android:height="512dp"
+    android:viewportWidth="512"
+    android:viewportHeight="512">
+    <path android:pathData="M0,0h512v512h-512z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:startX="0" android:startY="0" android:endX="512" android:endY="512" android:type="linear">
+                <item android:color="#1E293B" android:offset="0" />
+                <item android:color="#020617" android:offset="1" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#FF334155" android:pathData="M56,120 H456 V392 H56 Z"/>
+        <path android:fillColor="#FFFACC15" android:pathData="M86,248 h60v16h-60z M186,248 h60v16h-60z M286,248 h60v16h-60z M386,248 h50v16h-50z"/>
+        <path android:fillColor="#FFF43F5E" android:pathData="M140,180 h210 a32,32 0 0 1 32,32 v88 a32,32 0 0 1 -32,32 h-210 a32,32 0 0 1 -32,-32 v-88 a32,32 0 0 1 32,-32 z"/>
+        <path android:fillColor="#FF38BDF8" android:pathData="M210,198 h90 v116 h-90z"/>
+        <path android:fillColor="#FF0F172A" android:pathData="M140,164 h48v24h-48z M308,164 h48v24h-48z M140,324 h48v24h-48z M308,324 h48v24h-48z"/>
+</vector>

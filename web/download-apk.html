@@ -208,7 +208,7 @@ ol{
     <div class="logo">ZUNVORA</div>
     <p class="tagline">YOUR WORLD OF GAMES</p>
   </div>
-  <p class="subtitle">تطبيق ZUNVORA الأصلي لنظام Android — 13 لعبة حقيقية تعمل 100% بدون إنترنت مع حفظ واستئناف التقدم تلقائيًا</p>
+  <p class="subtitle">تطبيق ZUNVORA الأصلي لنظام Android — 57 لعبة حقيقية تعمل 100% بدون إنترنت مع حفظ واستئناف التقدم تلقائيًا</p>
 
   <div id="releaseStatus" class="notice">
     جارٍ تجهيز رابط تحميل أحدث نسخة من تطبيق ZUNVORA...
@@ -248,9 +248,7 @@ ol{
 <script>
 const LOCAL_APK_PATHS = [
   "/zunvora.apk",
-  "/APK_DOWNLOAD/zunvora.apk",
-  "/APK_DOWNLOAD/app-debug.apk",
-  "/app-debug.apk"
+  "/APK_DOWNLOAD/zunvora.apk"
 ];
 
 const GITHUB_RELEASES = [
@@ -300,9 +298,9 @@ async function resolveApkDownload(){
           activateDownload(
             path,
             "zunvora.apk",
-            "ZUNVORA v2.1.0 (الأحدث)",
+            "ZUNVORA v2.2.0 (الأحدث)",
             len,
-            "أحدث نسخة أصلية من تطبيق ZUNVORA v2.1.0 جاهزة للتحميل المباشر والتثبيت على Android."
+            "أحدث نسخة أصلية من تطبيق ZUNVORA v2.2.0 جاهزة للتحميل المباشر والتثبيت على Android."
           );
           return;
         }
@@ -322,16 +320,15 @@ async function resolveApkDownload(){
       const apkAsset =
         assets.find(a => a.name === "zunvora.apk") ||
         assets.find(a => typeof a.name === "string" && a.name.toLowerCase().includes("zunvora") && a.name.endsWith(".apk")) ||
-        assets.find(a => a.name === "app-debug.apk" || a.name === "app-release.apk") ||
         assets.find(a => typeof a.name === "string" && a.name.endsWith(".apk"));
 
       if(apkAsset && apkAsset.browser_download_url){
         activateDownload(
           apkAsset.browser_download_url,
           "zunvora.apk",
-          release.tag_name || release.name || "ZUNVORA v2.1.0",
+          release.tag_name || release.name || "ZUNVORA v2.2.0",
           Number(apkAsset.size || 0),
-          "أحدث نسخة رسمية من تطبيق ZUNVORA v2.1.0 جاهزة للتحميل والتثبيت على Android."
+          "أحدث نسخة رسمية من تطبيق ZUNVORA v2.2.0 جاهزة للتحميل والتثبيت على Android."
         );
         return;
       }
@@ -342,9 +339,9 @@ async function resolveApkDownload(){
   activateDownload(
     GITHUB_RAW_FALLBACK,
     "zunvora.apk",
-    "ZUNVORA v2.1.0 (الأحدث)",
-    0,
-    "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة من تطبيق ZUNVORA v2.1.0 لنظام Android."
+    "ZUNVORA v2.2.0 (الأحدث)",
+    42814452,
+    "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة من تطبيق ZUNVORA v2.2.0 لنظام Android."
   );
 }
 

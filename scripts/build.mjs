@@ -40,7 +40,7 @@ if (fs.existsSync(fbConfigSrc)) {
 const distAssetsDir = path.join(distDir, 'assets');
 fs.mkdirSync(distAssetsDir, { recursive: true });
 
-for (const assetFile of ['royalty.mp3', 'zunvora-theme.mp3', 'catalog-idev.json', 'catalog-famobi.json', 'catalog-offline-apks.json']) {
+for (const assetFile of ['royalty.mp3', 'zunvora-theme.mp3', 'catalog-idev.json', 'catalog-famobi.json']) {
   const src = path.join(root, 'assets', assetFile);
   if (fs.existsSync(src)) {
     fs.copyFileSync(src, path.join(distAssetsDir, assetFile));
@@ -104,7 +104,6 @@ if (fs.existsSync(webMirrorDir)) {
 // Bundle zunvora.apk into dist/zunvora.apk and dist/APK_DOWNLOAD/zunvora.apk if within Cloudflare Pages' 25 MiB file limit.
 const apkCandidates = [
   path.join(root, 'APK_DOWNLOAD', 'zunvora.apk'),
-  path.join(root, 'APK_DOWNLOAD', 'app-debug.apk'),
 ];
 const apkSrc = apkCandidates.find(candidate => fs.existsSync(candidate));
 if (apkSrc) {

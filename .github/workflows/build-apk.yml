@@ -85,9 +85,9 @@ jobs:
       - name: Publish APK to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.2.3-${{ github.run_number }}
-          name: ZUNVORA v1.2.3 (${{ github.run_number }})
+          tag_name: v2.2.0-${{ github.run_number }}
+          name: ZUNVORA v2.2.0 (${{ github.run_number }})
           body: |
-            الإصدار الرسمي المحدث من تطبيق **ZUNVORA** لنظام Android.
-            متزامن مع أحدث واجهة وألعاب الموقع وتسجيل الدخول عبر Google وحساب الضيف.
+            الإصدار الرسمي المحدث من تطبيق **ZUNVORA v2.2.0** لنظام Android.
+            يضم 57 لعبة أصلية تعمل 100% بدون إنترنت مع حفظ تلقائي للتقدم وتبديل فوري للغة والمظهر.
           files: APK_DOWNLOAD/zunvora.apk

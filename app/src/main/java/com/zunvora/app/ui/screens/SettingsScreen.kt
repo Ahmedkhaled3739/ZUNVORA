@@ -4,6 +4,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,15 +13,22 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.DarkMode
+import androidx.compose.material.icons.filled.Gavel
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.Vibration
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -30,7 +38,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,8 +56,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.zunvora.app.BuildConfig
 import com.zunvora.app.R
+import com.zunvora.app.data.catalog.GameCatalog
 import com.zunvora.app.data.prefs.UserSettings
 import com.zunvora.app.ui.AppCopy
+import com.zunvora.app.ui.LocalZunvoraFeedback
 import com.zunvora.app.ui.theme.ZunCyanBright
 import com.zunvora.app.ui.theme.ZunGold
 
@@ -52,14 +67,19 @@ import com.zunvora.app.ui.theme.ZunGold
 fun SettingsScreen(
     copy: AppCopy,
     settings: UserSettings,
+    onToggleSound: (Boolean) -> Unit,
+    onToggleVibration: (Boolean) -> Unit,
     onToggleDarkMode: (Boolean) -> Unit,
     onSelectLanguage: (String) -> Unit,
     onToggleFcm: (Boolean) -> Unit
 ) {
+    var showLicenses by remember { mutableStateOf(false) }
+    val feedback = LocalZunvoraFeedback.current
+
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         item {
             Row(
@@ -93,7 +113,7 @@ fun SettingsScreen(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "${copy.appTitle} v${BuildConfig.VERSION_NAME}",
+                        text = "${copy.appTitle} v${BuildConfig.VERSION_NAME} • ${GameCatalog.allGames.size} ${copy.offlineBadge}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
@@ -101,7 +121,95 @@ fun SettingsScreen(
             }
         }
 
-        // Clear explicit two-button Language Selector (Arabic vs English)
+        // Sound toggle
+        item {
+            Card(
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.VolumeUp,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Column {
+                            Text(copy.soundTitle, style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                text = copy.soundDesc,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    Switch(
+                        checked = settings.soundEnabled,
+                        onCheckedChange = { enabled ->
+                            onToggleSound(enabled)
+                            if (enabled) feedback.tap()
+                        },
+                        modifier = Modifier.testTag("switch_sound")
+                    )
+                }
+            }
+        }
+
+        // Vibration / Haptics toggle
+        item {
+            Card(
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        modifier = Modifier.weight(1f),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Icon(
+                            Icons.Filled.Vibration,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                        Column {
+                            Text(copy.vibrationTitle, style = MaterialTheme.typography.titleMedium)
+                            Text(
+                                text = copy.vibrationDesc,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+                    Switch(
+                        checked = settings.vibrationEnabled,
+                        onCheckedChange = { enabled ->
+                            onToggleVibration(enabled)
+                            if (enabled) feedback.action()
+                        },
+                        modifier = Modifier.testTag("switch_vibration")
+                    )
+                }
+            }
+        }
+
+        // Language Selector (Arabic RTL / English LTR)
         item {
             Card(
                 shape = MaterialTheme.shapes.large,
@@ -137,7 +245,7 @@ fun SettingsScreen(
                         val isAr = settings.languageCode == "ar"
                         if (isAr) {
                             Button(
-                                onClick = { onSelectLanguage("ar") },
+                                onClick = { feedback.tap(); onSelectLanguage("ar") },
                                 shape = RoundedCornerShape(14.dp),
                                 modifier = Modifier
                                     .weight(1f)
@@ -145,13 +253,10 @@ fun SettingsScreen(
                                     .testTag("lang_btn_ar")
                             ) {
                                 Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Text(
-                                    text = "  ${copy.arabicOption}",
-                                    fontWeight = FontWeight.Bold
-                                )
+                                Text("  ${copy.arabicOption}", fontWeight = FontWeight.Bold)
                             }
                             OutlinedButton(
-                                onClick = { onSelectLanguage("en") },
+                                onClick = { feedback.tap(); onSelectLanguage("en") },
                                 shape = RoundedCornerShape(14.dp),
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                                 modifier = Modifier
@@ -163,7 +268,7 @@ fun SettingsScreen(
                             }
                         } else {
                             OutlinedButton(
-                                onClick = { onSelectLanguage("ar") },
+                                onClick = { feedback.tap(); onSelectLanguage("ar") },
                                 shape = RoundedCornerShape(14.dp),
                                 border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
                                 modifier = Modifier
@@ -174,7 +279,7 @@ fun SettingsScreen(
                                 Text(copy.arabicOption)
                             }
                             Button(
-                                onClick = { onSelectLanguage("en") },
+                                onClick = { feedback.tap(); onSelectLanguage("en") },
                                 shape = RoundedCornerShape(14.dp),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = MaterialTheme.colorScheme.primary,
@@ -186,10 +291,7 @@ fun SettingsScreen(
                                     .testTag("lang_btn_en")
                             ) {
                                 Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
-                                Text(
-                                    text = "  ${copy.englishOption}",
-                                    fontWeight = FontWeight.Bold
-                                )
+                                Text("  ${copy.englishOption}", fontWeight = FontWeight.Bold)
                             }
                         }
                     }
@@ -230,7 +332,10 @@ fun SettingsScreen(
                     }
                     Switch(
                         checked = settings.darkMode,
-                        onCheckedChange = onToggleDarkMode,
+                        onCheckedChange = {
+                            feedback.tap()
+                            onToggleDarkMode(it)
+                        },
                         modifier = Modifier.testTag("switch_dark_mode")
                     )
                 }
@@ -271,11 +376,79 @@ fun SettingsScreen(
                     }
                     Switch(
                         checked = settings.fcmEnabled,
-                        onCheckedChange = onToggleFcm,
+                        onCheckedChange = {
+                            feedback.tap()
+                            onToggleFcm(it)
+                        },
                         modifier = Modifier.testTag("switch_fcm")
                     )
                 }
             }
         }
+
+        // Open-Source Licenses & Attribution Notice
+        item {
+            Card(
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(MaterialTheme.shapes.large)
+                    .clickable {
+                        feedback.tap()
+                        showLicenses = true
+                    }
+                    .testTag("settings_licenses_card")
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Icon(
+                        Icons.Filled.Gavel,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(copy.licensesTitle, style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            text = copy.licensesDesc,
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (showLicenses) {
+        AlertDialog(
+            onDismissRequest = { showLicenses = false },
+            title = { Text(copy.licensesDialogTitle) },
+            text = {
+                Column(
+                    modifier = Modifier
+                        .heightIn(max = 360.dp)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    GameCatalog.allGames.forEach { game ->
+                        Text(
+                            text = "• ${game.title(copy.isArabic)} — ${game.licenseNotice}",
+                            style = MaterialTheme.typography.bodySmall
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { showLicenses = false }) {
+                    Text(copy.closeLabel)
+                }
+            }
+        )
     }
 }

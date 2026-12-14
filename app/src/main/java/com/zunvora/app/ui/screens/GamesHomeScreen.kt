@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -28,8 +27,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.PlayArrow
@@ -63,8 +60,10 @@ import androidx.compose.ui.unit.sp
 import com.zunvora.app.R
 import com.zunvora.app.data.catalog.GameCategory
 import com.zunvora.app.data.catalog.GameItem
+import com.zunvora.app.data.local.GameProgressEntity
 import com.zunvora.app.data.local.SavedGameStateEntity
 import com.zunvora.app.ui.AppCopy
+import com.zunvora.app.ui.LocalZunvoraFeedback
 import com.zunvora.app.ui.theme.ZunCyanBright
 import com.zunvora.app.ui.theme.ZunGold
 
@@ -74,21 +73,20 @@ fun GamesHomeScreen(
     games: List<GameItem>,
     searchQuery: String,
     selectedCategory: GameCategory,
-    favoriteIds: Set<String>,
+    progressMap: Map<String, GameProgressEntity> = emptyMap(),
     savedStatesMap: Map<String, SavedGameStateEntity> = emptyMap(),
     onSearchChange: (String) -> Unit,
     onSelectCategory: (GameCategory) -> Unit,
     onToggleLanguage: () -> Unit,
-    onToggleFavorite: (String) -> Unit,
     onOpenDetail: (String) -> Unit,
     onLaunchGame: (GameItem) -> Unit
 ) {
     var searchExpanded by remember { mutableStateOf(searchQuery.isNotEmpty()) }
+    val feedback = LocalZunvoraFeedback.current
 
     Column(modifier = Modifier.fillMaxSize()) {
-        // Brand Gaming Header with visible ZUNVORA logo at the top
         Surface(
-            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
             tonalElevation = 2.dp
         ) {
             Column(
@@ -153,7 +151,10 @@ fun GamesHomeScreen(
                             modifier = Modifier
                                 .minimumInteractiveComponentSize()
                                 .clip(RoundedCornerShape(12.dp))
-                                .clickable(onClick = onToggleLanguage)
+                                .clickable {
+                                    feedback.tap()
+                                    onToggleLanguage()
+                                }
                                 .testTag("header_language_toggle")
                         ) {
                             Row(
@@ -177,6 +178,7 @@ fun GamesHomeScreen(
 
                         IconButton(
                             onClick = {
+                                feedback.tap()
                                 searchExpanded = !searchExpanded
                                 if (!searchExpanded && searchQuery.isNotEmpty()) {
                                     onSearchChange("")
@@ -221,7 +223,10 @@ fun GamesHomeScreen(
                         val selected = selectedCategory == cat
                         FilterChip(
                             selected = selected,
-                            onClick = { onSelectCategory(cat) },
+                            onClick = {
+                                feedback.tap()
+                                onSelectCategory(cat)
+                            },
                             label = {
                                 Text(
                                     text = copy.categoryLabel(cat),
@@ -261,14 +266,20 @@ fun GamesHomeScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(games, key = { it.id }) { game ->
+                    val best = progressMap[game.id]?.bestScore ?: 0
                     SquareGameTile(
                         copy = copy,
                         game = game,
-                        isFavorite = game.id in favoriteIds,
+                        bestScore = best,
                         hasSavedState = game.id in savedStatesMap,
-                        onToggleFavorite = { onToggleFavorite(game.id) },
-                        onOpenDetail = { onOpenDetail(game.id) },
-                        onPlay = { onLaunchGame(game) }
+                        onOpenDetail = {
+                            feedback.tap()
+                            onOpenDetail(game.id)
+                        },
+                        onPlay = {
+                            feedback.action()
+                            onLaunchGame(game)
+                        }
                     )
                 }
             }
@@ -280,9 +291,8 @@ fun GamesHomeScreen(
 fun SquareGameTile(
     copy: AppCopy,
     game: GameItem,
-    isFavorite: Boolean,
+    bestScore: Int = 0,
     hasSavedState: Boolean = false,
-    onToggleFavorite: () -> Unit,
     onOpenDetail: () -> Unit,
     onPlay: () -> Unit
 ) {
@@ -306,28 +316,26 @@ fun SquareGameTile(
                 modifier = Modifier.fillMaxSize()
             )
 
-            // Bottom gradient scrim so the game title inside the image stays ultra-legible
             Box(
                 modifier = Modifier
                     .fillMaxSize()
                     .background(
                         Brush.verticalGradient(
                             colorStops = arrayOf(
-                                0.0f to Color.Black.copy(alpha = 0.18f),
-                                0.45f to Color.Transparent,
-                                0.72f to Color(0xBF050912),
-                                1.0f to Color(0xF2050912)
+                                0.0f to Color.Black.copy(alpha = 0.22f),
+                                0.42f to Color.Transparent,
+                                0.70f to Color(0xC2050912),
+                                1.0f to Color(0xF5050912)
                             )
                         )
                     )
             )
 
-            // Top action badges: Info (start) & Favorite Heart (end)
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .align(Alignment.TopCenter)
-                    .padding(6.dp),
+                    .padding(8.dp),
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -335,54 +343,54 @@ fun SquareGameTile(
                     onClick = onOpenDetail,
                     modifier = Modifier
                         .minimumInteractiveComponentSize()
-                        .size(36.dp)
+                        .size(34.dp)
                         .clip(CircleShape)
-                        .background(Color.Black.copy(alpha = 0.48f))
+                        .background(Color.Black.copy(alpha = 0.52f))
                         .testTag("tile_info_${game.id}")
                 ) {
                     Icon(
                         imageVector = Icons.Filled.Info,
                         contentDescription = copy.gameInfoLabel,
                         tint = Color.White,
-                        modifier = Modifier.size(18.dp)
+                        modifier = Modifier.size(17.dp)
                     )
                 }
 
-                if (hasSavedState) {
-                    Surface(
-                        color = ZunGold.copy(alpha = 0.92f),
-                        shape = RoundedCornerShape(999.dp)
-                    ) {
-                        Text(
-                            text = copy.resumeLabel,
-                            style = MaterialTheme.typography.labelSmall,
-                            fontWeight = FontWeight.ExtraBold,
-                            color = Color(0xFF070B14),
-                            maxLines = 1,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
-                        )
+                when {
+                    hasSavedState -> {
+                        Surface(
+                            color = ZunGold.copy(alpha = 0.94f),
+                            shape = RoundedCornerShape(999.dp)
+                        ) {
+                            Text(
+                                text = copy.resumeLabel,
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.ExtraBold,
+                                color = Color(0xFF070B14),
+                                maxLines = 1,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            )
+                        }
                     }
-                }
-
-                IconButton(
-                    onClick = onToggleFavorite,
-                    modifier = Modifier
-                        .minimumInteractiveComponentSize()
-                        .size(36.dp)
-                        .clip(CircleShape)
-                        .background(Color.Black.copy(alpha = 0.48f))
-                        .testTag("tile_fav_${game.id}")
-                ) {
-                    Icon(
-                        imageVector = if (isFavorite) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder,
-                        contentDescription = if (isFavorite) copy.favoriteAdded else copy.favoriteAdd,
-                        tint = if (isFavorite) MaterialTheme.colorScheme.error else Color.White,
-                        modifier = Modifier.size(18.dp)
-                    )
+                    bestScore > 0 -> {
+                        Surface(
+                            color = Color.Black.copy(alpha = 0.65f),
+                            shape = RoundedCornerShape(999.dp),
+                            border = BorderStroke(1.dp, ZunGold.copy(alpha = 0.6f))
+                        ) {
+                            Text(
+                                text = "$bestScore",
+                                style = MaterialTheme.typography.labelSmall,
+                                fontWeight = FontWeight.Bold,
+                                color = ZunGold,
+                                maxLines = 1,
+                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                            )
+                        }
+                    }
                 }
             }
 
-            // Game Name & Quick Play Badge inside the bottom of the square image
             Row(
                 modifier = Modifier
                     .fillMaxWidth()

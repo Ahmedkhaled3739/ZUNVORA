@@ -7,9 +7,6 @@ sealed interface ZunvoraRoute {
     data object Home : ZunvoraRoute
 
     @Serializable
-    data object Favorites : ZunvoraRoute
-
-    @Serializable
     data object Settings : ZunvoraRoute
 
     @Serializable
@@ -35,4 +32,7 @@ sealed interface ZunvoraRoute {
 
     @Serializable
     data object PlayWordle : ZunvoraRoute
+
+    @Serializable
+    data class PlayMiniGame(val gameId: String) : ZunvoraRoute
 }

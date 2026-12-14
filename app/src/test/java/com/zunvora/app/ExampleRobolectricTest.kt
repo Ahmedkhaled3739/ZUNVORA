@@ -26,10 +26,10 @@ class ExampleRobolectricTest {
     }
 
     @Test
-    fun `logo and all 13 solo catalog games resolve valid drawables`() {
+    fun `logo and all 57 offline catalog games resolve valid drawables`() {
         val context = ApplicationProvider.getApplicationContext<Context>()
         assertNotNull(context.getDrawable(R.drawable.img_zunvora_logo))
-        assertEquals(13, GameCatalog.allGames.size)
+        assertEquals(57, GameCatalog.allGames.size)
         GameCatalog.allGames.forEach { game ->
             val drawable = context.getDrawable(game.coverResId)
             assertNotNull("Missing cover drawable for ${game.id}", drawable)

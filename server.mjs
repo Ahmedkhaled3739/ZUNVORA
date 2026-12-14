@@ -55,7 +55,6 @@ const STATIC_ROUTES = new Map([
   ['/firebase-applet-config.json', { file: 'firebase-applet-config.json', type: 'application/json; charset=utf-8', cache: 'no-cache', compressible: true, xRobots: 'noindex, nofollow, noarchive' }],
   ['/assets/catalog-idev.json', { file: 'assets/catalog-idev.json', type: 'application/json; charset=utf-8', cache: 'public, max-age=604800, stale-while-revalidate=2592000', compressible: true }],
   ['/assets/catalog-famobi.json', { file: 'assets/catalog-famobi.json', type: 'application/json; charset=utf-8', cache: 'public, max-age=604800, stale-while-revalidate=2592000', compressible: true }],
-  ['/assets/catalog-offline-apks.json', { file: 'assets/catalog-offline-apks.json', type: 'application/json; charset=utf-8', cache: 'public, max-age=604800, stale-while-revalidate=2592000', compressible: true }],
   ['/assets/royalty.mp3', { file: 'assets/royalty.mp3', type: 'audio/mpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
   ['/assets/zunvora-theme.mp3', { file: 'assets/zunvora-theme.mp3', type: 'audio/mpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
   ['/assets/icons/hero_moto_x3m.webp', { file: 'assets/icons/hero_moto_x3m.webp', type: 'image/webp', cache: 'public, max-age=31536000, immutable', binary: true }],
@@ -81,12 +80,9 @@ const STATIC_ROUTES = new Map([
   ['/assets/icons/game_mahjong_tibo_1796227515297.jpg', { file: 'assets/icons/game_mahjong_tibo_1796227515297.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
   ['/assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', { file: 'assets/icons/game_bubbleshooter_tibo_1796227516313.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
   ['/assets/icons/game_brickbreaker_tibo_1796227516650.jpg', { file: 'assets/icons/game_brickbreaker_tibo_1796227516650.jpg', type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true }],
-  ['/zunvora.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
-  ['/APK_DOWNLOAD/zunvora.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
-  ['/download/zunvora.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
-  ['/APK_DOWNLOAD/app-debug.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
-  ['/app-debug.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
-  ['/download/app-debug.apk', { file: 'APK_DOWNLOAD/zunvora.apk', fallbackFile: 'APK_DOWNLOAD/app-debug.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
+  ['/zunvora.apk', { file: 'APK_DOWNLOAD/zunvora.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
+  ['/APK_DOWNLOAD/zunvora.apk', { file: 'APK_DOWNLOAD/zunvora.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
+  ['/download/zunvora.apk', { file: 'APK_DOWNLOAD/zunvora.apk', type: 'application/vnd.android.package-archive', cache: 'no-cache', binary: true, downloadName: 'zunvora.apk' }],
 ]);
 
 const GAME_CAPACITY = new Map([
