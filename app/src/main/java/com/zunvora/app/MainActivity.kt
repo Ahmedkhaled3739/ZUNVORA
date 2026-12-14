@@ -32,7 +32,6 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Games
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -86,6 +85,7 @@ import com.zunvora.app.games.MartianRunActivity
 import com.zunvora.app.games.QuillyGameActivity
 import com.zunvora.app.games.SuperJumperActivity
 import com.zunvora.app.ui.LocalZunvoraFeedback
+import com.zunvora.app.ui.ZunvoraIcons
 import com.zunvora.app.ui.ZunvoraViewModel
 import com.zunvora.app.ui.appCopy
 import com.zunvora.app.ui.navigation.ZunvoraRoute
@@ -270,7 +270,7 @@ private fun ZunvoraNativeApp(
                                         launchSingleTop = true
                                     }
                                 },
-                                icon = { Icon(Icons.Filled.Games, contentDescription = copy.tabGames) },
+                                icon = { Icon(ZunvoraIcons.Games, contentDescription = copy.tabGames) },
                                 label = { Text(copy.tabGames) },
                                 modifier = Modifier.testTag("nav_home")
                             )
@@ -301,7 +301,7 @@ private fun ZunvoraNativeApp(
                                         launchSingleTop = true
                                     }
                                 },
-                                icon = { Icon(Icons.Filled.Games, contentDescription = copy.tabGames) },
+                                icon = { Icon(ZunvoraIcons.Games, contentDescription = copy.tabGames) },
                                 label = { Text(copy.tabGames) }
                             )
                             NavigationRailItem(

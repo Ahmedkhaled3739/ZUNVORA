@@ -28,7 +28,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.FilterChip
@@ -64,6 +63,7 @@ import com.zunvora.app.data.local.GameProgressEntity
 import com.zunvora.app.data.local.SavedGameStateEntity
 import com.zunvora.app.ui.AppCopy
 import com.zunvora.app.ui.LocalZunvoraFeedback
+import com.zunvora.app.ui.ZunvoraIcons
 import com.zunvora.app.ui.theme.ZunCyanBright
 import com.zunvora.app.ui.theme.ZunGold
 
@@ -163,7 +163,7 @@ fun GamesHomeScreen(
                                 horizontalArrangement = Arrangement.spacedBy(5.dp)
                             ) {
                                 Icon(
-                                    imageVector = Icons.Filled.Language,
+                                    imageVector = ZunvoraIcons.Language,
                                     contentDescription = copy.languageSectionTitle,
                                     modifier = Modifier.size(16.dp),
                                     tint = MaterialTheme.colorScheme.primary

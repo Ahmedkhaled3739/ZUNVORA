@@ -18,8 +18,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Backspace
-import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -61,6 +59,7 @@ import com.sanskar.sudokunova.engine.HintEngine
 import com.sanskar.sudokunova.engine.SudokuBoard
 import com.sanskar.sudokunova.engine.SudokuGenerator
 import com.zunvora.app.R
+import com.zunvora.app.ui.ZunvoraIcons
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -308,7 +307,7 @@ fun SudokuNovaScreen(
                         },
                         modifier = Modifier.weight(1f).testTag("sudoku_hint_button")
                     ) {
-                        Icon(Icons.Filled.Lightbulb, contentDescription = null)
+                        Icon(ZunvoraIcons.Lightbulb, contentDescription = null)
                         Text(if (isArabic) " تلميح ذكي" else " Smart Hint")
                     }
                     OutlinedButton(
@@ -319,7 +318,7 @@ fun SudokuNovaScreen(
                         },
                         modifier = Modifier.testTag("sudoku_erase_button")
                     ) {
-                        Icon(Icons.Filled.Backspace, contentDescription = null)
+                        Icon(ZunvoraIcons.Backspace, contentDescription = null)
                     }
                 }
 

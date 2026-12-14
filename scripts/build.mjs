@@ -101,7 +101,7 @@ if (fs.existsSync(webMirrorDir)) {
   }
 }
 
-// Bundle zunvora.apk into dist/zunvora.apk and dist/APK_DOWNLOAD/zunvora.apk if within Cloudflare Pages' 25 MiB file limit.
+// Bundle zunvora.apk into dist/ and web/ mirror if within Cloudflare Pages' 25 MiB file limit.
 const apkCandidates = [
   path.join(root, 'APK_DOWNLOAD', 'zunvora.apk'),
 ];
@@ -113,6 +113,13 @@ if (apkSrc) {
     fs.mkdirSync(distApkDir, { recursive: true });
     fs.copyFileSync(apkSrc, path.join(distApkDir, 'zunvora.apk'));
     fs.copyFileSync(apkSrc, path.join(distDir, 'zunvora.apk'));
+
+    if (fs.existsSync(webMirrorDir)) {
+      const webApkDir = path.join(webMirrorDir, 'APK_DOWNLOAD');
+      fs.mkdirSync(webApkDir, { recursive: true });
+      fs.copyFileSync(apkSrc, path.join(webApkDir, 'zunvora.apk'));
+      fs.copyFileSync(apkSrc, path.join(webMirrorDir, 'zunvora.apk'));
+    }
   }
 }
 

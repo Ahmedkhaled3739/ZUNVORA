@@ -18,9 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -64,6 +62,7 @@ import com.arkivanov.minesweeper.game.isMine
 import com.arkivanov.minesweeper.game.isOpen
 import com.arkivanov.minesweeper.game.isOver
 import com.zunvora.app.R
+import com.zunvora.app.ui.ZunvoraIcons
 import kotlinx.coroutines.delay
 
 @Serializable
@@ -203,7 +202,7 @@ fun MinesweeperScreen(
                     onClick = { flagMode = !flagMode },
                     leadingIcon = {
                         Icon(
-                            imageVector = if (flagMode) Icons.Filled.Flag else Icons.Filled.TouchApp,
+                            imageVector = if (flagMode) ZunvoraIcons.Flag else ZunvoraIcons.TouchApp,
                             contentDescription = null
                         )
                     },

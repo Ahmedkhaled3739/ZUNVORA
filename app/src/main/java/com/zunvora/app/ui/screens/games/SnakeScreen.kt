@@ -23,7 +23,6 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material3.Button
@@ -65,6 +64,7 @@ import com.mukeshsolanki.snake.SnakeDirection
 import com.mukeshsolanki.snake.SnakeEngine
 import com.mukeshsolanki.snake.SnakeGameState
 import com.zunvora.app.R
+import com.zunvora.app.ui.ZunvoraIcons
 import kotlinx.coroutines.delay
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
@@ -137,7 +137,7 @@ fun SnakeScreen(
                         modifier = Modifier.testTag("snake_pause_button")
                     ) {
                         Icon(
-                            imageVector = if (isPaused) Icons.Filled.PlayArrow else Icons.Filled.Pause,
+                            imageVector = if (isPaused) Icons.Filled.PlayArrow else ZunvoraIcons.Pause,
                             contentDescription = "Pause/Resume"
                         )
                     }

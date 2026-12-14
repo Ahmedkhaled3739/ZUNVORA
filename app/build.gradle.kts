@@ -27,8 +27,12 @@ android {
     applicationId = "com.zunvora.app"
     minSdk = 24
     targetSdk = 36
-    versionCode = 14
-    versionName = "2.2.0"
+    versionCode = 15
+    versionName = "2.2.1"
+
+    ndk {
+      abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
+    }
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
@@ -54,13 +58,17 @@ android {
   buildTypes {
     release {
       isCrunchPngs = false
-      isMinifyEnabled = false
+      isMinifyEnabled = true
+      isShrinkResources = true
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("release")
     }
     debug {
+      isMinifyEnabled = true
+      isShrinkResources = true
+      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
       signingConfig = signingConfigs.getByName("debugConfig")
@@ -105,7 +113,8 @@ dependencies {
   implementation(platform(libs.firebase.bom))
   implementation(libs.androidx.activity.compose)
   implementation(libs.androidx.compose.material.icons.core)
-  implementation(libs.androidx.compose.material.icons.extended)
+  // Commented out material-icons-extended (replaced with lightweight ZunvoraIcons vectors to shrink DEX):
+  // implementation(libs.androidx.compose.material.icons.extended)
   implementation(libs.androidx.compose.material3)
   implementation(libs.androidx.compose.ui)
   implementation(libs.androidx.compose.ui.graphics)
@@ -141,13 +150,13 @@ dependencies {
   implementation(libs.ktx.actors)
   implementation(libs.ktx.app)
   implementation(libs.ktx.ashley)
-  implementation(libs.ktx.assets)
+  // implementation(libs.ktx.assets)
   implementation(libs.ktx.box2d)
   implementation(libs.ktx.collections)
-  implementation(libs.ktx.freetype)
+  // implementation(libs.ktx.freetype)
   implementation(libs.ktx.graphics)
   implementation(libs.ktx.inject)
-  implementation(libs.ktx.i18n)
+  // implementation(libs.ktx.i18n)
   implementation(libs.ktx.log)
   implementation(libs.ktx.math)
   implementation(libs.ktx.preferences)
@@ -156,7 +165,7 @@ dependencies {
   implementation(libs.ktx.tiled)
 
   val gdxVer = libs.versions.gdx.get()
-  for (abi in listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")) {
+  for (abi in listOf("arm64-v8a", "armeabi-v7a", "x86_64")) {
     natives("com.badlogicgames.gdx:gdx-platform:$gdxVer:natives-$abi")
     natives("com.badlogicgames.gdx:gdx-box2d-platform:$gdxVer:natives-$abi")
     natives("com.badlogicgames.gdx:gdx-freetype-platform:$gdxVer:natives-$abi")
@@ -187,7 +196,7 @@ abstract class CopyNativesTask : DefaultTask() {
   @TaskAction
   fun copyNatives() {
     val outRoot = outputDir.get().asFile
-    val abis = listOf("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
+    val abis = listOf("arm64-v8a", "armeabi-v7a", "x86_64")
     abis.forEach { File(outRoot, it).mkdirs() }
     nativeJars.files.forEach { jar ->
       val targetAbi = abis.firstOrNull { jar.name.contains("natives-$it") }

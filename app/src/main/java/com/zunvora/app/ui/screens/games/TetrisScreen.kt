@@ -23,11 +23,8 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.RotateRight
-import androidx.compose.material.icons.filled.VerticalAlignBottom
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -64,6 +61,7 @@ import com.jetgame.tetris.logic.TetrisEngine
 import com.jetgame.tetris.logic.TetrisState
 import com.jetgame.tetris.logic.TetrisStatus
 import com.zunvora.app.R
+import com.zunvora.app.ui.ZunvoraIcons
 import com.zunvora.app.ui.theme.ZunCyanBright
 import com.zunvora.app.ui.theme.ZunGold
 import kotlinx.coroutines.delay
@@ -146,7 +144,7 @@ fun TetrisScreen(
                         modifier = Modifier.testTag("tetris_pause_button")
                     ) {
                         Icon(
-                            imageVector = if (state.status == TetrisStatus.PAUSED) Icons.Filled.PlayArrow else Icons.Filled.Pause,
+                            imageVector = if (state.status == TetrisStatus.PAUSED) Icons.Filled.PlayArrow else ZunvoraIcons.Pause,
                             contentDescription = "Pause/Resume"
                         )
                     }
@@ -328,13 +326,13 @@ fun TetrisScreen(
                         onClick = { state = TetrisEngine.rotate(state) },
                         modifier = Modifier.size(54.dp).testTag("tetris_rotate_btn")
                     ) {
-                        Icon(Icons.Filled.RotateRight, contentDescription = "Rotate")
+                        Icon(ZunvoraIcons.RotateRight, contentDescription = "Rotate")
                     }
                     FilledTonalIconButton(
                         onClick = { state = TetrisEngine.hardDrop(state) },
                         modifier = Modifier.size(54.dp).testTag("tetris_drop_btn")
                     ) {
-                        Icon(Icons.Filled.VerticalAlignBottom, contentDescription = "Drop")
+                        Icon(ZunvoraIcons.VerticalAlignBottom, contentDescription = "Drop")
                     }
                     FilledTonalIconButton(
                         onClick = { state = TetrisEngine.move(state, 1, 0) },

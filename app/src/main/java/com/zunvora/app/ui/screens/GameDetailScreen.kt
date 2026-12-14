@@ -19,12 +19,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Gavel
-import androidx.compose.material.icons.filled.OfflinePin
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.Restore
-import androidx.compose.material.icons.filled.Storage
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -50,6 +45,7 @@ import com.zunvora.app.data.catalog.GameItem
 import com.zunvora.app.data.local.GameProgressEntity
 import com.zunvora.app.data.local.SavedGameStateEntity
 import com.zunvora.app.ui.AppCopy
+import com.zunvora.app.ui.ZunvoraIcons
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -126,19 +122,19 @@ fun GameDetailScreen(
                     modifier = Modifier.padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
-                    DetailRow(Icons.Filled.Storage, copy.sizeLabel, game.sizeLabel)
-                    DetailRow(Icons.Filled.OfflinePin, copy.modeLabel, copy.offlineReady)
-                    DetailRow(Icons.Filled.Gavel, copy.licenseLabel, game.licenseNotice)
+                    DetailRow(ZunvoraIcons.Storage, copy.sizeLabel, game.sizeLabel)
+                    DetailRow(ZunvoraIcons.OfflinePin, copy.modeLabel, copy.offlineReady)
+                    DetailRow(ZunvoraIcons.Gavel, copy.licenseLabel, game.licenseNotice)
                     if (progress != null) {
                         DetailRow(
-                            Icons.Filled.EmojiEvents,
+                            ZunvoraIcons.EmojiEvents,
                             copy.bestScoreLabel,
                             "${progress.bestScore} (${copy.playsCountLabel}: ${progress.playCount})"
                         )
                     }
                     if (savedState != null && savedState.summaryLabel.isNotBlank()) {
                         DetailRow(
-                            Icons.Filled.Restore,
+                            ZunvoraIcons.Restore,
                             copy.savedProgressTitle,
                             savedState.summaryLabel
                         )

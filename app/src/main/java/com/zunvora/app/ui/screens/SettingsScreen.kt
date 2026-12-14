@@ -22,12 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
-import androidx.compose.material.icons.filled.DarkMode
-import androidx.compose.material.icons.filled.Gavel
-import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.Notifications
-import androidx.compose.material.icons.filled.Vibration
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -60,6 +55,7 @@ import com.zunvora.app.data.catalog.GameCatalog
 import com.zunvora.app.data.prefs.UserSettings
 import com.zunvora.app.ui.AppCopy
 import com.zunvora.app.ui.LocalZunvoraFeedback
+import com.zunvora.app.ui.ZunvoraIcons
 import com.zunvora.app.ui.theme.ZunCyanBright
 import com.zunvora.app.ui.theme.ZunGold
 
@@ -140,7 +136,7 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Icon(
-                            Icons.AutoMirrored.Filled.VolumeUp,
+                            ZunvoraIcons.VolumeUp,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -184,7 +180,7 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Icon(
-                            Icons.Filled.Vibration,
+                            ZunvoraIcons.Vibration,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -224,7 +220,7 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Icon(
-                            Icons.Filled.Language,
+                            ZunvoraIcons.Language,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -317,7 +313,7 @@ fun SettingsScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Icon(
-                            Icons.Filled.DarkMode,
+                            ZunvoraIcons.DarkMode,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary
                         )
@@ -408,7 +404,7 @@ fun SettingsScreen(
                     horizontalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Icon(
-                        Icons.Filled.Gavel,
+                        ZunvoraIcons.Gavel,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary
                     )

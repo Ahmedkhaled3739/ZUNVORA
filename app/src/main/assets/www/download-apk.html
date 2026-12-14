@@ -252,12 +252,26 @@ const LOCAL_APK_PATHS = [
 ];
 
 const GITHUB_RELEASES = [
-  "https://api.github.com/repos/Ahmedkhaled3739/ZUNVORA/releases/latest",
-  "https://api.github.com/repos/Ahmedkhaled3739/xo-online-game/releases/latest"
+  "https://api.github.com/repos/Ahmedkhaled3739/ZUNVORA/releases/latest"
 ];
 
 const GITHUB_RAW_FALLBACK =
   "https://github.com/Ahmedkhaled3739/ZUNVORA/raw/main/APK_DOWNLOAD/zunvora.apk";
+
+function isNativeReleaseTag(tag){
+  if(!tag) return false;
+  const clean = String(tag).trim();
+  const match = clean.match(/(\d+)\.(\d+)\.(\d+)/);
+  if(!match) return false;
+  const major = Number(match[1]);
+  const minor = Number(match[2]);
+  const patch = Number(match[3]);
+  if(major > 2) return true;
+  if(major < 2) return false;
+  if(minor > 2) return true;
+  if(minor < 2) return false;
+  return patch >= 1;
+}
 
 function activateDownload(url, fileName, versionLabel, sizeBytes, noticeText){
   const statusEl = document.getElementById("releaseStatus");
@@ -287,7 +301,7 @@ function activateDownload(url, fileName, versionLabel, sizeBytes, noticeText){
 }
 
 async function resolveApkDownload(){
-  // 1) Check direct server-hosted or Cloudflare-Pages-hosted latest APK first
+  // 1) Check direct server-hosted or Cloudflare-Pages-hosted latest native APK first
   for(const path of LOCAL_APK_PATHS){
     try{
       const headRes = await fetch(path, { method: "HEAD", cache: "no-store" });
@@ -298,9 +312,9 @@ async function resolveApkDownload(){
           activateDownload(
             path,
             "zunvora.apk",
-            "ZUNVORA v2.2.0 (الأحدث)",
+            "ZUNVORA v2.2.1 (الأصلي)",
             len,
-            "أحدث نسخة أصلية من تطبيق ZUNVORA v2.2.0 جاهزة للتحميل المباشر والتثبيت على Android."
+            "أحدث نسخة أصلية من تطبيق ZUNVORA v2.2.1 (Android Native بدون إنترنت) جاهزة للتحميل المباشر."
           );
           return;
         }
@@ -308,7 +322,7 @@ async function resolveApkDownload(){
     }catch(_){}
   }
 
-  // 2) Check GitHub Releases (used when served from static CDN such as Cloudflare Pages)
+  // 2) Check GitHub Releases ONLY if a native v2.2.1+ release exists (never serve old website-wrapper releases)
   for(const apiUrl of GITHUB_RELEASES){
     try{
       const res = await fetch(apiUrl, {
@@ -316,6 +330,9 @@ async function resolveApkDownload(){
       });
       if(!res.ok) continue;
       const release = await res.json();
+      const tag = release.tag_name || release.name || "";
+      if(!isNativeReleaseTag(tag)) continue;
+
       const assets = Array.isArray(release.assets) ? release.assets : [];
       const apkAsset =
         assets.find(a => a.name === "zunvora.apk") ||
@@ -326,22 +343,22 @@ async function resolveApkDownload(){
         activateDownload(
           apkAsset.browser_download_url,
           "zunvora.apk",
-          release.tag_name || release.name || "ZUNVORA v2.2.0",
+          tag || "ZUNVORA v2.2.1",
           Number(apkAsset.size || 0),
-          "أحدث نسخة رسمية من تطبيق ZUNVORA v2.2.0 جاهزة للتحميل والتثبيت على Android."
+          "أحدث نسخة رسمية أصلية من تطبيق ZUNVORA v2.2.1 جاهزة للتحميل والتثبيت على Android."
         );
         return;
       }
     }catch(_){}
   }
 
-  // 3) Fallback to direct APK file in the GitHub repository
+  // 3) Fallback to direct native APK file in the GitHub repository
   activateDownload(
     GITHUB_RAW_FALLBACK,
     "zunvora.apk",
-    "ZUNVORA v2.2.0 (الأحدث)",
-    42814452,
-    "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة من تطبيق ZUNVORA v2.2.0 لنظام Android."
+    "ZUNVORA v2.2.1 (الأصلي)",
+    23187742,
+    "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة أصلية من تطبيق ZUNVORA v2.2.1 لنظام Android."
   );
 }
 

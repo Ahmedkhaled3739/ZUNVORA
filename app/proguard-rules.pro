@@ -1,21 +1,35 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# ZUNVORA R8 / ProGuard Keep Rules for libGDX, Ashley ECS, KTX, Room & Compose
+-dontwarn com.badlogic.gdx.**
+-dontwarn box2dLight.**
+-dontwarn org.lwjgl.**
+-dontwarn com.google.errorprone.annotations.**
+-dontwarn javax.annotation.**
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+-keep class com.badlogic.gdx.** { *; }
+-keep class box2dLight.** { *; }
+-keep class com.badlogic.ashley.** { *; }
+-keep class ktx.** { *; }
+-keep class com.github.quillraven.quillysadventure.** { *; }
+-keep class com.gamestudio24.martianrun.** { *; }
+-keep class com.cargame.** { *; }
+-keep class com.badlogic.superjumper.** { *; }
+-keep class com.badlogic.gdx.invaders.** { *; }
+-keep class com.zunvora.app.MainActivity { *; }
+-keep class com.zunvora.app.ZunvoraFirebaseMessagingService { *; }
+-keep class com.zunvora.app.games.** { *; }
+-keep class com.zunvora.app.data.local.** { *; }
+-keep class com.zunvora.app.ui.navigation.** { *; }
+-keep @kotlinx.serialization.Serializable class com.zunvora.app.** { *; }
+-keep @kotlinx.serialization.Serializable class org.arhan.solitaire.** { *; }
+-keep @kotlinx.serialization.Serializable class com.arkivanov.minesweeper.** { *; }
+-keep @kotlinx.serialization.Serializable class com.sanskar.sudokunova.** { *; }
+-keep @kotlinx.serialization.Serializable class com.vlibrovs.twentyfortyeight.** { *; }
+-keep @kotlinx.serialization.Serializable class com.jetgame.tetris.** { *; }
+-keep @kotlinx.serialization.Serializable class com.mukeshsolanki.snake.** { *; }
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
+-keepclassmembers class * extends com.badlogic.gdx.scenes.scene2d.Actor { *; }
+-keepclassmembers class * implements com.badlogic.ashley.core.Component { *; }
 
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+-keepattributes *Annotation*,Signature,InnerClasses,EnclosingMethod
+-keep,allowobfuscation,allowshrinking interface kotlinx.serialization.KSerializer
+-keepclassmembers class kotlinx.serialization.json.** { *** Companion; }
