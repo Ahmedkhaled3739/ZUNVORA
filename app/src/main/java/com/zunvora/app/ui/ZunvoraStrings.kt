@@ -47,18 +47,12 @@ data class AppCopy(
         GameCategory.ALL -> if (isArabic) "الكل" else "All"
         GameCategory.PUZZLE_BRAIN -> if (isArabic) "ألغاز وذكاء" else "Puzzle & Brain"
         GameCategory.RACING -> if (isArabic) "سباقات" else "Racing"
-        GameCategory.CARS -> if (isArabic) "سيارات" else "Cars"
         GameCategory.PLATFORMER -> if (isArabic) "منصات وقفز" else "Platformer"
         GameCategory.ARCADE -> if (isArabic) "أركيد" else "Arcade"
-        GameCategory.ADVENTURE -> if (isArabic) "مغامرات" else "Adventure"
+        GameCategory.ADVENTURE -> if (isArabic) "مغامرات RPG" else "Adventure RPG"
         GameCategory.SPORTS -> if (isArabic) "رياضة" else "Sports"
-        GameCategory.BALL -> if (isArabic) "ألعاب الكرة" else "Ball Games"
-        GameCategory.MATCHING -> if (isArabic) "مطابقة" else "Matching"
-        GameCategory.MEMORY -> if (isArabic) "ذاكرة" else "Memory"
-        GameCategory.BOARD -> if (isArabic) "طاولة" else "Board"
-        GameCategory.SKILL -> if (isArabic) "مهارة وسرعة" else "Skill & Speed"
+        GameCategory.BOARD -> if (isArabic) "ورق وطاولة" else "Card & Board"
         GameCategory.CLASSIC -> if (isArabic) "كلاسيكية" else "Classic"
-        GameCategory.STRATEGY -> if (isArabic) "استراتيجية" else "Strategy"
     }
 }
 
@@ -66,7 +60,7 @@ fun appCopy(isArabic: Boolean): AppCopy = if (isArabic) {
     AppCopy(
         isArabic = true,
         appTitle = "ZUNVORA",
-        subtitle = "57 لعبة حقيقية بدون نت",
+        subtitle = "20 لعبة حقيقية بدون نت",
         tabGames = "الألعاب",
         tabSettings = "الإعدادات",
         offlineBadge = "بدون نت",
@@ -108,7 +102,7 @@ fun appCopy(isArabic: Boolean): AppCopy = if (isArabic) {
     AppCopy(
         isArabic = false,
         appTitle = "ZUNVORA",
-        subtitle = "57 OFFLINE NATIVE GAMES",
+        subtitle = "20 OFFLINE NATIVE GAMES",
         tabGames = "Games",
         tabSettings = "Settings",
         offlineBadge = "Offline",

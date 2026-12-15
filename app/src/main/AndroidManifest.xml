@@ -83,6 +83,55 @@
             android:label="Air Hockey"
             android:screenOrientation="portrait" />
 
+        <activity
+            android:name=".games.UnluckyGameActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout"
+            android:exported="false"
+            android:label="Unlucky RPG"
+            android:screenOrientation="sensorLandscape" />
+
+        <activity
+            android:name=".games.DarkMatterActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout"
+            android:exported="false"
+            android:label="Dark Matter"
+            android:screenOrientation="portrait" />
+
+        <activity
+            android:name=".games.GigaGalActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout"
+            android:exported="false"
+            android:label="GigaGal"
+            android:screenOrientation="sensorLandscape" />
+
+        <activity
+            android:name=".games.AsteroidsActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout"
+            android:exported="false"
+            android:label="Asteroids Retro"
+            android:screenOrientation="sensorLandscape" />
+
+        <activity
+            android:name=".games.CubocActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout"
+            android:exported="false"
+            android:label="Cuboc Platformer"
+            android:screenOrientation="sensorLandscape" />
+
+        <activity
+            android:name=".games.PaxBritannicaActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout"
+            android:exported="false"
+            android:label="Pax Britannica"
+            android:screenOrientation="sensorLandscape" />
+
+        <activity
+            android:name=".games.OmoGameActivity"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout"
+            android:exported="false"
+            android:label="OMO Neon"
+            android:screenOrientation="portrait" />
+
         <service
             android:name=".ZunvoraFirebaseMessagingService"
             android:exported="false">

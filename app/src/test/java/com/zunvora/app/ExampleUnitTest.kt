@@ -23,7 +23,7 @@ class ExampleUnitTest {
     fun catalog_hasUniqueIdsAllCategoriesAndCovers() {
         val games = GameCatalog.allGames
         val ids = games.map { it.id }
-        assertEquals(57, ids.size)
+        assertEquals(20, ids.size)
         assertEquals(ids.size, ids.toSet().size)
 
         val categoriesPresent = games.map { it.category }.toSet()

@@ -114,6 +114,8 @@ ktx-actors = { group = "io.github.libktx", name = "ktx-actors", version.ref = "k
 ktx-app = { group = "io.github.libktx", name = "ktx-app", version.ref = "ktx" }
 ktx-ashley = { group = "io.github.libktx", name = "ktx-ashley", version.ref = "ktx" }
 ktx-assets = { group = "io.github.libktx", name = "ktx-assets", version.ref = "ktx" }
+ktx-assets-async = { group = "io.github.libktx", name = "ktx-assets-async", version.ref = "ktx" }
+ktx-async = { group = "io.github.libktx", name = "ktx-async", version.ref = "ktx" }
 ktx-box2d = { group = "io.github.libktx", name = "ktx-box2d", version.ref = "ktx" }
 ktx-collections = { group = "io.github.libktx", name = "ktx-collections", version.ref = "ktx" }
 ktx-freetype = { group = "io.github.libktx", name = "ktx-freetype", version.ref = "ktx" }

@@ -27,8 +27,8 @@ android {
     applicationId = "com.zunvora.app"
     minSdk = 24
     targetSdk = 36
-    versionCode = 15
-    versionName = "2.2.1"
+    versionCode = 17
+    versionName = "2.3.0"
 
     ndk {
       abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64")
@@ -150,13 +150,14 @@ dependencies {
   implementation(libs.ktx.actors)
   implementation(libs.ktx.app)
   implementation(libs.ktx.ashley)
-  // implementation(libs.ktx.assets)
+  implementation(libs.ktx.assets.async)
+  implementation(libs.ktx.async)
   implementation(libs.ktx.box2d)
   implementation(libs.ktx.collections)
   // implementation(libs.ktx.freetype)
   implementation(libs.ktx.graphics)
   implementation(libs.ktx.inject)
-  // implementation(libs.ktx.i18n)
+  implementation(libs.ktx.i18n)
   implementation(libs.ktx.log)
   implementation(libs.ktx.math)
   implementation(libs.ktx.preferences)

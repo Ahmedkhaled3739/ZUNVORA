@@ -12,7 +12,6 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -79,11 +78,18 @@ import com.zunvora.app.data.catalog.GameCatalog
 import com.zunvora.app.data.catalog.GameItem
 import com.zunvora.app.data.catalog.GameLaunchTarget
 import com.zunvora.app.games.AirHockeyActivity
+import com.zunvora.app.games.AsteroidsActivity
 import com.zunvora.app.games.CarGameActivity
+import com.zunvora.app.games.CubocActivity
+import com.zunvora.app.games.DarkMatterActivity
+import com.zunvora.app.games.GigaGalActivity
 import com.zunvora.app.games.InvadersActivity
 import com.zunvora.app.games.MartianRunActivity
+import com.zunvora.app.games.OmoGameActivity
+import com.zunvora.app.games.PaxBritannicaActivity
 import com.zunvora.app.games.QuillyGameActivity
 import com.zunvora.app.games.SuperJumperActivity
+import com.zunvora.app.games.UnluckyGameActivity
 import com.zunvora.app.ui.LocalZunvoraFeedback
 import com.zunvora.app.ui.ZunvoraIcons
 import com.zunvora.app.ui.ZunvoraViewModel
@@ -94,13 +100,18 @@ import com.zunvora.app.ui.screens.GameDetailScreen
 import com.zunvora.app.ui.screens.GamesHomeScreen
 import com.zunvora.app.ui.screens.SettingsScreen
 import com.zunvora.app.ui.screens.games.Game2048Screen
-import com.zunvora.app.ui.screens.games.MiniGameRouter
 import com.zunvora.app.ui.screens.games.MinesweeperScreen
 import com.zunvora.app.ui.screens.games.SnakeScreen
 import com.zunvora.app.ui.screens.games.SolitaireScreen
 import com.zunvora.app.ui.screens.games.SudokuNovaScreen
 import com.zunvora.app.ui.screens.games.TetrisScreen
 import com.zunvora.app.ui.screens.games.WordleScreen
+import com.zunvora.app.ui.theme.PokiSkyBottom
+import com.zunvora.app.ui.theme.PokiSkyMid
+import com.zunvora.app.ui.theme.PokiSkyTop
+import com.zunvora.app.ui.theme.PokiYellow
+import com.zunvora.app.ui.theme.ZunBgDark
+import com.zunvora.app.ui.theme.ZunBgDarkBottom
 import com.zunvora.app.ui.theme.ZunCyanBright
 import com.zunvora.app.ui.theme.ZunGold
 import com.zunvora.app.ui.theme.ZunvoraTheme
@@ -116,10 +127,14 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.parseColor("#070B14")),
-            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.parseColor("#070B14"))
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.parseColor("#009CFF")),
+            navigationBarStyle = SystemBarStyle.light(
+                android.graphics.Color.WHITE,
+                android.graphics.Color.parseColor("#0B2247")
+            )
         )
-        setupNotifications()
+        ZunvoraNotificationHelper.ensureChannel(applicationContext)
+        initMessagingToken()
 
         setContent {
             val settings by viewModel.settings.collectAsStateWithLifecycle()
@@ -138,15 +153,27 @@ class MainActivity : ComponentActivity() {
                     ZunvoraNativeApp(
                         activity = this,
                         viewModel = viewModel,
-                        isArabic = isArabic
+                        isArabic = isArabic,
+                        onReadyForNotifications = { requestNotificationsIfNeeded() }
                     )
                 }
             }
         }
     }
 
-    private fun setupNotifications() {
-        ZunvoraNotificationHelper.ensureChannel(applicationContext)
+    private fun initMessagingToken() {
+        runCatching {
+            if (FirebaseApp.getApps(this).isNotEmpty()) {
+                FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
+                    if (!token.isNullOrBlank()) {
+                        ZunvoraNotificationHelper.saveFcmToken(applicationContext, token)
+                    }
+                }
+            }
+        }
+    }
+
+    private fun requestNotificationsIfNeeded() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             val granted = ContextCompat.checkSelfPermission(
                 this,
@@ -160,15 +187,6 @@ class MainActivity : ComponentActivity() {
                 )
             }
         }
-        runCatching {
-            if (FirebaseApp.getApps(this).isNotEmpty()) {
-                FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
-                    if (!token.isNullOrBlank()) {
-                        ZunvoraNotificationHelper.saveFcmToken(applicationContext, token)
-                    }
-                }
-            }
-        }
     }
 }
 
@@ -176,14 +194,16 @@ class MainActivity : ComponentActivity() {
 private fun ZunvoraNativeApp(
     activity: ComponentActivity,
     viewModel: ZunvoraViewModel,
-    isArabic: Boolean
+    isArabic: Boolean,
+    onReadyForNotifications: () -> Unit
 ) {
     val navController = rememberNavController()
     val copy = remember(isArabic) { appCopy(isArabic) }
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val progressMap by viewModel.progressMap.collectAsStateWithLifecycle()
     val savedStatesMap by viewModel.savedStatesMap.collectAsStateWithLifecycle()
-    val filteredGames by viewModel.filteredGames.collectAsStateWithLifecycle()
+    val statsSnapshot by viewModel.statsSnapshot.collectAsStateWithLifecycle()
+    val filteredGamesSnapshot by viewModel.filteredGames.collectAsStateWithLifecycle()
     val searchQuery by viewModel.searchQuery.collectAsStateWithLifecycle()
     val selectedCategory by viewModel.selectedCategory.collectAsStateWithLifecycle()
 
@@ -191,8 +211,10 @@ private fun ZunvoraNativeApp(
     var showExitDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
-        delay(800)
+        delay(280)
         showSplash = false
+        delay(350)
+        onReadyForNotifications()
     }
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -208,6 +230,13 @@ private fun ZunvoraNativeApp(
     fun launchGame(game: GameItem) {
         when (game.launchTarget) {
             GameLaunchTarget.QUILLY -> activity.startActivity(Intent(activity, QuillyGameActivity::class.java))
+            GameLaunchTarget.UNLUCKY -> activity.startActivity(Intent(activity, UnluckyGameActivity::class.java))
+            GameLaunchTarget.DARK_MATTER -> activity.startActivity(Intent(activity, DarkMatterActivity::class.java))
+            GameLaunchTarget.GIGAGAL -> activity.startActivity(Intent(activity, GigaGalActivity::class.java))
+            GameLaunchTarget.ASTEROIDS_RETRO -> activity.startActivity(Intent(activity, AsteroidsActivity::class.java))
+            GameLaunchTarget.CUBOC -> activity.startActivity(Intent(activity, CubocActivity::class.java))
+            GameLaunchTarget.PAX_BRITANNICA -> activity.startActivity(Intent(activity, PaxBritannicaActivity::class.java))
+            GameLaunchTarget.OMO_NEON -> activity.startActivity(Intent(activity, OmoGameActivity::class.java))
             GameLaunchTarget.CAR_GAME -> activity.startActivity(Intent(activity, CarGameActivity::class.java))
             GameLaunchTarget.MARTIAN_RUN -> activity.startActivity(Intent(activity, MartianRunActivity::class.java))
             GameLaunchTarget.SUPER_JUMPER -> activity.startActivity(Intent(activity, SuperJumperActivity::class.java))
@@ -241,27 +270,34 @@ private fun ZunvoraNativeApp(
                 viewModel.recordPlay("wordle_classic")
                 navController.navigate(ZunvoraRoute.PlayWordle)
             }
-            GameLaunchTarget.MINI_GAME -> {
-                viewModel.recordPlay(game.id)
-                navController.navigate(ZunvoraRoute.PlayMiniGame(game.id))
-            }
+        }
+    }
+
+    val bgBrush = remember(settings.darkMode) {
+        if (settings.darkMode) {
+            Brush.verticalGradient(listOf(ZunBgDark, ZunBgDarkBottom))
+        } else {
+            Brush.verticalGradient(listOf(PokiSkyTop, PokiSkyMid, PokiSkyBottom))
         }
     }
 
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
+            .background(bgBrush)
             .windowInsetsPadding(WindowInsets.safeDrawing)
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val useRail = maxWidth >= 680.dp && isTopTab
 
             Scaffold(
+                containerColor = Color.Transparent,
                 contentWindowInsets = WindowInsets(0),
                 bottomBar = {
                     if (isTopTab && !useRail) {
-                        NavigationBar {
+                        NavigationBar(
+                            containerColor = MaterialTheme.colorScheme.surface
+                        ) {
                             NavigationBarItem(
                                 selected = currentDest?.hasRoute<ZunvoraRoute.Home>() != false,
                                 onClick = {
@@ -330,11 +366,10 @@ private fun ZunvoraNativeApp(
                             composable<ZunvoraRoute.Home> {
                                 GamesHomeScreen(
                                     copy = copy,
-                                    games = filteredGames,
+                                    gamesSnapshot = filteredGamesSnapshot,
+                                    statsSnapshot = statsSnapshot,
                                     searchQuery = searchQuery,
                                     selectedCategory = selectedCategory,
-                                    progressMap = progressMap,
-                                    savedStatesMap = savedStatesMap,
                                     onSearchChange = viewModel::setSearchQuery,
                                     onSelectCategory = viewModel::selectCategory,
                                     onToggleLanguage = {
@@ -472,24 +507,6 @@ private fun ZunvoraNativeApp(
                                     onBack = { navController.popBackStack() }
                                 )
                             }
-
-                            composable<ZunvoraRoute.PlayMiniGame> { entry ->
-                                val target = entry.toRoute<ZunvoraRoute.PlayMiniGame>()
-                                val id = target.gameId
-                                MiniGameRouter(
-                                    gameId = id,
-                                    isArabic = isArabic,
-                                    bestScore = progressMap[id]?.bestScore ?: 0,
-                                    savedStateJson = savedStatesMap[id]?.stateJson,
-                                    onSaveState = { json, summary ->
-                                        viewModel.saveGameState(id, json, summary)
-                                    },
-                                    onScoreUpdate = { score ->
-                                        viewModel.recordPlay(id, score, incrementPlayCount = false)
-                                    },
-                                    onBack = { navController.popBackStack() }
-                                )
-                            }
                         }
                     }
                 }
@@ -498,7 +515,6 @@ private fun ZunvoraNativeApp(
 
         AnimatedVisibility(
             visible = showSplash,
-            enter = fadeIn(),
             exit = fadeOut()
         ) {
             ZunvoraNativeSplash(subtitle = copy.subtitle)
@@ -532,7 +548,9 @@ private fun ZunvoraNativeSplash(subtitle: String) {
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFF010A19)),
+            .background(
+                Brush.verticalGradient(listOf(PokiSkyTop, PokiSkyMid, PokiSkyBottom))
+            ),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -543,13 +561,13 @@ private fun ZunvoraNativeSplash(subtitle: String) {
                 modifier = Modifier
                     .size(116.dp)
                     .clip(RoundedCornerShape(28.dp))
-                    .background(Color(0xFF0F172A))
+                    .background(Color.White)
                     .border(
-                        width = 2.dp,
-                        brush = Brush.linearGradient(listOf(ZunGold, ZunCyanBright)),
+                        width = 3.dp,
+                        brush = Brush.linearGradient(listOf(PokiYellow, Color.White)),
                         shape = RoundedCornerShape(28.dp)
                     )
-                    .padding(10.dp),
+                    .padding(12.dp),
                 contentAlignment = Alignment.Center
             ) {
                 Image(
@@ -562,15 +580,15 @@ private fun ZunvoraNativeSplash(subtitle: String) {
             Text(
                 text = "ZUNVORA",
                 color = Color.White,
-                fontSize = 32.sp,
+                fontSize = 34.sp,
                 fontWeight = FontWeight.Black,
                 letterSpacing = 3.sp
             )
             Text(
                 text = subtitle,
-                color = ZunCyanBright,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold
+                color = PokiYellow,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.ExtraBold
             )
         }
     }

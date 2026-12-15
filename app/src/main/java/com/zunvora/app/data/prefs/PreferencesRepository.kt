@@ -14,7 +14,7 @@ private val Context.zunvoraPrefsDataStore: DataStore<Preferences> by preferences
 
 data class UserSettings(
     val languageCode: String = "ar",
-    val darkMode: Boolean = true,
+    val darkMode: Boolean = false,
     val soundEnabled: Boolean = true,
     val vibrationEnabled: Boolean = true,
     val fcmEnabled: Boolean = true
@@ -32,7 +32,7 @@ class PreferencesRepository(private val context: Context) {
     val settingsFlow: Flow<UserSettings> = context.zunvoraPrefsDataStore.data.map { prefs ->
         UserSettings(
             languageCode = prefs[Keys.LANGUAGE] ?: "ar",
-            darkMode = prefs[Keys.DARK_MODE] ?: true,
+            darkMode = prefs[Keys.DARK_MODE] ?: false,
             soundEnabled = prefs[Keys.SOUND_ENABLED] ?: true,
             vibrationEnabled = prefs[Keys.VIBRATION_ENABLED] ?: true,
             fcmEnabled = prefs[Keys.FCM_ENABLED] ?: true

@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#060913">
+<meta name="theme-color" content="#009CFF">
 <meta name="robots" content="index, follow">
-<meta name="description" content="حمّل تطبيق ZUNVORA الرسمي لنظام Android (APK) واستمتع بجميع ألعاب المتصفح والغرف الجماعية بحساب موحد.">
+<meta name="description" content="حمّل تطبيق ZUNVORA الرسمي لنظام Android (APK) واستمتع بـ 20 لعبة حقيقية مفتوحة المصدر تعمل 100% بدون إنترنت بتصميم موحد مع الموقع.">
 <link rel="canonical" href="https://zunvora.pages.dev/download-apk.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZUNVORA">
 <meta property="og:title" content="تحميل تطبيق ZUNVORA لنظام Android (APK)">
-<meta property="og:description" content="حمّل تطبيق ZUNVORA الرسمي لنظام Android (APK) واستمتع بجميع الألعاب والغرف الجماعية.">
+<meta property="og:description" content="حمّل تطبيق ZUNVORA الرسمي لنظام Android (APK) — 20 لعبة حقيقية مفتوحة المصدر تعمل 100% بدون إنترنت.">
 <meta property="og:url" content="https://zunvora.pages.dev/download-apk.html">
 <meta property="og:image" content="https://zunvora.pages.dev/assets/icons/pwa-512x512.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="تحميل تطبيق ZUNVORA لنظام Android (APK)">
-<meta name="twitter:description" content="حمّل تطبيق ZUNVORA الرسمي لنظام Android (APK) واستمتع بجميع الألعاب والغرف الجماعية.">
+<meta name="twitter:description" content="حمّل تطبيق ZUNVORA الرسمي لنظام Android (APK) — 20 لعبة حقيقية مفتوحة المصدر تعمل 100% بدون إنترنت.">
 <title>تحميل تطبيق ZUNVORA لنظام Android (APK) - ZUNVORA</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -23,39 +23,38 @@
 
 <style>
 :root{
-  --bg:#060913;
-  --surface:#0f172a;
-  --panel:#162038;
-  --gold:#f59e0b;
-  --gold-light:#fbbf24;
-  --cyan:#38bdf8;
-  --text:#f8fafc;
-  --muted:#94a3b8;
-  --border:#263452;
+  --sky-top:#009CFF;
+  --sky-mid:#0FB3FF;
+  --sky-bottom:#47D1FF;
+  --surface:#FFFFFF;
+  --surface-2:#EAF6FF;
+  --ink:#0B2247;
+  --muted:#476385;
+  --border:#CFE8FC;
+  --green:#00C875;
+  --green-dark:#009E5C;
+  --yellow:#FFD426;
+  --yellow-dark:#E5B400;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
   min-height:100vh;
   padding:20px 14px 36px;
-  background:
-    radial-gradient(circle at 20% 0%,rgba(56,189,248,0.14) 0,transparent 42%),
-    radial-gradient(circle at 80% 0%,rgba(245,158,11,0.14) 0,transparent 42%),
-    var(--bg);
-  color:var(--text);
+  background:linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bottom) 100%) fixed;
+  color:var(--ink);
   font-family:'Cairo','Outfit',Arial,sans-serif;
   text-align:center;
 }
 main{
   width:100%;
-  max-width:500px;
+  max-width:520px;
   margin:14px auto;
   padding:26px 22px;
-  background:rgba(15,23,42,0.92);
-  border:1px solid var(--border);
-  border-radius:24px;
-  box-shadow:0 24px 60px rgba(0,0,0,0.55);
-  backdrop-filter:blur(14px);
+  background:var(--surface);
+  border:3px solid #FFFFFF;
+  border-radius:28px;
+  box-shadow:0 8px 0 var(--border), 0 22px 46px rgba(0, 56, 118, 0.24);
 }
 .brand-wrap{
   display:flex;
@@ -67,11 +66,11 @@ main{
 .brand-emblem{
   width:64px;
   height:64px;
-  filter:drop-shadow(0 8px 18px rgba(245,158,11,0.28));
+  filter:drop-shadow(0 8px 16px rgba(0, 140, 240, 0.24));
 }
 .logo{
   font-family:'Outfit','Cairo',sans-serif;
-  background:linear-gradient(135deg,#fff 20%,var(--gold-light) 100%);
+  background:linear-gradient(135deg, #0B2247 15%, #0088E8 100%);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
@@ -82,7 +81,7 @@ main{
 }
 .tagline{
   font-family:'Outfit',sans-serif;
-  color:var(--gold-light);
+  color:#0088E8;
   font-size:11px;
   font-weight:800;
   letter-spacing:2.2px;
@@ -91,38 +90,41 @@ main{
 .subtitle{
   color:var(--muted);
   font-size:13.5px;
+  font-weight:600;
   margin:6px 0 14px;
-  line-height:1.7;
+  line-height:1.75;
 }
 h1.page-heading,h2{
-  color:var(--gold-light);
+  color:var(--ink);
   font-size:18px;
+  font-weight:900;
   margin:0 0 10px;
 }
 .card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:18px;
+  background:var(--surface-2);
+  border:1.5px solid #BAE6FD;
+  border-radius:22px;
   padding:16px;
   margin:14px 0;
   text-align:right;
 }
 .card h1.page-heading,.card h2{text-align:center}
 .notice{
-  background:rgba(56,189,248,0.09);
-  border:1px solid rgba(56,189,248,0.28);
-  color:#e0f2fe;
-  border-radius:14px;
+  background:#E0F2FE;
+  border:1.5px solid #7DD3FC;
+  color:#075985;
+  border-radius:16px;
   padding:12px 14px;
   margin:12px 0;
   font-size:13px;
+  font-weight:700;
   line-height:1.8;
   text-align:center;
 }
 .notice.ready{
-  background:rgba(16,185,129,0.1);
-  border-color:rgba(16,185,129,0.35);
-  color:#d1fae5;
+  background:#DCFCE7;
+  border-color:#86EFAC;
+  color:#166534;
 }
 .btn{
   display:flex;
@@ -130,32 +132,33 @@ h1.page-heading,h2{
   justify-content:center;
   gap:8px;
   width:100%;
-  padding:14px 16px;
+  padding:14px 18px;
   margin:9px 0;
   border:0;
-  border-radius:14px;
+  border-radius:999px;
   font-family:'Cairo','Outfit',sans-serif;
   font-size:15.5px;
-  font-weight:800;
+  font-weight:900;
   text-decoration:none;
   text-align:center;
   cursor:pointer;
-  transition:transform .16s ease, box-shadow .16s ease;
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));
-  color:#0f172a;
-  box-shadow:0 10px 24px rgba(245,158,11,0.25);
+  transition:transform .16s ease, filter .16s ease;
+  background:var(--green);
+  color:#FFFFFF;
+  box-shadow:0 5px 0 var(--green-dark), 0 10px 22px rgba(0, 158, 92, 0.25);
 }
-.btn:hover{transform:translateY(-1px)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
 .btn:active{transform:scale(.98)}
 .btn.secondary{
   background:var(--surface);
-  color:var(--text);
-  border:1px solid var(--border);
-  box-shadow:none;
+  color:var(--ink);
+  border:1.5px solid #BAE6FD;
+  box-shadow:0 4px 0 var(--border);
   font-size:14px;
+  font-weight:800;
 }
 .btn.disabled{
-  opacity:.55;
+  opacity:.6;
   pointer-events:none;
 }
 ol{
@@ -163,25 +166,27 @@ ol{
   padding-right:20px;
   line-height:1.95;
   font-size:13px;
-  color:var(--muted);
+  color:#334155;
+  font-weight:600;
 }
 .meta{
   display:flex;
   justify-content:space-between;
   gap:8px;
   font-size:12.5px;
-  font-weight:700;
-  color:#e2e8f0;
+  font-weight:800;
+  color:var(--ink);
   margin:8px 0 12px;
-  padding:9px 12px;
+  padding:10px 14px;
   background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:11px;
+  border:1.5px solid #BAE6FD;
+  border-radius:14px;
 }
 .footer{
   margin-top:18px;
   color:var(--muted);
   font-size:11.5px;
+  font-weight:800;
   letter-spacing:.6px;
 }
 @media(max-width:420px){
@@ -197,18 +202,18 @@ ol{
     <svg class="brand-emblem" viewBox="0 0 64 64" aria-hidden="true">
       <defs>
         <linearGradient id="zunHexGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#fbbf24"/>
-          <stop offset="50%" stop-color="#f59e0b"/>
-          <stop offset="100%" stop-color="#38bdf8"/>
+          <stop offset="0%" stop-color="#009CFF"/>
+          <stop offset="50%" stop-color="#00C875"/>
+          <stop offset="100%" stop-color="#FFD426"/>
         </linearGradient>
       </defs>
-      <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0f172a" stroke="url(#zunHexGrad)" stroke-width="3.2"/>
+      <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0B2247" stroke="url(#zunHexGrad)" stroke-width="3.2"/>
       <path d="M20 22h24L22 42h22" fill="none" stroke="url(#zunHexGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     <div class="logo">ZUNVORA</div>
     <p class="tagline">YOUR WORLD OF GAMES</p>
   </div>
-  <p class="subtitle">تطبيق ZUNVORA الأصلي لنظام Android — 57 لعبة حقيقية تعمل 100% بدون إنترنت مع حفظ واستئناف التقدم تلقائيًا</p>
+  <p class="subtitle">تطبيق ZUNVORA الأصلي لنظام Android بتصميم موحّد مع الموقع — 20 لعبة حقيقية مفتوحة المصدر تعمل 100% بدون إنترنت مع حفظ واستئناف التقدم تلقائيًا</p>
 
   <div id="releaseStatus" class="notice">
     جارٍ تجهيز رابط تحميل أحدث نسخة من تطبيق ZUNVORA...
@@ -270,7 +275,7 @@ function isNativeReleaseTag(tag){
   if(major < 2) return false;
   if(minor > 2) return true;
   if(minor < 2) return false;
-  return patch >= 1;
+  return patch >= 2;
 }
 
 function activateDownload(url, fileName, versionLabel, sizeBytes, noticeText){
@@ -312,9 +317,9 @@ async function resolveApkDownload(){
           activateDownload(
             path,
             "zunvora.apk",
-            "ZUNVORA v2.2.1 (الأصلي)",
+            "ZUNVORA v2.3.0 (الأصلي)",
             len,
-            "أحدث نسخة أصلية من تطبيق ZUNVORA v2.2.1 (Android Native بدون إنترنت) جاهزة للتحميل المباشر."
+            "أحدث نسخة أصلية من تطبيق ZUNVORA v2.3.0 (Android Native — 20 لعبة بدون إنترنت) جاهزة للتحميل المباشر."
           );
           return;
         }
@@ -322,7 +327,7 @@ async function resolveApkDownload(){
     }catch(_){}
   }
 
-  // 2) Check GitHub Releases ONLY if a native v2.2.1+ release exists (never serve old website-wrapper releases)
+  // 2) Check GitHub Releases ONLY if a native release exists (never serve old website-wrapper releases)
   for(const apiUrl of GITHUB_RELEASES){
     try{
       const res = await fetch(apiUrl, {
@@ -343,9 +348,9 @@ async function resolveApkDownload(){
         activateDownload(
           apkAsset.browser_download_url,
           "zunvora.apk",
-          tag || "ZUNVORA v2.2.1",
+          tag || "ZUNVORA v2.3.0",
           Number(apkAsset.size || 0),
-          "أحدث نسخة رسمية أصلية من تطبيق ZUNVORA v2.2.1 جاهزة للتحميل والتثبيت على Android."
+          "أحدث نسخة رسمية أصلية من تطبيق ZUNVORA v2.3.0 جاهزة للتحميل والتثبيت على Android."
         );
         return;
       }
@@ -356,9 +361,9 @@ async function resolveApkDownload(){
   activateDownload(
     GITHUB_RAW_FALLBACK,
     "zunvora.apk",
-    "ZUNVORA v2.2.1 (الأصلي)",
-    23187742,
-    "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة أصلية من تطبيق ZUNVORA v2.2.1 لنظام Android."
+    "ZUNVORA v2.3.0 (الأصلي)",
+    25650070,
+    "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة أصلية من تطبيق ZUNVORA v2.3.0 لنظام Android."
   );
 }
 

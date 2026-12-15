@@ -10,10 +10,17 @@
 -keep class com.badlogic.ashley.** { *; }
 -keep class ktx.** { *; }
 -keep class com.github.quillraven.quillysadventure.** { *; }
+-keep class com.github.quillraven.darkmatter.** { *; }
+-keep class com.unlucky.** { *; }
+-keep class com.udacity.gamedev.gigagal.** { *; }
+-keep class io.wasin.asteroids.** { *; }
 -keep class com.gamestudio24.martianrun.** { *; }
 -keep class com.cargame.** { *; }
 -keep class com.badlogic.superjumper.** { *; }
 -keep class com.badlogic.gdx.invaders.** { *; }
+-keep class com.badlogic.cubocy.** { *; }
+-keep class de.swagner.paxbritannica.** { *; }
+-keep class io.wasin.omo.** { *; }
 -keep class com.zunvora.app.MainActivity { *; }
 -keep class com.zunvora.app.ZunvoraFirebaseMessagingService { *; }
 -keep class com.zunvora.app.games.** { *; }

@@ -2,27 +2,37 @@ package com.zunvora.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// ZUNVORA Native Mobile Arcade — Dark Palette
-val ZunBgDark = Color(0xFF070B14)
-val ZunSurfaceDark = Color(0xFF0F172A)
-val ZunSurfaceVariantDark = Color(0xFF18223A)
-val ZunTextDark = Color(0xFFF8FAFC)
-val ZunMutedDark = Color(0xFF94A3B8)
-val ZunOutlineDark = Color(0xFF2B3A55)
+// ZUNVORA Unified Poki-Inspired Palette — Sky-Cyan Light (Default)
+val PokiSkyTop = Color(0xFF009CFF)
+val PokiSkyMid = Color(0xFF0FB3FF)
+val PokiSkyBottom = Color(0xFF47D1FF)
+val PokiNavyInk = Color(0xFF0B2247)
+val PokiMutedInk = Color(0xFF476385)
+val PokiCardLip = Color(0xFFCFE8FC)
+val PokiPlayGreen = Color(0xFF00C875)
+val PokiYellow = Color(0xFFFFD426)
 
-// ZUNVORA Native Mobile Arcade — Light Palette
-val ZunBgLight = Color(0xFFF4F7FB)
+val ZunBgLight = Color(0xFFEAF6FF)
 val ZunSurfaceLight = Color(0xFFFFFFFF)
-val ZunSurfaceVariantLight = Color(0xFFE7EEF8)
-val ZunTextLight = Color(0xFF0F172A)
-val ZunMutedLight = Color(0xFF475569)
-val ZunOutlineLight = Color(0xFFCBD5E1)
+val ZunSurfaceVariantLight = Color(0xFFDDF0FF)
+val ZunTextLight = PokiNavyInk
+val ZunMutedLight = PokiMutedInk
+val ZunOutlineLight = Color(0xFFBAE6FD)
+
+// ZUNVORA Unified Poki-Inspired Palette — Midnight Ocean Dark
+val ZunBgDark = Color(0xFF061830)
+val ZunBgDarkBottom = Color(0xFF0C2A4F)
+val ZunSurfaceDark = Color(0xFF0E2546)
+val ZunSurfaceVariantDark = Color(0xFF163561)
+val ZunTextDark = Color(0xFFF8FAFC)
+val ZunMutedDark = Color(0xFF93C5FD)
+val ZunOutlineDark = Color(0xFF284B7A)
 
 // Brand Accents
-val ZunCyan = Color(0xFF0EA5E9)
+val ZunCyan = Color(0xFF0088E8)
 val ZunCyanBright = Color(0xFF38BDF8)
-val ZunGold = Color(0xFFF59E0B)
-val ZunGoldDeep = Color(0xFF090E1C)
-val ZunEmerald = Color(0xFF10B981)
+val ZunGold = Color(0xFFFFD426)
+val ZunGoldDeep = Color(0xFF0B2247)
+val ZunEmerald = Color(0xFF00C875)
 val ZunViolet = Color(0xFF8B5CF6)
-val ZunCoral = Color(0xFFF43F5E)
+val ZunCoral = Color(0xFFFF4D6D)

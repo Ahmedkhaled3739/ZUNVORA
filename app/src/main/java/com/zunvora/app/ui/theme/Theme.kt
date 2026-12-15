@@ -10,15 +10,15 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
 private val DarkColors = darkColorScheme(
-    primary = ZunGold,
-    onPrimary = ZunGoldDeep,
-    primaryContainer = Color(0xFF3A2807),
-    onPrimaryContainer = Color(0xFFFDE68A),
-    secondary = ZunCyanBright,
-    onSecondary = Color(0xFF042235),
-    secondaryContainer = Color(0xFF0C3650),
-    onSecondaryContainer = Color(0xFFBAE6FD),
-    tertiary = ZunViolet,
+    primary = ZunCyanBright,
+    onPrimary = Color(0xFF042235),
+    primaryContainer = Color(0xFF0E3760),
+    onPrimaryContainer = Color(0xFFBAE6FD),
+    secondary = PokiYellow,
+    onSecondary = PokiNavyInk,
+    secondaryContainer = Color(0xFF3A2D06),
+    onSecondaryContainer = Color(0xFFFEF08A),
+    tertiary = PokiPlayGreen,
     onTertiary = Color.White,
     background = ZunBgDark,
     onBackground = ZunTextDark,
@@ -34,16 +34,16 @@ private val DarkColors = darkColorScheme(
 private val LightColors = lightColorScheme(
     primary = ZunCyan,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFE0F2FE),
-    onPrimaryContainer = Color(0xFF082F49),
-    secondary = ZunGold,
-    onSecondary = ZunGoldDeep,
-    secondaryContainer = Color(0xFFFEF3C7),
-    onSecondaryContainer = Color(0xFF451A03),
-    tertiary = ZunViolet,
+    primaryContainer = Color(0xFFD9F1FF),
+    onPrimaryContainer = PokiNavyInk,
+    secondary = PokiYellow,
+    onSecondary = PokiNavyInk,
+    secondaryContainer = Color(0xFFFFF4C2),
+    onSecondaryContainer = PokiNavyInk,
+    tertiary = PokiPlayGreen,
     onTertiary = Color.White,
     background = ZunBgLight,
-    onBackground = ZunTextLight,
+    onBackground = PokiNavyInk,
     surface = ZunSurfaceLight,
     onSurface = ZunTextLight,
     surfaceVariant = ZunSurfaceVariantLight,
@@ -54,15 +54,15 @@ private val LightColors = lightColorScheme(
 )
 
 private val ZunvoraShapes = Shapes(
-    small = RoundedCornerShape(12.dp),
+    small = RoundedCornerShape(14.dp),
     medium = RoundedCornerShape(18.dp),
-    large = RoundedCornerShape(24.dp),
-    extraLarge = RoundedCornerShape(28.dp)
+    large = RoundedCornerShape(22.dp),
+    extraLarge = RoundedCornerShape(26.dp)
 )
 
 @Composable
 fun ZunvoraTheme(
-    darkTheme: Boolean = true,
+    darkTheme: Boolean = false,
     content: @Composable () -> Unit
 ) {
     MaterialTheme(

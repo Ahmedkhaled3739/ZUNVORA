@@ -32,7 +32,4 @@ sealed interface ZunvoraRoute {
 
     @Serializable
     data object PlayWordle : ZunvoraRoute
-
-    @Serializable
-    data class PlayMiniGame(val gameId: String) : ZunvoraRoute
 }
