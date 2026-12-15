@@ -216,158 +216,38 @@ ol{
   <p class="subtitle">تطبيق ZUNVORA الأصلي لنظام Android بتصميم موحّد مع الموقع — 20 لعبة حقيقية مفتوحة المصدر تعمل 100% بدون إنترنت مع حفظ واستئناف التقدم تلقائيًا</p>
 
   <div id="releaseStatus" class="notice">
-    جارٍ تجهيز رابط تحميل أحدث نسخة من تطبيق ZUNVORA...
+    قريباً (Coming Soon) — سيتم توفير رابط تحميل النسخة الرسمية من تطبيق ZUNVORA لنظام Android عبر هذه الصفحة فور إطلاقها رسمياً.
   </div>
 
   <div class="card">
     <h1 class="page-heading">تنزيل تطبيق ZUNVORA (APK)</h1>
-    <div id="releaseMeta" class="meta" hidden>
-      <span id="releaseVersion">-</span>
-      <span id="releaseSize">-</span>
+    <div id="releaseMeta" class="meta">
+      <span id="releaseVersion">الحالة: قريباً • Coming Soon</span>
+      <span id="releaseSize">المنصة: Android (APK)</span>
     </div>
-    <a id="downloadApkBtn" class="btn disabled" href="https://github.com/Ahmedkhaled3739/ZUNVORA/releases" aria-disabled="true">
-      جارٍ تجهيز التحميل...
-    </a>
+    <button id="downloadApkBtn" class="btn disabled" type="button" disabled aria-disabled="true">
+      قريباً — Coming Soon
+    </button>
     <a class="btn secondary" href="https://github.com/Ahmedkhaled3739/ZUNVORA/releases" target="_blank" rel="noopener noreferrer">
       صفحة الإصدارات على GitHub
     </a>
   </div>
 
   <div class="card">
-    <h2>خطوات التثبيت على هاتف Android</h2>
+    <h2>خطوات التثبيت على هاتف Android (فور التوفر)</h2>
     <ol>
-      <li>اضغط على زر <strong>تحميل تطبيق ZUNVORA (APK)</strong> أعلاه لبدء التنزيل.</li>
+      <li>عند إطلاق النسخة الرسمية، اضغط على زر <strong>تحميل تطبيق ZUNVORA (APK)</strong> أعلاه لبدء التنزيل.</li>
       <li>افتح ملف <strong>zunvora.apk</strong> بعد اكتمال التحميل.</li>
       <li>إذا طلب النظام الإذن، فعّل <strong>السماح بتثبيت التطبيقات من هذا المصدر</strong>.</li>
       <li>اضغط <strong>تثبيت</strong> ثم استمتع بجميع ألعاب ZUNVORA مباشرة من التطبيق.</li>
     </ol>
   </div>
 
-  <a class="btn secondary" href="/download-ios.html">هل تستخدم آيفون (iPhone / iPad)؟ انتقل إلى تحميل نسخة الآيفون (iOS)</a>
+  <a class="btn secondary" href="/download-ios.html">هل تستخدم آيفون (iPhone / iPad)؟ انتقل إلى صفحة نسخة الآيفون (iOS)</a>
   <a class="btn secondary" href="/privacy.html">الخصوصية واتفاقية الاستخدام (Legal &amp; Policies)</a>
   <a class="btn secondary" href="./">← العودة إلى موقع ZUNVORA</a>
 
   <div class="footer">ZUNVORA • YOUR WORLD OF GAMES</div>
 </main>
-
-<script>
-const LOCAL_APK_PATHS = [
-  "/zunvora.apk",
-  "/APK_DOWNLOAD/zunvora.apk"
-];
-
-const GITHUB_RELEASES = [
-  "https://api.github.com/repos/Ahmedkhaled3739/ZUNVORA/releases/latest"
-];
-
-const GITHUB_RAW_FALLBACK =
-  "https://github.com/Ahmedkhaled3739/ZUNVORA/raw/main/APK_DOWNLOAD/zunvora.apk";
-
-function isNativeReleaseTag(tag){
-  if(!tag) return false;
-  const clean = String(tag).trim();
-  const match = clean.match(/(\d+)\.(\d+)\.(\d+)/);
-  if(!match) return false;
-  const major = Number(match[1]);
-  const minor = Number(match[2]);
-  const patch = Number(match[3]);
-  if(major > 2) return true;
-  if(major < 2) return false;
-  if(minor > 2) return true;
-  if(minor < 2) return false;
-  return patch >= 2;
-}
-
-function activateDownload(url, fileName, versionLabel, sizeBytes, noticeText){
-  const statusEl = document.getElementById("releaseStatus");
-  const btnEl = document.getElementById("downloadApkBtn");
-  const metaEl = document.getElementById("releaseMeta");
-  const versionEl = document.getElementById("releaseVersion");
-  const sizeEl = document.getElementById("releaseSize");
-
-  const sizeMb = sizeBytes
-    ? (sizeBytes / (1024 * 1024)).toFixed(2) + " MB"
-    : "APK";
-
-  versionEl.textContent = "الإصدار: " + versionLabel;
-  sizeEl.textContent = "الحجم: " + sizeMb;
-  metaEl.hidden = false;
-
-  btnEl.href = url;
-  btnEl.setAttribute("download", fileName);
-  btnEl.classList.remove("disabled");
-  btnEl.removeAttribute("aria-disabled");
-  btnEl.textContent = sizeBytes
-    ? ("تحميل تطبيق ZUNVORA (" + sizeMb + ")")
-    : "تحميل تطبيق ZUNVORA (APK)";
-
-  statusEl.className = "notice ready";
-  statusEl.textContent = noticeText;
-}
-
-async function resolveApkDownload(){
-  // 1) Check direct server-hosted or Cloudflare-Pages-hosted latest native APK first
-  for(const path of LOCAL_APK_PATHS){
-    try{
-      const headRes = await fetch(path, { method: "HEAD", cache: "no-store" });
-      if(headRes.ok){
-        const contentType = (headRes.headers.get("Content-Type") || "").toLowerCase();
-        const len = Number(headRes.headers.get("Content-Length") || 0);
-        if(!contentType.includes("text/html") && (len === 0 || len > 1048576)){
-          activateDownload(
-            path,
-            "zunvora.apk",
-            "ZUNVORA v2.3.0 (الأصلي)",
-            len,
-            "أحدث نسخة أصلية من تطبيق ZUNVORA v2.3.0 (Android Native — 20 لعبة بدون إنترنت) جاهزة للتحميل المباشر."
-          );
-          return;
-        }
-      }
-    }catch(_){}
-  }
-
-  // 2) Check GitHub Releases ONLY if a native release exists (never serve old website-wrapper releases)
-  for(const apiUrl of GITHUB_RELEASES){
-    try{
-      const res = await fetch(apiUrl, {
-        headers: { "Accept": "application/vnd.github+json" }
-      });
-      if(!res.ok) continue;
-      const release = await res.json();
-      const tag = release.tag_name || release.name || "";
-      if(!isNativeReleaseTag(tag)) continue;
-
-      const assets = Array.isArray(release.assets) ? release.assets : [];
-      const apkAsset =
-        assets.find(a => a.name === "zunvora.apk") ||
-        assets.find(a => typeof a.name === "string" && a.name.toLowerCase().includes("zunvora") && a.name.endsWith(".apk")) ||
-        assets.find(a => typeof a.name === "string" && a.name.endsWith(".apk"));
-
-      if(apkAsset && apkAsset.browser_download_url){
-        activateDownload(
-          apkAsset.browser_download_url,
-          "zunvora.apk",
-          tag || "ZUNVORA v2.3.0",
-          Number(apkAsset.size || 0),
-          "أحدث نسخة رسمية أصلية من تطبيق ZUNVORA v2.3.0 جاهزة للتحميل والتثبيت على Android."
-        );
-        return;
-      }
-    }catch(_){}
-  }
-
-  // 3) Fallback to direct native APK file in the GitHub repository
-  activateDownload(
-    GITHUB_RAW_FALLBACK,
-    "zunvora.apk",
-    "ZUNVORA v2.3.0 (الأصلي)",
-    25650070,
-    "اضغط على زر التحميل بالأسفل لتنزيل أحدث نسخة أصلية من تطبيق ZUNVORA v2.3.0 لنظام Android."
-  );
-}
-
-resolveApkDownload();
-</script>
 </body>
 </html>

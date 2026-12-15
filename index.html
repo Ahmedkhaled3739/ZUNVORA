@@ -2624,24 +2624,6 @@ html.android-app #authScreen .card{
 
   <!-- 1. قسم ONLINE GAMES (يفتح افتراضيًا عند دخول الموقع) -->
   <section id="onlineGamesView">
-    <!-- لعبة مميزة في أعلى الصفحة -->
-    <div id="heroSpotlight" class="hero-spotlight" data-ssr-game="playgama-moto-x3m">
-      <div class="hero-content">
-        <div class="hero-kicker">ZUNVORA · YOUR WORLD OF GAMES</div>
-        <h1 class="hero-title">موتو إكس 3 إم (Moto X3M)</h1>
-        <p class="hero-desc">انطلق بدراجتك النارية عبر مسارات العقبات والقفزات المثيرة، ونفّذ حركات بهلوانية في الهواء لتحقيق أسرع وقت!</p>
-        <div class="hero-meta">Playgama · Racing · Action · Arcade · فردية · قد تتضمن إعلانات المزوّد · أفقي (16:9)</div>
-        <div class="hero-actions">
-          <button id="ssrHeroPlayBtn" class="play-primary-btn" type="button">▶ PLAY الآن</button>
-          <button id="ssrHeroMultiBtn" class="ghost-action-btn" type="button">MULTIPLAYER</button>
-          <button id="ssrHeroNextBtn" class="ghost-action-btn" type="button">↻ لعبة أخرى</button>
-        </div>
-      </div>
-      <div class="hero-media">
-        <img src="/assets/icons/hero_moto_x3m.webp" alt="موتو إكس 3 إم (Moto X3M)" width="640" height="360" fetchpriority="high" loading="eager" decoding="sync" onerror="this.onerror=null;this.src='https://static.playgama.com/p-img/pg/moto-x3m/big_preview/6863e1c77f624087bae1d217cdf4c240_og.jpg'">
-      </div>
-    </div>
-
     <!-- مربع البحث والفرز والتصنيفات داخل ONLINE GAMES -->
     <div class="discovery-toolbar">
       <div class="search-sort-row">
@@ -4216,6 +4198,167 @@ const CATALOG_GAMES_RAW = [
     maxPlayers: 1
   },
   {
+    id: "playgama-subway-metro-runner",
+    title: "Subway Metro Runner",
+    titleAr: "جري المترو (Subway Metro Runner)",
+    description: "Dash along busy subway tracks, dodge incoming trains, jump over barriers, and collect coins in this fast 3D endless runner.",
+    descriptionAr: "انطلق عبر قضبان المترو السريعة، تفادَ القطارات والحواجز واجمع العملات الذهبية في لعبة جري لا نهائية ثلاثية الأبعاد.",
+    slug: "subway-metro-runner",
+    image: "https://static.playgama.com/p-img/pg/subway-metro-runner/big_preview/f4d84cb355b74f29ae69977eda6de7eb_og.jpg",
+    icon: "https://static.playgama.com/p-img/pg/subway-metro-runner/big_preview/f4d84cb355b74f29ae69977eda6de7eb_og.jpg",
+    providerId: "playgama",
+    provider: "Playgama",
+    developerName: "Playgama Partner Studio",
+    providerGameId: "subway-metro-runner",
+    gameURL: "https://playgama.com/game/subway-metro-runner",
+    embedURL: "https://playgama.com/export/game/subway-metro-runner?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
+    category: ["Action", "Arcade", "Adventure"],
+    tags: ["Subway", "Runner", "Endless Runner", "Metro", "Train", "Action", "Playgama"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "contains_ads",
+    embeddingPermission: "allowed_partner_clid",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: "",
+    attributionUrl: "https://playgama.com/game/subway-metro-runner",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 31,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "playgama-jungle-temple-escape",
+    title: "Jungle Run: Temple Escape",
+    titleAr: "الهروب من المعبد (Jungle Temple Escape)",
+    description: "Sprint through ancient jungle temples, leap over traps, slide under ruins, and outrun wild predators in this endless temple adventure.",
+    descriptionAr: "اهرب داخل المعابد الأثرية وسط الأدغال، اقفز فوق الفخاخ وانزلق أسفل العقبات في مغامرة جري ومطاردة سريعة.",
+    slug: "jungle-run-temple-escape-games",
+    image: "https://static.playgama.com/p-img/pg/jungle-run-temple-escape-games/big-preview/76f4c2bf12c74285912484231bed7420_og.jpg",
+    icon: "https://static.playgama.com/p-img/pg/jungle-run-temple-escape-games/big-preview/76f4c2bf12c74285912484231bed7420_og.jpg",
+    providerId: "playgama",
+    provider: "Playgama",
+    developerName: "Playgama Partner Studio",
+    providerGameId: "jungle-run-temple-escape-games",
+    gameURL: "https://playgama.com/game/jungle-run-temple-escape-games",
+    embedURL: "https://playgama.com/export/game/jungle-run-temple-escape-games?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
+    category: ["Adventure", "Action", "Arcade"],
+    tags: ["Temple", "Jungle Run", "Escape", "Runner", "Endless Runner", "Playgama"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "contains_ads",
+    embeddingPermission: "allowed_partner_clid",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: "",
+    attributionUrl: "https://playgama.com/game/jungle-run-temple-escape-games",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 32,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "playgama-rooftop-run",
+    title: "Rooftop Run",
+    titleAr: "باركور الأسطح (Rooftop Run)",
+    description: "Race across city rooftops, vault obstacles, shatter glass barriers, and perform high-speed parkour stunts.",
+    descriptionAr: "انطلق فوق أسطح المدينة بمهارات الباركور السريعة وتخطَّ الحواجز والعقبات بأقصى سرعة.",
+    slug: "rooftop-run",
+    image: "https://static.playgama.com/p-img/pg/rooftop-run/big_preview/b8acf2eca33a4526ac82101c511a6e19_og.jpg",
+    icon: "https://static.playgama.com/p-img/pg/rooftop-run/big_preview/b8acf2eca33a4526ac82101c511a6e19_og.jpg",
+    providerId: "playgama",
+    provider: "Playgama",
+    developerName: "Playgama Partner Studio",
+    providerGameId: "rooftop-run",
+    gameURL: "https://playgama.com/game/rooftop-run",
+    embedURL: "https://playgama.com/export/game/rooftop-run?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
+    category: ["Action", "Arcade", "Adventure"],
+    tags: ["Parkour", "Runner", "Rooftop", "Endless", "Playgama"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "contains_ads",
+    embeddingPermission: "allowed_partner_clid",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: "",
+    attributionUrl: "https://playgama.com/game/rooftop-run",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 33,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "famobi-om-nom-run",
+    title: "Om Nom Run",
+    titleAr: "أوم نوم ران (Om Nom Run)",
+    description: "Run alongside Om Nom in his famous street adventure, dodging obstacles, dashing across tracks, and collecting coins.",
+    descriptionAr: "انطلق مع أوم نوم في سباق الشوارع الشهير، تفادَ الحواجز واقفز عبر المسارات واجمع العملات الذهبية!",
+    slug: "om-nom-run",
+    image: "https://img.cdn.famobi.com/portal/html5games/images/tmp/OmNomRunTeaser.jpg",
+    thumb: "https://img.cdn.famobi.com/portal/html5games/images/tmp/180/OmNomRunTeaser.jpg",
+    icon: "https://img.cdn.famobi.com/portal/html5games/images/tmp/180/OmNomRunTeaser.jpg",
+    providerId: "famobi",
+    provider: "Famobi",
+    developerName: "Famobi",
+    providerGameId: "om-nom-run",
+    gameURL: "https://play.famobi.com/om-nom-run",
+    embedURL: "https://play.famobi.com/om-nom-run",
+    category: ["Action", "Arcade", "Adventure"],
+    tags: ["Runner", "Endless", "Om Nom", "Dash", "Famobi"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "any",
+    aspectRatio: 1,
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "contains_ads",
+    embeddingPermission: "allowed_partner_feed",
+    licenseType: "partner_feed",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: "",
+    attributionUrl: "https://play.famobi.com/om-nom-run",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 34,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
     id: "xo",
     title: "Classic XO",
     titleAr: "إكس أو XO",
@@ -4564,7 +4707,7 @@ function mapCompactIdevEntry(raw, idx){
 function syncHydratedCatalogViews(){
   CATALOG_GAMES = dedupeCatalogGames([...CATALOG_GAMES_RAW, ...famobiMappedCache, ...idevMappedCache]);
   invalidateCatalogCaches();
-  if(heroSpotlightIndex !== 0 || !$("heroSpotlight")?.dataset?.ssrGame){
+  if($("heroSpotlight") && (heroSpotlightIndex !== 0 || !$("heroSpotlight").dataset?.ssrGame)){
     renderHeroSpotlight();
   }
   renderCategoryTabs();
@@ -5903,6 +6046,7 @@ function getHeroSpotlightPool(){
 
 function renderHeroSpotlight(){
   const host = $("heroSpotlight");
+  if(!host) return;
   const pool = getHeroSpotlightPool();
   if(!pool.length) return;
   if(heroSpotlightIndex >= pool.length) heroSpotlightIndex = 0;
@@ -6268,9 +6412,11 @@ function renderPokiShowcaseMosaic(hideMosaic){
 
   const preferredIds = [
     "playgama-moto-x3m",
+    "playgama-subway-metro-runner",
+    "playgama-jungle-temple-escape",
+    "famobi-om-nom-run",
+    "playgama-rooftop-run",
     "om-nom-connect-christmas",
-    "basketball-superstars",
-    "gun-spin",
     "piece-of-cake-merge-bake",
     "your-obby-parkour",
     "playgama-hazmob-fps",
@@ -6278,10 +6424,7 @@ function renderPokiShowcaseMosaic(hideMosaic){
     "tibo-bubblenado",
     "2048",
     "tibo-solitaire",
-    "tibo-bubble-shooter",
-    "tibo-sudoku",
-    "tibo-mahjong",
-    "survival-island"
+    "tibo-bubble-shooter"
   ];
   const byId = new Map(CATALOG_GAMES.map(g => [g.id, g]));
   const picked = [];
@@ -10345,7 +10488,7 @@ const triggerAuthBoot = () => {
   if(!authReadyPromise) authReadyPromise = startApp();
   return authReadyPromise;
 };
-["headerAccountBtn", "openRankHistoryBtn", "topNavMultiBtn", "drawerMultiBtn", "dockMultiBtn", "ssrHeroMultiBtn"].forEach(id => {
+["headerAccountBtn", "openRankHistoryBtn", "topNavMultiBtn", "drawerMultiBtn", "dockMultiBtn"].forEach(id => {
   const el = $(id);
   if(el) el.addEventListener("pointerdown", triggerAuthBoot, { passive: true, once: true });
 });

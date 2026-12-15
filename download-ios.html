@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#060913">
+<meta name="theme-color" content="#009CFF">
 <meta name="robots" content="index, follow">
-<meta name="description" content="ثبّت تطبيق ZUNVORA الرسمي للآيفون والآيباد (iOS) واستمتع بجميع الألعاب والغرف الجماعية بحسابك الموحد.">
+<meta name="description" content="صفحة تطبيق ZUNVORA الرسمي للآيفون والآيباد (iOS) — قريباً (Coming Soon).">
 <link rel="canonical" href="https://zunvora.pages.dev/download-ios.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ZUNVORA">
 <meta property="og:title" content="تحميل وتثبيت تطبيق ZUNVORA للآيفون (iPhone / iPad)">
-<meta property="og:description" content="ثبّت تطبيق ZUNVORA الرسمي للآيفون والآيباد (iOS) بوضع ملء الشاشة وبحساب موحد.">
+<meta property="og:description" content="صفحة تطبيق ZUNVORA الرسمي للآيفون والآيباد (iOS) — قريباً (Coming Soon).">
 <meta property="og:url" content="https://zunvora.pages.dev/download-ios.html">
 <meta property="og:image" content="https://zunvora.pages.dev/assets/icons/apple-touch-icon.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="تحميل وتثبيت تطبيق ZUNVORA للآيفون (iPhone / iPad)">
-<meta name="twitter:description" content="ثبّت تطبيق ZUNVORA الرسمي للآيفون والآيباد (iOS) بوضع ملء الشاشة.">
+<meta name="twitter:description" content="صفحة تطبيق ZUNVORA الرسمي للآيفون والآيباد (iOS) — قريباً (Coming Soon).">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ZUNVORA">
@@ -28,39 +28,38 @@
 
 <style>
 :root{
-  --bg:#060913;
-  --surface:#0f172a;
-  --panel:#162038;
-  --gold:#f59e0b;
-  --gold-light:#fbbf24;
-  --cyan:#38bdf8;
-  --text:#f8fafc;
-  --muted:#94a3b8;
-  --border:#263452;
+  --sky-top:#009CFF;
+  --sky-mid:#0FB3FF;
+  --sky-bottom:#47D1FF;
+  --surface:#FFFFFF;
+  --surface-2:#EAF6FF;
+  --ink:#0B2247;
+  --muted:#476385;
+  --border:#CFE8FC;
+  --green:#00C875;
+  --green-dark:#009E5C;
+  --yellow:#FFD426;
+  --yellow-dark:#E5B400;
 }
 *{box-sizing:border-box}
 body{
   margin:0;
   min-height:100vh;
   padding:20px 14px 36px;
-  background:
-    radial-gradient(circle at 20% 0%,rgba(56,189,248,0.16) 0,transparent 42%),
-    radial-gradient(circle at 80% 0%,rgba(245,158,11,0.14) 0,transparent 42%),
-    var(--bg);
-  color:var(--text);
+  background:linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--sky-bottom) 100%) fixed;
+  color:var(--ink);
   font-family:'Cairo','Outfit',Arial,sans-serif;
   text-align:center;
 }
 main{
   width:100%;
-  max-width:500px;
+  max-width:520px;
   margin:14px auto;
   padding:26px 22px;
-  background:rgba(15,23,42,0.92);
-  border:1px solid var(--border);
-  border-radius:24px;
-  box-shadow:0 24px 60px rgba(0,0,0,0.55);
-  backdrop-filter:blur(14px);
+  background:var(--surface);
+  border:3px solid #FFFFFF;
+  border-radius:28px;
+  box-shadow:0 8px 0 var(--border), 0 22px 46px rgba(0, 56, 118, 0.24);
 }
 .brand-wrap{
   display:flex;
@@ -72,11 +71,11 @@ main{
 .brand-emblem{
   width:64px;
   height:64px;
-  filter:drop-shadow(0 8px 18px rgba(56,189,248,0.28));
+  filter:drop-shadow(0 8px 16px rgba(0, 140, 240, 0.24));
 }
 .logo{
   font-family:'Outfit','Cairo',sans-serif;
-  background:linear-gradient(135deg,#fff 20%,var(--cyan) 100%);
+  background:linear-gradient(135deg, #0B2247 15%, #0088E8 100%);
   -webkit-background-clip:text;
   background-clip:text;
   color:transparent;
@@ -87,7 +86,7 @@ main{
 }
 .tagline{
   font-family:'Outfit',sans-serif;
-  color:var(--gold-light);
+  color:#0088E8;
   font-size:11px;
   font-weight:800;
   letter-spacing:2.2px;
@@ -96,31 +95,34 @@ main{
 .subtitle{
   color:var(--muted);
   font-size:13.5px;
+  font-weight:600;
   margin:6px 0 14px;
-  line-height:1.7;
+  line-height:1.75;
 }
 h1.page-heading,h2{
-  color:var(--cyan);
+  color:var(--ink);
   font-size:18px;
+  font-weight:900;
   margin:0 0 10px;
 }
 .card{
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:18px;
+  background:var(--surface-2);
+  border:1.5px solid #BAE6FD;
+  border-radius:22px;
   padding:16px;
   margin:14px 0;
   text-align:right;
 }
 .card h1.page-heading,.card h2{text-align:center}
 .notice{
-  background:rgba(56,189,248,0.1);
-  border:1px solid rgba(56,189,248,0.32);
-  color:#e0f2fe;
-  border-radius:14px;
+  background:#E0F2FE;
+  border:1.5px solid #7DD3FC;
+  color:#075985;
+  border-radius:16px;
   padding:12px 14px;
   margin:12px 0;
   font-size:13px;
+  font-weight:700;
   line-height:1.8;
   text-align:center;
 }
@@ -130,59 +132,66 @@ h1.page-heading,h2{
   justify-content:center;
   gap:8px;
   width:100%;
-  padding:14px 16px;
+  padding:14px 18px;
   margin:9px 0;
   border:0;
-  border-radius:14px;
+  border-radius:999px;
   font-family:'Cairo','Outfit',sans-serif;
-  font-size:15px;
-  font-weight:800;
+  font-size:15.5px;
+  font-weight:900;
   text-decoration:none;
   text-align:center;
   cursor:pointer;
-  transition:transform .16s ease, box-shadow .16s ease;
-  background:linear-gradient(135deg,#0284c7,var(--cyan));
-  color:#082f49;
-  box-shadow:0 10px 24px rgba(56,189,248,0.24);
+  transition:transform .16s ease, filter .16s ease;
+  background:var(--green);
+  color:#FFFFFF;
+  box-shadow:0 5px 0 var(--green-dark), 0 10px 22px rgba(0, 158, 92, 0.25);
 }
-.btn:hover{transform:translateY(-1px)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
 .btn:active{transform:scale(.98)}
 .btn.gold{
-  background:linear-gradient(135deg,var(--gold),var(--gold-light));
-  color:#0f172a;
-  box-shadow:0 10px 24px rgba(245,158,11,0.24);
+  background:var(--yellow);
+  color:var(--ink);
+  box-shadow:0 5px 0 var(--yellow-dark), 0 10px 20px rgba(229, 180, 0, 0.24);
 }
 .btn.secondary{
   background:var(--surface);
-  color:var(--text);
-  border:1px solid var(--border);
-  box-shadow:none;
+  color:var(--ink);
+  border:1.5px solid #BAE6FD;
+  box-shadow:0 4px 0 var(--border);
   font-size:14px;
+  font-weight:800;
+}
+.btn.disabled{
+  opacity:.6;
+  pointer-events:none;
 }
 ol{
   margin:8px 0 0;
   padding-right:20px;
   line-height:1.95;
   font-size:13px;
-  color:var(--muted);
+  color:#334155;
+  font-weight:600;
 }
 .meta{
   display:flex;
   justify-content:space-between;
   gap:8px;
   font-size:12.5px;
-  font-weight:700;
-  color:#e2e8f0;
+  font-weight:800;
+  color:var(--ink);
   margin:8px 0 12px;
-  padding:9px 12px;
+  padding:10px 14px;
   background:var(--surface);
-  border:1px solid var(--border);
-  border-radius:11px;
+  border:1.5px solid #BAE6FD;
+  border-radius:14px;
 }
 .footer{
   margin-top:18px;
   color:var(--muted);
   font-size:11.5px;
+  font-weight:800;
   letter-spacing:.6px;
 }
 @media(max-width:420px){
@@ -198,47 +207,47 @@ ol{
     <svg class="brand-emblem" viewBox="0 0 64 64" aria-hidden="true">
       <defs>
         <linearGradient id="zunIosGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#38bdf8"/>
-          <stop offset="55%" stop-color="#fbbf24"/>
-          <stop offset="100%" stop-color="#f59e0b"/>
+          <stop offset="0%" stop-color="#009CFF"/>
+          <stop offset="50%" stop-color="#00C875"/>
+          <stop offset="100%" stop-color="#FFD426"/>
         </linearGradient>
       </defs>
-      <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0f172a" stroke="url(#zunIosGrad)" stroke-width="3.2"/>
+      <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0B2247" stroke="url(#zunIosGrad)" stroke-width="3.2"/>
       <path d="M20 22h24L22 42h22" fill="none" stroke="url(#zunIosGrad)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
     <div class="logo">ZUNVORA</div>
     <p class="tagline">iPHONE &amp; iPAD EDITION</p>
   </div>
-  <p class="subtitle">نسخة الآيفون الرسمية (منفصلة تمامًا عن نسخة Android) — تعمل بوضع تطبيق كامل الشاشة بنفس حساباتك والألعاب والغرف الجماعية</p>
+  <p class="subtitle">تطبيق ZUNVORA الرسمي لأجهزة iPhone وiPad بتصميم موحّد مع الموقع — سيتم إتاحة التحميل الرسمي عبر هذه الصفحة قريباً</p>
 
-  <div class="notice">
-    يعمل تطبيق ZUNVORA على أجهزة <strong>iPhone وiPad</strong> عبر ملف تعريف iOS الرسمي (<code>.mobileconfig</code>) أو التثبيت الفوري من Safari لوضع ملء الشاشة بأيقونة ZUNVORA على الشاشة الرئيسية.
+  <div id="iosReleaseStatus" class="notice">
+    قريباً (Coming Soon) — سيتم إتاحة النسخة الرسمية من تطبيق ZUNVORA لأجهزة <strong>iPhone وiPad</strong> عبر هذه الصفحة فور إطلاقها رسمياً.
   </div>
 
   <div class="card">
     <h1 class="page-heading">تثبيت تطبيق ZUNVORA للآيفون (iOS)</h1>
     <div class="meta">
-      <span>الصيغة: ملف تعريف iOS (.mobileconfig)</span>
-      <span>التوافق: iOS 14+</span>
+      <span>الحالة: قريباً • Coming Soon</span>
+      <span>المنصة: iPhone / iPad (iOS)</span>
     </div>
-    <a class="btn" href="/IOS_DOWNLOAD/ZUNVORA-iOS.mobileconfig" download="ZUNVORA-iOS.mobileconfig">
-      تنزيل نسخة الآيفون (ZUNVORA-iOS.mobileconfig)
-    </a>
+    <button id="downloadIosBtn" class="btn disabled" type="button" disabled aria-disabled="true">
+      قريباً — Coming Soon
+    </button>
     <a class="btn gold" href="./?ios_install=1">
-      فتح وتشغيل التطبيق مباشرة على Safari
+      تشغيل ألعاب الموقع مباشرة عبر Safari
     </a>
   </div>
 
   <div class="card">
-    <h2>خطوات التثبيت على iPhone وiPad</h2>
+    <h2>خطوات التثبيت على iPhone وiPad (فور التوفر)</h2>
     <ol>
-      <li><strong>الطريقة الأولى (ملف التثبيت المباشر):</strong> افتح هذه الصفحة من متصفح <strong>Safari</strong> ثم اضغط <strong>تنزيل نسخة الآيفون (.mobileconfig)</strong> واختر «السماح»، ثم افتح <strong>الإعدادات ← تم تنزيل ملف التعريف ← تثبيت</strong> لتظهر أيقونة ZUNVORA كتطبيق كامل الشاشة.</li>
-      <li><strong>الطريقة الثانية (الأسرع عبر Safari):</strong> اضغط زر <strong>مشاركة (⬆)</strong> أسفل Safari ثم اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong> ← <strong>إضافة</strong>.</li>
-      <li>افتح أيقونة <strong>ZUNVORA</strong> من شاشتك الرئيسية وسجّل دخولك بحساب Google أو البريد بنفس حسابك المحفوظ.</li>
+      <li>عند إطلاق النسخة الرسمية، افتح هذه الصفحة من متصفح <strong>Safari</strong> واضغط على زر التحميل أعلاه.</li>
+      <li>أو عبر Safari مباشرة: اضغط زر <strong>مشاركة (⬆)</strong> أسفل المتصفح ثم اختر <strong>إضافة إلى الصفحة الرئيسية (Add to Home Screen)</strong>.</li>
+      <li>افتح أيقونة <strong>ZUNVORA</strong> من شاشتك الرئيسية وسجّل دخولك بحسابك الموحد للاستمتاع بجميع الألعاب.</li>
     </ol>
   </div>
 
-  <a class="btn secondary" href="/download-apk.html">هل تستخدم Android؟ انتقل إلى تحميل نسخة Android (APK)</a>
+  <a class="btn secondary" href="/download-apk.html">هل تستخدم Android؟ انتقل إلى صفحة تحميل نسخة Android (APK)</a>
   <a class="btn secondary" href="/privacy.html">الخصوصية واتفاقية الاستخدام (Legal &amp; Policies)</a>
   <a class="btn secondary" href="./">← العودة إلى موقع ZUNVORA</a>
 
