@@ -2089,15 +2089,35 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 .dice-control{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px}
 .dice-face{width:48px;height:48px;border-radius:12px;background:#fff;color:#0f172a;font-size:24px;font-weight:900;display:grid;place-items:center;flex-shrink:0}
 
-/* زر Google & نوافذ الحوار */
+/* زر Google & GitHub & خيار البريد الأبيض */
 .gsi-material-button{
   user-select:none;background:#fff!important;color:#1f1f1f!important;border:1px solid #747775!important;
-  border-radius:12px!important;font-size:15px!important;font-weight:600!important;height:50px;padding:0 16px!important;
+  border-radius:12px!important;font-size:15px!important;font-weight:700!important;height:50px;padding:0 16px!important;
   width:100%;display:inline-flex!important;align-items:center;justify-content:center;margin:6px 0;
+  box-shadow:0 2px 6px rgba(15,23,42,0.06)!important;
 }
 .gsi-material-button:hover{background:#f8f9fa!important}
 .gsi-material-button-content-wrapper{display:flex;align-items:center;justify-content:center;gap:10px}
 .gsi-material-button-icon{width:20px;height:20px;flex-shrink:0}
+.github-auth-btn{
+  user-select:none;background:#24292F!important;color:#FFFFFF!important;border:1px solid #1B1F24!important;
+  border-radius:12px!important;font-size:15px!important;font-weight:700!important;height:50px;padding:0 16px!important;
+  width:100%;display:inline-flex!important;align-items:center;justify-content:center;margin:6px 0;
+  box-shadow:0 4px 12px rgba(15,23,42,0.16)!important;
+}
+.github-auth-btn:hover{background:#161B22!important}
+.email-toggle-white-btn{
+  user-select:none;background:#FFFFFF!important;color:#0B2247!important;border:1.5px solid #CBD5E1!important;
+  border-radius:12px!important;font-size:14.5px!important;font-weight:800!important;height:48px;padding:0 16px!important;
+  width:100%;display:inline-flex!important;align-items:center;justify-content:center;gap:10px;margin:8px 0 4px;
+  box-shadow:0 3px 0 #E2E8F0!important;
+}
+.email-toggle-white-btn:hover{background:#F8FAFC!important;border-color:#94A3B8!important}
+.email-collapse-panel{
+  margin-top:8px;
+  padding-top:8px;
+  border-top:1px dashed #CFE8FC;
+}
 
 .modal-backdrop{
   position:fixed;inset:0;background:rgba(11,34,71,0.68);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
@@ -2818,7 +2838,7 @@ html.android-app #authScreen .card{
     <section id="authScreen" hidden>
       <div class="card featured">
         <h2 id="authTitle">تسجيل الدخول للمباريات الجماعية</h2>
-        <p id="authDesc" class="small">ادخل بحساب Google أو البريد الإلكتروني لحفظ الآيدي والتقييم والسجل، أو ادخل كضيف</p>
+        <p id="authDesc" class="small">اختر طريقة الدخول السريعة عبر Google أو GitHub لحفظ حسابك وتقييمك وسجلك</p>
         <div id="lobbyAuthFeedback" class="auth-feedback" role="alert" hidden></div>
 
         <button id="googleLoginBtn" class="gsi-material-button" type="button">
@@ -2835,26 +2855,46 @@ html.android-app #authScreen .card{
           </div>
         </button>
 
-        <div id="authEmailDivider" class="divider">أو بالبريد الإلكتروني</div>
-        <form id="lobbyEmailForm" class="email-auth-box" novalidate>
-          <div class="auth-mode-switch">
-            <button id="lobbyModeSignIn" class="auth-mode-btn active" type="button">تسجيل الدخول</button>
-            <button id="lobbyModeSignUp" class="auth-mode-btn" type="button">إنشاء حساب</button>
+        <button id="githubLoginBtn" class="github-auth-btn" type="button">
+          <div class="gsi-material-button-content-wrapper">
+            <div class="gsi-material-button-icon">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="#FFFFFF" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+              </svg>
+            </div>
+            <span id="githubLoginLabel" class="gsi-material-button-contents">الدخول بحساب GitHub</span>
           </div>
-          <input id="lobbyNameInput" class="auth-field" type="text" maxlength="40" autocomplete="name" aria-label="اسم اللاعب" placeholder="اسم اللاعب (اختياري)" hidden>
-          <input id="lobbyEmailInput" class="auth-field" type="email" autocomplete="email" aria-label="البريد الإلكتروني" placeholder="البريد الإلكتروني" dir="ltr" required>
-          <div id="lobbyPassWrap" class="auth-field-wrap">
-            <input id="lobbyPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" aria-label="كلمة المرور" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
-            <button id="lobbyPassToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
-          </div>
-          <div id="lobbyPassConfirmWrap" class="auth-field-wrap" hidden>
-            <input id="lobbyPassConfirmInput" class="auth-field" type="password" autocomplete="new-password" minlength="6" aria-label="تأكيد كلمة المرور" placeholder="تأكيد كلمة المرور" dir="ltr">
-            <button id="lobbyPassConfirmToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
-          </div>
-          <p id="lobbyResetHint" class="auth-reset-hint" hidden>أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.</p>
-          <button id="lobbyResetPassBtn" class="auth-inline-link" type="button">نسيت كلمة المرور؟</button>
-          <button id="lobbyEmailSubmitBtn" type="submit">دخول بالبريد الإلكتروني</button>
-        </form>
+        </button>
+
+        <button id="lobbyEmailToggleBtn" class="email-toggle-white-btn" type="button" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <polyline points="3 7 12 13 21 7"></polyline>
+          </svg>
+          <span id="lobbyEmailToggleLabel">التسجيل عبر البريد الإلكتروني</span>
+        </button>
+
+        <div id="lobbyEmailPanel" class="email-collapse-panel" hidden>
+          <form id="lobbyEmailForm" class="email-auth-box" novalidate>
+            <div class="auth-mode-switch">
+              <button id="lobbyModeSignIn" class="auth-mode-btn active" type="button">تسجيل الدخول</button>
+              <button id="lobbyModeSignUp" class="auth-mode-btn" type="button">إنشاء حساب</button>
+            </div>
+            <input id="lobbyNameInput" class="auth-field" type="text" maxlength="40" autocomplete="name" aria-label="اسم اللاعب" placeholder="اسم اللاعب (اختياري)" hidden>
+            <input id="lobbyEmailInput" class="auth-field" type="email" autocomplete="email" aria-label="البريد الإلكتروني" placeholder="البريد الإلكتروني" dir="ltr" required>
+            <div id="lobbyPassWrap" class="auth-field-wrap">
+              <input id="lobbyPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" aria-label="كلمة المرور" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
+              <button id="lobbyPassToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
+            </div>
+            <div id="lobbyPassConfirmWrap" class="auth-field-wrap" hidden>
+              <input id="lobbyPassConfirmInput" class="auth-field" type="password" autocomplete="new-password" minlength="6" aria-label="تأكيد كلمة المرور" placeholder="تأكيد كلمة المرور" dir="ltr">
+              <button id="lobbyPassConfirmToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
+            </div>
+            <p id="lobbyResetHint" class="auth-reset-hint" hidden>أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.</p>
+            <button id="lobbyResetPassBtn" class="auth-inline-link" type="button">نسيت كلمة المرور؟</button>
+            <button id="lobbyEmailSubmitBtn" type="submit">دخول بالبريد الإلكتروني</button>
+          </form>
+        </div>
 
         <div id="authDivider" class="divider">أو</div>
         <button id="guestLogin" class="secondary" type="button">الدخول كضيف</button>
@@ -3027,7 +3067,7 @@ html.android-app #authScreen .card{
 <div id="authModalBackdrop" class="modal-backdrop" hidden>
   <div class="modal-box auth-box" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <h2 id="authModalTitle">حسابك في ZUNVORA</h2>
-    <p id="authModalDesc" class="small">ادخل بحساب Google أو البريد الإلكتروني لحفظ الآيدي والتقييم وسجل المباريات، أو ادخل كضيف.</p>
+    <p id="authModalDesc" class="small">اختر طريقة الدخول السريعة عبر Google أو GitHub لحفظ حسابك وتقييمك وسجلك.</p>
     <div id="modalAuthFeedback" class="auth-feedback" role="alert" hidden></div>
 
     <button id="modalGoogleLoginBtn" class="gsi-material-button" type="button">
@@ -3044,26 +3084,46 @@ html.android-app #authScreen .card{
       </div>
     </button>
 
-    <div id="modalEmailDivider" class="divider">أو بالبريد الإلكتروني</div>
-    <form id="modalEmailForm" class="email-auth-box" novalidate>
-      <div class="auth-mode-switch">
-        <button id="modalModeSignIn" class="auth-mode-btn active" type="button">تسجيل الدخول</button>
-        <button id="modalModeSignUp" class="auth-mode-btn" type="button">إنشاء حساب</button>
+    <button id="modalGithubLoginBtn" class="github-auth-btn" type="button">
+      <div class="gsi-material-button-content-wrapper">
+        <div class="gsi-material-button-icon">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="#FFFFFF" aria-hidden="true">
+            <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.02 11.02 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/>
+          </svg>
+        </div>
+        <span id="modalGithubLoginLabel" class="gsi-material-button-contents">الدخول بحساب GitHub</span>
       </div>
-      <input id="modalNameInput" class="auth-field" type="text" maxlength="40" autocomplete="name" aria-label="اسم اللاعب" placeholder="اسم اللاعب (اختياري)" hidden>
-      <input id="modalEmailInput" class="auth-field" type="email" autocomplete="email" aria-label="البريد الإلكتروني" placeholder="البريد الإلكتروني" dir="ltr" required>
-      <div id="modalPassWrap" class="auth-field-wrap">
-        <input id="modalPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" aria-label="كلمة المرور" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
-        <button id="modalPassToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
-      </div>
-      <div id="modalPassConfirmWrap" class="auth-field-wrap" hidden>
-        <input id="modalPassConfirmInput" class="auth-field" type="password" autocomplete="new-password" minlength="6" aria-label="تأكيد كلمة المرور" placeholder="تأكيد كلمة المرور" dir="ltr">
-        <button id="modalPassConfirmToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
-      </div>
-      <p id="modalResetHint" class="auth-reset-hint" hidden>أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.</p>
-      <button id="modalResetPassBtn" class="auth-inline-link" type="button">نسيت كلمة المرور؟</button>
-      <button id="modalEmailSubmitBtn" type="submit">دخول بالبريد الإلكتروني</button>
-    </form>
+    </button>
+
+    <button id="modalEmailToggleBtn" class="email-toggle-white-btn" type="button" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+        <polyline points="3 7 12 13 21 7"></polyline>
+      </svg>
+      <span id="modalEmailToggleLabel">التسجيل عبر البريد الإلكتروني</span>
+    </button>
+
+    <div id="modalEmailPanel" class="email-collapse-panel" hidden>
+      <form id="modalEmailForm" class="email-auth-box" novalidate>
+        <div class="auth-mode-switch">
+          <button id="modalModeSignIn" class="auth-mode-btn active" type="button">تسجيل الدخول</button>
+          <button id="modalModeSignUp" class="auth-mode-btn" type="button">إنشاء حساب</button>
+        </div>
+        <input id="modalNameInput" class="auth-field" type="text" maxlength="40" autocomplete="name" aria-label="اسم اللاعب" placeholder="اسم اللاعب (اختياري)" hidden>
+        <input id="modalEmailInput" class="auth-field" type="email" autocomplete="email" aria-label="البريد الإلكتروني" placeholder="البريد الإلكتروني" dir="ltr" required>
+        <div id="modalPassWrap" class="auth-field-wrap">
+          <input id="modalPassInput" class="auth-field" type="password" autocomplete="current-password" minlength="6" aria-label="كلمة المرور" placeholder="كلمة المرور (6+ أحرف)" dir="ltr" required>
+          <button id="modalPassToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
+        </div>
+        <div id="modalPassConfirmWrap" class="auth-field-wrap" hidden>
+          <input id="modalPassConfirmInput" class="auth-field" type="password" autocomplete="new-password" minlength="6" aria-label="تأكيد كلمة المرور" placeholder="تأكيد كلمة المرور" dir="ltr">
+          <button id="modalPassConfirmToggle" class="auth-eye-btn" type="button" aria-label="إظهار كلمة المرور">👁</button>
+        </div>
+        <p id="modalResetHint" class="auth-reset-hint" hidden>أدخل بريدك الإلكتروني وسنرسل لك رابطًا لإعادة تعيين كلمة المرور.</p>
+        <button id="modalResetPassBtn" class="auth-inline-link" type="button">نسيت كلمة المرور؟</button>
+        <button id="modalEmailSubmitBtn" type="submit">دخول بالبريد الإلكتروني</button>
+      </form>
+    </div>
 
     <div id="modalGuestDivider" class="divider">أو</div>
     <button id="modalGuestLoginBtn" class="secondary" type="button">الدخول كضيف</button>
@@ -3160,7 +3220,7 @@ html.android-app #authScreen .card{
 <script type="module">
 let initializeApp;
 let getFirestore, doc, getDoc, getDocFromServer, runTransaction, onSnapshot, collection, query, limit, getDocs, serverTimestamp;
-let getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence;
+let getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, GithubAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence;
 let getDatabase, rtdbRef, rtdbSet, rtdbGet, onValue, rtdbQuery, limitToLast, rtdbServerTimestamp;
 let firebaseSdksPromise = null;
 let rtdbSdkPromise = null;
@@ -3174,7 +3234,7 @@ function loadFirebaseSdks(){
   ]).then(([appMod, fsMod, authMod]) => {
     initializeApp = appMod.initializeApp;
     ({ getFirestore, doc, getDoc, getDocFromServer, runTransaction, onSnapshot, collection, query, limit, getDocs, serverTimestamp } = fsMod);
-    ({ getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence } = authMod);
+    ({ getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, GithubAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence } = authMod);
   }).catch(err => {
     firebaseSdksPromise = null;
     throw err;
@@ -3302,6 +3362,54 @@ const PROVIDERS = {
     hideProviderLinkAllowed: false,
     homepage: "https://famobi.com/",
     notes: "Official Famobi HTML5 catalog with verified mobile/desktop orientation and aspect ratio sizing."
+  },
+  gamepix: {
+    id: "gamepix",
+    name: "GamePix",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_partner_feed",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://www.gamepix.com/",
+    notes: "Official GamePix quality-ranked HTML5 game feed."
+  },
+  gamedistribution: {
+    id: "gamedistribution",
+    name: "GameDistribution",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_partner_feed",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://gamedistribution.com/",
+    notes: "Official GameDistribution HTML5 catalog feed."
+  },
+  gamemonetize: {
+    id: "gamemonetize",
+    name: "GameMonetize",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_partner_feed",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://gamemonetize.com/",
+    notes: "Official GameMonetize HTML5 most-played catalog feed."
+  },
+  htmlgames: {
+    id: "htmlgames",
+    name: "HTMLGames",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://www.htmlgames.com/",
+    notes: "Classic HTML5 puzzle, mahjong, solitaire, and arcade catalog."
   },
   white_label_partner: {
     id: "white_label_partner",
@@ -4542,8 +4650,10 @@ function dedupeCatalogGames(list){
 }
 
 let CATALOG_GAMES = dedupeCatalogGames(CATALOG_GAMES_RAW);
+let popularCatalogLoaded = false;
 let idevCatalogLoaded = false;
 let famobiCatalogLoaded = false;
+let popularMappedCache = [];
 let idevMappedCache = [];
 let famobiMappedCache = [];
 
@@ -4704,8 +4814,62 @@ function mapCompactIdevEntry(raw, idx){
   };
 }
 
+function mapCompactPopularEntry(raw, idx){
+  const title = String(raw.n || "").trim();
+  const id = String(raw.id || "").trim();
+  const providerId = String(raw.p || "gamepix").trim();
+  const providerMeta = PROVIDERS[providerId] || {};
+  const providerName = providerMeta.name || "ZUNVORA Partner";
+  const embedUrl = String(raw.u || "").trim();
+  const cats = Array.isArray(raw.c) && raw.c.length ? raw.c : ["Arcade"];
+  const ar = Number(raw.ar) || 1.77;
+  const stageRatio = Math.max(0.48, Math.min(2.1, ar));
+  const ori = raw.o || (stageRatio < 0.85 ? "portrait" : (stageRatio <= 1.15 ? "square" : "landscape"));
+  return {
+    id,
+    title,
+    titleAr: title,
+    description: String(raw.d || (title + " — HTML5 game by " + providerName + ".")),
+    descriptionAr: String(raw.d || (title + " — لعبة HTML5 شهيرة من " + providerName + ".")),
+    slug: id,
+    image: raw.img || raw.ico || "",
+    thumb: raw.ico || raw.img || "",
+    icon: raw.ico || raw.img || "",
+    providerId,
+    provider: providerName,
+    developerName: providerName,
+    providerGameId: id,
+    gameURL: embedUrl,
+    embedURL: embedUrl,
+    category: cats,
+    tags: [...cats, providerName, "HTML5"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: ori,
+    aspectRatio: stageRatio,
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: providerMeta.adsPolicy || "contains_ads",
+    embeddingPermission: providerMeta.embeddingPermission || "allowed_partner_feed",
+    licenseType: providerMeta.licenseType || "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: title + " – " + providerName,
+    attributionUrl: providerMeta.homepage || embedUrl,
+    isFeatured: Boolean(raw.ft),
+    isNew: Boolean(raw.nw),
+    isPopular: Boolean(raw.pp ?? true),
+    releaseOrder: Number(raw.ts) || (1775000000 - idx * 600),
+    internalGameId: null,
+    maxPlayers: 1
+  };
+}
+
 function syncHydratedCatalogViews(){
-  CATALOG_GAMES = dedupeCatalogGames([...CATALOG_GAMES_RAW, ...famobiMappedCache, ...idevMappedCache]);
+  CATALOG_GAMES = dedupeCatalogGames([...CATALOG_GAMES_RAW, ...popularMappedCache, ...famobiMappedCache, ...idevMappedCache]);
   invalidateCatalogCaches();
   if($("heroSpotlight") && (heroSpotlightIndex !== 0 || !$("heroSpotlight").dataset?.ssrGame)){
     renderHeroSpotlight();
@@ -4720,6 +4884,24 @@ function syncHydratedCatalogViews(){
 }
 
 let externalCatalogsHydrationPromise = null;
+let popularCatalogHydrationPromise = null;
+
+async function hydratePopularGamesCatalog(skipSync = false){
+  if(popularCatalogLoaded) return;
+  if(popularCatalogHydrationPromise) return popularCatalogHydrationPromise;
+  popularCatalogHydrationPromise = (async () => {
+    try{
+      const res = await fetch("/assets/catalog-popular.json", { cache: "force-cache" });
+      if(!res.ok) return;
+      const rows = await res.json();
+      if(!Array.isArray(rows) || !rows.length) return;
+      popularMappedCache = rows.map(mapCompactPopularEntry).filter(g => g.embedURL && g.title);
+      popularCatalogLoaded = true;
+      if(!skipSync) syncHydratedCatalogViews();
+    }catch(_){}
+  })();
+  return popularCatalogHydrationPromise;
+}
 
 async function hydrateFamobiGamesCatalog(skipSync = false){
   if(famobiCatalogLoaded) return;
@@ -4748,9 +4930,10 @@ async function hydrateIdevGamesCatalog(skipSync = false){
 }
 
 function ensureExternalCatalogsHydrated(){
-  if(famobiCatalogLoaded && idevCatalogLoaded) return Promise.resolve();
+  if(popularCatalogLoaded && famobiCatalogLoaded && idevCatalogLoaded) return Promise.resolve();
   if(externalCatalogsHydrationPromise) return externalCatalogsHydrationPromise;
   externalCatalogsHydrationPromise = Promise.allSettled([
+    hydratePopularGamesCatalog(true),
     hydrateFamobiGamesCatalog(true),
     hydrateIdevGamesCatalog(true)
   ]).then(() => {
@@ -4969,10 +5152,12 @@ const I18N = {
     html5MultiEmpty: "هذا القسم مهيأ لاستقبال ألعاب HTML5 الجماعية الجديدة التي ستضيفها لاحقًا دون التأثير على لعبة XO الأصلية.",
     offlineBanner: "انقطع الاتصال بالإنترنت. جارٍ محاولة إعادة الاتصال...",
     authTitle: "تسجيل الدخول للمباريات الجماعية",
-    authDesc: "ادخل بحساب Google أو البريد الإلكتروني لحفظ الآيدي والتقييم والسجل، أو ادخل كضيف",
+    authDesc: "اختر طريقة الدخول السريعة عبر Google أو GitHub لحفظ حسابك وتقييمك وسجلك",
     authModalTitle: "حسابك في ZUNVORA",
-    authModalDesc: "ادخل بحساب Google أو البريد الإلكتروني لحفظ الآيدي والتقييم وسجل المباريات، أو ادخل كضيف.",
+    authModalDesc: "اختر طريقة الدخول السريعة عبر Google أو GitHub لحفظ حسابك وتقييمك وسجلك.",
     googleBtn: "الدخول بحساب Google",
+    githubBtn: "الدخول بحساب GitHub",
+    emailToggleBtn: "التسجيل عبر البريد الإلكتروني",
     emailDivider: "أو بالبريد الإلكتروني",
     emailSignInTab: "تسجيل الدخول",
     emailSignUpTab: "إنشاء حساب",
@@ -5042,6 +5227,7 @@ const I18N = {
     notice: "تنبيه",
     confirm: "تأكيد",
     signedInGoogle: "تم تسجيل الدخول بحساب Google بنجاح.",
+    signedInGithub: "تم تسجيل الدخول بحساب GitHub بنجاح.",
     signedInGuest: "تم الدخول كضيف بنجاح.",
     linkedGoogle: "تم ربط حسابك بحساب Google بنجاح.",
     signedOutToast: "تم تسجيل الخروج.",
@@ -5169,10 +5355,12 @@ const I18N = {
     html5MultiEmpty: "Ready for new HTML5 multiplayer games you design later without touching Classic XO or Firebase rooms.",
     offlineBanner: "Internet disconnected. Trying to reconnect...",
     authTitle: "Sign In for Multiplayer",
-    authDesc: "Sign in with Google or Email/Password to save your ID, Rank & Match History, or continue as Guest",
+    authDesc: "Choose Google or GitHub for instant sign-in to keep your ID, Rank & Match History",
     authModalTitle: "ZUNVORA Account",
-    authModalDesc: "Sign in with Google or Email/Password to keep your Player ID, Rank, and Match History, or continue as Guest.",
-    googleBtn: "Sign in with Google",
+    authModalDesc: "Choose Google or GitHub for instant sign-in to keep your Player ID, Rank & Match History.",
+    googleBtn: "Continue with Google",
+    githubBtn: "Continue with GitHub",
+    emailToggleBtn: "Sign in with Email",
     emailDivider: "Or with Email",
     emailSignInTab: "Sign In",
     emailSignUpTab: "Create Account",
@@ -5242,6 +5430,7 @@ const I18N = {
     notice: "Notice",
     confirm: "Confirm",
     signedInGoogle: "Signed in with Google successfully.",
+    signedInGithub: "Signed in with GitHub successfully.",
     signedInGuest: "Signed in as Guest successfully.",
     linkedGoogle: "Account linked with Google successfully.",
     signedOutToast: "Signed out.",
@@ -5357,7 +5546,7 @@ function sortCatalogList(list, sortMode = activeSort){
 }
 
 /* حالة Firebase والغرف */
-let app, db, auth, googleProvider, rtdb = null, loadedFirebaseConfig = null;
+let app, db, auth, googleProvider, githubProvider, rtdb = null, loadedFirebaseConfig = null;
 const ADMIN_EMAIL = "ahmedkhaled976324@gmail.com";
 const RTDB_URL_KEY = "zunvora_rtdb_url";
 const FN_URL_KEY = "zunvora_fn_url";
@@ -6411,20 +6600,21 @@ function renderPokiShowcaseMosaic(hideMosaic){
   }
 
   const preferredIds = [
+    "playgama-hill-climber",
     "playgama-moto-x3m",
     "playgama-subway-metro-runner",
     "playgama-jungle-temple-escape",
     "famobi-om-nom-run",
+    "playgama-geometry-dash",
+    "playgama-snow-rider-3d",
+    "playgama-basketball-stars",
     "playgama-rooftop-run",
-    "om-nom-connect-christmas",
-    "piece-of-cake-merge-bake",
-    "your-obby-parkour",
-    "playgama-hazmob-fps",
-    "knight-legend",
-    "tibo-bubblenado",
-    "2048",
-    "tibo-solitaire",
-    "tibo-bubble-shooter"
+    "gp-funny-shooter-2",
+    "gp-stickman-warriors",
+    "gp-mr-racer-car-racing",
+    "playgama-block-blast",
+    "playgama-soccer-random",
+    "playgama-basket-random"
   ];
   const byId = new Map(CATALOG_GAMES.map(g => [g.id, g]));
   const picked = [];
@@ -7086,7 +7276,8 @@ function renderProfileBadge(){
 
   $("playerNameText").textContent = name;
   const hasGoogle = Boolean(user.providerData?.some(p => p.providerId === "google.com"));
-  const modeLabel = hasGoogle ? t("googleMode") : t("emailMode");
+  const hasGithub = Boolean(user.providerData?.some(p => p.providerId === "github.com"));
+  const modeLabel = hasGoogle ? t("googleMode") : (hasGithub ? "GitHub" : t("emailMode"));
   $("playerModeText").textContent = user.isAnonymous
     ? t("guestMode")
     : (modeLabel + (user.email ? ": " + user.email : ""));
@@ -7230,7 +7421,8 @@ function applyLanguage(){
   $("authTitle").textContent = t("authTitle");
   $("authDesc").textContent = t("authDesc");
   $("googleLoginLabel").textContent = t("googleBtn");
-  $("authEmailDivider").textContent = t("emailDivider");
+  if($("githubLoginLabel")) $("githubLoginLabel").textContent = t("githubBtn");
+  if($("lobbyEmailToggleLabel")) $("lobbyEmailToggleLabel").textContent = t("emailToggleBtn");
   $("lobbyModeSignIn").textContent = t("emailSignInTab");
   $("lobbyModeSignUp").textContent = t("emailSignUpTab");
   $("lobbyNameInput").placeholder = t("namePlaceholder");
@@ -7252,7 +7444,8 @@ function applyLanguage(){
   $("authModalTitle").textContent = t("authModalTitle");
   $("authModalDesc").textContent = t("authModalDesc");
   $("modalGoogleLoginLabel").textContent = t("googleBtn");
-  $("modalEmailDivider").textContent = t("emailDivider");
+  if($("modalGithubLoginLabel")) $("modalGithubLoginLabel").textContent = t("githubBtn");
+  if($("modalEmailToggleLabel")) $("modalEmailToggleLabel").textContent = t("emailToggleBtn");
   $("modalModeSignIn").textContent = t("emailSignInTab");
   $("modalModeSignUp").textContent = t("emailSignUpTab");
   $("modalNameInput").placeholder = t("namePlaceholder");
@@ -7907,6 +8100,8 @@ $("headerAccountBtn").onclick = () => {
   }else{
     closeDrawer();
     clearAuthFeedback();
+    if($("modalEmailPanel")) $("modalEmailPanel").hidden = true;
+    if($("modalEmailToggleBtn")) $("modalEmailToggleBtn").setAttribute("aria-expanded", "false");
     $("authModalBackdrop").hidden = false;
     syncMobileGlassDock();
     updateDynamicSeoMeta();
@@ -7954,6 +8149,8 @@ function clearAuthFeedback(){
 function setAuthControlsDisabled(disabled){
   [
     "googleLoginBtn", "modalGoogleLoginBtn",
+    "githubLoginBtn", "modalGithubLoginBtn",
+    "lobbyEmailToggleBtn", "modalEmailToggleBtn",
     "lobbyEmailSubmitBtn", "modalEmailSubmitBtn",
     "guestLogin", "modalGuestLoginBtn",
     "lobbyResetPassBtn", "modalResetPassBtn"
@@ -8219,6 +8416,50 @@ async function googleSignIn(){
     }
   }
   await webGoogleSignInFlow(false);
+}
+
+async function githubSignIn(){
+  if(authBusy || isSigningIn) return;
+  if(!navigator.onLine){
+    const msg = t("offlineBanner");
+    showAuthFeedback(msg, "error");
+    showToast(msg, 3500, true);
+    return;
+  }
+  clearAuthFeedback();
+  isSigningIn = true;
+  authBusy = true;
+  setAuthControlsDisabled(true);
+  try{
+    await ensureAuthReady();
+    if(!githubProvider){
+      githubProvider = new GithubAuthProvider();
+      githubProvider.addScope("read:user");
+      githubProvider.addScope("user:email");
+    }
+    pendingLoginToast = t("signedInGithub");
+    try{
+      await signInWithPopup(auth, githubProvider);
+    }catch(popupErr){
+      let inIframe = false;
+      try{ inIframe = window.self !== window.top; }catch(_){ inIframe = true; }
+      const canRedirect = !inIframe && (popupErr?.code === "auth/popup-blocked" || popupErr?.code === "auth/operation-not-supported-in-this-environment");
+      if(canRedirect){
+        await signInWithRedirect(auth, githubProvider);
+        return;
+      }
+      throw popupErr;
+    }
+  }catch(error){
+    pendingLoginToast = "";
+    const msg = errorText(error);
+    showAuthFeedback(msg, "error");
+    showToast(msg, 4000, true);
+  }finally{
+    isSigningIn = false;
+    authBusy = false;
+    setAuthControlsDisabled(false);
+  }
 }
 
 async function emailPasswordAuth({ emailInputEl, passInputEl, confirmInputEl, nameInputEl, mode }){
@@ -9889,8 +10130,24 @@ $("resendVerifyBtn").onclick = resendVerificationEmail;
 $("refreshVerifyBtn").onclick = refreshVerificationStatus;
 
 $("googleLoginBtn").onclick = googleSignIn;
+$("githubLoginBtn").onclick = githubSignIn;
+$("lobbyEmailToggleBtn").onclick = () => {
+  const panel = $("lobbyEmailPanel");
+  const nextShow = panel.hidden;
+  panel.hidden = !nextShow;
+  $("lobbyEmailToggleBtn").setAttribute("aria-expanded", nextShow ? "true" : "false");
+  if(nextShow) $("lobbyEmailInput").focus();
+};
 $("guestLogin").onclick = guestLogin;
 $("modalGoogleLoginBtn").onclick = googleSignIn;
+$("modalGithubLoginBtn").onclick = githubSignIn;
+$("modalEmailToggleBtn").onclick = () => {
+  const panel = $("modalEmailPanel");
+  const nextShow = panel.hidden;
+  panel.hidden = !nextShow;
+  $("modalEmailToggleBtn").setAttribute("aria-expanded", nextShow ? "true" : "false");
+  if(nextShow) $("modalEmailInput").focus();
+};
 $("modalGuestLoginBtn").onclick = guestLogin;
 $("upgradeWithGoogle").onclick = upgradeGuestWithGoogle;
 
@@ -10391,6 +10648,7 @@ routeFromHash();
 updateDynamicSeoMeta();
 
 function schedulePostPaintWork(){
+  hydratePopularGamesCatalog(false);
   if(IS_ANDROID_APP){
     setTimeout(() => startMusicIfAllowed(), 900);
   }
@@ -10447,6 +10705,9 @@ async function startApp(){
 
     googleProvider = new GoogleAuthProvider();
     googleProvider.setCustomParameters({ prompt: "select_account" });
+    githubProvider = new GithubAuthProvider();
+    githubProvider.addScope("read:user");
+    githubProvider.addScope("user:email");
 
     try{
       await Promise.race([
