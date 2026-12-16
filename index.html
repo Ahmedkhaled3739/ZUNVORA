@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#009CFF">
+<meta name="theme-color" id="themeColorMeta" content="#FFFFFF">
+<script>
+try{
+  if(localStorage.getItem("zunvora_theme")==="dark"){
+    document.documentElement.setAttribute("data-theme","dark");
+    var m=document.getElementById("themeColorMeta");
+    if(m) m.setAttribute("content","#0B1324");
+  }
+}catch(_){}
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ZUNVORA">
@@ -52,22 +61,22 @@
 
 <style>
 :root{
-  --bg:#009CFF;
-  --sky-top:#009CFF;
-  --sky-mid:#0FB3FF;
-  --sky-bottom:#47D1FF;
+  --bg:#F8FAFC;
+  --sky-top:#FFFFFF;
+  --sky-mid:#F8FAFC;
+  --sky-bottom:#F1F5F9;
   --surface:#FFFFFF;
-  --surface-2:#EAF6FF;
-  --surface-3:#D8EEFF;
-  --glass-bg:rgba(255,255,255,0.96);
-  --glass-bg-soft:rgba(255,255,255,0.92);
+  --surface-2:#EFF6FF;
+  --surface-3:#E2E8F0;
+  --glass-bg:rgba(255,255,255,0.97);
+  --glass-bg-soft:rgba(248,250,252,0.94);
   --glass-bg-strong:#FFFFFF;
   --glass-card:#FFFFFF;
-  --glass-option:#EAF6FF;
-  --border:#CFE8FC;
-  --border-strong:#BAE6FD;
+  --glass-option:#F1F5F9;
+  --border:#E2E8F0;
+  --border-strong:#CBD5E1;
   --border-glow:#009CFF;
-  --glass-highlight:0 6px 0 #CFE8FC, 0 14px 30px rgba(0, 56, 118, 0.14);
+  --glass-highlight:0 6px 0 #E2E8F0, 0 12px 26px rgba(15, 23, 42, 0.08);
   --glass-blur:blur(12px);
   --gold:#FFD426;
   --gold-soft:#FFF4C2;
@@ -92,7 +101,7 @@ html,body{margin:0;padding:0;background:var(--sky-top);color:var(--text);overflo
 body{
   position:relative;
   min-height:100vh;
-  background:linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 46%, var(--sky-bottom) 100%) fixed;
+  background:linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 52%, #F1F5F9 100%) fixed;
   font-family:'Cairo','Outfit',system-ui,-apple-system,sans-serif;
   line-height:1.55;
   -webkit-tap-highlight-color:transparent;
@@ -103,19 +112,19 @@ body::before,body::after{
   width:460px;
   height:460px;
   border-radius:50%;
-  opacity:0.26;
+  opacity:0.16;
   pointer-events:none;
   z-index:0;
 }
 body::before{
   top:-170px;
   inset-inline-start:-120px;
-  background:radial-gradient(circle, rgba(255,255,255,0.55), transparent 70%);
+  background:radial-gradient(circle, rgba(0,156,255,0.16), transparent 70%);
 }
 body::after{
   bottom:-180px;
   inset-inline-end:-120px;
-  background:radial-gradient(circle, rgba(255,212,38,0.28), transparent 70%);
+  background:radial-gradient(circle, rgba(255,212,38,0.14), transparent 70%);
 }
 header,main,footer{position:relative;z-index:1}
 
@@ -163,12 +172,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
   pointer-events:none;
 }
 @supports ((-webkit-backdrop-filter:blur(12px)) or (backdrop-filter:blur(12px))){
-  .site-header,.sidebar-drawer,.mobile-glass-dock,.modal-box{
+  .site-header,.mobile-glass-dock,.modal-box{
     -webkit-backdrop-filter:blur(12px);
     backdrop-filter:blur(12px);
   }
-  .site-header{background:rgba(255,255,255,0.95)}
-  .sidebar-drawer{background:#FFFFFF}
+  .site-header{background:rgba(255,255,255,0.96)}
 }
 .header-inner{
   max-width:1320px;
@@ -377,112 +385,104 @@ button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{
   .account-cta-btn{height:38px;padding:0 12px;font-size:12px;max-width:118px}
 }
 
-/* ========= القائمة الجانبية وشريط الموبايل العائم ========= */
-.drawer-backdrop{
-  position:fixed;
-  inset:0;
-  background:rgba(4,28,58,0.52);
-  z-index:200;
-  display:flex;
-  padding:10px;
-  animation:fadeOverlayIn .08s linear;
+.header-settings-btn.active{
+  background:#FFD426;
+  border-color:#F59E0B;
+  color:#0B2247;
 }
-@keyframes fadeOverlayIn{
-  from{opacity:0}
-  to{opacity:1}
+@media(max-width:1019px){
+  #headerSettingsBtn{display:none!important}
 }
-.sidebar-drawer{
-  width:min(324px, calc(100vw - 20px));
-  height:100%;
+
+/* ========= صفحة الإعدادات الكاملة (بدون قائمة جانبية) ========= */
+.settings-page{
+  max-width:780px;
+  margin:0 auto;
+  display:grid;
+  gap:16px;
+}
+.settings-hero-card{
   background:#FFFFFF;
-  border:2px solid #BAE6FD;
-  border-radius:26px;
-  padding:18px 16px 20px;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  gap:14px;
-  overflow-y:auto;
-  box-shadow:0 24px 60px rgba(0,48,104,0.34);
-  animation:drawerSlideIn .10s cubic-bezier(0.22,1,0.36,1);
-}
-@media(max-width:420px){
-  .drawer-backdrop{padding:6px}
-  .sidebar-drawer{width:min(312px, calc(100vw - 12px));border-radius:22px;padding:15px 13px 18px}
-}
-@keyframes drawerSlideIn{
-  from{opacity:0;transform:translateX(14px)}
-  to{opacity:1;transform:translateX(0)}
-}
-html[dir="ltr"] .sidebar-drawer{
-  animation:drawerSlideInLtr .10s cubic-bezier(0.22,1,0.36,1);
-}
-@keyframes drawerSlideInLtr{
-  from{opacity:0;transform:translateX(-14px)}
-  to{opacity:1;transform:translateX(0)}
-}
-.drawer-top{
+  border:2px solid #E2E8F0;
+  border-radius:24px;
+  padding:16px 18px;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:10px 12px 12px;
-  background:#EAF6FF;
-  border:1.5px solid #CFE8FC;
-  border-radius:18px;
+  flex-wrap:wrap;
+  gap:12px;
+  box-shadow:0 6px 0 #E2E8F0, 0 12px 24px rgba(15,23,42,0.08);
 }
-.drawer-tagline{
-  font-family:'Outfit','Cairo',sans-serif;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1.4px;
-  color:#0088E8;
-  margin-top:4px;
+.settings-hero-title-wrap{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
 }
-.drawer-close{
-  width:38px;
-  height:38px;
-  background:#FFFFFF;
+.settings-hero-title{
+  margin:0;
+  font-size:21px;
+  font-weight:900;
   color:#0B2247;
-  border:1.5px solid #BAE6FD;
-  border-radius:13px;
-  font-size:18px;
-  display:grid;
-  place-items:center;
+  line-height:1.2;
 }
-.drawer-close:hover{border-color:#009CFF;color:#0088E8;transform:rotate(90deg)}
-.drawer-group-label{
+.settings-hero-sub{
+  margin:2px 0 0;
+  font-size:12.5px;
+  color:var(--muted);
+  font-weight:700;
+}
+.settings-section-card{
+  background:#FFFFFF;
+  border:2px solid #E2E8F0;
+  border-radius:24px;
+  padding:16px;
+  box-shadow:0 6px 0 #E2E8F0, 0 12px 24px rgba(15,23,42,0.07);
+}
+.settings-grid-two{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:14px;
+}
+@media(min-width:680px){
+  .settings-grid-two{grid-template-columns:1fr 1fr}
+}
+.settings-nav-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:9px;
+}
+@media(min-width:640px){
+  .settings-nav-grid{grid-template-columns:1fr 1fr}
+}
+.settings-group-label{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  margin:14px 4px 7px;
-  font-size:11px;
+  margin:0 2px 10px;
+  font-size:11.5px;
   font-weight:800;
-  letter-spacing:1px;
+  letter-spacing:.9px;
   text-transform:uppercase;
   color:#0088E8;
 }
-.drawer-group-label::after{
+.settings-group-label::after{
   content:"";
   flex:1;
   height:1px;
-  background:linear-gradient(90deg, #BAE6FD, transparent);
+  background:linear-gradient(90deg, #CBD5E1, transparent);
 }
-html[dir="rtl"] .drawer-group-label::after{
-  background:linear-gradient(270deg, #BAE6FD, transparent);
-}
-.drawer-nav{
-  display:grid;
-  gap:8px;
-  margin:6px 0 14px;
+html[dir="rtl"] .settings-group-label::after{
+  background:linear-gradient(270deg, #CBD5E1, transparent);
 }
 .drawer-nav-item{
   position:relative;
   overflow:hidden;
   width:100%;
   padding:11px 13px;
-  background:#F4FAFF;
-  border:1.5px solid #D8EEFF;
+  background:#F8FAFC;
+  border:1.5px solid #E2E8F0;
   border-radius:16px;
   color:#0B2247;
   display:flex;
@@ -494,7 +494,7 @@ html[dir="rtl"] .drawer-group-label::after{
 }
 .drawer-nav-item:hover{
   border-color:#009CFF;
-  background:#EAF6FF;
+  background:#EFF6FF;
   transform:translateY(-2px);
 }
 .drawer-nav-item.active{
@@ -561,12 +561,10 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   font-size:11.5px;
   color:var(--muted);
 }
-
 .drawer-lang-box{
-  margin:6px 0 8px;
-  padding:12px;
-  background:#EAF6FF;
-  border:1.5px solid #CFE8FC;
+  padding:14px;
+  background:#F8FAFC;
+  border:1.5px solid #E2E8F0;
   border-radius:18px;
   display:grid;
   gap:10px;
@@ -584,8 +582,8 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   min-width:0;
 }
 .drawer-lang-icon{
-  width:34px;
-  height:34px;
+  width:36px;
+  height:36px;
   border-radius:11px;
   background:#FFFFFF;
   border:1.5px solid #BAE6FD;
@@ -595,13 +593,13 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   flex-shrink:0;
 }
 .drawer-lang-title{
-  font-size:13px;
+  font-size:13.5px;
   font-weight:800;
   color:#0B2247;
   line-height:1.25;
 }
 .drawer-lang-sub{
-  font-size:11px;
+  font-size:11.5px;
   color:var(--muted);
 }
 .drawer-lang-switch{
@@ -610,11 +608,11 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   gap:7px;
   padding:4px;
   background:#FFFFFF;
-  border:1px solid #CFE8FC;
+  border:1px solid #E2E8F0;
   border-radius:14px;
 }
 .drawer-lang-btn{
-  min-height:40px;
+  min-height:42px;
   padding:7px 10px;
   border-radius:11px;
   background:transparent;
@@ -633,26 +631,197 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   border-color:#0088E8;
   color:#FFFFFF;
 }
-
-.drawer-footer{
-  border-top:1.5px solid #D8EEFF;
-  padding-top:12px;
-  display:grid;
-  gap:9px;
-}
 .drawer-music-box{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:8px;
-  padding:10px 12px;
-  background:#EAF6FF;
-  border:1.5px solid #CFE8FC;
+  padding:12px 14px;
+  background:#F8FAFC;
+  border:1.5px solid #E2E8F0;
   border-radius:16px;
 }
 .drawer-music-box.playing{
   border-color:#00C875;
   background:#E6FFF3;
+}
+.settings-apps-grid{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:10px;
+  margin-top:10px;
+}
+@media(min-width:600px){
+  .settings-apps-grid{grid-template-columns:1fr 1fr}
+}
+
+/* ========= الوضع الليلي (Dark Mode Override اختياري من الإعدادات) ========= */
+html[data-theme="dark"]{
+  --bg:#080F1E;
+  --sky-top:#080F1E;
+  --sky-mid:#0D172B;
+  --sky-bottom:#111E36;
+  --surface:#13203A;
+  --surface-2:#1A2947;
+  --surface-3:#223456;
+  --glass-bg:rgba(19,32,58,0.96);
+  --glass-bg-soft:rgba(19,32,58,0.92);
+  --glass-bg-strong:#13203A;
+  --glass-card:#13203A;
+  --glass-option:#1A2947;
+  --border:#25385A;
+  --border-strong:#314873;
+  --glass-highlight:0 6px 0 #050914, 0 14px 28px rgba(0,0,0,0.45);
+  --text:#F1F5F9;
+  --muted:#94A3B8;
+}
+html[data-theme="dark"] body{
+  background:linear-gradient(180deg, #070D1A 0%, #0D1628 52%, #111D35 100%) fixed;
+  color:#F1F5F9;
+}
+html[data-theme="dark"] .site-header{
+  background:rgba(13,22,40,0.96);
+  border-bottom-color:#25385A;
+  box-shadow:0 8px 26px rgba(0,0,0,0.45);
+}
+html[data-theme="dark"] .brand-wordmark{
+  background:linear-gradient(110deg,#F8FAFC 0%,#38BDF8 55%,#F8FAFC 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+}
+html[data-theme="dark"] .top-nav{background:#1A2947;border-color:#2B4068}
+html[data-theme="dark"] .nav-text-btn{color:#CBD5E1}
+html[data-theme="dark"] .nav-text-btn:hover{background:#23365B;color:#FFFFFF}
+html[data-theme="dark"] .nav-text-btn.active{color:#0B2247}
+html[data-theme="dark"] .icon-pill-btn{
+  background:#1A2947;
+  border-color:#2B4068;
+  color:#E2E8F0;
+}
+html[data-theme="dark"] .icon-pill-btn:hover{background:#23365B;color:#FFFFFF}
+html[data-theme="dark"] .discovery-toolbar,
+html[data-theme="dark"] .all-games-header,
+html[data-theme="dark"] .player-topbar,
+html[data-theme="dark"] .info-panel,
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .profile-card,
+html[data-theme="dark"] .modal-box,
+html[data-theme="dark"] .home-ad-card,
+html[data-theme="dark"] .settings-hero-card,
+html[data-theme="dark"] .settings-section-card,
+html[data-theme="dark"] .portal-card,
+html[data-theme="dark"] .game-tile{
+  background:#13203A!important;
+  border-color:#25385A!important;
+  color:#F1F5F9!important;
+  box-shadow:0 5px 0 #091020, 0 12px 24px rgba(0,0,0,0.38)!important;
+}
+html[data-theme="dark"] .poki-tile{
+  border-color:#2B4068;
+  box-shadow:0 6px 0 #091020, 0 12px 24px rgba(0,0,0,0.45);
+}
+html[data-theme="dark"] .search-input,
+html[data-theme="dark"] .sort-select,
+html[data-theme="dark"] .cat-tab,
+html[data-theme="dark"] .player-btn,
+html[data-theme="dark"] .ghost-action-btn,
+html[data-theme="dark"] .scroll-arrow-btn,
+html[data-theme="dark"] .section-view-all-btn,
+html[data-theme="dark"] .all-games-count-line,
+html[data-theme="dark"] .drawer-nav-item,
+html[data-theme="dark"] .drawer-lang-box,
+html[data-theme="dark"] .drawer-music-box,
+html[data-theme="dark"] .drawer-lang-switch,
+html[data-theme="dark"] .drawer-nav-icon,
+html[data-theme="dark"] .drawer-lang-icon,
+html[data-theme="dark"] .auth-field,
+html[data-theme="dark"] .mp-shell input,
+html[data-theme="dark"] .mp-shell select,
+html[data-theme="dark"] .mp-shell .secondary,
+html[data-theme="dark"] .modal-box .secondary,
+html[data-theme="dark"] .auth-box .secondary,
+html[data-theme="dark"] .rank-trigger-btn,
+html[data-theme="dark"] .roster-row,
+html[data-theme="dark"] .stat-cell,
+html[data-theme="dark"] .tier-row,
+html[data-theme="dark"] .history-item,
+html[data-theme="dark"] .verify-banner{
+  background:#1A2947!important;
+  border-color:#2C4169!important;
+  color:#F1F5F9!important;
+}
+html[data-theme="dark"] .cat-tab.active,
+html[data-theme="dark"] .dock-btn.active{
+  background:#FFD426!important;
+  color:#0B2247!important;
+  border-color:#F59E0B!important;
+}
+html[data-theme="dark"] .drawer-lang-btn.active{
+  background:#009CFF!important;
+  color:#FFFFFF!important;
+  border-color:#0088E8!important;
+}
+html[data-theme="dark"] .drawer-nav-item.active{
+  background:#23365B!important;
+  border-color:#FFD426!important;
+}
+html[data-theme="dark"] .section-title,
+html[data-theme="dark"] .section-head h2,
+html[data-theme="dark"] .pagination-status,
+html[data-theme="dark"] .site-footer,
+html[data-theme="dark"] .all-games-title,
+html[data-theme="dark"] .portal-card-title,
+html[data-theme="dark"] .player-title,
+html[data-theme="dark"] .settings-hero-title,
+html[data-theme="dark"] .drawer-nav-title,
+html[data-theme="dark"] .drawer-lang-title,
+html[data-theme="dark"] .game-tile-name,
+html[data-theme="dark"] .card h2,
+html[data-theme="dark"] .modal-box h2,
+html[data-theme="dark"] .modal-box h3,
+html[data-theme="dark"] .player-name,
+html[data-theme="dark"] .compat-val,
+html[data-theme="dark"] .rank-title-line{
+  color:#F1F5F9!important;
+  text-shadow:none;
+}
+html[data-theme="dark"] .section-count{
+  background:rgba(56,189,248,0.16);
+  color:#7DD3FC;
+}
+html[data-theme="dark"] .info-panel p,
+html[data-theme="dark"] .modal-box p,
+html[data-theme="dark"] .compat-key,
+html[data-theme="dark"] .portal-card-meta,
+html[data-theme="dark"] .all-games-subtitle,
+html[data-theme="dark"] .player-subtitle,
+html[data-theme="dark"] .settings-hero-sub,
+html[data-theme="dark"] .drawer-nav-sub,
+html[data-theme="dark"] .drawer-lang-sub,
+html[data-theme="dark"] .game-tile-players,
+html[data-theme="dark"] .small,
+html[data-theme="dark"] .sort-label,
+html[data-theme="dark"] .search-input::placeholder{
+  color:#94A3B8!important;
+}
+html[data-theme="dark"] .mobile-glass-dock{
+  background:rgba(13,22,40,0.97);
+  border-color:#2B4068;
+  box-shadow:0 14px 34px rgba(0,0,0,0.55);
+}
+html[data-theme="dark"] .dock-btn{color:#94A3B8}
+html[data-theme="dark"] .dock-btn:hover{background:#1A2947;color:#FFFFFF}
+html[data-theme="dark"] .site-footer{border-top-color:#25385A}
+html[data-theme="dark"] .site-footer-links a{
+  background:#1A2947;
+  border-color:#2C4169;
+  color:#F1F5F9;
+  box-shadow:0 4px 0 #091020;
+}
+html[data-theme="dark"] .section-empty-note{
+  background:#13203A;
+  border-color:#2C4169;
+  color:#94A3B8;
 }
 
 .page-shell{
@@ -1159,13 +1328,13 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   margin:0;
   font-size:19px;
   font-weight:900;
-  color:#FFFFFF;
-  text-shadow:0 2px 8px rgba(0, 54, 112, 0.25);
+  color:#0B2247;
 }
 .section-count{
   font-size:12px;
-  background:rgba(255,255,255,0.22);
-  color:#FFFFFF;
+  background:#EAF6FF;
+  border:1px solid #BAE6FD;
+  color:#0088E8;
   padding:2px 9px;
   border-radius:999px;
   font-weight:800;
@@ -1199,14 +1368,14 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   scroll-snap-type:x proximity;
   padding:4px 2px 12px;
   scrollbar-width:thin;
-  scrollbar-color:rgba(255,255,255,0.45) transparent;
+  scrollbar-color:rgba(15,23,42,0.22) transparent;
 }
 @media(max-width:480px){
   .games-carousel{min-height:208px;gap:10px}
 }
 .games-carousel::-webkit-scrollbar{height:6px}
 .games-carousel::-webkit-scrollbar-thumb{
-  background:rgba(255,255,255,0.45);
+  background:rgba(15,23,42,0.22);
   border-radius:99px;
 }
 
@@ -1406,7 +1575,7 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 .pagination-status{
   font-size:13px;
   font-weight:700;
-  color:#FFFFFF;
+  color:var(--muted);
   font-variant-numeric:tabular-nums;
 }
 .load-more-btn{
@@ -1599,16 +1768,28 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
 }
 .player-exit-fs{
   position:absolute;
-  top:12px;
-  inset-inline-end:12px;
-  z-index:20;
-  padding:8px 14px;
-  background:#FFFFFF;
+  top:10px;
+  left:10px;
+  right:auto!important;
+  direction:ltr;
+  z-index:980;
+  height:32px;
+  padding:4px 8px 4px 6px;
+  background:rgba(255,255,255,0.96);
   color:#0B2247;
-  border:1.5px solid #BAE6FD;
+  border:1.5px solid rgba(186,230,253,0.95);
   border-radius:999px;
-  font-size:12.5px;
-  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  box-shadow:0 4px 12px rgba(0,28,64,0.28);
+  transition:transform .16s ease, background-color .16s ease;
+}
+.player-exit-fs:hover{
+  background:#FFFFFF;
+  border-color:#009CFF;
+  transform:scale(1.06);
 }
 .game-iframe{
   width:100%;
@@ -1942,8 +2123,8 @@ html[dir="ltr"] .drawer-nav-item.active > span:last-child{
   margin:14px 2px 8px;
   text-align:start;
 }
-.section-head h2{margin:0;font-size:17px;font-weight:900;color:#FFFFFF;text-shadow:0 2px 6px rgba(0,56,118,0.22)}
-.section-head span{font-size:12px;font-weight:700;color:rgba(255,255,255,0.9)}
+.section-head h2{margin:0;font-size:17px;font-weight:900;color:#0B2247}
+.section-head span{font-size:12px;font-weight:700;color:var(--muted)}
 
 .games-grid{
   display:grid;
@@ -2286,10 +2467,10 @@ html.android-app #authScreen .card{
 }
 
 .site-footer{
-  border-top:1px solid rgba(255,255,255,0.28);
+  border-top:1px solid #E2E8F0;
   padding:24px 16px 34px;
   text-align:center;
-  color:#FFFFFF;
+  color:var(--muted);
   font-size:12.5px;
   font-weight:700;
   display:grid;
@@ -2475,169 +2656,19 @@ html.android-app #authScreen .card{
         </svg>
         <span id="headerAdminNotifyLabel" class="hide-xs">إشعارات Android</span>
       </button>
+      <button id="headerSettingsBtn" class="icon-pill-btn header-settings-btn" type="button" aria-label="الإعدادات" title="الإعدادات">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span id="headerSettingsLabel" class="hide-xs">الإعدادات</span>
+      </button>
       <button id="headerAccountBtn" class="account-cta-btn" type="button">تسجيل الدخول</button>
     </div>
   </div>
 </header>
 
 <audio id="bgMusic" preload="none" playsinline></audio>
-
-<!-- ========= القائمة الجانبية المنزلقة (☰) بقسمين فقط ========= -->
-<div id="drawerBackdrop" class="drawer-backdrop" hidden>
-  <aside class="sidebar-drawer" role="dialog" aria-modal="true" aria-label="ZUNVORA Navigation">
-    <div>
-      <div class="drawer-top">
-        <div style="display:flex;align-items:center;gap:10px">
-          <svg class="brand-svg-emblem" style="width:32px;height:32px" viewBox="0 0 64 64" aria-hidden="true">
-            <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0c0f24" stroke="#22d3ee" stroke-width="2.5"/>
-            <path d="M20 22h24L22 42h22" fill="none" stroke="url(#zvGradPrimary)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-          <div>
-            <div class="brand-wordmark" style="font-size:20px">ZUNVORA</div>
-            <div class="drawer-tagline">YOUR WORLD OF GAMES</div>
-          </div>
-        </div>
-        <button id="drawerCloseBtn" class="drawer-close" type="button" aria-label="Close">✕</button>
-      </div>
-
-      <!-- أقسام القائمة الرئيسية المنظمة بتصميم زجاجي -->
-      <div id="drawerGroupNav" class="drawer-group-label">الأقسام الرئيسية</div>
-      <div class="drawer-nav">
-        <button id="drawerOnlineBtn" class="drawer-nav-item active" type="button">
-          <div class="drawer-nav-main">
-            <div class="drawer-nav-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="6" width="20" height="12" rx="4"></rect>
-                <path d="M6 12h4"></path>
-                <path d="M8 10v4"></path>
-                <circle cx="15" cy="11" r="1"></circle>
-                <circle cx="17" cy="13" r="1"></circle>
-              </svg>
-            </div>
-            <div>
-              <div class="drawer-nav-title">ONLINE GAMES</div>
-              <div id="drawerOnlineSub" class="drawer-nav-sub">اكتشف والعب أونلاين فورًا</div>
-            </div>
-          </div>
-          <span>›</span>
-        </button>
-
-        <button id="drawerAllBtn" class="drawer-nav-item" type="button">
-          <div class="drawer-nav-main">
-            <div class="drawer-nav-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
-              </svg>
-            </div>
-            <div>
-              <div class="drawer-nav-title">ALL GAMES</div>
-              <div id="drawerAllSub" class="drawer-nav-sub">تصفح مكتبة الألعاب الكاملة</div>
-            </div>
-          </div>
-          <span>›</span>
-        </button>
-
-        <button id="drawerMultiBtn" class="drawer-nav-item" type="button">
-          <div class="drawer-nav-main">
-            <div class="drawer-nav-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-            </div>
-            <div>
-              <div class="drawer-nav-title">MULTIPLAYER</div>
-              <div id="drawerMultiSub" class="drawer-nav-sub">ألعاب جماعية مع الأصدقاء</div>
-            </div>
-          </div>
-          <span>›</span>
-        </button>
-
-        <a id="drawerPrivacyLink" class="drawer-nav-item" href="/privacy.html" style="text-decoration:none">
-          <div class="drawer-nav-main">
-            <div class="drawer-nav-icon">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              </svg>
-            </div>
-            <div>
-              <div id="drawerPrivacyTitle" class="drawer-nav-title">الخصوصية والأحكام</div>
-              <div id="drawerPrivacySub" class="drawer-nav-sub">سياسة الخصوصية واتفاقية الاستخدام</div>
-            </div>
-          </div>
-          <span>›</span>
-        </a>
-
-        <button id="drawerAdminNotifyBtn" class="drawer-nav-item" type="button" hidden>
-          <div class="drawer-nav-main">
-            <div class="drawer-nav-icon" style="color:var(--sky)">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-              </svg>
-            </div>
-            <div>
-              <div id="drawerAdminNotifyTitle" class="drawer-nav-title">إشعارات Android</div>
-              <div id="drawerAdminNotifySub" class="drawer-nav-sub">لوحة إرسال إشعارات APK فقط</div>
-            </div>
-          </div>
-          <span>›</span>
-        </button>
-      </div>
-
-      <div id="drawerGroupPrefs" class="drawer-group-label">اللغة والتخصيص</div>
-      <section class="drawer-lang-box" aria-labelledby="drawerLangTitle">
-        <div class="drawer-lang-head">
-          <div class="drawer-lang-meta">
-            <div class="drawer-lang-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <div>
-              <div id="drawerLangTitle" class="drawer-lang-title">اللغة / Language</div>
-              <div id="drawerLangSub" class="drawer-lang-sub">تبديل لغة الموقع والاتجاه</div>
-            </div>
-          </div>
-        </div>
-        <div class="drawer-lang-switch" role="group" aria-label="Language selection">
-          <button id="drawerLangArBtn" class="drawer-lang-btn active" type="button">العربية (RTL)</button>
-          <button id="drawerLangEnBtn" class="drawer-lang-btn" type="button">English (LTR)</button>
-        </div>
-      </section>
-    </div>
-
-    <div class="drawer-footer">
-      <div id="drawerGroupPlatforms" class="drawer-group-label" style="margin-top:0">الصوت والنسخ</div>
-      <div class="drawer-music-box">
-        <div style="min-width:0;text-align:start">
-          <div style="font-size:12px;font-weight:800;color:#0B2247;direction:ltr;text-align:left">Egzod - Royalty</div>
-          <div id="musicStatusText" style="font-size:11px;color:var(--muted)">موسيقى الخلفية</div>
-        </div>
-        <button id="drawerMusicBtn" class="icon-pill-btn" type="button">مفتوح</button>
-      </div>
-
-      <div id="apkCard">
-        <a id="apkInstallLink" class="apk-btn apk-install-btn" href="/download-apk.html">تثبيت نسخة التطبيق (APK)</a>
-      </div>
-
-      <div id="iosCard">
-        <a id="iosInstallLink" class="apk-btn ios-install-btn" href="/download-ios.html">تثبيت نسخة الآيفون (iOS)</a>
-      </div>
-
-      <div id="websiteVisitCard" hidden>
-        <button id="visitWebsiteBtn" class="apk-btn website-visit-btn" type="button">الدخول على الموقع</button>
-      </div>
-    </div>
-  </aside>
-</div>
 
 <!-- ========= المحتوى الرئيسي ========= -->
 <main class="page-shell">
@@ -2776,7 +2807,15 @@ html.android-app #authScreen .card{
     </div>
 
     <div id="playerStageShell" class="player-stage-shell landscape">
-      <button id="playerExitFsBtn" class="player-exit-fs" type="button" hidden>✕ إنهاء ملء الشاشة</button>
+      <button id="playerExitFsBtn" class="player-exit-fs" type="button" hidden aria-label="Exit Fullscreen" title="Exit Fullscreen">
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        <svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true">
+          <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0c0f24" stroke="#22d3ee" stroke-width="3"/>
+          <path d="M20 22h24L22 42h22" fill="none" stroke="#22d3ee" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
       <iframe
         id="gameEmbedFrame"
         class="game-iframe"
@@ -3008,6 +3047,187 @@ html.android-app #authScreen .card{
     </section>
   </section>
 
+  <!-- 4. صفحة الإعدادات المستقلة الكاملة -->
+  <section id="settingsView" class="settings-page" hidden aria-label="Settings">
+    <div class="settings-hero-card">
+      <div class="settings-hero-title-wrap">
+        <svg class="brand-svg-emblem" style="width:36px;height:36px" viewBox="0 0 64 64" aria-hidden="true">
+          <polygon points="32,3 59,17.5 59,46.5 32,61 5,46.5 5,17.5" fill="#0c0f24" stroke="#22d3ee" stroke-width="2.5"/>
+          <path d="M20 22h24L22 42h22" fill="none" stroke="url(#zvGradPrimary)" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <h2 id="settingsPageTitle" class="settings-hero-title">الإعدادات</h2>
+          <p id="settingsPageSub" class="settings-hero-sub">المظهر، اللغة، الصوت، والأقسام السريعة</p>
+        </div>
+      </div>
+      <button id="settingsBackBtn" class="player-btn" type="button">← العودة إلى الألعاب</button>
+    </div>
+
+    <div class="settings-section-card">
+      <div id="drawerGroupPrefs" class="settings-group-label">المظهر واللغة</div>
+      <div class="settings-grid-two">
+        <section class="drawer-lang-box" aria-labelledby="settingsThemeTitle">
+          <div class="drawer-lang-head">
+            <div class="drawer-lang-meta">
+              <div class="drawer-lang-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+                </svg>
+              </div>
+              <div>
+                <div id="settingsThemeTitle" class="drawer-lang-title">مظهر الموقع</div>
+                <div id="settingsThemeSub" class="drawer-lang-sub">الوضع الأبيض هو الوضع الأساسي</div>
+              </div>
+            </div>
+          </div>
+          <div class="drawer-lang-switch" role="group" aria-label="Theme selection">
+            <button id="themeLightBtn" class="drawer-lang-btn active" type="button">☀️ الوضع الأبيض</button>
+            <button id="themeDarkBtn" class="drawer-lang-btn" type="button">🌙 الوضع الليلي</button>
+          </div>
+        </section>
+
+        <section class="drawer-lang-box" aria-labelledby="drawerLangTitle">
+          <div class="drawer-lang-head">
+            <div class="drawer-lang-meta">
+              <div class="drawer-lang-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" y1="12" x2="22" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg>
+              </div>
+              <div>
+                <div id="drawerLangTitle" class="drawer-lang-title">اللغة / Language</div>
+                <div id="drawerLangSub" class="drawer-lang-sub">تبديل لغة الموقع والاتجاه</div>
+              </div>
+            </div>
+          </div>
+          <div class="drawer-lang-switch" role="group" aria-label="Language selection">
+            <button id="drawerLangArBtn" class="drawer-lang-btn active" type="button">العربية (RTL)</button>
+            <button id="drawerLangEnBtn" class="drawer-lang-btn" type="button">English (LTR)</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div class="settings-section-card">
+      <div id="drawerGroupNav" class="settings-group-label">الأقسام الرئيسية</div>
+      <div class="settings-nav-grid">
+        <button id="drawerOnlineBtn" class="drawer-nav-item active" type="button">
+          <div class="drawer-nav-main">
+            <div class="drawer-nav-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="4"></rect>
+                <path d="M6 12h4"></path>
+                <path d="M8 10v4"></path>
+                <circle cx="15" cy="11" r="1"></circle>
+                <circle cx="17" cy="13" r="1"></circle>
+              </svg>
+            </div>
+            <div>
+              <div class="drawer-nav-title">ONLINE GAMES</div>
+              <div id="drawerOnlineSub" class="drawer-nav-sub">اكتشف والعب أونلاين فورًا</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <button id="drawerAllBtn" class="drawer-nav-item" type="button">
+          <div class="drawer-nav-main">
+            <div class="drawer-nav-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+                <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+                <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+              </svg>
+            </div>
+            <div>
+              <div class="drawer-nav-title">ALL GAMES</div>
+              <div id="drawerAllSub" class="drawer-nav-sub">تصفح مكتبة الألعاب الكاملة</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <button id="drawerMultiBtn" class="drawer-nav-item" type="button">
+          <div class="drawer-nav-main">
+            <div class="drawer-nav-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <div>
+              <div class="drawer-nav-title">MULTIPLAYER</div>
+              <div id="drawerMultiSub" class="drawer-nav-sub">ألعاب جماعية مع الأصدقاء</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+
+        <a id="drawerPrivacyLink" class="drawer-nav-item" href="/privacy.html" style="text-decoration:none">
+          <div class="drawer-nav-main">
+            <div class="drawer-nav-icon">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <div>
+              <div id="drawerPrivacyTitle" class="drawer-nav-title">الخصوصية والأحكام</div>
+              <div id="drawerPrivacySub" class="drawer-nav-sub">سياسة الخصوصية واتفاقية الاستخدام</div>
+            </div>
+          </div>
+          <span>›</span>
+        </a>
+
+        <button id="drawerAdminNotifyBtn" class="drawer-nav-item" type="button" hidden>
+          <div class="drawer-nav-main">
+            <div class="drawer-nav-icon" style="color:var(--sky)">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+              </svg>
+            </div>
+            <div>
+              <div id="drawerAdminNotifyTitle" class="drawer-nav-title">إشعارات Android</div>
+              <div id="drawerAdminNotifySub" class="drawer-nav-sub">لوحة إرسال إشعارات APK فقط</div>
+            </div>
+          </div>
+          <span>›</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="settings-section-card">
+      <div id="drawerGroupPlatforms" class="settings-group-label">الصوت والنسخ</div>
+      <div class="drawer-music-box">
+        <div style="min-width:0;text-align:start">
+          <div style="font-size:12.5px;font-weight:800;color:var(--text);direction:ltr;text-align:left">Egzod - Royalty</div>
+          <div id="musicStatusText" style="font-size:11.5px;color:var(--muted)">موسيقى الخلفية</div>
+        </div>
+        <button id="drawerMusicBtn" class="icon-pill-btn" type="button">مفتوح</button>
+      </div>
+
+      <div class="settings-apps-grid">
+        <div id="apkCard">
+          <a id="apkInstallLink" class="apk-btn apk-install-btn" href="/download-apk.html">تثبيت نسخة التطبيق (APK)</a>
+        </div>
+
+        <div id="iosCard">
+          <a id="iosInstallLink" class="apk-btn ios-install-btn" href="/download-ios.html">تثبيت نسخة الآيفون (iOS)</a>
+        </div>
+      </div>
+
+      <div id="websiteVisitCard" hidden style="margin-top:10px">
+        <button id="visitWebsiteBtn" class="apk-btn website-visit-btn" type="button">الدخول على الموقع</button>
+      </div>
+    </div>
+  </section>
+
   <noscript>
     <section class="card" style="text-align:start;margin-top:20px" aria-label="ZUNVORA Overview">
       <h2>ZUNVORA — منصة ألعاب المتصفح والألعاب الجماعية</h2>
@@ -3050,12 +3270,11 @@ html.android-app #authScreen .card{
     <span id="dockMultiLabel">جماعي</span>
   </button>
   <button id="dockMenuBtn" class="dock-btn" type="button">
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-      <line x1="3" y1="6" x2="21" y2="6"></line>
-      <line x1="3" y1="12" x2="21" y2="12"></line>
-      <line x1="3" y1="18" x2="21" y2="18"></line>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3"></circle>
+      <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
     </svg>
-    <span id="dockMenuLabel">القائمة</span>
+    <span id="dockMenuLabel">الإعدادات</span>
   </button>
 </nav>
 
@@ -3464,27 +3683,75 @@ const PROVIDERS = {
   },
   itch_io: {
     id: "itch_io",
-    name: "itch.io HTML5",
-    status: "ready",
-    adsPolicy: "pending_review",
-    embeddingPermission: "creator_permission_required",
+    name: "itch.io",
+    status: "active",
+    adsPolicy: "no_ads",
+    embeddingPermission: "allowed_free_with_attribution",
     licenseType: "attribution_required",
     whiteLabelBrandAllowed: false,
     hideProviderLinkAllowed: false,
     homepage: "https://itch.io/",
-    notes: "Connector ready for creator-approved HTML5 embeds."
+    notes: "Open HTML5 creator games on itch.io."
+  },
+  gamezop: {
+    id: "gamezop",
+    name: "Gamezop",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_partner_feed",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://www.gamezop.com/",
+    notes: "Official Gamezop HTML5 casual & arcade game catalog."
+  },
+  gamesnacks: {
+    id: "gamesnacks",
+    name: "GameSnacks",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_partner_feed",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://gamesnacks.com/",
+    notes: "Official GameSnacks lightweight HTML5 games."
+  },
+  github: {
+    id: "github",
+    name: "GitHub",
+    status: "active",
+    adsPolicy: "no_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://github.com/",
+    notes: "Open-source HTML5 web games hosted on GitHub Pages."
+  },
+  js13kgames: {
+    id: "js13kgames",
+    name: "js13kGames",
+    status: "active",
+    adsPolicy: "no_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://js13kgames.com/",
+    notes: "Award-winning 13KB JavaScript & HTML5 competition games."
   },
   game_distribution: {
     id: "game_distribution",
     name: "GameDistribution",
-    status: "ready",
+    status: "active",
     adsPolicy: "contains_ads",
-    embeddingPermission: "requires_publisher_account",
+    embeddingPermission: "allowed_partner_feed",
     licenseType: "partner_revenue_share",
     whiteLabelBrandAllowed: false,
     hideProviderLinkAllowed: false,
     homepage: "https://gamedistribution.com/",
-    notes: "Connector ready for approved publisher accounts."
+    notes: "Official GameDistribution partner HTML5 catalog."
   }
 };
 
@@ -5078,12 +5345,18 @@ const I18N = {
     drawerLangTitle: "اللغة / Language",
     drawerLangSub: "تبديل لغة الموقع والاتجاه",
     drawerGroupNav: "الأقسام الرئيسية",
-    drawerGroupPrefs: "اللغة والتخصيص",
+    drawerGroupPrefs: "المظهر واللغة",
     drawerGroupPlatforms: "الصوت والنسخ",
+    settingsTitle: "الإعدادات",
+    settingsSub: "المظهر، اللغة، الصوت، والأقسام السريعة",
+    themeTitle: "مظهر الموقع",
+    themeSub: "الوضع الأبيض هو الوضع الأساسي",
+    themeLightBtn: "☀️ الوضع الأبيض",
+    themeDarkBtn: "🌙 الوضع الليلي",
     dockOnline: "الألعاب",
     dockAll: "الكل",
     dockMulti: "جماعي",
-    dockMenu: "القائمة",
+    dockMenu: "الإعدادات",
     signInHeader: "تسجيل الدخول",
     drawerOnlineSub: "اكتشف والعب أونلاين فورًا",
     drawerAllSub: "تصفح مكتبة الألعاب الكاملة",
@@ -5281,12 +5554,18 @@ const I18N = {
     drawerLangTitle: "Language / اللغة",
     drawerLangSub: "Switch interface language & direction",
     drawerGroupNav: "Navigation",
-    drawerGroupPrefs: "Language & Theme",
+    drawerGroupPrefs: "Appearance & Language",
     drawerGroupPlatforms: "Audio & Apps",
+    settingsTitle: "Settings",
+    settingsSub: "Theme, language, sound & quick sections",
+    themeTitle: "Appearance",
+    themeSub: "White mode is default, dark mode optional",
+    themeLightBtn: "☀️ Light Mode",
+    themeDarkBtn: "🌙 Dark Mode",
     dockOnline: "Online",
     dockAll: "All Games",
     dockMulti: "Multiplayer",
-    dockMenu: "Menu",
+    dockMenu: "Settings",
     signInHeader: "Sign In",
     drawerOnlineSub: "Browse & play games instantly",
     drawerAllSub: "Explore the full game library",
@@ -5477,6 +5756,34 @@ const I18N = {
   }
 };
 
+const THEME_KEY = "zunvora_theme";
+let currentTheme = "light";
+try{
+  const savedTheme = localStorage.getItem(THEME_KEY);
+  if(savedTheme === "dark" || savedTheme === "light") currentTheme = savedTheme;
+}catch(_){}
+
+function applyTheme(){
+  const isDark = currentTheme === "dark";
+  if(isDark){
+    document.documentElement.setAttribute("data-theme", "dark");
+  }else{
+    document.documentElement.removeAttribute("data-theme");
+  }
+  const meta = document.getElementById("themeColorMeta");
+  if(meta) meta.setAttribute("content", isDark ? "#080F1E" : "#FFFFFF");
+  $("themeLightBtn")?.classList.toggle("active", !isDark);
+  $("themeDarkBtn")?.classList.toggle("active", isDark);
+}
+
+function setSiteTheme(nextTheme){
+  currentTheme = nextTheme === "dark" ? "dark" : "light";
+  try{
+    localStorage.setItem(THEME_KEY, currentTheme);
+  }catch(_){}
+  applyTheme();
+}
+
 let currentLang = "ar";
 try{
   const savedLang = localStorage.getItem(LANG_KEY);
@@ -5486,7 +5793,7 @@ try{
 const t = key => (I18N[currentLang] && I18N[currentLang][key]) || I18N.ar[key] || key;
 
 /* حالة التنقل في المنصة */
-let activeSection = "online"; // "online" | "all" | "multiplayer" | "player"
+let activeSection = "online"; // "online" | "all" | "multiplayer" | "settings" | "player"
 let activeCategory = "all";
 let activeSort = "featured"; // "featured" | "newest" | "name_asc" | "most_played"
 let searchQuery = "";
@@ -5836,38 +6143,14 @@ const unlockMusicOnGesture = e => {
 window.addEventListener("pointerdown", unlockMusicOnGesture, { passive: true });
 window.addEventListener("keydown", unlockMusicOnGesture, { passive: true });
 
-/* ========= القائمة الجانبية المنزلقة والتنقل السريع الفوري ========= */
-let lastDrawerFocusEl = null;
-
+/* ========= صفحة الإعدادات الكاملة والتنقل السريع الفوري ========= */
 function openDrawer(){
-  if(!$("drawerBackdrop").hidden) return;
-  lastDrawerFocusEl = document.activeElement instanceof HTMLElement ? document.activeElement : ($("dockMenuBtn") || $("brandHomeLink"));
-  $("drawerBackdrop").hidden = false;
-  $("dockMenuBtn")?.setAttribute("aria-expanded", "true");
-  document.body.style.overflow = "hidden";
-  syncMobileGlassDock();
-  requestAnimationFrame(() => $("drawerCloseBtn")?.focus?.({ preventScroll: true }));
+  setActivePortalSection("settings");
 }
 
 function closeDrawer(){
-  const wasOpen = !$("drawerBackdrop").hidden;
-  $("drawerBackdrop").hidden = true;
-  $("dockMenuBtn")?.setAttribute("aria-expanded", "false");
-  if(!isPseudoFullscreen){
-    document.body.style.overflow = "";
-  }
-  syncMobileGlassDock();
-  if(wasOpen){
-    const returnFocus = lastDrawerFocusEl && lastDrawerFocusEl.isConnected ? lastDrawerFocusEl : ($("dockMenuBtn") || $("brandHomeLink"));
-    lastDrawerFocusEl = null;
-    requestAnimationFrame(() => returnFocus?.focus?.({ preventScroll: true }));
-  }
+  // لم تعد هناك قائمة جانبية — تم استبدالها بصفحة إعدادات مستقلة
 }
-
-$("drawerCloseBtn").onclick = closeDrawer;
-$("drawerBackdrop").onclick = e => {
-  if(e.target === $("drawerBackdrop")) closeDrawer();
-};
 
 function syncMobileGlassDock(){
   const dock = $("mobileGlassDock");
@@ -5879,13 +6162,12 @@ function syncMobileGlassDock(){
     !$("dialogBackdrop")?.hidden;
   const hideDock = activeSection === "player" || (activeSection === "multiplayer" && currentScreen === "game") || Boolean(isPseudoFullscreen) || modalOpen;
   dock.hidden = hideDock;
-  const drawerOpen = !$("drawerBackdrop")?.hidden;
   const onlineHighlighted = activeSection === "online" || (activeSection === "player" && lastCatalogReturnSection === "online");
   const allHighlighted = activeSection === "all" || (activeSection === "player" && lastCatalogReturnSection === "all");
-  $("dockOnlineBtn")?.classList.toggle("active", onlineHighlighted && !drawerOpen);
-  $("dockAllBtn")?.classList.toggle("active", allHighlighted && !drawerOpen);
-  $("dockMultiBtn")?.classList.toggle("active", activeSection === "multiplayer" && !drawerOpen);
-  $("dockMenuBtn")?.classList.toggle("active", drawerOpen);
+  $("dockOnlineBtn")?.classList.toggle("active", onlineHighlighted);
+  $("dockAllBtn")?.classList.toggle("active", allHighlighted);
+  $("dockMultiBtn")?.classList.toggle("active", activeSection === "multiplayer");
+  $("dockMenuBtn")?.classList.toggle("active", activeSection === "settings");
 }
 
 let lastOnlineCatalogRenderKey = "";
@@ -5923,15 +6205,17 @@ function setActivePortalSection(section, options = {}){
   $("allGamesView").hidden = section !== "all";
   $("gamePlayerView").hidden = section !== "player";
   $("multiplayerView").hidden = section !== "multiplayer";
+  if($("settingsView")) $("settingsView").hidden = section !== "settings";
 
   const onlineHighlighted = section === "online" || (section === "player" && lastCatalogReturnSection === "online");
   const allHighlighted = section === "all" || (section === "player" && lastCatalogReturnSection === "all");
   $("topNavOnlineBtn").classList.toggle("active", onlineHighlighted);
   $("topNavAllBtn").classList.toggle("active", allHighlighted);
   $("topNavMultiBtn").classList.toggle("active", section === "multiplayer");
-  $("drawerOnlineBtn").classList.toggle("active", onlineHighlighted);
-  $("drawerAllBtn").classList.toggle("active", allHighlighted);
-  $("drawerMultiBtn").classList.toggle("active", section === "multiplayer");
+  $("headerSettingsBtn")?.classList.toggle("active", section === "settings");
+  $("drawerOnlineBtn")?.classList.toggle("active", onlineHighlighted);
+  $("drawerAllBtn")?.classList.toggle("active", allHighlighted);
+  $("drawerMultiBtn")?.classList.toggle("active", section === "multiplayer");
   syncMobileGlassDock();
 
   if(section === "online"){
@@ -5947,6 +6231,8 @@ function setActivePortalSection(section, options = {}){
     ensureExternalCatalogsHydrated();
     renderHtml5MultiplayerSlot();
     renderGamesGrid();
+  }else if(section === "settings"){
+    applyTheme();
   }
 
   syncHomeAdSlot(section);
@@ -5958,7 +6244,7 @@ function setActivePortalSection(section, options = {}){
   if(!options.skipHash){
     const targetHash = section === "online"
       ? "#online-games"
-      : (section === "all" ? "#all-games" : (section === "multiplayer" ? "#multiplayer" : ""));
+      : (section === "all" ? "#all-games" : (section === "multiplayer" ? "#multiplayer" : (section === "settings" ? "#settings" : "")));
     if(targetHash && window.location.hash !== targetHash){
       history.replaceState(null, "", targetHash);
     }
@@ -6102,7 +6388,11 @@ $("drawerMultiBtn").onclick = () => {
 $("dockOnlineBtn")?.addEventListener("click", () => setActivePortalSection("online"));
 $("dockAllBtn")?.addEventListener("click", () => setActivePortalSection("all"));
 $("dockMultiBtn")?.addEventListener("click", () => setActivePortalSection("multiplayer"));
-$("dockMenuBtn")?.addEventListener("click", () => openDrawer());
+$("dockMenuBtn")?.addEventListener("click", () => setActivePortalSection("settings"));
+$("headerSettingsBtn")?.addEventListener("click", () => setActivePortalSection(activeSection === "settings" ? lastCatalogReturnSection : "settings"));
+$("settingsBackBtn")?.addEventListener("click", () => setActivePortalSection(lastCatalogReturnSection));
+$("themeLightBtn")?.addEventListener("click", () => setSiteTheme("light"));
+$("themeDarkBtn")?.addEventListener("click", () => setSiteTheme("dark"));
 $("mpToOnlineBtn").onclick = () => setActivePortalSection("online");
 
 /* ========= عرض بوابة ONLINE GAMES والصفوف الأفقية والبحث ========= */
@@ -7477,10 +7767,26 @@ function applyLanguage(){
   $("mpSectionDesc").textContent = t("mpDesc");
   $("html5MultiHeading").textContent = t("html5MultiTitle");
 
+  if($("headerSettingsLabel")) $("headerSettingsLabel").textContent = t("settingsTitle");
+  if($("headerSettingsBtn")){
+    $("headerSettingsBtn").setAttribute("aria-label", t("settingsTitle"));
+    $("headerSettingsBtn").setAttribute("title", t("settingsTitle"));
+  }
+  if($("settingsPageTitle")) $("settingsPageTitle").textContent = t("settingsTitle");
+  if($("settingsPageSub")) $("settingsPageSub").textContent = t("settingsSub");
+  if($("settingsBackBtn")) $("settingsBackBtn").textContent = t("backToGames");
+  if($("settingsThemeTitle")) $("settingsThemeTitle").textContent = t("themeTitle");
+  if($("settingsThemeSub")) $("settingsThemeSub").textContent = t("themeSub");
+  if($("themeLightBtn")) $("themeLightBtn").textContent = t("themeLightBtn");
+  if($("themeDarkBtn")) $("themeDarkBtn").textContent = t("themeDarkBtn");
+
   $("playerBackBtn").textContent = t("backToGames");
   $("playerStartBtn").textContent = "▶ " + t("playBtn");
   $("playerFullscreenBtn").textContent = t("fullscreenBtn");
-  $("playerExitFsBtn").textContent = t("exitFsBtn");
+  if($("playerExitFsBtn")){
+    $("playerExitFsBtn").setAttribute("aria-label", t("exitFsBtn"));
+    $("playerExitFsBtn").setAttribute("title", t("exitFsBtn"));
+  }
 
   if(auth) auth.languageCode = currentLang;
 
@@ -10007,10 +10313,6 @@ async function changeAccount(){
 
 /* دعم زر الرجوع في Android WebView والمتصفح */
 window.__xoHandleBack = function(){
-  if(!$("drawerBackdrop").hidden){
-    closeDrawer();
-    return true;
-  }
   if(isPseudoFullscreen || document.fullscreenElement){
     exitFullscreenMode();
     return true;
@@ -10036,7 +10338,7 @@ window.__xoHandleBack = function(){
     closeDialog(false);
     return true;
   }
-  if(activeSection === "player"){
+  if(activeSection === "player" || activeSection === "settings"){
     setActivePortalSection(lastCatalogReturnSection);
     return true;
   }
@@ -10057,10 +10359,6 @@ window.__xoHandleBack = function(){
 
 document.addEventListener("keydown", e => {
   if(e.key !== "Escape") return;
-  if($("drawerBackdrop") && !$("drawerBackdrop").hidden){
-    closeDrawer();
-    return;
-  }
   if(isPseudoFullscreen || document.fullscreenElement){
     exitFullscreenMode();
     return;
@@ -10683,6 +10981,10 @@ function routeFromHash(){
     $("gameSearchInput").value = qParam;
   }
   const h = window.location.hash || "";
+  if(h === "#settings"){
+    setActivePortalSection("settings", { skipHash: true });
+    return;
+  }
   if(h === "#multiplayer"){
     setActivePortalSection("multiplayer", { skipHash: true });
     return;
@@ -10709,6 +11011,7 @@ function routeFromHash(){
 
 window.addEventListener("hashchange", routeFromHash);
 
+applyTheme();
 applyLanguage();
 routeFromHash();
 updateDynamicSeoMeta();
