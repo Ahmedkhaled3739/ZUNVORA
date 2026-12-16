@@ -2779,6 +2779,7 @@ html.android-app #authScreen .card{
         id="gameEmbedFrame"
         class="game-iframe"
         title="Game Player"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-orientation-lock allow-modals"
         allow="autoplay; fullscreen; gamepad; encrypted-media; clipboard-write"
         allowfullscreen
         hidden
@@ -3482,18 +3483,6 @@ const PROVIDERS = {
     hideProviderLinkAllowed: false,
     homepage: "https://gamedistribution.com/",
     notes: "Connector ready for approved publisher accounts."
-  },
-  gamepix: {
-    id: "gamepix",
-    name: "GamePix",
-    status: "ready",
-    adsPolicy: "pending_review",
-    embeddingPermission: "requires_partner_verification",
-    licenseType: "partner_revenue_share",
-    whiteLabelBrandAllowed: false,
-    hideProviderLinkAllowed: false,
-    homepage: "https://www.gamepix.com/",
-    notes: "Connector ready for partner-verified GamePix HTML5 embeds."
   }
 };
 
@@ -4426,39 +4415,39 @@ const CATALOG_GAMES_RAW = [
     maxPlayers: 1
   },
   {
-    id: "famobi-om-nom-run",
-    title: "Om Nom Run",
-    titleAr: "أوم نوم ران (Om Nom Run)",
-    description: "Run alongside Om Nom in his famous street adventure, dodging obstacles, dashing across tracks, and collecting coins.",
-    descriptionAr: "انطلق مع أوم نوم في سباق الشوارع الشهير، تفادَ الحواجز واقفز عبر المسارات واجمع العملات الذهبية!",
-    slug: "om-nom-run",
-    image: "https://img.cdn.famobi.com/portal/html5games/images/tmp/OmNomRunTeaser.jpg",
-    thumb: "https://img.cdn.famobi.com/portal/html5games/images/tmp/180/OmNomRunTeaser.jpg",
-    icon: "https://img.cdn.famobi.com/portal/html5games/images/tmp/180/OmNomRunTeaser.jpg",
-    providerId: "famobi",
-    provider: "Famobi",
-    developerName: "Famobi",
-    providerGameId: "om-nom-run",
-    gameURL: "https://play.famobi.com/om-nom-run",
-    embedURL: "https://play.famobi.com/om-nom-run",
-    category: ["Action", "Arcade", "Adventure"],
-    tags: ["Runner", "Endless", "Om Nom", "Dash", "Famobi"],
+    id: "playgama-hill-climber",
+    title: "Hill Climber",
+    titleAr: "تسلق التلال (Hill Climber)",
+    description: "Drive up steep hills, balance over bumpy terrain, upgrade your vehicle, and master endless off-road tracks directly in your browser.",
+    descriptionAr: "قد سيارتك على المنحدرات والهضاب الصعبة، حافظ على توازنك، وطوّر مركبتك لمواصلة السباق بلا توقف!",
+    slug: "hill-climber",
+    image: "https://static.playgama.com/p-img/pg/hill-climber/big_preview/84430a8e8b944dfe824abf4a23cd9942_og.jpg",
+    thumb: "https://static.playgama.com/p-img/pg/hill-climber/big_preview/84430a8e8b944dfe824abf4a23cd9942_og.jpg",
+    icon: "https://static.playgama.com/p-img/pg/hill-climber/big_preview/84430a8e8b944dfe824abf4a23cd9942_og.jpg",
+    providerId: "playgama",
+    provider: "Playgama",
+    developerName: "Playgama",
+    providerGameId: "hill-climber",
+    gameURL: "https://playgama.com/game/hill-climber",
+    embedURL: "https://playgama.com/export/game/hill-climber?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
+    category: ["Racing", "Arcade", "Action"],
+    tags: ["Hill Climb", "Racing", "Driving", "Off-Road", "Playgama"],
     supportedLanguages: ["English"],
     mobileReady: true,
     platforms: ["Android", "iOS", "Desktop"],
-    screenOrientation: "any",
-    aspectRatio: 1,
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
     gameType: "single",
     requiresInternet: true,
     inAppPurchases: false,
     adsStatus: "contains_ads",
-    embeddingPermission: "allowed_partner_feed",
-    licenseType: "partner_feed",
+    embeddingPermission: "allowed_partner_clid",
+    licenseType: "partner_revenue_share",
     whiteLabelBrandAllowed: false,
     hideProviderLinkAllowed: false,
     requiredLegalNotice: "",
     attributionText: "",
-    attributionUrl: "https://play.famobi.com/om-nom-run",
+    attributionUrl: "https://playgama.com/game/hill-climber",
     isFeatured: true,
     isNew: true,
     isPopular: true,
@@ -4930,15 +4919,9 @@ async function hydrateIdevGamesCatalog(skipSync = false){
 }
 
 function ensureExternalCatalogsHydrated(){
-  if(popularCatalogLoaded && famobiCatalogLoaded && idevCatalogLoaded) return Promise.resolve();
+  if(popularCatalogLoaded) return Promise.resolve();
   if(externalCatalogsHydrationPromise) return externalCatalogsHydrationPromise;
-  externalCatalogsHydrationPromise = Promise.allSettled([
-    hydratePopularGamesCatalog(true),
-    hydrateFamobiGamesCatalog(true),
-    hydrateIdevGamesCatalog(true)
-  ]).then(() => {
-    syncHydratedCatalogViews();
-  });
+  externalCatalogsHydrationPromise = hydratePopularGamesCatalog(false);
   return externalCatalogsHydrationPromise;
 }
 
@@ -6604,7 +6587,7 @@ function renderPokiShowcaseMosaic(hideMosaic){
     "playgama-moto-x3m",
     "playgama-subway-metro-runner",
     "playgama-jungle-temple-escape",
-    "famobi-om-nom-run",
+    "playgama-football-legends",
     "playgama-geometry-dash",
     "playgama-snow-rider-3d",
     "playgama-basketball-stars",
@@ -6954,7 +6937,7 @@ function startEmbeddedIframe(){
       title: t("embedErrorTitle"),
       msg: t("embedErrorOffline"),
       showPlay: true,
-      showExternal: true
+      showExternal: false
     });
     return;
   }
@@ -6986,7 +6969,7 @@ function startEmbeddedIframe(){
       title: t("embedErrorTitle"),
       msg: t("embedErrorBlocked"),
       showPlay: true,
-      showExternal: true
+      showExternal: false
     });
   };
 
@@ -6997,10 +6980,10 @@ function startEmbeddedIframe(){
         title: t("embedErrorTitle"),
         msg: t("embedErrorBlocked"),
         showPlay: true,
-        showExternal: true
+        showExternal: false
       });
     }
-  }, 15000);
+  }, 20000);
 
   frame.title = game.attributionText || gameDisplayTitle(game);
   frame.src = game.embedURL;

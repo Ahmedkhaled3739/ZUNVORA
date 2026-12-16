@@ -72,7 +72,7 @@ if (fs.existsSync(path.join(root, 'app', 'src', 'main'))) {
   }
   const androidAssetsDir = path.join(androidWwwDir, 'assets');
   fs.mkdirSync(androidAssetsDir, { recursive: true });
-  for (const androidCatalog of ['zunvora-theme.mp3', 'catalog-idev.json', 'catalog-famobi.json', 'catalog-popular.json']) {
+  for (const androidCatalog of ['zunvora-theme.mp3', 'catalog-popular.json']) {
     const catalogSrc = path.join(distAssetsDir, androidCatalog);
     if (fs.existsSync(catalogSrc)) {
       fs.copyFileSync(catalogSrc, path.join(androidAssetsDir, androidCatalog));
