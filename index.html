@@ -1754,17 +1754,40 @@ html[data-theme="dark"] .section-empty-note{
   max-width:460px;
   max-height:76dvh;
 }
+.player-stage-shell:fullscreen,
+.player-stage-shell:-webkit-full-screen,
 .player-stage-shell.pseudo-fullscreen{
   position:fixed!important;
   inset:0!important;
   width:100vw!important;
-  height:100vh!important;
+  height:100dvh!important;
   max-width:none!important;
   max-height:none!important;
   aspect-ratio:auto!important;
   border-radius:0!important;
   border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  margin:0!important;
+  padding:0!important;
+  background:#000000!important;
   z-index:950!important;
+}
+.player-stage-shell::backdrop,
+.player-stage-shell::-webkit-backdrop{
+  background:#000000!important;
+}
+.player-stage-shell:fullscreen .game-iframe,
+.player-stage-shell:-webkit-full-screen .game-iframe,
+.player-stage-shell.pseudo-fullscreen .game-iframe{
+  width:100%!important;
+  height:100%!important;
+  border:0!important;
+  outline:0!important;
+  background:#000000!important;
+}
+body.fs-lock{
+  overflow:hidden!important;
 }
 .player-exit-fs{
   position:absolute;
@@ -4725,6 +4748,88 @@ const CATALOG_GAMES_RAW = [
     maxPlayers: 1
   },
   {
+    id: "zunvora-hexgl",
+    title: "HexGL 3D",
+    titleAr: "سباق الفضاء ثلاثي الأبعاد (HexGL 3D)",
+    description: "Iconic high-speed 3D WebGL anti-gravity futuristic racing—pilot your craft across skyscrapers, hit speed pads, manage shields, and chase lap records directly on ZUNVORA.",
+    descriptionAr: "لعبة سباقات مستقبلية ثلاثية الأبعاد بمركبات مضادة للجاذبية بسرعة فائقة، ومؤثرات WebGL وصوتيات حماسية تعمل مباشرة من سيرفر ZUNVORA بدون أي شركات وسيطة.",
+    slug: "hexgl-3d",
+    image: "/games/hexgl/css/bg.jpg",
+    thumb: "/games/hexgl/icon_256.png",
+    icon: "/games/hexgl/icon_256.png",
+    providerId: "zunvora",
+    provider: "ZUNVORA",
+    developerName: "Thibaut Despoulain (BKcore) · MIT",
+    providerGameId: "hexgl",
+    gameURL: "/games/hexgl/index.html",
+    embedURL: "/games/hexgl/index.html",
+    category: ["Racing", "Action", "Arcade"],
+    tags: ["HexGL", "3D", "WebGL", "Racing", "Sci-Fi", "Spaceship", "Self-Hosted", "سباق", "ثلاثي الأبعاد"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "single",
+    requiresInternet: false,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    requiredLegalNotice: "",
+    attributionText: "HexGL 3D (MIT Open Source) — Hosted on ZUNVORA",
+    attributionUrl: "/games/hexgl/LICENSE",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 1795000002,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "zunvora-ashworth-station",
+    title: "Ashworth Station",
+    titleAr: "محطة أشوورث: رعب وبقاء 3D (Ashworth Station)",
+    description: "Full 3D WebGL first-person zombie survival shooter—hold the underground subway platform across 15 escalating waves with dynamic weapons, reloading, and mobile + mouse controls.",
+    descriptionAr: "لعبة تصويب وبقاء 3D من منظور الشخص الأول داخل محطة مترو؛ واجه 15 موجة متصاعدة من الزومبي مع أسلحة وذخيرة وتحكم كامل للهاتف والكمبيوتر مباشرة من سيرفر ZUNVORA.",
+    slug: "ashworth-station",
+    image: "/games/ashworth-station/og-image.jpg",
+    thumb: "/games/ashworth-station/og-image.jpg",
+    icon: "/games/ashworth-station/og-image.jpg",
+    providerId: "zunvora",
+    provider: "ZUNVORA",
+    developerName: "AUAggy · MIT",
+    providerGameId: "ashworth-station",
+    gameURL: "/games/ashworth-station/index.html",
+    embedURL: "/games/ashworth-station/index.html",
+    category: ["Action", "Adventure", "Strategy"],
+    tags: ["Ashworth Station", "FPS", "3D", "WebGL", "Zombie", "Survival", "Shooter", "Self-Hosted", "تصويب", "رعب", "أكشن"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "single",
+    requiresInternet: false,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    requiredLegalNotice: "",
+    attributionText: "Ashworth Station (MIT Open Source) — Hosted on ZUNVORA",
+    attributionUrl: "/games/ashworth-station/LICENSE",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 1795000001,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
     id: "playgama-commando-force-2",
     title: "Commando Force 2",
     titleAr: "كوماندو فورس 2 (Commando Force 2)",
@@ -7088,6 +7193,8 @@ function renderPokiShowcaseMosaic(hideMosaic){
   }
 
   const preferredIds = [
+    "zunvora-hexgl",
+    "zunvora-ashworth-station",
     "playgama-commando-force-2",
     "playgama-warfare-1942",
     "playgama-obby-1-speed-keyboard-escape",
@@ -7430,6 +7537,7 @@ function exitFullscreenMode(){
   }
   isPseudoFullscreen = false;
   $("playerStageShell").classList.remove("pseudo-fullscreen");
+  document.body.classList.remove("fs-lock");
   $("playerExitFsBtn").hidden = true;
   syncMobileGlassDock();
 }
@@ -7469,7 +7577,7 @@ function startEmbeddedIframe(){
   const game = activePortalGame;
   if(!game || !game.embedURL) return;
 
-  if(!navigator.onLine){
+  if(!navigator.onLine && game.requiresInternet !== false){
     $("gameEmbedFrame").hidden = true;
     showStageOverlay({
       loading: false,
@@ -7700,6 +7808,7 @@ $("playerFullscreenBtn").onclick = async () => {
   try{
     if(stage.requestFullscreen){
       await stage.requestFullscreen();
+      document.body.classList.add("fs-lock");
       $("playerExitFsBtn").hidden = false;
       syncMobileGlassDock();
       return;
@@ -7708,12 +7817,15 @@ $("playerFullscreenBtn").onclick = async () => {
   // بديل ملء الشاشة المضمون على الهواتف وiOS وWebView
   isPseudoFullscreen = !isPseudoFullscreen;
   stage.classList.toggle("pseudo-fullscreen", isPseudoFullscreen);
+  document.body.classList.toggle("fs-lock", isPseudoFullscreen);
   $("playerExitFsBtn").hidden = !isPseudoFullscreen;
   syncMobileGlassDock();
 };
 $("playerExitFsBtn").onclick = exitFullscreenMode;
 document.addEventListener("fullscreenchange", () => {
-  if(!document.fullscreenElement && !isPseudoFullscreen){
+  const active = Boolean(document.fullscreenElement) || isPseudoFullscreen;
+  document.body.classList.toggle("fs-lock", active);
+  if(!active){
     $("playerExitFsBtn").hidden = true;
   }
   syncMobileGlassDock();

@@ -398,7 +398,47 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const route = STATIC_ROUTES.get(reqUrl.pathname);
+    const GAMES_MIME_TYPES = {
+      '.html': { type: 'text/html; charset=utf-8', cache: 'no-cache', binary: false, compressible: true },
+      '.js': { type: 'application/javascript; charset=utf-8', cache: 'public, max-age=604800', binary: false, compressible: true },
+      '.mjs': { type: 'application/javascript; charset=utf-8', cache: 'public, max-age=604800', binary: false, compressible: true },
+      '.css': { type: 'text/css; charset=utf-8', cache: 'public, max-age=604800', binary: false, compressible: true },
+      '.json': { type: 'application/json; charset=utf-8', cache: 'public, max-age=604800', binary: false, compressible: true },
+      '.svg': { type: 'image/svg+xml; charset=utf-8', cache: 'public, max-age=31536000, immutable', binary: false, compressible: true },
+      '.png': { type: 'image/png', cache: 'public, max-age=31536000, immutable', binary: true },
+      '.jpg': { type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true },
+      '.jpeg': { type: 'image/jpeg', cache: 'public, max-age=31536000, immutable', binary: true },
+      '.webp': { type: 'image/webp', cache: 'public, max-age=31536000, immutable', binary: true },
+      '.ogg': { type: 'audio/ogg', cache: 'public, max-age=31536000, immutable', binary: true },
+      '.mp3': { type: 'audio/mpeg', cache: 'public, max-age=31536000, immutable', binary: true },
+      '.wav': { type: 'audio/wav', cache: 'public, max-age=31536000, immutable', binary: true },
+      '.woff': { type: 'font/woff', cache: 'public, max-age=31536000, immutable', binary: true },
+      '.woff2': { type: 'font/woff2', cache: 'public, max-age=31536000, immutable', binary: true },
+      '.ttf': { type: 'font/ttf', cache: 'public, max-age=31536000, immutable', binary: true },
+      '.eot': { type: 'application/vnd.ms-fontobject', cache: 'public, max-age=31536000, immutable', binary: true },
+      '.wasm': { type: 'application/wasm', cache: 'public, max-age=31536000, immutable', binary: true },
+    };
+
+    let route = STATIC_ROUTES.get(reqUrl.pathname);
+    let dynamicFilePath = null;
+
+    if (!route && reqUrl.pathname.startsWith('/games/')) {
+      const cleanRel = decodeURIComponent(reqUrl.pathname).replace(/^\/+/, '');
+      const normalizedRel = reqUrl.pathname.endsWith('/') ? cleanRel + 'index.html' : cleanRel;
+      let candidatePath = resolveStaticPath(normalizedRel);
+      if (candidatePath && fs.statSync(candidatePath).isDirectory()) {
+        candidatePath = path.join(candidatePath, 'index.html');
+      }
+      if (candidatePath && fs.existsSync(candidatePath) && fs.statSync(candidatePath).isFile()) {
+        const ext = path.extname(candidatePath).toLowerCase();
+        const meta = GAMES_MIME_TYPES[ext];
+        if (meta) {
+          route = { file: normalizedRel, ...meta };
+          dynamicFilePath = candidatePath;
+        }
+      }
+    }
+
     if (!route) {
       const notFoundPath = resolveStaticPath('404.html');
       if (notFoundPath) {
@@ -417,7 +457,7 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    const filePath = resolveStaticPath(route.file) || (route.fallbackFile ? resolveStaticPath(route.fallbackFile) : null);
+    const filePath = dynamicFilePath || resolveStaticPath(route.file) || (route.fallbackFile ? resolveStaticPath(route.fallbackFile) : null);
     if (!filePath) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('404 Not Found');

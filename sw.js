@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zunvora-pwa-v18';
+const CACHE_NAME = 'zunvora-pwa-v19';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -77,7 +77,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  if (url.pathname.startsWith('/assets/icons/')) {
+  if (url.pathname.startsWith('/assets/icons/') || url.pathname.startsWith('/games/')) {
     event.respondWith(
       caches.match(req).then(cached => {
         if (cached) return cached;

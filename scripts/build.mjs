@@ -58,6 +58,25 @@ if (fs.existsSync(iconsSrcDir)) {
   }
 }
 
+function copyDirRecursive(srcDir, destDir) {
+  fs.mkdirSync(destDir, { recursive: true });
+  for (const entry of fs.readdirSync(srcDir, { withFileTypes: true })) {
+    if (entry.name.startsWith('.') && entry.name !== '.well-known') continue;
+    const srcPath = path.join(srcDir, entry.name);
+    const destPath = path.join(destDir, entry.name);
+    if (entry.isDirectory()) {
+      copyDirRecursive(srcPath, destPath);
+    } else if (entry.isFile()) {
+      fs.copyFileSync(srcPath, destPath);
+    }
+  }
+}
+
+const gamesSrcDir = path.join(root, 'games');
+if (fs.existsSync(gamesSrcDir)) {
+  copyDirRecursive(gamesSrcDir, path.join(distDir, 'games'));
+}
+
 // Keep APK bundled web assets lean (< 2.5 MB uncompressed)
 // so the compiled APK remains under 25 MiB and can also be served directly from Cloudflare Pages.
 const androidWwwDir = path.join(root, 'app', 'src', 'main', 'assets', 'www');
@@ -98,6 +117,9 @@ if (fs.existsSync(webMirrorDir)) {
     if (fs.existsSync(src)) {
       fs.copyFileSync(src, path.join(webMirrorDir, file));
     }
+  }
+  if (fs.existsSync(gamesSrcDir)) {
+    copyDirRecursive(gamesSrcDir, path.join(webMirrorDir, 'games'));
   }
 }
 
