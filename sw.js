@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zunvora-pwa-v16';
+const CACHE_NAME = 'zunvora-pwa-v17';
 const STATIC_ASSETS = [
   '/',
   '/index.html',

@@ -4725,6 +4725,88 @@ const CATALOG_GAMES_RAW = [
     maxPlayers: 1
   },
   {
+    id: "playgama-obby-1-speed-keyboard-escape",
+    title: "Obby: +1 Speed Keyboard Escape",
+    titleAr: "أوبي: +1 سرعة هروب الكيبورد (Obby)",
+    description: "Run and jump through a colorful candy obby world, gain +1 speed with every step, overcome obstacles, and race to the finish directly in your browser.",
+    descriptionAr: "اجرِ واقفز عبر عالم الحلوى والتحديات، واكسب +1 سرعة مع كل خطوة وتفادَ العقبات للوصول إلى خط النهاية مباشرة من المتصفح.",
+    slug: "obby-1-speed-keyboard-escape",
+    image: "https://static.playgama.com/p-img/pg/preview/41cee513f18f4aacb23d62e9c345f6b9_og.jpg",
+    thumb: "https://static.playgama.com/p-img/pg/preview/41cee513f18f4aacb23d62e9c345f6b9?width=448",
+    icon: "https://static.playgama.com/p-img/pg/preview/41cee513f18f4aacb23d62e9c345f6b9?width=448",
+    providerId: "playgama",
+    provider: "Playgama",
+    developerName: "Serbull",
+    providerGameId: "obby-1-speed-keyboard-escape",
+    gameURL: "https://playgama.com/game/obby-1-speed-keyboard-escape",
+    embedURL: "https://playgama.com/export/game/obby-1-speed-keyboard-escape?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
+    category: ["Action", "Adventure", "Arcade", "Casual"],
+    tags: ["Obby", "Parkour", "Speed", "Keyboard", "Escape", "3D", "Playgama", "أوبي", "باركور"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "contains_ads",
+    embeddingPermission: "allowed_partner_clid",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: "",
+    attributionUrl: "https://playgama.com/game/obby-1-speed-keyboard-escape",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 1790000002,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "playgama-turballio",
+    title: "Turball.io",
+    titleAr: "توربول: كرة السيارات (Turball.io)",
+    description: "Compete in fast-paced rocket-powered 3D car soccer matches online—boost, dribble, aerial shot, and score goals across competitive arenas.",
+    descriptionAr: "تنافس في مباريات كرة قدم بالسيارات الصاروخية ثلاثية الأبعاد أونلاين؛ انطلق بالتيربو وسدّد الأهداف داخل الساحات التنافسية.",
+    slug: "turballio",
+    image: "https://static.playgama.com/p-img/pg/preview/2536901617964bfdb8abcc115d9bbe90_og.jpg",
+    thumb: "https://static.playgama.com/p-img/pg/preview/2536901617964bfdb8abcc115d9bbe90?width=448",
+    icon: "https://static.playgama.com/p-img/pg/preview/2536901617964bfdb8abcc115d9bbe90?width=448",
+    providerId: "playgama",
+    provider: "Playgama",
+    developerName: "Era54",
+    providerGameId: "turballio",
+    gameURL: "https://playgama.com/game/turballio",
+    embedURL: "https://playgama.com/export/game/turballio?clid=p_b0d86e57-5949-4c59-90e0-679238786302",
+    category: ["Sports", "Racing", "Action", "Arcade"],
+    tags: ["Turball.io", "Car Soccer", "Soccer", "Racing", "3D", ".io", "Playgama", "كرة سيارات"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "single",
+    requiresInternet: true,
+    inAppPurchases: false,
+    adsStatus: "contains_ads",
+    embeddingPermission: "allowed_partner_clid",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    requiredLegalNotice: "",
+    attributionText: "",
+    attributionUrl: "https://playgama.com/game/turballio",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 1790000001,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
     id: "xo",
     title: "Classic XO",
     titleAr: "إكس أو XO",
@@ -6784,7 +6866,7 @@ function renderPaginationControls(barEl, totalCount, visibleCount, onLoadMore){
   const shown = Math.min(visibleCount, totalCount);
   const status = document.createElement("div");
   status.className = "pagination-status";
-  status.textContent = t("showingPrefix") + " " + shown.toLocaleString() + " " + t("ofLabel") + " " + totalCount.toLocaleString();
+  status.textContent = t("showingPrefix") + " " + shown.toLocaleString("en-US") + " " + t("ofLabel") + " " + totalCount.toLocaleString("en-US");
 
   const btn = document.createElement("button");
   btn.type = "button";
@@ -6811,7 +6893,7 @@ function buildCarouselSection(titleAr, titleEn, games, catIdForViewAll = "all", 
   h2.textContent = currentLang === "ar" ? titleAr : titleEn;
   const cnt = document.createElement("span");
   cnt.className = "section-count";
-  cnt.textContent = "(" + games.length.toLocaleString() + ")";
+  cnt.textContent = "(" + games.length.toLocaleString("en-US") + ")";
   titleWrap.appendChild(h2);
   titleWrap.appendChild(cnt);
 
@@ -6924,6 +7006,8 @@ function renderPokiShowcaseMosaic(hideMosaic){
   }
 
   const preferredIds = [
+    "playgama-obby-1-speed-keyboard-escape",
+    "playgama-turballio",
     "playgama-hill-climber",
     "playgama-moto-x3m",
     "playgama-subway-metro-runner",
@@ -6936,9 +7020,7 @@ function renderPokiShowcaseMosaic(hideMosaic){
     "gp-funny-shooter-2",
     "gp-stickman-warriors",
     "gp-mr-racer-car-racing",
-    "playgama-block-blast",
-    "playgama-soccer-random",
-    "playgama-basket-random"
+    "playgama-block-blast"
   ];
   const byId = new Map(CATALOG_GAMES.map(g => [g.id, g]));
   const picked = [];
@@ -7040,7 +7122,7 @@ function renderOnlineGamesCatalog(options = {}){
     resultsWrap.hidden = false;
     rowsWrap.hidden = true;
     $("searchResultsTitle").textContent = t("searchResultsTitle");
-    $("searchResultsCount").textContent = "(" + filtered.length.toLocaleString() + ")";
+    $("searchResultsCount").textContent = "(" + filtered.length.toLocaleString("en-US") + ")";
     $("resetSearchFilterBtn").textContent = t("resetFilter");
 
     const grid = $("searchResultsGrid");
@@ -7122,7 +7204,7 @@ function renderOnlineGamesCatalog(options = {}){
       const existing = existingByCat.get(s.catId);
       if(existing){
         const cntEl = existing.querySelector(".section-count");
-        if(cntEl) cntEl.textContent = "(" + s.list.length.toLocaleString() + ")";
+        if(cntEl) cntEl.textContent = "(" + s.list.length.toLocaleString("en-US") + ")";
         if(existing._mountCards){
           const track = existing.querySelector(".games-carousel");
           existing._mountCards = () => {
@@ -7175,9 +7257,9 @@ function renderAllGamesCatalog(){
     : sortedBase.filter(g => matchesSearchAndCategory(g, allGamesCategory, allGamesSearch));
 
   $("allGamesTotalCount").textContent =
-    filtered.length.toLocaleString() + " " + t("allGamesCountSuffix") +
+    filtered.length.toLocaleString("en-US") + " " + t("allGamesCountSuffix") +
     (filtered.length !== CATALOG_GAMES.length
-      ? (" (" + t("ofLabel") + " " + CATALOG_GAMES.length.toLocaleString() + ")")
+      ? (" (" + t("ofLabel") + " " + CATALOG_GAMES.length.toLocaleString("en-US") + ")")
       : "");
 
   const frag = document.createDocumentFragment();
