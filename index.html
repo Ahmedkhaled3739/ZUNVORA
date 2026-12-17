@@ -2727,6 +2727,7 @@ html.android-app #authScreen .card{
 
       <div id="categoryTabs" class="category-tabs" role="tablist" aria-label="Game categories">
         <button type="button" class="cat-tab active" role="tab" aria-selected="true" data-cat-id="all">جميع الألعاب</button>
+        <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="ZUNVORA">ألعاب ZUNVORA</button>
         <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Featured">المميزة</button>
         <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="Popular">الألعاب الشائعة</button>
         <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat-id="New">الألعاب الجديدة</button>
@@ -3655,6 +3656,30 @@ const PROVIDERS = {
     hideProviderLinkAllowed: false,
     homepage: "https://www.htmlgames.com/",
     notes: "Classic HTML5 puzzle, mahjong, solitaire, and arcade catalog."
+  },
+  onlinegames_io: {
+    id: "onlinegames_io",
+    name: "OnlineGames.io",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_partner_feed",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://www.onlinegames.io/",
+    notes: "Direct HTML5 & WebGL embeds from OnlineGames.io catalog."
+  },
+  yiv: {
+    id: "yiv",
+    name: "YIV Games",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://www.yiv.com/",
+    notes: "Verified HTTPS mobile-ready HTML5 games from YIV."
   },
   white_label_partner: {
     id: "white_label_partner",
@@ -4830,6 +4855,211 @@ const CATALOG_GAMES_RAW = [
     maxPlayers: 1
   },
   {
+    id: "zunvora-sandboxels",
+    title: "Sandboxels",
+    titleAr: "مختبر العناصر والفيزياء (Sandboxels)",
+    description: "Deep falling-sand chemistry & physics sandbox with 500+ interactive elements, heat simulation, electricity, reactions, explosions, and circuits—hosted directly on ZUNVORA.",
+    descriptionAr: "محاكي فيزياء وكيمياء شهير يضم أكثر من 500 عنصر ومادة متفاعلة مع الحرارة والكهرباء والتفاعلات الكيميائية، يعمل مباشرة من سيرفر ZUNVORA.",
+    slug: "sandboxels",
+    image: "/games/sandboxels/icons/card.png",
+    thumb: "/games/sandboxels/icons/card.png",
+    icon: "/games/sandboxels/icons/android-chrome-192x192.png",
+    providerId: "zunvora",
+    provider: "ZUNVORA",
+    developerName: "R74n · MIT Open Source",
+    providerGameId: "sandboxels",
+    gameURL: "/games/sandboxels/index.html",
+    embedURL: "/games/sandboxels/index.html",
+    category: ["Simulation", "Puzzle", "Casual"],
+    tags: ["Sandboxels", "Physics", "Chemistry", "Sandbox", "Self-Hosted", "محاكاة", "فيزياء"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "single",
+    requiresInternet: false,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    requiredLegalNotice: "",
+    attributionText: "Sandboxels (MIT Open Source) — Hosted on ZUNVORA",
+    attributionUrl: "/games/sandboxels/license.txt",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 1796000005,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "zunvora-outrun-racer",
+    title: "OutRun Arcade Racer",
+    titleAr: "سباق الطريق الكلاسيكي (OutRun Racer)",
+    description: "High-speed pseudo-3D OutRun-style coastal highway arcade racer with hills, sharp curves, rival traffic, dynamic soundtrack, and touch/keyboard steering directly on ZUNVORA.",
+    descriptionAr: "سباق أركيد سريع مستوحى من OutRun عبر الطرق الساحلية والمنحدرات والمنعطفات مع حركة مرور وموسيقى وتحكم لمس وكيبورد مباشر على سيرفر ZUNVORA.",
+    slug: "outrun-arcade-racer",
+    image: "/assets/icons/cover_outrun_racer.jpg",
+    thumb: "/assets/icons/cover_outrun_racer.jpg",
+    icon: "/assets/icons/cover_outrun_racer.jpg",
+    providerId: "zunvora",
+    provider: "ZUNVORA",
+    developerName: "Jake Gordon · MIT Open Source",
+    providerGameId: "outrun-racer",
+    gameURL: "/games/outrun-racer/index.html",
+    embedURL: "/games/outrun-racer/index.html",
+    category: ["Racing", "Arcade", "Action"],
+    tags: ["OutRun", "Racing", "Retro", "Arcade", "Cars", "Self-Hosted", "سباق", "سيارات"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 4 / 3,
+    gameType: "single",
+    requiresInternet: false,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    requiredLegalNotice: "",
+    attributionText: "OutRun Arcade Racer (MIT Open Source) — Hosted on ZUNVORA",
+    attributionUrl: "/games/outrun-racer/index.html",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 1796000004,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "zunvora-underrun",
+    title: "Underrun WebGL",
+    titleAr: "أندر رن: شوتر الخيال العلمي (Underrun)",
+    description: "Critically acclaimed JS13K WebGL twin-stick cyberpunk action shooter—infiltrate infested underground servers, reboot CPU nodes, and battle mechanical swarms directly on ZUNVORA.",
+    descriptionAr: "لعبة أكشن وتصويب WebGL شهيرة في عالم سايبربانك؛ قاتل الأسراب الآلية وأعد تشغيل الخوادم داخل منشأة مظلمة مباشرة من سيرفر ZUNVORA.",
+    slug: "underrun-webgl",
+    image: "/assets/icons/cover_underrun_webgl.jpg",
+    thumb: "/assets/icons/cover_underrun_webgl.jpg",
+    icon: "/assets/icons/cover_underrun_webgl.jpg",
+    providerId: "zunvora",
+    provider: "ZUNVORA",
+    developerName: "Dominic Szablewski (PhobosLab) · MIT",
+    providerGameId: "underrun",
+    gameURL: "/games/underrun/index.html",
+    embedURL: "/games/underrun/index.html",
+    category: ["Action", "Arcade", "Adventure"],
+    tags: ["Underrun", "WebGL", "Shooter", "Sci-Fi", "Action", "Self-Hosted", "أكشن", "تصويب"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "single",
+    requiresInternet: false,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    requiredLegalNotice: "",
+    attributionText: "Underrun (PhobosLab · MIT) — Hosted on ZUNVORA",
+    attributionUrl: "/games/underrun/index.html",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 1796000003,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "zunvora-astray-3d",
+    title: "Astray 3D Maze",
+    titleAr: "متاهة الكرة 3D (Astray Maze)",
+    description: "Three.js + Box2D 3D physics marble labyrinth—navigate dimly lit brick corridors, roll through increasingly complex procedurally generated levels, and escape the maze.",
+    descriptionAr: "لعبة متاهة فيزيائية ثلاثية الأبعاد (Three.js + Box2D) تتحكم فيها بالكرة المعدنية للخروج من متاهات متصاعدة الصعوبة مباشرة على سيرفر ZUNVORA.",
+    slug: "astray-3d-maze",
+    image: "/assets/icons/cover_astray_maze.jpg",
+    thumb: "/assets/icons/cover_astray_maze.jpg",
+    icon: "/assets/icons/cover_astray_maze.jpg",
+    providerId: "zunvora",
+    provider: "ZUNVORA",
+    developerName: "Rye Terrell (wwwtyro) · Public Domain",
+    providerGameId: "astray-3d",
+    gameURL: "/games/astray-3d/index.html",
+    embedURL: "/games/astray-3d/index.html",
+    category: ["Puzzle", "Adventure", "Arcade"],
+    tags: ["Astray", "3D", "Maze", "Physics", "WebGL", "Self-Hosted", "متاهة", "ألغاز"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 16 / 9,
+    gameType: "single",
+    requiresInternet: false,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    requiredLegalNotice: "",
+    attributionText: "Astray 3D (Public Domain) — Hosted on ZUNVORA",
+    attributionUrl: "/games/astray-3d/index.html",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 1796000002,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
+    id: "zunvora-pacman",
+    title: "Pac-Man Classic",
+    titleAr: "باك مان الكلاسيكية (Pac-Man)",
+    description: "Multi-stage arcade Pac-Man with smart ghost pathfinding, power pellets, sound effects, 12 distinct maze stages, and responsive swipe/keyboard controls directly on ZUNVORA.",
+    descriptionAr: "لعبة باك مان الكلاسيكية بـ 12 مرحلة وذكاء اصطناعي للأشباح ومؤثرات صوتية وتحكم بالسحب أو الكيبورد مباشرة من سيرفر ZUNVORA.",
+    slug: "pacman-classic",
+    image: "/assets/icons/cover_pacman_classic.jpg",
+    thumb: "/assets/icons/cover_pacman_classic.jpg",
+    icon: "/assets/icons/cover_pacman_classic.jpg",
+    providerId: "zunvora",
+    provider: "ZUNVORA",
+    developerName: "HaoLe Zheng (MIT Open Source)",
+    providerGameId: "pacman",
+    gameURL: "/games/pacman/index.html",
+    embedURL: "/games/pacman/index.html",
+    category: ["Arcade", "Puzzle", "Casual"],
+    tags: ["Pac-Man", "Arcade", "Retro", "Classic", "Maze", "Self-Hosted", "باك مان", "أركيد"],
+    supportedLanguages: ["English"],
+    mobileReady: true,
+    platforms: ["Android", "iOS", "Desktop"],
+    screenOrientation: "landscape",
+    aspectRatio: 3 / 2,
+    gameType: "single",
+    requiresInternet: false,
+    inAppPurchases: false,
+    adsStatus: "no_ads",
+    embeddingPermission: "first_party",
+    licenseType: "first_party",
+    whiteLabelBrandAllowed: true,
+    hideProviderLinkAllowed: true,
+    requiredLegalNotice: "",
+    attributionText: "Pac-Man Classic (MIT Open Source) — Hosted on ZUNVORA",
+    attributionUrl: "/games/pacman/index.html",
+    isFeatured: true,
+    isNew: true,
+    isPopular: true,
+    releaseOrder: 1796000001,
+    internalGameId: null,
+    maxPlayers: 1
+  },
+  {
     id: "playgama-commando-force-2",
     title: "Commando Force 2",
     titleAr: "كوماندو فورس 2 (Commando Force 2)",
@@ -5514,6 +5744,7 @@ const GAME_BY_ID = Object.fromEntries(GAMES.map(g => [g.id, g]));
 
 const CATEGORY_LABELS = {
   all: { ar: "جميع الألعاب", en: "All Games" },
+  ZUNVORA: { ar: "ألعاب ZUNVORA", en: "ZUNVORA" },
   Featured: { ar: "المميزة", en: "Featured" },
   Popular: { ar: "الألعاب الشائعة", en: "Popular" },
   New: { ar: "الألعاب الجديدة", en: "New Games" },
@@ -5535,6 +5766,7 @@ const CATEGORY_LABELS = {
 
 function matchesCategoryId(game, catId){
   if(catId === "all") return true;
+  if(catId === "ZUNVORA") return game.providerId === "zunvora";
   if(catId === "Featured") return Boolean(game.isFeatured);
   if(catId === "Popular") return Boolean(game.isPopular);
   if(catId === "New") return Boolean(game.isNew);
@@ -5547,14 +5779,15 @@ function matchesCategoryId(game, catId){
 function getDynamicCategoryDefs(){
   if(cachedDynamicCategoryDefs) return cachedDynamicCategoryDefs;
   const orderedIds = [
-    "all", "Featured", "Popular", "New", "Puzzle", "Action", "Adventure",
+    "all", "ZUNVORA", "Featured", "Popular", "New", "Puzzle", "Action", "Adventure",
     "Arcade", "Racing", "Sports", "Cooking", "Casual", "Strategy",
     "Card Games", "Board", "Simulation", "NoAds", "Multiplayer"
   ];
   const presentLower = new Set(["all"]);
-  let hasFeatured = false, hasPopular = false, hasNew = false, hasMp = false, hasNoAds = false;
+  let hasZunvora = false, hasFeatured = false, hasPopular = false, hasNew = false, hasMp = false, hasNoAds = false;
   for(let i = 0; i < CATALOG_GAMES.length; i++){
     const g = CATALOG_GAMES[i];
+    if(g.providerId === "zunvora") hasZunvora = true;
     if(g.isFeatured) hasFeatured = true;
     if(g.isPopular) hasPopular = true;
     if(g.isNew) hasNew = true;
@@ -5575,6 +5808,7 @@ function getDynamicCategoryDefs(){
       if(tags[k]) presentLower.add(String(tags[k]).toLowerCase());
     }
   }
+  if(hasZunvora) presentLower.add("zunvora");
   if(hasFeatured) presentLower.add("featured");
   if(hasPopular) presentLower.add("popular");
   if(hasNew) presentLower.add("new");
@@ -7193,6 +7427,11 @@ function renderPokiShowcaseMosaic(hideMosaic){
   }
 
   const preferredIds = [
+    "zunvora-sandboxels",
+    "zunvora-outrun-racer",
+    "zunvora-underrun",
+    "zunvora-astray-3d",
+    "zunvora-pacman",
     "zunvora-hexgl",
     "zunvora-ashworth-station",
     "playgama-commando-force-2",
@@ -7347,9 +7586,10 @@ function renderOnlineGamesCatalog(options = {}){
   lastDiscoveryRowsKey = rowsKey;
 
   const byCat = new Map();
-  const featured = [], popular = [], newest = [], noAds = [];
+  const zunvoraGames = [], featured = [], popular = [], newest = [], noAds = [];
   for(let i = 0; i < sortedAll.length; i++){
     const g = sortedAll[i];
+    if(g.providerId === "zunvora") zunvoraGames.push(g);
     if(g.isFeatured) featured.push(g);
     if(g.isPopular) popular.push(g);
     if(g.isNew) newest.push(g);
@@ -7365,6 +7605,7 @@ function renderOnlineGamesCatalog(options = {}){
   const getCat = catName => byCat.get(catName.toLowerCase()) || [];
 
   const sections = [
+    { ar: "ألعاب سيرفر ZUNVORA", en: "ZUNVORA Server Games", list: zunvoraGames, catId: "ZUNVORA" },
     { ar: "الألعاب المميزة", en: "Featured Games", list: featured, catId: "Featured" },
     { ar: "الألعاب الشائعة", en: "Popular Games", list: popular, catId: "Popular" },
     { ar: "الألعاب الجديدة", en: "New Games", list: newest, catId: "New" },

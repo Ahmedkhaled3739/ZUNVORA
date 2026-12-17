@@ -1,0 +1,31 @@
+
+/****************************************/
+/* common styles used for v1 through v4 */
+/****************************************/
+
+html, body   { margin: 0; padding: 0; width: 100%; height: 100%; background: #070d18; color: #f8fafc; overflow: hidden; font-family: Arial, Helvetica, sans-serif; display: flex; align-items: center; justify-content: center; touch-action: none; }
+#stats        { display: none !important; }
+#controls     { display: none !important; }
+#instructions { display: none !important; }
+#racer        { position: relative; z-index: 0; width: min(100vw, 133.33dvh); height: min(100dvh, 75vw); margin: 0 auto; border: 0; background: #000; }
+#canvas       { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; display: block; background-color: #72D7EE; }
+#mute         { background-position: 0px 0px; width: 32px; height: 32px; background: url(images/mute.png); display: inline-block; cursor: pointer; position: fixed; top: 10px; right: 12px; z-index: 20; }
+#mute.on      { background-position: -32px 0px; }
+
+#hud                   { position: absolute; z-index: 1; left: 0; right: 0; top: 0; padding: 6px 8px; font-family: Verdana, Geneva, sans-serif; font-size: clamp(10px, 1.8vw, 14px); background-color: rgba(10,18,36,0.58); color: #fff; border-bottom: 1px solid rgba(255,255,255,0.2); box-sizing: border-box; }
+#hud .hud              { background-color: rgba(255,255,255,0.85); color: #0b2247; padding: 3px 7px; border-radius: 6px; margin: 0 4px; transition: background-color 1s; }
+#hud #speed            { float: right; margin-right: 40px; }
+#hud #current_lap_time { float: left; }
+#hud #last_lap_time    { float: left; display: none; }
+#hud #fast_lap_time    { display: inline-block; margin: 0 auto; text-align: center; }
+#hud .value            { color: #0b2247; font-weight: bold; }
+#hud .fastest          { background-color: rgba(255,215,0,0.85); }
+
+#touchControls         { position: fixed; left: 0; right: 0; bottom: 12px; z-index: 30; display: none; justify-content: space-between; padding: 0 14px; pointer-events: none; }
+@media (hover: none) and (pointer: coarse) {
+  #touchControls       { display: flex; }
+}
+.touch-group           { display: flex; gap: 10px; pointer-events: auto; }
+.touch-btn             { width: 58px; height: 52px; border-radius: 14px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(15,23,42,0.72); color: #fff; font-weight: 800; font-size: 16px; display: inline-flex; align-items: center; justify-content: center; user-select: none; -webkit-user-select: none; }
+.touch-btn:active      { background: rgba(0,156,255,0.85); }
+

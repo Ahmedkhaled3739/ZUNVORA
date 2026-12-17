@@ -17,6 +17,7 @@ for (const file of [
   'apk-auth.html',
   '404.html',
   'google9ebdb517060b08b4.html',
+  'e8b4c7a9f2d14e6b8a3c5d7e9f1a2b4c.txt',
   'sitemap.xml',
   'robots.txt',
   '_headers',
@@ -112,7 +113,7 @@ if (fs.existsSync(path.join(root, 'app', 'src', 'main'))) {
 // Keep /web static mirror synchronized for updated app files without touching SEO verification files.
 const webMirrorDir = path.join(root, 'web');
 if (fs.existsSync(webMirrorDir)) {
-  for (const file of ['index.html', 'download-apk.html', 'download-ios.html', 'privacy.html', 'promo-video.html', 'apk-auth.html', '_headers', 'manifest.webmanifest', 'sw.js']) {
+  for (const file of ['index.html', 'download-apk.html', 'download-ios.html', 'privacy.html', 'promo-video.html', 'apk-auth.html', 'e8b4c7a9f2d14e6b8a3c5d7e9f1a2b4c.txt', '_headers', 'manifest.webmanifest', 'sw.js']) {
     const src = path.join(distDir, file);
     if (fs.existsSync(src)) {
       fs.copyFileSync(src, path.join(webMirrorDir, file));
