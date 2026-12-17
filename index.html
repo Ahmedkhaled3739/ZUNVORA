@@ -1409,6 +1409,10 @@ html[data-theme="dark"] .section-empty-note{
 @media(max-width:480px){
   .portal-card{flex:0 0 144px;height:192px;border-radius:17px}
 }
+.games-carousel .portal-card{
+  content-visibility:auto;
+  contain-intrinsic-size:184px 224px;
+}
 .games-results-grid .portal-card{
   flex:none;
   width:100%;
@@ -2312,6 +2316,64 @@ body.fs-lock{
   box-shadow:0 4px 12px rgba(15,23,42,0.16)!important;
 }
 .github-auth-btn:hover{background:#161B22!important}
+.twitter-auth-btn{
+  user-select:none;background:#0F172A!important;color:#FFFFFF!important;border:1.5px solid #334155!important;
+  border-radius:12px!important;font-size:15px!important;font-weight:700!important;height:50px;padding:0 16px!important;
+  width:100%;display:inline-flex!important;align-items:center;justify-content:center;margin:6px 0;
+  box-shadow:0 4px 12px rgba(15,23,42,0.16)!important;
+}
+.twitter-auth-btn:hover{background:#020617!important;border-color:#38BDF8!important}
+.soon-pill{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;
+  background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;margin-inline-start:6px;
+}
+.broadcast-banner{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 15px;margin-bottom:14px;border-radius:18px;
+  background:linear-gradient(135deg,#E0F2FE,#FFFFFF);
+  border:2px solid #7DD3FC;color:#0B2247;
+  box-shadow:0 6px 0 #BAE6FD, 0 12px 26px rgba(0,56,118,0.16);
+  text-align:start;
+}
+.broadcast-banner-content{display:grid;gap:3px;min-width:0;flex:1}
+.broadcast-banner-title{font-size:14px;font-weight:900;color:#0369A1}
+.broadcast-banner-body{font-size:13px;font-weight:700;color:#1E293B;line-height:1.55;overflow-wrap:anywhere}
+.broadcast-banner-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.broadcast-banner-link{
+  padding:7px 12px;border-radius:999px;background:#009CFF;color:#FFFFFF!important;
+  font-size:12px;font-weight:800;text-decoration:none!important;white-space:nowrap;
+}
+.broadcast-dismiss-btn{
+  min-width:36px;min-height:36px;border-radius:50%;background:#FFFFFF;
+  color:#476385;border:1px solid #BAE6FD;font-size:14px;font-weight:900;
+}
+html[data-theme="dark"] .broadcast-banner{
+  background:linear-gradient(135deg,#13203A,#1A2947);
+  border-color:#0284C7;color:#F1F5F9;box-shadow:0 6px 0 #091020;
+}
+html[data-theme="dark"] .broadcast-banner-title{color:#7DD3FC}
+html[data-theme="dark"] .broadcast-banner-body{color:#E2E8F0}
+.profile-header-card{
+  background:#EAF6FF;border:1.5px solid #BAE6FD;border-radius:18px;
+  padding:14px;margin-bottom:12px;text-align:start;color:#0B2247;
+}
+html[data-theme="dark"] .profile-header-card{
+  background:#1A2947;border-color:#2C4169;color:#F1F5F9;
+}
+.profile-white-card{
+  background:#FFFFFF!important;border:1.5px solid #CBD5E1!important;border-radius:18px!important;
+  padding:14px!important;margin-bottom:12px!important;text-align:start!important;color:#0B2247!important;
+  box-shadow:0 4px 14px rgba(15,23,42,0.08)!important;
+}
+.profile-white-card h3,.profile-white-card label,.profile-white-card .small{
+  color:#0B2247!important;
+}
+.profile-white-card .small{color:#475569!important}
+.profile-white-card input{
+  background:#F8FAFC!important;border:1.5px solid #CBD5E1!important;color:#0B2247!important;
+}
+.profile-white-card input:focus{background:#FFFFFF!important;border-color:#009CFF!important}
 .email-toggle-white-btn{
   user-select:none;background:#FFFFFF!important;color:#0B2247!important;border:1.5px solid #CBD5E1!important;
   border-radius:12px!important;font-size:14.5px!important;font-weight:800!important;height:48px;padding:0 16px!important;
@@ -2677,7 +2739,7 @@ html.android-app #authScreen .card{
           <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
           <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
         </svg>
-        <span id="headerAdminNotifyLabel" class="hide-xs">إشعارات Android</span>
+        <span id="headerAdminNotifyLabel" class="hide-xs">إرسال إشعار</span>
       </button>
       <button id="headerSettingsBtn" class="icon-pill-btn header-settings-btn" type="button" aria-label="الإعدادات" title="الإعدادات">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2696,6 +2758,16 @@ html.android-app #authScreen .card{
 <!-- ========= المحتوى الرئيسي ========= -->
 <main class="page-shell">
   <div id="connectionBanner" class="notice offline" hidden></div>
+  <div id="broadcastBanner" class="broadcast-banner" hidden>
+    <div class="broadcast-banner-content">
+      <div id="broadcastBannerTitle" class="broadcast-banner-title"></div>
+      <div id="broadcastBannerBody" class="broadcast-banner-body"></div>
+    </div>
+    <div class="broadcast-banner-actions">
+      <a id="broadcastBannerLink" class="broadcast-banner-link" href="#" target="_blank" rel="noopener noreferrer" hidden>فتح</a>
+      <button id="broadcastDismissBtn" class="broadcast-dismiss-btn" type="button" aria-label="إغلاق الإشعار">✕</button>
+    </div>
+  </div>
   <div id="globalMessage" class="toast-banner" hidden></div>
 
   <!-- 1. قسم ONLINE GAMES (يفتح افتراضيًا عند دخول الموقع) -->
@@ -2894,7 +2966,7 @@ html.android-app #authScreen .card{
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
         <div>
           <h2 id="mpSectionTitle" style="margin:0">MULTIPLAYER — العب مع أصدقائك</h2>
-          <p id="mpSectionDesc" class="small" style="margin:2px 0 0">غرف أونلاين فورية عبر Firebase مع حفظ التقييم والسجل</p>
+          <p id="mpSectionDesc" class="small" style="margin:2px 0 0">غرف أونلاين فورية عبر Firebase مع حفظ الحساب وسجل المباريات</p>
         </div>
         <button id="mpToOnlineBtn" class="ghost-action-btn" style="min-height:38px;padding:7px 12px;font-size:12px" type="button">ONLINE GAMES</button>
       </div>
@@ -2929,6 +3001,18 @@ html.android-app #authScreen .card{
               </svg>
             </div>
             <span id="githubLoginLabel" class="gsi-material-button-contents">الدخول بحساب GitHub</span>
+          </div>
+        </button>
+
+        <button id="twitterLoginBtn" class="twitter-auth-btn" type="button">
+          <div class="gsi-material-button-content-wrapper">
+            <div class="gsi-material-button-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="#FFFFFF" aria-hidden="true">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+            </div>
+            <span id="twitterLoginLabel" class="gsi-material-button-contents">الدخول بحساب تويتر (X)</span>
+            <span id="twitterSoonBadge" class="soon-pill">قريبا</span>
           </div>
         </button>
 
@@ -2994,13 +3078,18 @@ html.android-app #authScreen .card{
 
         <button id="openRankHistoryBtn" class="rank-trigger-btn" type="button">
           <div class="rank-left">
-            <div id="rankMedalBox" class="rank-medal-wrap"></div>
+            <div class="rank-medal-wrap" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#0088E8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </div>
             <div>
-              <div id="rankTitleLine" class="rank-title-line">برونزي</div>
-              <div id="rankXpLine" class="rank-xp-line">0 / 100 XP</div>
+              <div id="rankTitleLine" class="rank-title-line">تعديل الاسم والحساب</div>
+              <div id="rankXpLine" class="rank-xp-line">اسم مستخدم فريد لكل لاعب</div>
             </div>
           </div>
-          <span id="rankHistoryCta" class="rank-cta">التقييم والسجل</span>
+          <span id="rankHistoryCta" class="rank-cta">الملف الشخصي</span>
         </button>
       </div>
 
@@ -3217,8 +3306,8 @@ html.android-app #authScreen .card{
               </svg>
             </div>
             <div>
-              <div id="drawerAdminNotifyTitle" class="drawer-nav-title">إشعارات Android</div>
-              <div id="drawerAdminNotifySub" class="drawer-nav-sub">لوحة إرسال إشعارات APK فقط</div>
+              <div id="drawerAdminNotifyTitle" class="drawer-nav-title">إرسال إشعار للويب</div>
+              <div id="drawerAdminNotifySub" class="drawer-nav-sub">إرسال رسالة فورية لمستخدمي الموقع</div>
             </div>
           </div>
           <span>›</span>
@@ -3341,6 +3430,18 @@ html.android-app #authScreen .card{
       </div>
     </button>
 
+    <button id="modalTwitterLoginBtn" class="twitter-auth-btn" type="button">
+      <div class="gsi-material-button-content-wrapper">
+        <div class="gsi-material-button-icon">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="#FFFFFF" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </div>
+        <span id="modalTwitterLoginLabel" class="gsi-material-button-contents">الدخول بحساب تويتر (X)</span>
+        <span id="modalTwitterSoonBadge" class="soon-pill">قريبا</span>
+      </div>
+    </button>
+
     <button id="modalEmailToggleBtn" class="email-toggle-white-btn" type="button" aria-expanded="false">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="5" width="18" height="14" rx="2"></rect>
@@ -3389,10 +3490,10 @@ html.android-app #authScreen .card{
   </div>
 </div>
 
-<!-- نافذة التقييم والمستويات وسجل المباريات -->
+<!-- نافذة الملف الشخصي والاسم الفريد (بعد إزالة التقييم) -->
 <div id="profileBackdrop" class="modal-backdrop" hidden>
   <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
-    <h2 id="profileModalTitle">التقييم وسجل المباريات</h2>
+    <h2 id="profileModalTitle">الملف الشخصي والحساب</h2>
     <div id="profileModalBody"></div>
     <div class="modal-actions">
       <button id="closeProfileModalBtn" class="secondary" type="button">إغلاق</button>
@@ -3400,18 +3501,50 @@ html.android-app #authScreen .card{
   </div>
 </div>
 
-<!-- لوحة تحكم المدير: إشعارات Android APK فقط (تظهر للمدير فقط) -->
+<!-- لوحة تحكم المالك: إرسال إشعارات فورية إلى الموقع (بدون بيانات ربط مطلوبة) -->
 <div id="adminNotifyBackdrop" class="modal-backdrop" hidden>
   <div class="modal-box admin-modal-box" role="dialog" aria-modal="true" aria-labelledby="adminNotifyModalTitle">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
-      <h2 id="adminNotifyModalTitle" style="margin:0;color:var(--sky)">إشعارات Android (APK فقط)</h2>
+      <h2 id="adminNotifyModalTitle" style="margin:0;color:var(--sky)">إرسال إشعار للموقع والحسابات</h2>
       <button id="closeAdminNotifyModalBtn" class="drawer-close" type="button" aria-label="Close">✕</button>
     </div>
 
     <div id="adminNotifyStatusBox" class="admin-status-box"></div>
 
-    <details style="margin-bottom:12px">
-      <summary id="adminNotifyEndpointToggle" style="cursor:pointer;font-size:12.5px;font-weight:800;color:#0088E8">إعدادات ربط Firebase Realtime Database وCloud Functions</summary>
+    <form id="adminNotifyForm" class="admin-form-grid" novalidate>
+      <div>
+        <label id="adminNotifyTitleLabel" class="admin-field-label" for="adminNotifyTitleInput">عنوان الإشعار</label>
+        <input id="adminNotifyTitleInput" class="auth-field" type="text" maxlength="120" required placeholder="مثال: ألعاب جديدة في ZUNVORA">
+      </div>
+      <div>
+        <label id="adminNotifyBodyLabel" class="admin-field-label" for="adminNotifyBodyInput">نص الرسالة</label>
+        <textarea id="adminNotifyBodyInput" class="admin-textarea" maxlength="500" required placeholder="اكتب الرسالة التي ستصل فورًا لجميع المستخدمين المسجلين على الموقع..."></textarea>
+      </div>
+      <div>
+        <label id="adminNotifyLinkLabel" class="admin-field-label" for="adminNotifyLinkInput">رابط اختياري عند الضغط</label>
+        <input id="adminNotifyLinkInput" class="auth-field" type="text" dir="ltr" maxlength="300" placeholder="https://zunvora.pages.dev/#all-games">
+      </div>
+      <div>
+        <label id="adminNotifyTargetLabel" class="admin-field-label" for="adminNotifyTargetSelect">نطاق الإرسال</label>
+        <select id="adminNotifyTargetSelect" class="sort-select" style="width:100%">
+          <option value="all_accounts">جميع الحسابات على الموقع والتطبيق</option>
+          <option value="web_accounts">مستخدمو الموقع (Web) فقط</option>
+        </select>
+      </div>
+      <div id="adminNotifyFeedback" class="auth-feedback" role="alert" hidden></div>
+      <button id="adminNotifySendBtn" type="submit">إرسال الإشعار الآن</button>
+    </form>
+
+    <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <strong id="adminNotifyLogsHeading" style="font-size:13.5px">سجل الإشعارات المرسلة</strong>
+        <button id="adminNotifyRefreshBtn" class="compact-btn secondary" type="button">تحديث السجل</button>
+      </div>
+      <div id="adminNotifyLogsList" class="admin-logs-list"></div>
+    </div>
+
+    <details style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border)">
+      <summary id="adminNotifyEndpointToggle" style="cursor:pointer;font-size:12px;font-weight:800;color:#476385">إعدادات Push المتقدمة لتطبيق Android APK (اختياري)</summary>
       <div class="admin-form-grid" style="margin-top:8px">
         <div>
           <label id="adminRtdbUrlLabel" class="admin-field-label" for="adminRtdbUrlInput">رابط Firebase Realtime Database (databaseURL)</label>
@@ -3421,52 +3554,16 @@ html.android-app #authScreen .card{
           <label id="adminFnUrlLabel" class="admin-field-label" for="adminFnUrlInput">رابط دالة الإرسال (Cloud Function URL)</label>
           <input id="adminFnUrlInput" class="auth-field" type="url" dir="ltr" placeholder="https://us-central1-zunvora-63adf.cloudfunctions.net/sendAndroidApkNotification">
         </div>
-        <button id="adminSaveEndpointsBtn" class="secondary" type="button" style="min-height:40px">حفظ إعدادات الربط</button>
+        <button id="adminSaveEndpointsBtn" class="secondary" type="button" style="min-height:40px">حفظ إعدادات APK الاختيارية</button>
       </div>
     </details>
-
-    <form id="adminNotifyForm" class="admin-form-grid" novalidate>
-      <div>
-        <label id="adminNotifyTitleLabel" class="admin-field-label" for="adminNotifyTitleInput">عنوان الإشعار</label>
-        <input id="adminNotifyTitleInput" class="auth-field" type="text" maxlength="100" required placeholder="مثال: تحديث جديد في ZUNVORA">
-      </div>
-      <div>
-        <label id="adminNotifyBodyLabel" class="admin-field-label" for="adminNotifyBodyInput">نص الرسالة</label>
-        <textarea id="adminNotifyBodyInput" class="admin-textarea" maxlength="500" required placeholder="اكتب رسالة الإشعار لمستخدمي تطبيق Android APK..."></textarea>
-      </div>
-      <div>
-        <label id="adminNotifyLinkLabel" class="admin-field-label" for="adminNotifyLinkInput">رابط اختياري عند الضغط على الإشعار</label>
-        <input id="adminNotifyLinkInput" class="auth-field" type="text" dir="ltr" maxlength="300" placeholder="https://zunvora.pages.dev/#multiplayer">
-      </div>
-      <div>
-        <label id="adminNotifyTargetLabel" class="admin-field-label" for="adminNotifyTargetSelect">نطاق الإرسال</label>
-        <select id="adminNotifyTargetSelect" class="sort-select" style="width:100%">
-          <option value="all">جميع مستخدمي تطبيق Android APK</option>
-          <option value="specific">مستخدم محدد (Android APK فقط)</option>
-        </select>
-      </div>
-      <div id="adminNotifyUserWrap" hidden>
-        <label id="adminNotifyUserLabel" class="admin-field-label" for="adminNotifyUserSelect">اختر جهاز المستخدم (Android APK)</label>
-        <select id="adminNotifyUserSelect" class="sort-select" style="width:100%"></select>
-      </div>
-      <div id="adminNotifyFeedback" class="auth-feedback" role="alert" hidden></div>
-      <button id="adminNotifySendBtn" type="submit">إرسال إشعار Android APK الآن</button>
-    </form>
-
-    <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border)">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
-        <strong id="adminNotifyLogsHeading" style="font-size:13.5px;color:#fff">سجل الإشعارات المرسلة</strong>
-        <button id="adminNotifyRefreshBtn" class="compact-btn secondary" type="button">تحديث السجل</button>
-      </div>
-      <div id="adminNotifyLogsList" class="admin-logs-list"></div>
-    </div>
   </div>
 </div>
 
 <script type="module">
 let initializeApp;
-let getFirestore, doc, getDoc, getDocFromServer, runTransaction, onSnapshot, collection, query, limit, getDocs, serverTimestamp;
-let getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, GithubAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence;
+let getFirestore, doc, getDoc, getDocFromServer, setDoc, deleteDoc, runTransaction, onSnapshot, collection, query, orderBy, limit, getDocs, serverTimestamp;
+let getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, GithubAuthProvider, TwitterAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence;
 let getDatabase, rtdbRef, rtdbSet, rtdbGet, onValue, rtdbQuery, limitToLast, rtdbServerTimestamp;
 let firebaseSdksPromise = null;
 let rtdbSdkPromise = null;
@@ -3479,8 +3576,8 @@ function loadFirebaseSdks(){
     import("https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js")
   ]).then(([appMod, fsMod, authMod]) => {
     initializeApp = appMod.initializeApp;
-    ({ getFirestore, doc, getDoc, getDocFromServer, runTransaction, onSnapshot, collection, query, limit, getDocs, serverTimestamp } = fsMod);
-    ({ getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, GithubAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence } = authMod);
+    ({ getFirestore, doc, getDoc, getDocFromServer, setDoc, deleteDoc, runTransaction, onSnapshot, collection, query, orderBy, limit, getDocs, serverTimestamp } = fsMod);
+    ({ getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, GithubAuthProvider, TwitterAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence } = authMod);
   }).catch(err => {
     firebaseSdksPromise = null;
     throw err;
@@ -3800,6 +3897,30 @@ const PROVIDERS = {
     hideProviderLinkAllowed: false,
     homepage: "https://gamedistribution.com/",
     notes: "Official GameDistribution partner HTML5 catalog."
+  },
+  "4j": {
+    id: "4j",
+    name: "4J Games",
+    status: "active",
+    adsPolicy: "contains_ads",
+    embeddingPermission: "allowed_partner_feed",
+    licenseType: "partner_revenue_share",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://www.4j.com/",
+    notes: "Open HTML5 mobile & arcade web games catalog from 4J Games."
+  },
+  playpager: {
+    id: "playpager",
+    name: "Playpager",
+    status: "active",
+    adsPolicy: "no_ads",
+    embeddingPermission: "allowed_free_with_attribution",
+    licenseType: "attribution_required",
+    whiteLabelBrandAllowed: false,
+    hideProviderLinkAllowed: false,
+    homepage: "https://playpager.com/",
+    notes: "Clean embeddable HTML5 board & classic strategy games from Playpager."
   }
 };
 
@@ -5825,15 +5946,6 @@ function getDynamicCategoryDefs(){
   return cachedDynamicCategoryDefs;
 }
 
-/* نظام التقييم والمستويات */
-const RANK_TIERS = [
-  { id: "bronze",   minXp: 0,   color: "#cd7f32", ar: "برونزي",  en: "Bronze" },
-  { id: "silver",   minXp: 100, color: "#cbd5e1", ar: "فضي",     en: "Silver" },
-  { id: "gold",     minXp: 250, color: "#efbd52", ar: "ذهبي",    en: "Gold" },
-  { id: "platinum", minXp: 500, color: "#38bdf8", ar: "بلاتيني", en: "Platinum" },
-  { id: "diamond",  minXp: 900, color: "#a78bfa", ar: "ماسي",    en: "Diamond" }
-];
-
 const PLAYER_COLORS = ["#60a5fa", "#efbd52", "#34d399", "#f87171"];
 const SNAKE_LADDERS = { 4: 14, 9: 21, 17: 29, 22: 33 };
 const SNAKE_HEADS   = { 16: 6, 24: 12, 31: 19, 34: 20 };
@@ -5866,10 +5978,12 @@ const I18N = {
     drawerMultiSub: "ألعاب جماعية مع الأصدقاء",
     drawerPrivacyTitle: "الخصوصية والأحكام",
     drawerPrivacySub: "سياسة الخصوصية واتفاقية الاستخدام",
-    drawerAdminNotifyTitle: "إشعارات Android",
-    drawerAdminNotifySub: "لوحة إرسال إشعارات APK فقط",
+    drawerAdminNotifyTitle: "إرسال إشعار للويب",
+    drawerAdminNotifySub: "إرسال رسالة فورية لمستخدمي الموقع",
     topNavPrivacy: "الخصوصية والأحكام",
-    adminNotifyBtn: "إشعارات Android",
+    adminNotifyBtn: "إرسال إشعار",
+    adminNotifyModalTitle: "إرسال إشعار للموقع والحسابات",
+    adminNotifySendBtn: "إرسال الإشعار الآن",
     installApkBtn: "تثبيت نسخة التطبيق (APK)",
     installIosBtn: "تثبيت نسخة الآيفون (iOS)",
     visitWebsiteBtn: "الدخول على الموقع",
@@ -5881,7 +5995,7 @@ const I18N = {
     showingPrefix: "عرض",
     ofLabel: "من أصل",
     viewAllSectionBtn: "عرض الكل ›",
-    searchPlaceholder: "ابحث بالاسم أو المزود أو التصنيف (مثال: Solitaire، 2048، Tibo Games، iDev.Games)...",
+    searchPlaceholder: "ابحث بالاسم أو المزود أو التصنيف (مثال: Solitaire، 2048، Tibo Games، 4J Games)...",
     searchResultsTitle: "نتائج البحث والتصنيف",
     sortLabel: "الترتيب:",
     sortFeatured: "المميزة",
@@ -5945,11 +6059,13 @@ const I18N = {
     html5MultiEmpty: "هذا القسم مهيأ لاستقبال ألعاب HTML5 الجماعية الجديدة التي ستضيفها لاحقًا دون التأثير على لعبة XO الأصلية.",
     offlineBanner: "انقطع الاتصال بالإنترنت. جارٍ محاولة إعادة الاتصال...",
     authTitle: "تسجيل الدخول للمباريات الجماعية",
-    authDesc: "اختر طريقة الدخول السريعة عبر Google أو GitHub لحفظ حسابك وتقييمك وسجلك",
+    authDesc: "اختر طريقة الدخول عبر Google أو GitHub أو البريد أو كضيف لحفظ اسمك الفريد وسجلك",
     authModalTitle: "حسابك في ZUNVORA",
-    authModalDesc: "اختر طريقة الدخول السريعة عبر Google أو GitHub لحفظ حسابك وتقييمك وسجلك.",
+    authModalDesc: "سجّل الدخول عبر Google أو GitHub أو البريد لحفظ اسمك الفريد وسجل مبارياتك.",
     googleBtn: "الدخول بحساب Google",
     githubBtn: "الدخول بحساب GitHub",
+    twitterBtn: "الدخول بحساب تويتر (X)",
+    soonBadge: "قريبا",
     emailToggleBtn: "التسجيل عبر البريد الإلكتروني",
     emailDivider: "أو بالبريد الإلكتروني",
     emailSignInTab: "تسجيل الدخول",
@@ -5978,15 +6094,21 @@ const I18N = {
     verifySentToast: "تم إرسال رسالة التفعيل مجددًا.",
     emailVerifiedToast: "تم تأكيد بريدك الإلكتروني بنجاح!",
     switchGoogleConfirm: "حساب Google هذا مسجل بالفعل. هل تريد تسجيل الدخول به بدلًا من حساب الضيف؟",
+    switchTwitterConfirm: "حساب تويتر (X) هذا مسجل بالفعل. هل تريد تسجيل الدخول به بدلًا من حساب الضيف؟",
     emailMode: "البريد الإلكتروني",
     or: "أو",
     guestBtn: "الدخول كضيف",
     guestMode: "حساب ضيف (مجهول)",
     googleMode: "Google",
+    twitterMode: "تويتر (X)",
     playerIdLabel: "ID اللاعب:",
     linkGoogle: "ربط Google",
+    linkGithub: "ربط GitHub",
+    linkTwitter: "ربط تويتر (X)",
     signOut: "خروج",
-    rankHistoryCta: "التقييم والسجل",
+    rankHistoryCta: "الملف الشخصي",
+    rankBadgeTitle: "تعديل الاسم والحساب",
+    rankBadgeSub: "اسم مستخدم فريد لكل لاعب",
     chooseGame: "اختر اللعبة الجماعية",
     quickMatch: "مباراة سريعة عبر الخادم",
     quickMatchDesc2: "ينشئ الخادم رمز غرفة ويبدأ اللعب فور دخول اللاعب الثاني",
@@ -6012,7 +6134,25 @@ const I18N = {
     backToLobby: "العودة للقائمة",
     footer: "ZUNVORA • YOUR WORLD OF GAMES",
     privacyLink: "الخصوصية والأحكام (Legal & Policies)",
-    profileModalTitle: "التقييم وسجل المباريات",
+    profileModalTitle: "الملف الشخصي والحساب",
+    usernameSectionTitle: "تغيير اسم المستخدم",
+    usernameSectionHint: "كل اسم مستخدم خاص بلاعب واحد فقط ولا يمكن تكراره.",
+    usernamePlaceholder: "أدخل اسمك الفريد (2 - 30 حرفًا)",
+    saveUsernameBtn: "حفظ الاسم الفريد",
+    savingUsernameBtn: "جارٍ الحفظ...",
+    usernameLengthError: "يجب أن يكون الاسم بين 2 و30 حرفًا.",
+    usernameTakenError: "هذا الاسم مستخدم من قبل",
+    reservedNameError: "لا يمكنك استخدام هذا الاسم",
+    usernameSavedToast: "تم حفظ اسم المستخدم الفريد بنجاح!",
+    guestUpgradeTitle: "ترقية حساب الضيف وربطه بحساب دائم",
+    expNotifyTitle: "إشعارات المتصفح (تجريبي Beta)",
+    expNotifyDesc: "تفعيل اختياري للتجربة فقط — لن يُطلب منك إذن الإشعارات إلا إذا ضغطت هنا.",
+    expNotifyEnableBtn: "تفعيل إشعارات المتصفح (تجريبي)",
+    expNotifyDisableBtn: "إيقاف الإشعارات التجريبية",
+    expNotifyOnStatus: "مفعّلة اختياريًا للتجربة على هذا المتصفح.",
+    expNotifyBlocked: "تم رفض إذن الإشعارات من إعدادات المتصفح.",
+    expNotifyUnsupported: "متصفحك الحالي لا يدعم إشعارات الويب التجريبية.",
+    twitterSoonToast: "تسجيل الدخول عبر تويتر (X) جاهز وسيتم تفعيله قريبًا فور فتحه من لوحة Firebase.",
     close: "إغلاق",
     ok: "موافق",
     cancel: "إلغاء",
@@ -6021,19 +6161,18 @@ const I18N = {
     confirm: "تأكيد",
     signedInGoogle: "تم تسجيل الدخول بحساب Google بنجاح.",
     signedInGithub: "تم تسجيل الدخول بحساب GitHub بنجاح.",
+    signedInTwitter: "تم تسجيل الدخول بحساب تويتر (X) بنجاح.",
     signedInGuest: "تم الدخول كضيف بنجاح.",
     linkedGoogle: "تم ربط حسابك بحساب Google بنجاح.",
+    linkedGithub: "تم ربط حسابك بحساب GitHub بنجاح.",
+    linkedTwitter: "تم ربط حسابك بحساب تويتر (X) بنجاح.",
     signedOutToast: "تم تسجيل الخروج.",
     copiedToast: "تم نسخ كود الغرفة: ",
     wins: "فوز",
     draws: "تعادل",
     losses: "خسارة",
-    nextTier: "المتبقي للمستوى التالي:",
-    maxTierReached: "وصلت إلى أعلى مستوى تقييم!",
-    xpRules: "المكافآت: الفوز +35 XP • التعادل +20 XP • الخسارة +10 XP",
-    ranksLadderTitle: "مستويات التقييم",
     historyTitle: "سجل المباريات المحفوظ",
-    historyEmpty: "لا توجد مباريات مكتملة بعد. العب مباراة لتحصل على XP!",
+    historyEmpty: "لا توجد مباريات مكتملة بعد.",
     rollDice: "ارمِ النرد",
     yourTurn: "دورك الآن",
     waitTurn: "انتظر دور اللاعب الآخر",
@@ -6075,10 +6214,12 @@ const I18N = {
     drawerMultiSub: "Real-time rooms with friends",
     drawerPrivacyTitle: "Legal & Policies",
     drawerPrivacySub: "Privacy Policy & Terms of Service",
-    drawerAdminNotifyTitle: "Android Notifications",
-    drawerAdminNotifySub: "APK-only push notifications dashboard",
+    drawerAdminNotifyTitle: "Web Broadcasts",
+    drawerAdminNotifySub: "Send instant announcements to site users",
     topNavPrivacy: "Legal & Policies",
-    adminNotifyBtn: "Android Notify",
+    adminNotifyBtn: "Notify Users",
+    adminNotifyModalTitle: "Broadcast Notice to Web & Accounts",
+    adminNotifySendBtn: "Send Broadcast Now",
     installApkBtn: "Install Android App (APK)",
     installIosBtn: "Install iPhone App (iOS)",
     visitWebsiteBtn: "Visit Website",
@@ -6090,7 +6231,7 @@ const I18N = {
     showingPrefix: "Showing",
     ofLabel: "of",
     viewAllSectionBtn: "View All ›",
-    searchPlaceholder: "Search by title, provider, category, or tags (e.g. Solitaire, 2048, Tibo Games, iDev.Games)...",
+    searchPlaceholder: "Search by title, provider, category, or tags (e.g. Solitaire, 2048, Tibo Games, 4J Games)...",
     searchResultsTitle: "Filtered Results",
     sortLabel: "Sort:",
     sortFeatured: "Featured",
@@ -6154,11 +6295,13 @@ const I18N = {
     html5MultiEmpty: "Ready for new HTML5 multiplayer games you design later without touching Classic XO or Firebase rooms.",
     offlineBanner: "Internet disconnected. Trying to reconnect...",
     authTitle: "Sign In for Multiplayer",
-    authDesc: "Choose Google or GitHub for instant sign-in to keep your ID, Rank & Match History",
+    authDesc: "Sign in via Google, GitHub, Email, or Guest to claim your unique username and save match history",
     authModalTitle: "ZUNVORA Account",
-    authModalDesc: "Choose Google or GitHub for instant sign-in to keep your Player ID, Rank & Match History.",
+    authModalDesc: "Sign in with Google, GitHub, or Email to keep your unique username and match history.",
     googleBtn: "Continue with Google",
     githubBtn: "Continue with GitHub",
+    twitterBtn: "Continue with Twitter (X)",
+    soonBadge: "Soon",
     emailToggleBtn: "Sign in with Email",
     emailDivider: "Or with Email",
     emailSignInTab: "Sign In",
@@ -6187,15 +6330,21 @@ const I18N = {
     verifySentToast: "Verification email sent again.",
     emailVerifiedToast: "Your email is now verified!",
     switchGoogleConfirm: "This Google account already exists. Switch to it from your guest session?",
+    switchTwitterConfirm: "This Twitter (X) account already exists. Switch to it from your guest session?",
     emailMode: "Email",
     or: "OR",
     guestBtn: "Continue as Guest",
     guestMode: "Guest Account",
     googleMode: "Google",
+    twitterMode: "Twitter (X)",
     playerIdLabel: "Player ID:",
     linkGoogle: "Link Google",
+    linkGithub: "Link GitHub",
+    linkTwitter: "Link Twitter (X)",
     signOut: "Sign Out",
-    rankHistoryCta: "Rank & History",
+    rankHistoryCta: "Profile",
+    rankBadgeTitle: "Username & Account",
+    rankBadgeSub: "Unique handle per player",
     chooseGame: "Choose Multiplayer Game",
     quickMatch: "Server Quick Match",
     quickMatchDesc2: "Server assigns a room code and starts as soon as 2 players join",
@@ -6221,7 +6370,25 @@ const I18N = {
     backToLobby: "Back to Lobby",
     footer: "ZUNVORA • YOUR WORLD OF GAMES",
     privacyLink: "Legal & Policies",
-    profileModalTitle: "Rank Tiers & Match History",
+    profileModalTitle: "Profile & Account",
+    usernameSectionTitle: "Change Username",
+    usernameSectionHint: "Each username belongs exclusively to one player and cannot be duplicated.",
+    usernamePlaceholder: "Enter unique username (2 - 30 chars)",
+    saveUsernameBtn: "Save Unique Name",
+    savingUsernameBtn: "Saving...",
+    usernameLengthError: "Username must be between 2 and 30 characters.",
+    usernameTakenError: "This username is already taken.",
+    reservedNameError: "You cannot use this name.",
+    usernameSavedToast: "Unique username saved successfully!",
+    guestUpgradeTitle: "Link Guest Account",
+    expNotifyTitle: "Browser Notifications (Experimental Beta)",
+    expNotifyDesc: "Optional trial opt-in — browser permission is never requested unless you tap below.",
+    expNotifyEnableBtn: "Enable Experimental Notifications",
+    expNotifyDisableBtn: "Disable Experimental Notifications",
+    expNotifyOnStatus: "Enabled optionally for testing on this browser.",
+    expNotifyBlocked: "Notification permission is blocked in browser settings.",
+    expNotifyUnsupported: "This browser does not support Web Notifications.",
+    twitterSoonToast: "Twitter (X) sign-in is wired and marked Coming Soon until enabled in Firebase Console.",
     close: "Close",
     ok: "OK",
     cancel: "Cancel",
@@ -6230,19 +6397,18 @@ const I18N = {
     confirm: "Confirm",
     signedInGoogle: "Signed in with Google successfully.",
     signedInGithub: "Signed in with GitHub successfully.",
+    signedInTwitter: "Signed in with Twitter (X) successfully.",
     signedInGuest: "Signed in as Guest successfully.",
     linkedGoogle: "Account linked with Google successfully.",
+    linkedGithub: "Account linked with GitHub successfully.",
+    linkedTwitter: "Account linked with Twitter (X) successfully.",
     signedOutToast: "Signed out.",
     copiedToast: "Copied room code: ",
     wins: "Wins",
     draws: "Draws",
     losses: "Losses",
-    nextTier: "To next rank:",
-    maxTierReached: "Maximum Rank Achieved!",
-    xpRules: "Rewards: Win +35 XP • Draw +20 XP • Loss +10 XP",
-    ranksLadderTitle: "Rank Progression",
     historyTitle: "Saved Match History",
-    historyEmpty: "No completed matches yet. Finish a game to earn XP!",
+    historyEmpty: "No completed matches yet.",
     rollDice: "Roll Dice",
     yourTurn: "Your Turn",
     waitTurn: "Waiting for opponent's turn",
@@ -6380,19 +6546,64 @@ function sortCatalogList(list, sortMode = activeSort){
 }
 
 /* حالة Firebase والغرف */
-let app, db, auth, googleProvider, githubProvider, rtdb = null, loadedFirebaseConfig = null;
-const ADMIN_EMAIL = "ahmedkhaled976324@gmail.com";
+let app, db, auth, googleProvider, githubProvider, twitterProvider, rtdb = null, loadedFirebaseConfig = null;
+const ADMIN_EMAILS = ["ahmedkhaled976324@gmail.com", "ahmedff5262@gmail.com"];
+const ADMIN_EMAIL = ADMIN_EMAILS[0];
 const RTDB_URL_KEY = "zunvora_rtdb_url";
 const FN_URL_KEY = "zunvora_fn_url";
+const WEB_NOTIFY_OPTIN_KEY = "zunvora_web_notify_optin";
+const DISMISSED_BROADCAST_KEY = "zunvora_dismissed_broadcast_id";
+const LAST_NOTIFIED_BROADCAST_KEY = "zunvora_last_notified_broadcast_id";
 let isAdminSession = false;
 let latestAndroidFcmToken = "";
 let unsubscribeApkDevices = null;
 let unsubscribeNotifyLogs = null;
+let unsubscribeBroadcasts = null;
+let unsubscribeAdminBroadcastLogs = null;
 let uid = null;
 let myDisplayName = "Player";
 let userProfile = null;
 let historyItems = [];
 let selectedGameId = "xo";
+
+function isOwnerUser(user){
+  if(!user || user.isAnonymous) return false;
+  const email = String(user.email || "").trim().toLowerCase();
+  return Boolean(user.emailVerified && ADMIN_EMAILS.includes(email));
+}
+
+function normalizeHandleKey(rawName){
+  return String(rawName || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[\u0640]/g, "")
+    .replace(/[\s_.\-]+/g, "");
+}
+
+function isReservedZunvoraName(rawName){
+  const norm = normalizeHandleKey(rawName);
+  const folded = norm
+    .replace(/[0]/g, "o")
+    .replace(/[1!|]/g, "i")
+    .replace(/[4@]/g, "a")
+    .replace(/[5$]/g, "s");
+  return folded.includes("zunvora") || norm.includes("زنفورا");
+}
+
+async function hashUsernameHandle(normalizedName){
+  const bytes = new TextEncoder().encode(normalizedName);
+  if(window.crypto?.subtle){
+    const buf = await window.crypto.subtle.digest("SHA-256", bytes);
+    const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    return "h_" + hex.slice(0, 40);
+  }
+  let h1 = 0x811c9dc5;
+  for(let i = 0; i < bytes.length; i++){
+    h1 ^= bytes[i];
+    h1 = Math.imul(h1, 0x01000193) >>> 0;
+  }
+  return "h_" + h1.toString(16).padStart(8, "0");
+}
 
 let isSigningIn = false;
 let currentScreen = "auth"; // داخل multiplayer: "auth" | "lobby" | "game"
@@ -8110,33 +8321,7 @@ function renderHtml5MultiplayerSlot(){
   host.appendChild(frag);
 }
 
-/* ========= نظام التقييم والأوسمة ========= */
-function getRankInfo(xp){
-  const safeXp = Math.max(0, Number(xp) || 0);
-  let idx = 0;
-  for(let i = 0; i < RANK_TIERS.length; i++){
-    if(safeXp >= RANK_TIERS[i].minXp) idx = i;
-  }
-  const current = RANK_TIERS[idx];
-  const next = RANK_TIERS[idx + 1] || null;
-  const level = Math.floor(safeXp / 50) + 1;
-  const progressPct = next
-    ? Math.min(100, Math.round(((safeXp - current.minXp) / (next.minXp - current.minXp)) * 100))
-    : 100;
-  return { current, next, idx, level, xp: safeXp, progressPct };
-}
-
-function rankMedalSvg(color, size = 22){
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  svg.setAttribute("viewBox", "0 0 24 24");
-  svg.setAttribute("width", String(size));
-  svg.setAttribute("height", String(size));
-  svg.innerHTML =
-    '<path fill="' + color + '" d="M12 2l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 16.8 6.2 19.9l1.1-6.5L2.6 8.8l6.5-.9z"/>' +
-    '<circle cx="12" cy="12" r="3" fill="#0b1120" opacity="0.45"/>';
-  return svg;
-}
-
+/* ========= شارة الحساب والملف الشخصي ========= */
 function renderProfileBadge(){
   const hdrBtn = $("headerAccountBtn");
   if(!auth?.currentUser){
@@ -8152,28 +8337,17 @@ function renderProfileBadge(){
   $("playerNameText").textContent = name;
   const hasGoogle = Boolean(user.providerData?.some(p => p.providerId === "google.com"));
   const hasGithub = Boolean(user.providerData?.some(p => p.providerId === "github.com"));
-  const modeLabel = hasGoogle ? t("googleMode") : (hasGithub ? "GitHub" : t("emailMode"));
+  const hasTwitter = Boolean(user.providerData?.some(p => p.providerId === "twitter.com"));
+  const modeLabel = hasGoogle
+    ? t("googleMode")
+    : (hasGithub ? "GitHub" : (hasTwitter ? t("twitterMode") : t("emailMode")));
   $("playerModeText").textContent = user.isAnonymous
     ? t("guestMode")
     : (modeLabel + (user.email ? ": " + user.email : ""));
   $("playerCodeText").textContent = userProfile?.playerCode || "...";
 
-  const rank = getRankInfo(userProfile?.xp || 0);
-  const medalBox = $("rankMedalBox");
-  medalBox.innerHTML = "";
-  medalBox.appendChild(rankMedalSvg(rank.current.color, 22));
-
-  const tierName = currentLang === "ar" ? rank.current.ar : rank.current.en;
-  const lvLabel = currentLang === "ar" ? ("مستوى " + rank.level) : ("Lv." + rank.level);
-  $("rankTitleLine").textContent = tierName + " • " + lvLabel;
-  $("rankTitleLine").style.color = rank.current.color;
-
-  if(rank.next){
-    const nextName = currentLang === "ar" ? rank.next.ar : rank.next.en;
-    $("rankXpLine").textContent = rank.xp + " / " + rank.next.minXp + " XP (" + nextName + ")";
-  }else{
-    $("rankXpLine").textContent = rank.xp + " XP";
-  }
+  if($("rankTitleLine")) $("rankTitleLine").textContent = t("rankBadgeTitle");
+  if($("rankXpLine")) $("rankXpLine").textContent = t("rankBadgeSub");
 }
 
 /* شبكة ألعاب MULTIPLAYER الداخلية */
@@ -8251,6 +8425,8 @@ function applyLanguage(){
   if($("drawerAdminNotifySub")) $("drawerAdminNotifySub").textContent = t("drawerAdminNotifySub");
   if($("topNavPrivacyLink")) $("topNavPrivacyLink").textContent = t("topNavPrivacy");
   if($("headerAdminNotifyLabel")) $("headerAdminNotifyLabel").textContent = t("adminNotifyBtn");
+  if($("adminNotifyModalTitle")) $("adminNotifyModalTitle").textContent = t("adminNotifyModalTitle");
+  if($("adminNotifySendBtn")) $("adminNotifySendBtn").textContent = t("adminNotifySendBtn");
   $("apkInstallLink").textContent = t("installApkBtn");
   $("iosInstallLink").textContent = t("installIosBtn");
   $("visitWebsiteBtn").textContent = t("visitWebsiteBtn");
@@ -8313,6 +8489,8 @@ function applyLanguage(){
   $("authDesc").textContent = t("authDesc");
   $("googleLoginLabel").textContent = t("googleBtn");
   if($("githubLoginLabel")) $("githubLoginLabel").textContent = t("githubBtn");
+  if($("twitterLoginLabel")) $("twitterLoginLabel").textContent = t("twitterBtn");
+  if($("twitterSoonBadge")) $("twitterSoonBadge").textContent = t("soonBadge");
   if($("lobbyEmailToggleLabel")) $("lobbyEmailToggleLabel").textContent = t("emailToggleBtn");
   $("lobbyModeSignIn").textContent = t("emailSignInTab");
   $("lobbyModeSignUp").textContent = t("emailSignUpTab");
@@ -8336,6 +8514,8 @@ function applyLanguage(){
   $("authModalDesc").textContent = t("authModalDesc");
   $("modalGoogleLoginLabel").textContent = t("googleBtn");
   if($("modalGithubLoginLabel")) $("modalGithubLoginLabel").textContent = t("githubBtn");
+  if($("modalTwitterLoginLabel")) $("modalTwitterLoginLabel").textContent = t("twitterBtn");
+  if($("modalTwitterSoonBadge")) $("modalTwitterSoonBadge").textContent = t("soonBadge");
   if($("modalEmailToggleLabel")) $("modalEmailToggleLabel").textContent = t("emailToggleBtn");
   $("modalModeSignIn").textContent = t("emailSignInTab");
   $("modalModeSignUp").textContent = t("emailSignUpTab");
@@ -8593,8 +8773,13 @@ async function loadOrCreateUserProfile(targetUid){
   const userPath = "users/" + targetUid;
   const userRef = doc(db, "users", targetUid);
   const currentAuthUser = auth?.currentUser?.uid === targetUid ? auth.currentUser : null;
-  const authDisplayName = String(currentAuthUser?.displayName || "").trim().slice(0, 60);
-  const safeName = (authDisplayName || myDisplayName || "Player").trim().slice(0, 60) || "Player";
+  const ownerOk = isOwnerUser(currentAuthUser);
+  const rawAuthName = String(currentAuthUser?.displayName || "").trim().slice(0, 60);
+  const authDisplayName = (rawAuthName && (!isReservedZunvoraName(rawAuthName) || ownerOk)) ? rawAuthName : "";
+  const safeFallback = (myDisplayName && (!isReservedZunvoraName(myDisplayName) || ownerOk))
+    ? myDisplayName
+    : ((currentLang === "ar" ? "ضيف-" : "Guest-") + targetUid.slice(0, 4));
+  const safeName = (authDisplayName || safeFallback || "Player").trim().slice(0, 60) || "Player";
   const safeEmail = String(currentAuthUser?.email || "").trim().slice(0, 160);
 
   const task = (async () => {
@@ -8604,10 +8789,11 @@ async function loadOrCreateUserProfile(targetUid){
         if(snap.exists()){
           const data = snap.data();
           const existingName = String(data.displayName || "").trim().slice(0, 60);
-          const nextName = authDisplayName || existingName || safeName;
+          const hasCustomName = Boolean(data.customNameSet);
+          const nextName = hasCustomName ? (existingName || safeName) : (authDisplayName || existingName || safeName);
           const nextEmail = safeEmail || String(data.email || "").trim().slice(0, 160);
           const patch = {};
-          if(nextName && nextName !== existingName){
+          if(nextName && nextName !== existingName && (!isReservedZunvoraName(nextName) || ownerOk)){
             patch.displayName = nextName;
           }
           if(nextEmail && nextEmail !== String(data.email || "").trim()){
@@ -8647,6 +8833,9 @@ async function loadOrCreateUserProfile(targetUid){
           myDisplayName = String(profile.displayName).trim().slice(0, 60) || myDisplayName;
         }
         renderProfileBadge();
+        if($("profileBackdrop") && !$("profileBackdrop").hidden){
+          renderProfileModal();
+        }
       }
       return profile;
     }catch(error){
@@ -8717,10 +8906,13 @@ async function recordFinishedRound(room, roomCode){
       const uSnap = await tx.get(userRef);
       let baseProfile;
       if(!uSnap.exists()){
+        const initName = (isReservedZunvoraName(myDisplayName) && !isOwnerUser(auth?.currentUser))
+          ? ("Player-" + uid.slice(0, 4))
+          : (myDisplayName.slice(0, 60) || "Player");
         baseProfile = {
           uid,
           playerCode: userProfile?.playerCode || generateRandomPlayerCode(),
-          displayName: myDisplayName.slice(0, 60) || "Player",
+          displayName: initName,
           ...(safeEmail ? { email: safeEmail } : {}),
           xp: 0, wins: 0, losses: 0, draws: 0, totalMatches: 0,
           createdAt: serverTimestamp(),
@@ -8731,13 +8923,19 @@ async function recordFinishedRound(room, roomCode){
         baseProfile = uSnap.data();
       }
 
+      const activeName = (baseProfile.customNameSet && baseProfile.displayName)
+        ? String(baseProfile.displayName).trim().slice(0, 60)
+        : (myDisplayName.slice(0, 60) || "Player");
+
       const nextStats = {
         xp: (baseProfile.xp || 0) + xpDelta,
         wins: (baseProfile.wins || 0) + (result === "win" ? 1 : 0),
         losses: (baseProfile.losses || 0) + (result === "loss" ? 1 : 0),
         draws: (baseProfile.draws || 0) + (result === "draw" ? 1 : 0),
         totalMatches: (baseProfile.totalMatches || 0) + 1,
-        displayName: myDisplayName.slice(0, 60) || "Player",
+        displayName: (isReservedZunvoraName(activeName) && !isOwnerUser(auth?.currentUser))
+          ? (baseProfile.displayName || "Player")
+          : activeName,
         updatedAt: serverTimestamp()
       };
 
@@ -8766,72 +8964,273 @@ async function recordFinishedRound(room, roomCode){
       userProfile = updated.profile;
       historyItems = [updated.history, ...historyItems.filter(h => h.id !== matchId)];
       renderProfileBadge();
-      const resLabel = result === "win" ? t("wins") : (result === "draw" ? t("draws") : t("losses"));
-      showToast("+" + xpDelta + " XP (" + resLabel + ")", 3000);
     }
   }catch(error){
     handleFirestoreError(error, OperationType.WRITE, "users/" + uid + "/history/" + matchId);
   }
 }
 
-/* نافذة التقييم والسجل + الحساب */
+async function claimUniqueUsername(rawName){
+  if(!auth?.currentUser || !db || !uid){
+    throw new Error(t("offlineBanner"));
+  }
+  const cleanName = String(rawName || "").trim();
+  if(cleanName.length < 2 || cleanName.length > 30){
+    return { ok: false, message: t("usernameLengthError") };
+  }
+  const normalizedName = normalizeHandleKey(cleanName).slice(0, 30);
+  if(normalizedName.length < 2){
+    return { ok: false, message: t("usernameLengthError") };
+  }
+  if(isReservedZunvoraName(cleanName) && !isOwnerUser(auth.currentUser)){
+    return { ok: false, message: t("reservedNameError") };
+  }
+
+  const newHandleId = await hashUsernameHandle(normalizedName);
+  const safeEmail = String(auth.currentUser.email || "").trim().slice(0, 160);
+  const userRef = doc(db, "users", uid);
+  const newHandleRef = doc(db, "usernames", newHandleId);
+
+  try{
+    const updatedProfile = await runTransaction(db, async tx => {
+      // ALL READS FIRST (Firestore transaction invariant)
+      const uSnap = await tx.get(userRef);
+      const newHSnap = await tx.get(newHandleRef);
+      const oldHandleId = uSnap.exists() ? String(uSnap.data().handleId || "") : "";
+      let oldHSnap = null;
+      if(oldHandleId && oldHandleId !== newHandleId){
+        oldHSnap = await tx.get(doc(db, "usernames", oldHandleId));
+      }
+
+      if(newHSnap.exists() && newHSnap.data()?.uid !== uid){
+        throw new Error("NAME_TAKEN");
+      }
+
+      // ALL WRITES AFTER READS
+      if(oldHSnap && oldHSnap.exists() && oldHSnap.data()?.uid === uid){
+        tx.delete(doc(db, "usernames", oldHandleId));
+      }
+
+      tx.set(newHandleRef, {
+        uid,
+        displayName: cleanName,
+        normalizedName,
+        updatedAt: serverTimestamp()
+      });
+
+      if(uSnap.exists()){
+        const data = uSnap.data();
+        const patch = {
+          displayName: cleanName,
+          handleId: newHandleId,
+          customNameSet: true,
+          updatedAt: serverTimestamp()
+        };
+        tx.update(userRef, patch);
+        return { ...data, ...patch };
+      }
+
+      const fresh = {
+        uid,
+        playerCode: userProfile?.playerCode || generateRandomPlayerCode(),
+        displayName: cleanName,
+        handleId: newHandleId,
+        customNameSet: true,
+        ...(safeEmail ? { email: safeEmail } : {}),
+        xp: 0,
+        wins: 0,
+        losses: 0,
+        draws: 0,
+        totalMatches: 0,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      };
+      tx.set(userRef, fresh);
+      return fresh;
+    });
+
+    userProfile = updatedProfile;
+    myDisplayName = cleanName;
+    updateProfile(auth.currentUser, { displayName: cleanName }).catch(() => {});
+    renderProfileBadge();
+    return { ok: true, message: t("usernameSavedToast") };
+  }catch(error){
+    if(error?.message === "NAME_TAKEN"){
+      return { ok: false, message: t("usernameTakenError") };
+    }
+    handleFirestoreError(error, OperationType.WRITE, "usernames/" + newHandleId);
+    if(error?.code === "permission-denied" && isReservedZunvoraName(cleanName) && !isOwnerUser(auth.currentUser)){
+      return { ok: false, message: t("reservedNameError") };
+    }
+    return { ok: false, message: errorText(error) };
+  }
+}
+
+/* صفحة الحساب والملف الشخصي وإدارة الاسم الفريد */
 function renderProfileModal(){
   const body = $("profileModalBody");
+  if(!body) return;
   body.innerHTML = "";
 
+  const user = auth?.currentUser;
   const prof = userProfile || {
-    playerCode: "------", xp: 0, wins: 0, draws: 0, losses: 0, totalMatches: 0
+    playerCode: "------", wins: 0, draws: 0, losses: 0, totalMatches: 0
   };
-  const rank = getRankInfo(prof.xp);
-  const tierName = currentLang === "ar" ? rank.current.ar : rank.current.en;
+  const currentName = myDisplayName || prof.displayName || "Player";
 
-  const summary = document.createElement("div");
-  summary.className = "card";
-  summary.style.marginTop = "4px";
-
-  const headRow = document.createElement("div");
-  headRow.style.display = "flex";
-  headRow.style.alignItems = "center";
-  headRow.style.justifyContent = "center";
-  headRow.style.gap = "8px";
-  headRow.appendChild(rankMedalSvg(rank.current.color, 28));
-
-  const headTxt = document.createElement("strong");
-  headTxt.style.fontSize = "17px";
-  headTxt.style.color = rank.current.color;
-  headTxt.textContent = tierName + " • " + (currentLang === "ar" ? ("المستوى " + rank.level) : ("Level " + rank.level));
-  headRow.appendChild(headTxt);
-  summary.appendChild(headRow);
-
-  const idLine = document.createElement("div");
-  idLine.className = "small";
-  idLine.textContent = t("playerIdLabel") + " " + prof.playerCode + " • " + rank.xp + " XP";
-  summary.appendChild(idLine);
-
-  const barTrack = document.createElement("div");
-  barTrack.className = "xp-bar-track";
-  const barFill = document.createElement("div");
-  barFill.className = "xp-bar-fill";
-  barFill.style.width = rank.progressPct + "%";
-  barTrack.appendChild(barFill);
-  summary.appendChild(barTrack);
-
-  const nextLine = document.createElement("div");
-  nextLine.className = "small";
-  if(rank.next){
-    const nextName = currentLang === "ar" ? rank.next.ar : rank.next.en;
-    nextLine.textContent = t("nextTier") + " " + (rank.next.minXp - rank.xp) + " XP → " + nextName;
-  }else{
-    nextLine.textContent = t("maxTierReached");
+  let modeLabel = t("guestMode");
+  if(user && !user.isAnonymous){
+    const hasGoogle = Boolean(user.providerData?.some(p => p.providerId === "google.com"));
+    const hasGithub = Boolean(user.providerData?.some(p => p.providerId === "github.com"));
+    const hasTwitter = Boolean(user.providerData?.some(p => p.providerId === "twitter.com"));
+    const providerTxt = hasGoogle
+      ? t("googleMode")
+      : (hasGithub ? "GitHub" : (hasTwitter ? t("twitterMode") : t("emailMode")));
+    modeLabel = providerTxt + (user.email ? " · " + user.email : "");
   }
-  summary.appendChild(nextLine);
 
-  const rulesNote = document.createElement("div");
-  rulesNote.className = "small";
-  rulesNote.textContent = t("xpRules");
-  summary.appendChild(rulesNote);
-  body.appendChild(summary);
+  // 1. بطاقة الاسم الافتراضي / الحالي ومعلومات الحساب
+  const headCard = document.createElement("div");
+  headCard.className = "profile-header-card";
 
+  const nameRow = document.createElement("div");
+  nameRow.style.display = "flex";
+  nameRow.style.alignItems = "center";
+  nameRow.style.justifyContent = "space-between";
+  nameRow.style.gap = "10px";
+  nameRow.style.flexWrap = "wrap";
+
+  const nameEl = document.createElement("strong");
+  nameEl.style.fontSize = "19px";
+  nameEl.style.fontWeight = "900";
+  nameEl.textContent = currentName;
+
+  const idBadge = document.createElement("span");
+  idBadge.className = "player-id-code";
+  idBadge.textContent = t("playerIdLabel") + " " + (prof.playerCode || "------");
+
+  nameRow.appendChild(nameEl);
+  nameRow.appendChild(idBadge);
+  headCard.appendChild(nameRow);
+
+  const subMode = document.createElement("div");
+  subMode.className = "small";
+  subMode.style.marginTop = "6px";
+  subMode.textContent = modeLabel;
+  headCard.appendChild(subMode);
+  body.appendChild(headCard);
+
+  // 2. البطاقة البيضاء أسفل الاسم لتغيير اسم المستخدم الفريد
+  const whiteCard = document.createElement("form");
+  whiteCard.className = "profile-white-card";
+  whiteCard.noValidate = true;
+
+  const titleEl = document.createElement("h3");
+  titleEl.style.margin = "0 0 4px";
+  titleEl.style.fontSize = "15px";
+  titleEl.style.fontWeight = "900";
+  titleEl.textContent = t("usernameSectionTitle");
+  whiteCard.appendChild(titleEl);
+
+  const hintEl = document.createElement("div");
+  hintEl.className = "small";
+  hintEl.style.marginBottom = "10px";
+  hintEl.textContent = t("usernameSectionHint");
+  whiteCard.appendChild(hintEl);
+
+  const inputRow = document.createElement("div");
+  inputRow.style.display = "grid";
+  inputRow.style.gap = "8px";
+
+  const nameInput = document.createElement("input");
+  nameInput.id = "profileUsernameInput";
+  nameInput.className = "auth-field";
+  nameInput.type = "text";
+  nameInput.maxLength = 30;
+  nameInput.placeholder = t("usernamePlaceholder");
+  nameInput.value = prof.customNameSet ? currentName : "";
+  nameInput.setAttribute("aria-label", t("usernameSectionTitle"));
+  inputRow.appendChild(nameInput);
+
+  const feedbackEl = document.createElement("div");
+  feedbackEl.className = "auth-feedback";
+  feedbackEl.hidden = true;
+  inputRow.appendChild(feedbackEl);
+
+  const saveBtn = document.createElement("button");
+  saveBtn.id = "profileSaveUsernameBtn";
+  saveBtn.type = "submit";
+  saveBtn.textContent = t("saveUsernameBtn");
+  inputRow.appendChild(saveBtn);
+
+  whiteCard.appendChild(inputRow);
+  whiteCard.onsubmit = async e => {
+    e.preventDefault();
+    feedbackEl.hidden = true;
+    saveBtn.disabled = true;
+    saveBtn.textContent = t("savingUsernameBtn");
+    const res = await claimUniqueUsername(nameInput.value);
+    saveBtn.disabled = false;
+    saveBtn.textContent = t("saveUsernameBtn");
+    if(res.ok){
+      showToast(res.message, 3200);
+      renderProfileModal();
+    }else{
+      feedbackEl.textContent = res.message;
+      feedbackEl.className = "auth-feedback error";
+      feedbackEl.hidden = false;
+    }
+  };
+  body.appendChild(whiteCard);
+
+  // 3. عند الدخول كضيف: إظهار أزرار الربط عبر Google و GitHub وتويتر (قريبا)
+  if(user && user.isAnonymous){
+    const upgradeCard = document.createElement("div");
+    upgradeCard.className = "card";
+    upgradeCard.style.textAlign = "start";
+    upgradeCard.style.marginBottom = "12px";
+
+    const upHeading = document.createElement("div");
+    upHeading.style.fontWeight = "800";
+    upHeading.style.fontSize = "14px";
+    upHeading.style.marginBottom = "8px";
+    upHeading.textContent = t("guestUpgradeTitle");
+    upgradeCard.appendChild(upHeading);
+
+    const upGoogle = document.createElement("button");
+    upGoogle.type = "button";
+    upGoogle.className = "gsi-material-button";
+    upGoogle.textContent = t("googleBtn");
+    upGoogle.onclick = () => {
+      $("profileBackdrop").hidden = true;
+      upgradeGuestWithGoogle();
+    };
+    upgradeCard.appendChild(upGoogle);
+
+    const upGithub = document.createElement("button");
+    upGithub.type = "button";
+    upGithub.className = "github-auth-btn";
+    upGithub.textContent = t("githubBtn");
+    upGithub.onclick = () => {
+      $("profileBackdrop").hidden = true;
+      upgradeGuestWithGithub();
+    };
+    upgradeCard.appendChild(upGithub);
+
+    const upTwitter = document.createElement("button");
+    upTwitter.type = "button";
+    upTwitter.className = "twitter-auth-btn";
+    upTwitter.innerHTML = '<span>' + t("twitterBtn") + '</span><span class="soon-pill">' + t("soonBadge") + '</span>';
+    upTwitter.onclick = () => {
+      $("profileBackdrop").hidden = true;
+      upgradeGuestWithTwitter();
+    };
+    upgradeCard.appendChild(upTwitter);
+
+    body.appendChild(upgradeCard);
+  }
+
+  // 4. إحصائيات الفوز والتعادل والخسارة وسجل المباريات (بدون تقييم/XP)
   const statsStrip = document.createElement("div");
   statsStrip.className = "stats-strip";
   [
@@ -8852,35 +9251,6 @@ function renderProfileModal(){
     statsStrip.appendChild(cell);
   });
   body.appendChild(statsStrip);
-
-  const tiersHeading = document.createElement("h2");
-  tiersHeading.textContent = t("ranksLadderTitle");
-  tiersHeading.style.fontSize = "15px";
-  body.appendChild(tiersHeading);
-
-  const tiersList = document.createElement("div");
-  tiersList.className = "tiers-list";
-  RANK_TIERS.forEach(tier => {
-    const row = document.createElement("div");
-    row.className = "tier-row" + (tier.id === rank.current.id ? " current" : "");
-    const left = document.createElement("span");
-    left.style.display = "inline-flex";
-    left.style.alignItems = "center";
-    left.style.gap = "7px";
-    left.appendChild(rankMedalSvg(tier.color, 18));
-    const nm = document.createElement("strong");
-    nm.style.color = tier.color;
-    nm.textContent = currentLang === "ar" ? tier.ar : tier.en;
-    left.appendChild(nm);
-
-    const right = document.createElement("span");
-    right.style.fontVariantNumeric = "tabular-nums";
-    right.textContent = tier.minXp + " XP";
-    row.appendChild(left);
-    row.appendChild(right);
-    tiersList.appendChild(row);
-  });
-  body.appendChild(tiersList);
 
   const histHeading = document.createElement("h2");
   histHeading.textContent = t("historyTitle");
@@ -8916,11 +9286,7 @@ function renderProfileModal(){
       const resEl = document.createElement("div");
       resEl.className = "history-res " + item.result;
       resEl.textContent = item.result === "win" ? t("wins") : (item.result === "draw" ? t("draws") : t("losses"));
-      const xpEl = document.createElement("div");
-      xpEl.className = "small";
-      xpEl.textContent = "+" + item.xpDelta + " XP";
       right.appendChild(resEl);
-      right.appendChild(xpEl);
 
       row.appendChild(left);
       row.appendChild(right);
@@ -8929,23 +9295,69 @@ function renderProfileModal(){
   }
   body.appendChild(histList);
 
-  if(auth?.currentUser){
+  // 5. إشعارات المتصفح التجريبية (لا تطلب الإذن تلقائيًا — للتجربة فقط عند الضغط)
+  if(!IS_ANDROID_APP){
+    const notifCard = document.createElement("div");
+    notifCard.className = "card";
+    notifCard.style.marginTop = "12px";
+    notifCard.style.textAlign = "start";
+
+    const nTitle = document.createElement("div");
+    nTitle.style.fontWeight = "800";
+    nTitle.style.fontSize = "13.5px";
+    nTitle.textContent = t("expNotifyTitle");
+    notifCard.appendChild(nTitle);
+
+    const nDesc = document.createElement("div");
+    nDesc.className = "small";
+    nDesc.style.margin = "4px 0 10px";
+    let optedIn = false;
+    try{ optedIn = localStorage.getItem(WEB_NOTIFY_OPTIN_KEY) === "1"; }catch(_){}
+    const supported = typeof window.Notification === "function";
+    const granted = supported && Notification.permission === "granted";
+    nDesc.textContent = (optedIn && granted) ? t("expNotifyOnStatus") : t("expNotifyDesc");
+    notifCard.appendChild(nDesc);
+
+    const nBtn = document.createElement("button");
+    nBtn.type = "button";
+    nBtn.className = "secondary";
+    nBtn.textContent = (optedIn && granted) ? t("expNotifyDisableBtn") : t("expNotifyEnableBtn");
+    nBtn.onclick = async () => {
+      if(!supported){
+        showToast(t("expNotifyUnsupported"), 3500, true);
+        return;
+      }
+      if(optedIn && granted){
+        try{ localStorage.setItem(WEB_NOTIFY_OPTIN_KEY, "0"); }catch(_){}
+        renderProfileModal();
+        return;
+      }
+      try{
+        const perm = await Notification.requestPermission();
+        if(perm === "granted"){
+          localStorage.setItem(WEB_NOTIFY_OPTIN_KEY, "1");
+          showToast(t("expNotifyOnStatus"), 3000);
+        }else{
+          localStorage.setItem(WEB_NOTIFY_OPTIN_KEY, "0");
+          showToast(t("expNotifyBlocked"), 3500, true);
+        }
+      }catch(_){
+        showToast(t("expNotifyUnsupported"), 3500, true);
+      }
+      renderProfileModal();
+    };
+    notifCard.appendChild(nBtn);
+    body.appendChild(notifCard);
+  }
+
+  // 6. زر تسجيل الخروج
+  if(user){
     const acctRow = document.createElement("div");
     acctRow.style.display = "flex";
     acctRow.style.flexWrap = "wrap";
     acctRow.style.gap = "8px";
     acctRow.style.marginTop = "14px";
-    if(auth.currentUser.isAnonymous){
-      const linkBtn = document.createElement("button");
-      linkBtn.type = "button";
-      linkBtn.style.flex = "1";
-      linkBtn.textContent = t("linkGoogle");
-      linkBtn.onclick = () => {
-        $("profileBackdrop").hidden = true;
-        upgradeGuestWithGoogle();
-      };
-      acctRow.appendChild(linkBtn);
-    }
+
     const outBtn = document.createElement("button");
     outBtn.type = "button";
     outBtn.className = "secondary";
@@ -9041,6 +9453,7 @@ function setAuthControlsDisabled(disabled){
   [
     "googleLoginBtn", "modalGoogleLoginBtn",
     "githubLoginBtn", "modalGithubLoginBtn",
+    "twitterLoginBtn", "modalTwitterLoginBtn",
     "lobbyEmailToggleBtn", "modalEmailToggleBtn",
     "lobbyEmailSubmitBtn", "modalEmailSubmitBtn",
     "guestLogin", "modalGuestLoginBtn",
@@ -9092,9 +9505,16 @@ function syncAuthUi(user){
     clearAuthFeedback();
     $("authModalBackdrop").hidden = true;
     const fallbackMailName = user.email ? user.email.split("@")[0] : "";
-    myDisplayName = user.isAnonymous
-      ? ((currentLang === "ar" ? "ضيف-" : "Guest-") + user.uid.substring(0, 4))
-      : ((user.displayName || fallbackMailName || ("Player-" + user.uid.substring(0, 4))).trim().slice(0, 60));
+    if(userProfile?.uid === user.uid && userProfile?.customNameSet && userProfile?.displayName){
+      myDisplayName = String(userProfile.displayName).trim().slice(0, 60);
+    }else{
+      const rawName = user.isAnonymous
+        ? ((currentLang === "ar" ? "ضيف-" : "Guest-") + user.uid.substring(0, 4))
+        : ((user.displayName || fallbackMailName || ("Player-" + user.uid.substring(0, 4))).trim().slice(0, 60));
+      myDisplayName = (isReservedZunvoraName(rawName) && !isOwnerUser(user))
+        ? ("Player-" + user.uid.substring(0, 4))
+        : rawName;
+    }
 
     if(currentScreen !== "game"){
       showScreen("lobby");
@@ -9110,6 +9530,7 @@ function syncAuthUi(user){
       syncAndroidApkFcmToken(user);
     }
     refreshAdminRoleState(user);
+    startBroadcastListener();
 
     if(pendingLoginToast){
       const msg = pendingLoginToast;
@@ -9123,6 +9544,7 @@ function syncAuthUi(user){
     historyItems = [];
     pendingLoginToast = "";
     refreshAdminRoleState(null);
+    stopBroadcastListener();
     stopMatchmakingListener();
     if(unsubscribeRoom){
       unsubscribeRoom();
@@ -9138,6 +9560,7 @@ function syncAuthUi(user){
     $("quickMatchBtn").disabled = false;
     $("profileBackdrop").hidden = true;
     if($("adminNotifyBackdrop")) $("adminNotifyBackdrop").hidden = true;
+    if($("broadcastBanner")) $("broadcastBanner").hidden = true;
     showScreen("auth");
     renderProfileBadge();
   }
@@ -9533,6 +9956,121 @@ async function upgradeGuestWithGoogle(){
     }
   }
   await webGoogleSignInFlow(true);
+}
+
+async function upgradeGuestWithGithub(){
+  if(!auth?.currentUser?.isAnonymous || authBusy || isSigningIn) return;
+  clearAuthFeedback();
+  isSigningIn = true;
+  authBusy = true;
+  setAuthControlsDisabled(true);
+  try{
+    await ensureAuthReady();
+    if(!githubProvider){
+      githubProvider = new GithubAuthProvider();
+      githubProvider.addScope("read:user");
+      githubProvider.addScope("user:email");
+    }
+    pendingLoginToast = t("linkedGithub");
+    try{
+      const res = await linkWithPopup(auth.currentUser, githubProvider);
+      syncAuthUi(res.user);
+    }catch(error){
+      pendingLoginToast = "";
+      if(error?.code === "auth/credential-already-in-use" || error?.code === "auth/email-already-in-use"){
+        pendingLoginToast = t("signedInGithub");
+        await signInWithPopup(auth, githubProvider);
+        return;
+      }
+      throw error;
+    }
+  }catch(error){
+    pendingLoginToast = "";
+    showNoticeDialog(errorText(error));
+  }finally{
+    isSigningIn = false;
+    authBusy = false;
+    setAuthControlsDisabled(false);
+  }
+}
+
+async function twitterSignInFlow(isUpgrade){
+  if(authBusy || isSigningIn) return;
+  if(!navigator.onLine){
+    const msg = t("offlineBanner");
+    if(isUpgrade) showNoticeDialog(msg);
+    else{
+      showAuthFeedback(msg, "error");
+      showToast(msg, 3500, true);
+    }
+    return;
+  }
+  clearAuthFeedback();
+  isSigningIn = true;
+  authBusy = true;
+  setAuthControlsDisabled(true);
+  try{
+    await ensureAuthReady();
+    if(!twitterProvider){
+      twitterProvider = new TwitterAuthProvider();
+    }
+    if(isUpgrade && auth?.currentUser?.isAnonymous){
+      pendingLoginToast = t("linkedTwitter");
+      try{
+        const res = await linkWithPopup(auth.currentUser, twitterProvider);
+        syncAuthUi(res.user);
+      }catch(error){
+        pendingLoginToast = "";
+        if(error?.code === "auth/credential-already-in-use" || error?.code === "auth/email-already-in-use"){
+          const switchOk = await showConfirmDialog(t("switchTwitterConfirm"));
+          if(switchOk){
+            pendingLoginToast = t("signedInTwitter");
+            await signInWithPopup(auth, twitterProvider);
+            return;
+          }
+          return;
+        }
+        throw error;
+      }
+      return;
+    }
+    pendingLoginToast = t("signedInTwitter");
+    try{
+      await signInWithPopup(auth, twitterProvider);
+    }catch(popupErr){
+      let inIframe = false;
+      try{ inIframe = window.self !== window.top; }catch(_){ inIframe = true; }
+      const canRedirect = !inIframe && (popupErr?.code === "auth/popup-blocked" || popupErr?.code === "auth/operation-not-supported-in-this-environment");
+      if(canRedirect){
+        await signInWithRedirect(auth, twitterProvider);
+        return;
+      }
+      throw popupErr;
+    }
+  }catch(error){
+    pendingLoginToast = "";
+    const msg = error?.code === "auth/operation-not-allowed"
+      ? t("twitterSoonToast")
+      : errorText(error);
+    if(isUpgrade){
+      showNoticeDialog(msg);
+    }else{
+      showAuthFeedback(msg, error?.code === "auth/operation-not-allowed" ? "success" : "error");
+      showToast(msg, 4000, error?.code !== "auth/operation-not-allowed");
+    }
+  }finally{
+    isSigningIn = false;
+    authBusy = false;
+    setAuthControlsDisabled(false);
+  }
+}
+
+function twitterSignIn(){
+  return twitterSignInFlow(false);
+}
+
+function upgradeGuestWithTwitter(){
+  return twitterSignInFlow(true);
 }
 
 /* ========= اللوحات الابتدائية لكل لعبة جماعية ========= */
@@ -11014,6 +11552,7 @@ $("refreshVerifyBtn").onclick = refreshVerificationStatus;
 
 $("googleLoginBtn").onclick = googleSignIn;
 $("githubLoginBtn").onclick = githubSignIn;
+if($("twitterLoginBtn")) $("twitterLoginBtn").onclick = twitterSignIn;
 $("lobbyEmailToggleBtn").onclick = () => {
   const panel = $("lobbyEmailPanel");
   const nextShow = panel.hidden;
@@ -11024,6 +11563,7 @@ $("lobbyEmailToggleBtn").onclick = () => {
 $("guestLogin").onclick = guestLogin;
 $("modalGoogleLoginBtn").onclick = googleSignIn;
 $("modalGithubLoginBtn").onclick = githubSignIn;
+if($("modalTwitterLoginBtn")) $("modalTwitterLoginBtn").onclick = twitterSignIn;
 $("modalEmailToggleBtn").onclick = () => {
   const panel = $("modalEmailPanel");
   const nextShow = panel.hidden;
@@ -11175,7 +11715,7 @@ async function checkIsAdminUser(user){
     if(tokenRes?.claims?.admin === true) return true;
   }catch(_){}
   const email = String(user.email || "").trim().toLowerCase();
-  return Boolean(user.emailVerified && email === ADMIN_EMAIL);
+  return Boolean(user.emailVerified && ADMIN_EMAILS.includes(email));
 }
 
 async function refreshAdminRoleState(user){
@@ -11186,6 +11726,7 @@ async function refreshAdminRoleState(user){
   if(!isAdmin){
     if(unsubscribeApkDevices){ unsubscribeApkDevices(); unsubscribeApkDevices = null; }
     if(unsubscribeNotifyLogs){ unsubscribeNotifyLogs(); unsubscribeNotifyLogs = null; }
+    if(unsubscribeAdminBroadcastLogs){ unsubscribeAdminBroadcastLogs(); unsubscribeAdminBroadcastLogs = null; }
     if($("adminNotifyBackdrop")) $("adminNotifyBackdrop").hidden = true;
   }
 }
@@ -11198,16 +11739,10 @@ function updateAdminStatusBox(){
   if($("adminRtdbUrlInput")) $("adminRtdbUrlInput").value = rtdbUrl;
   if($("adminFnUrlInput")) $("adminFnUrlInput").value = fnUrl;
 
-  const missing = [];
-  if(!rtdbUrl) missing.push("رابط Firebase Realtime Database (databaseURL)");
-  if(!fnUrl) missing.push("رابط Cloud Function للإرسال الآمن (sendAndroidApkNotification)");
-  if(missing.length === 0){
-    box.className = "admin-status-box";
-    box.textContent = "النظام متصل: يتم الإرسال عبر Firebase Cloud Functions (Admin SDK) إلى أجهزة تطبيق Android APK فقط المسجلة في Realtime Database.";
-  }else{
-    box.className = "admin-status-box warn";
-    box.textContent = "ملاحظة التهيئة المطلوبة قبل الإرسال الفعلي: ينقص " + missing.join(" و ") + ". أدخلها في إعدادات الربط أدناه بعد نشر Realtime Database وCloud Functions.";
-  }
+  box.className = "admin-status-box";
+  box.textContent = currentLang === "ar"
+    ? "الإرسال الفوري جاهز مباشرة عبر ZUNVORA Cloud: اكتب الرسالة واضغط إرسال لتصل فورًا للمستخدمين المسجلين على الموقع دون أي بيانات ربط إضافية."
+    : "Instant broadcasts are ready directly via ZUNVORA Cloud: write a title & message and press Send to reach signed-in web users immediately.";
 }
 
 function showAdminNotifyFeedback(message, isError = false){
@@ -11218,64 +11753,69 @@ function showAdminNotifyFeedback(message, isError = false){
   box.hidden = false;
 }
 
-function renderApkDevicesOptions(devicesObj){
-  const select = $("adminNotifyUserSelect");
-  if(!select) return;
-  select.innerHTML = "";
-  const entries = Object.values(devicesObj || {}).filter(d => d && d.platform === "android_apk" && d.fcmToken && d.enabled !== false);
-  if(entries.length === 0){
-    const opt = document.createElement("option");
-    opt.value = "";
-    opt.textContent = "لا توجد أجهزة Android APK مسجلة حاليًا";
-    select.appendChild(opt);
-    return;
-  }
-  entries.sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0));
-  for(const dev of entries){
-    const opt = document.createElement("option");
-    opt.value = dev.uid;
-    const labelName = dev.displayName || dev.email || dev.uid.slice(0, 10);
-    opt.textContent = `${labelName} (${dev.uid.slice(0, 8)} • v${dev.appVersion || "1.0"})`;
-    select.appendChild(opt);
-  }
-}
-
-function renderAdminNotificationLogs(logsObj){
+function renderAdminBroadcastList(items){
   const list = $("adminNotifyLogsList");
   if(!list) return;
   list.innerHTML = "";
-  const items = Object.entries(logsObj || {}).map(([id, val]) => ({ id, ...(val || {}) }));
-  if(items.length === 0){
+  if(!items || !items.length){
     const empty = document.createElement("div");
     empty.className = "small";
-    empty.textContent = "لا يوجد سجل إشعارات مرسلة بعد.";
+    empty.textContent = currentLang === "ar"
+      ? "لا توجد إشعارات مرسلة للموقع حتى الآن."
+      : "No web broadcasts sent yet.";
     list.appendChild(empty);
     return;
   }
-  items.sort((a, b) => Number(b.createdAt || 0) - Number(a.createdAt || 0));
+
   for(const item of items){
     const card = document.createElement("div");
     card.className = "admin-log-item";
+
     const top = document.createElement("div");
     top.className = "admin-log-top";
     const titleEl = document.createElement("span");
     titleEl.textContent = String(item.title || "-");
+
+    const rightControls = document.createElement("div");
+    rightControls.style.display = "inline-flex";
+    rightControls.style.alignItems = "center";
+    rightControls.style.gap = "6px";
+
     const statusEl = document.createElement("span");
-    const st = String(item.status || "sent");
-    statusEl.className = "admin-log-status " + (st === "partial" ? "partial" : (st === "failed" ? "failed" : ""));
-    statusEl.textContent = `${st} (${Number(item.successCount || 0)}/${Number(item.totalTargets || 0)})`;
+    statusEl.className = "admin-log-status";
+    statusEl.textContent = item.targetScope === "web_accounts"
+      ? (currentLang === "ar" ? "الويب فقط" : "Web")
+      : (currentLang === "ar" ? "الجميع" : "All");
+    rightControls.appendChild(statusEl);
+
+    const delBtn = document.createElement("button");
+    delBtn.type = "button";
+    delBtn.className = "compact-btn secondary";
+    delBtn.style.minHeight = "28px";
+    delBtn.style.padding = "2px 8px";
+    delBtn.style.fontSize = "11px";
+    delBtn.textContent = currentLang === "ar" ? "حذف" : "Delete";
+    delBtn.onclick = async () => {
+      try{
+        await deleteDoc(doc(db, "broadcasts", item.id));
+        showAdminNotifyFeedback(currentLang === "ar" ? "تم حذف الإشعار." : "Broadcast deleted.");
+      }catch(err){
+        showAdminNotifyFeedback(errorText(err), true);
+      }
+    };
+    rightControls.appendChild(delBtn);
+
     top.appendChild(titleEl);
-    top.appendChild(statusEl);
+    top.appendChild(rightControls);
 
     const bodyEl = document.createElement("div");
-    bodyEl.style.color = "#cbd5e1";
+    bodyEl.style.fontSize = "12.5px";
     bodyEl.textContent = String(item.body || "");
 
     const metaEl = document.createElement("div");
     metaEl.className = "small";
-    const when = item.createdAt ? new Date(Number(item.createdAt)).toLocaleString() : "";
-    const scope = item.targetType === "specific" ? ("مستخدم محدد: " + String(item.targetUid || "").slice(0, 10)) : "جميع أجهزة APK";
-    metaEl.textContent = `${scope} • ${when}`;
+    const ts = item.createdAt?.seconds ? new Date(item.createdAt.seconds * 1000).toLocaleString() : "";
+    metaEl.textContent = ts + (item.link ? " · " + item.link : "");
 
     card.appendChild(top);
     card.appendChild(bodyEl);
@@ -11284,24 +11824,110 @@ function renderAdminNotificationLogs(logsObj){
   }
 }
 
-async function startAdminRtdbListeners(){
-  const database = await initRtdbSafely();
-  if(!database || !isAdminSession) return;
-  if(!unsubscribeApkDevices){
-    unsubscribeApkDevices = onValue(rtdbRef(database, "apkDevices"), snap => {
-      renderApkDevicesOptions(snap.val() || {});
-    }, err => {
-      console.warn("apkDevices listen error:", err);
-    });
+async function loadBroadcastLogs(){
+  if(!db || !isAdminSession) return;
+  try{
+    const q = query(collection(db, "broadcasts"), orderBy("createdAt", "desc"), limit(15));
+    const snap = await getDocs(q);
+    const items = [];
+    snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    renderAdminBroadcastList(items);
+  }catch(err){
+    handleFirestoreError(err, OperationType.LIST, "broadcasts");
+    showAdminNotifyFeedback(errorText(err), true);
   }
-  if(!unsubscribeNotifyLogs){
-    const logsQ = rtdbQuery(rtdbRef(database, "notificationLogs"), limitToLast(25));
-    unsubscribeNotifyLogs = onValue(logsQ, snap => {
-      renderAdminNotificationLogs(snap.val() || {});
-    }, err => {
-      console.warn("notificationLogs listen error:", err);
-    });
+}
+
+function startAdminBroadcastLogsListener(){
+  if(!db || !isAdminSession || unsubscribeAdminBroadcastLogs) return;
+  const q = query(collection(db, "broadcasts"), orderBy("createdAt", "desc"), limit(15));
+  unsubscribeAdminBroadcastLogs = onSnapshot(q, snap => {
+    const items = [];
+    snap.forEach(d => items.push({ id: d.id, ...d.data() }));
+    renderAdminBroadcastList(items);
+  }, err => {
+    handleFirestoreError(err, OperationType.LIST, "broadcasts");
+  });
+}
+
+function stopBroadcastListener(){
+  if(unsubscribeBroadcasts){
+    unsubscribeBroadcasts();
+    unsubscribeBroadcasts = null;
   }
+}
+
+function renderActiveBroadcastBanner(item){
+  const banner = $("broadcastBanner");
+  if(!banner) return;
+  if(!item){
+    banner.hidden = true;
+    return;
+  }
+  let dismissedId = "";
+  try{ dismissedId = localStorage.getItem(DISMISSED_BROADCAST_KEY) || ""; }catch(_){}
+  if(dismissedId === item.id){
+    banner.hidden = true;
+    return;
+  }
+
+  $("broadcastBannerTitle").textContent = String(item.title || "");
+  $("broadcastBannerBody").textContent = String(item.body || "");
+
+  const linkEl = $("broadcastBannerLink");
+  const rawLink = String(item.link || "").trim();
+  const safeHref = (rawLink.startsWith("https://") || rawLink.startsWith("http://") || rawLink.startsWith("/") || rawLink.startsWith("#"))
+    ? rawLink
+    : "";
+  if(safeHref){
+    linkEl.href = safeHref;
+    linkEl.textContent = currentLang === "ar" ? "فتح" : "Open";
+    linkEl.hidden = false;
+  }else{
+    linkEl.hidden = true;
+  }
+
+  if($("broadcastDismissBtn")){
+    $("broadcastDismissBtn").onclick = () => {
+      try{ localStorage.setItem(DISMISSED_BROADCAST_KEY, item.id); }catch(_){}
+      banner.hidden = true;
+    };
+  }
+  banner.hidden = false;
+
+  // إرسال إشعار متصفح تجريبي فقط إذا كان المستخدم فعّله طوعيًا مسبقًا
+  if(!IS_ANDROID_APP && typeof window.Notification === "function" && Notification.permission === "granted"){
+    let optedIn = false;
+    let lastNotified = "";
+    try{
+      optedIn = localStorage.getItem(WEB_NOTIFY_OPTIN_KEY) === "1";
+      lastNotified = localStorage.getItem(LAST_NOTIFIED_BROADCAST_KEY) || "";
+    }catch(_){}
+    if(optedIn && lastNotified !== item.id){
+      try{
+        localStorage.setItem(LAST_NOTIFIED_BROADCAST_KEY, item.id);
+        new Notification(String(item.title || "ZUNVORA"), {
+          body: String(item.body || ""),
+          icon: "/assets/icons/pwa-192x192.png"
+        });
+      }catch(_){}
+    }
+  }
+}
+
+function startBroadcastListener(){
+  if(!db || !auth?.currentUser || unsubscribeBroadcasts) return;
+  const q = query(collection(db, "broadcasts"), orderBy("createdAt", "desc"), limit(3));
+  unsubscribeBroadcasts = onSnapshot(q, snap => {
+    const candidates = [];
+    snap.forEach(d => candidates.push({ id: d.id, ...d.data() }));
+    const match = candidates.find(b =>
+      b.targetScope === "all_accounts" || (!IS_ANDROID_APP && b.targetScope === "web_accounts")
+    ) || null;
+    renderActiveBroadcastBanner(match);
+  }, err => {
+    handleFirestoreError(err, OperationType.LIST, "broadcasts");
+  });
 }
 
 async function openAdminNotifyModal(){
@@ -11309,7 +11935,7 @@ async function openAdminNotifyModal(){
   closeDrawer();
   if($("adminNotifyFeedback")) $("adminNotifyFeedback").hidden = true;
   updateAdminStatusBox();
-  startAdminRtdbListeners();
+  startAdminBroadcastLogsListener();
   $("adminNotifyBackdrop").hidden = false;
   syncMobileGlassDock();
   updateDynamicSeoMeta();
@@ -11317,6 +11943,10 @@ async function openAdminNotifyModal(){
 
 function closeAdminNotifyModal(){
   if($("adminNotifyBackdrop")) $("adminNotifyBackdrop").hidden = true;
+  if(unsubscribeAdminBroadcastLogs){
+    unsubscribeAdminBroadcastLogs();
+    unsubscribeAdminBroadcastLogs = null;
+  }
   syncMobileGlassDock();
   updateDynamicSeoMeta();
 }
@@ -11327,11 +11957,6 @@ if($("closeAdminNotifyModalBtn")) $("closeAdminNotifyModalBtn").onclick = closeA
 if($("adminNotifyBackdrop")){
   $("adminNotifyBackdrop").onclick = e => {
     if(e.target === $("adminNotifyBackdrop")) closeAdminNotifyModal();
-  };
-}
-if($("adminNotifyTargetSelect")){
-  $("adminNotifyTargetSelect").onchange = () => {
-    $("adminNotifyUserWrap").hidden = $("adminNotifyTargetSelect").value !== "specific";
   };
 }
 if($("adminSaveEndpointsBtn")){
@@ -11345,74 +11970,66 @@ if($("adminSaveEndpointsBtn")){
       else localStorage.removeItem(FN_URL_KEY);
     }catch(_){}
     rtdb = null;
-    if(unsubscribeApkDevices){ unsubscribeApkDevices(); unsubscribeApkDevices = null; }
-    if(unsubscribeNotifyLogs){ unsubscribeNotifyLogs(); unsubscribeNotifyLogs = null; }
     updateAdminStatusBox();
-    startAdminRtdbListeners();
-    showAdminNotifyFeedback("تم حفظ إعدادات الربط محليًا.");
+    showAdminNotifyFeedback(currentLang === "ar" ? "تم حفظ إعدادات APK الاختيارية محليًا." : "Optional APK settings saved locally.");
   };
 }
 if($("adminNotifyRefreshBtn")){
-  $("adminNotifyRefreshBtn").onclick = async () => {
-    const database = await initRtdbSafely();
-    if(!database){
-      showAdminNotifyFeedback("أدخل رابط Firebase Realtime Database أولًا.", true);
-      return;
-    }
-    try{
-      const snap = await rtdbGet(rtdbQuery(rtdbRef(database, "notificationLogs"), limitToLast(25)));
-      renderAdminNotificationLogs(snap.val() || {});
-    }catch(err){
-      showAdminNotifyFeedback(errorText(err), true);
-    }
-  };
+  $("adminNotifyRefreshBtn").onclick = loadBroadcastLogs;
 }
 if($("adminNotifyForm")){
   $("adminNotifyForm").onsubmit = async e => {
     e.preventDefault();
-    if(!isAdminSession || !auth?.currentUser) return;
+    if(!isAdminSession || !auth?.currentUser || !db) return;
     const title = ($("adminNotifyTitleInput")?.value || "").trim();
     const body = ($("adminNotifyBodyInput")?.value || "").trim();
     const link = ($("adminNotifyLinkInput")?.value || "").trim();
-    const targetType = $("adminNotifyTargetSelect")?.value === "specific" ? "specific" : "all";
-    const targetUid = targetType === "specific" ? ($("adminNotifyUserSelect")?.value || "").trim() : "";
+    const targetScope = $("adminNotifyTargetSelect")?.value === "web_accounts" ? "web_accounts" : "all_accounts";
 
     if(!title || !body){
-      showAdminNotifyFeedback("يرجى إدخال عنوان الإشعار ونص الرسالة.", true);
+      showAdminNotifyFeedback(currentLang === "ar" ? "يرجى إدخال عنوان الإشعار ونص الرسالة." : "Please enter notification title and message.", true);
       return;
     }
-    if(targetType === "specific" && !targetUid){
-      showAdminNotifyFeedback("اختر مستخدم Android APK مستهدف أو بدّل إلى الإرسال للجميع.", true);
-      return;
-    }
-    const fnUrl = getConfiguredFnUrl();
-    if(!fnUrl || !fnUrl.startsWith("https://")){
-      showAdminNotifyFeedback("أدخل رابط Cloud Function الآمن (https://...) بعد نشر functions/ إلى Firebase أولًا.", true);
+    if(link && !(link.startsWith("https://") || link.startsWith("http://") || link.startsWith("/") || link.startsWith("#"))){
+      showAdminNotifyFeedback(currentLang === "ar" ? "الرابط يجب أن يبدأ بـ https:// أو /." : "Link must start with https:// or /.", true);
       return;
     }
 
     const sendBtn = $("adminNotifySendBtn");
     if(sendBtn) sendBtn.disabled = true;
     try{
-      const idToken = await auth.currentUser.getIdToken();
-      const resp = await fetch(fnUrl, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "Authorization": "Bearer " + idToken
-        },
-        body: JSON.stringify({ title, body, link, targetType, targetUid })
-      });
-      const payload = await resp.json().catch(() => ({}));
-      if(!resp.ok || !payload.ok){
-        throw new Error(payload.error || ("HTTP " + resp.status));
+      const broadcastId = "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 8);
+      const payload = {
+        title: title.slice(0, 120),
+        body: body.slice(0, 500),
+        ...(link ? { link: link.slice(0, 300) } : {}),
+        targetScope,
+        senderUid: auth.currentUser.uid,
+        createdAt: serverTimestamp()
+      };
+      await setDoc(doc(db, "broadcasts", broadcastId), payload);
+
+      // إرسال اختياري إضافي لتطبيق Android إذا كانت إعدادات Push الاختيارية مضافة مسبقًا
+      const fnUrl = getConfiguredFnUrl();
+      if(fnUrl && fnUrl.startsWith("https://") && targetScope === "all_accounts"){
+        auth.currentUser.getIdToken().then(idToken => {
+          fetch(fnUrl, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + idToken },
+            body: JSON.stringify({ title, body, link, targetType: "all", targetUid: "" })
+          }).catch(() => {});
+        }).catch(() => {});
       }
-      showAdminNotifyFeedback(`تم الإرسال بنجاح: ${payload.successCount || 0} من أصل ${payload.totalTargets || 0} جهاز Android APK.`);
+
+      showAdminNotifyFeedback(currentLang === "ar"
+        ? "تم إرسال الإشعار بنجاح وسيظهر فورًا للمستخدمين!"
+        : "Broadcast sent and live for signed-in users!");
       $("adminNotifyTitleInput").value = "";
       $("adminNotifyBodyInput").value = "";
       $("adminNotifyLinkInput").value = "";
     }catch(err){
-      showAdminNotifyFeedback("تعذر الإرسال: " + (err?.message || String(err)), true);
+      handleFirestoreError(err, OperationType.CREATE, "broadcasts");
+      showAdminNotifyFeedback(errorText(err), true);
     }finally{
       if(sendBtn) sendBtn.disabled = false;
     }
@@ -11588,6 +12205,7 @@ async function startApp(){
     githubProvider = new GithubAuthProvider();
     githubProvider.addScope("read:user");
     githubProvider.addScope("user:email");
+    twitterProvider = new TwitterAuthProvider();
 
     try{
       await Promise.race([

@@ -230,9 +230,9 @@ footer{
 
 <main>
   <div class="hero-header">
-    <div id="metaLine" class="meta-line">ZUNVORA · LEGAL &amp; POLICIES · آخر تحديث: 7 ديسمبر 2026</div>
+    <div id="metaLine" class="meta-line">ZUNVORA · LEGAL &amp; POLICIES · آخر تحديث: 17 ديسمبر 2026</div>
     <h1 id="pageTitle">المركز القانوني والسياسات (Legal &amp; Policies)</h1>
-    <p id="pageLead" class="lead">تجمع هذه الصفحة المستقلة الوثائق القانونية الرسمية لمنصة ZUNVORA وتطبيقاتها على الويب وAndroid وiOS بشكل واضح ومنظّم دون إزعاج واجهة اللعب.</p>
+    <p id="pageLead" class="lead">تجمع هذه الصفحة القانونية الرسمية سياسة الخصوصية واتفاقية الاستخدام الكاملة لمنصة ZUNVORA وتطبيقاتها على الويب وAndroid وiOS بشكل واضح ومكتمل.</p>
     <div class="jump-tabs">
       <a id="jumpPrivacyBtn" class="jump-tab primary" href="#privacy-policy">سياسة الخصوصية</a>
       <a id="jumpTermsBtn" class="jump-tab" href="#terms-of-service">اتفاقية الاستخدام</a>
@@ -254,30 +254,30 @@ footer{
 
       <section class="policy-card">
         <h3>02. البيانات التي نجمعها ونخزنها</h3>
-        <p>نقتصر فقط على البيانات الضرورية لتشغيل الألعاب الجماعية وحفظ تقدمك:</p>
+        <p>نلتزم بمبدأ الحد الأدنى من البيانات لتشغيل الحسابات والألعاب الجماعية وحماية اسم اللاعب:</p>
         <ul>
-          <li><strong>بيانات الحساب عبر Firebase Authentication:</strong> عند تسجيل الدخول بحساب Google أو البريد الإلكتروني، نتلقى اسم العرض وعنوان البريد الإلكتروني ومعرّف الحساب الفريد (UID). وعند اللعب كضيف يُنشأ معرّف مجهول مؤقت.</li>
-          <li><strong>ملف اللاعب وسجل المباريات في Firestore:</strong> يُحفظ اسم اللاعب، الكود التعريفي (Player ID)، نقاط الخبرة (XP)، التصنيف، إحصائيات الفوز والتعادل والخسارة، وسجل آخر المباريات الجماعية.</li>
-          <li><strong>بيانات الغرف الفورية:</strong> رموز الغرف المؤقتة، نوع اللعبة المختار، وأسماء اللاعبين داخل الغرفة النشطة.</li>
-          <li><strong>تفضيلات الجهاز المحلية:</strong> لغة الواجهة المفضلة، حالة كتم موسيقى الخلفية، وأكواد الغرف الأخيرة ضمن تخزين المتصفح المحلي (<code>localStorage</code> / <code>sessionStorage</code>) وذاكرة التطبيق السريعة.</li>
-          <li><strong>رموز إشعارات تطبيق Android (APK فقط):</strong> عند تسجيل الدخول عبر تطبيق Android الرسمي، يتم حفظ رمز الإشعار الفريد لجهازك (FCM Token) ومعرّف حزمة التطبيق وإصداره داخل Firebase Realtime Database لغرض إرسال إشعارات التطبيق الخاصة بأجهزة Android APK فقط، ولا يتم جمع رموز إشعارات لزوار الموقع أو أجهزة iPhone.</li>
+          <li><strong>بيانات الحساب والمصادقة (Firebase Authentication):</strong> عند تسجيل الدخول عبر Google أو GitHub أو البريد الإلكتروني (أو عبر تويتر/X فور تفعيله)، نتلقى اسم العرض وعنوان البريد الإلكتروني ومعرّف الحساب الفريد (UID). وعند الدخول كضيف يتم إنشاء معرّف جلسة مجهول يمكنك ترقيته وربطه بحساب دائم لاحقًا.</li>
+          <li><strong>ملف اللاعب واسم المستخدم الفريد في Firestore:</strong> يُحفظ اسم المستخدم الفريد المحجوز لك وحدك (مع منع التكرار بين اللاعبين)، والكود التعريفي (Player ID)، وإحصائيات الفوز والتعادل والخسارة، وسجل آخر المباريات الجماعية.</li>
+          <li><strong>بيانات الغرف الفورية:</strong> رموز الغرف المؤقتة، نوع اللعبة الجماعية، وحالة الجولات وأسماء المشاركين أثناء اللعب النشط.</li>
+          <li><strong>التفضيلات المحلية على جهازك:</strong> المظهر المختار (الأبيض أو الليلي)، لغة الواجهة، حالة موسيقى الخلفية، وعدد مرات اللعب وإعدادات الإشعارات التجريبية تُحفظ محليًا عبر <code>localStorage</code> / <code>sessionStorage</code> وذاكرة التخزين المؤقت للويب.</li>
+          <li><strong>الإشعارات والتنبيهات الرسمية:</strong> تظهر إعلانات وتنبيهات الإدارة للمسجلين مباشرة داخل شريط التنبيهات في المنصة. أما إشعارات المتصفح (Web Notifications التجريبية) فلا تُفعَّل ولا يُطلب إذنها تلقائيًا أبدًا، وتعمل فقط إذا اخترت تفعيلها طوعًا من ملفك الشخصي. وفي تطبيق Android الرسمي (APK) قد يُستخدم رمز FCM اختياريًا لتوصيل إشعارات التطبيق.</li>
         </ul>
       </section>
 
       <section class="policy-card">
-        <h3>03. كيفية استخدام البيانات</h3>
+        <h3>03. كيفية استخدام البيانات وأمانها</h3>
         <ul>
-          <li>تمكين تسجيل الدخول والمزامنة السحابية لحسابك عبر الموقع والتطبيق.</li>
+          <li>تمكين تسجيل الدخول والمزامنة السحابية لملفك واسمك الفريد عبر الموقع والتطبيق.</li>
+          <li>حجز اسم مستخدم فريد لكل لاعب ومنع انتحال الأسماء المحجوزة أو المسجلة مسبقًا.</li>
           <li>مطابقة اللاعبين داخل الغرف الخاصة والمباريات السريعة في ألعاب مثل XO وConnect 4 والسلم والثعبان واللودو.</li>
-          <li>حساب التقييم والمستويات وحماية الغرف من التكرار أو الوصول غير المصرح به.</li>
-          <li>إرسال رسائل التحقق من البريد الإلكتروني أو إعادة تعيين كلمة المرور عند طلبك لها.</li>
-          <li>إرسال إشعارات التحديثات والتنبيهات الرسمية لمستخدمي تطبيق Android APK فقط عبر Firebase Cloud Messaging.</li>
+          <li>إرسال رسائل تأكيد البريد الإلكتروني أو استعادة كلمة المرور عند طلبك المباشر فقط.</li>
+          <li>تأمين قواعد البيانات عبر قواعد تحقق صارمة (Firestore Security Rules) تمنع الوصول غير المصرح به أو تعديل بيانات اللاعبين الآخرين.</li>
         </ul>
       </section>
 
       <section class="policy-card">
         <h3>04. الألعاب المضمنة ومزودو المحتوى الخارجيون</h3>
-        <p>تحتوي أقسام الألعاب الأونلاين على ألعاب HTML5 مضمنة من مزودين ومطورين مرخصين مثل <strong>Tibo Games</strong> و<strong>Playgama</strong> و<strong>iDev.Games</strong>. تعمل هذه الألعاب داخل إطارات معزولة (iframes)، وقد تجمع شركات التضمين إحصاءات تشغيل قياسية أو تعرض إعلانات داخل اللعبة وفق سياسات الخصوصية الخاصة بكل مزود.</p>
+        <p>تتضمن منصة ZUNVORA ألعابًا أصلية مطوّرة للمنصة بالإضافة إلى ألعاب HTML5 مرخصة ومضمنة من مزودين ومطورين عالميين مثل <strong>4J Games</strong> و<strong>Playpager</strong> و<strong>OnlineGames.io</strong> و<strong>YIV Games</strong> و<strong>Playgama</strong> و<strong>GamePix</strong> و<strong>GameDistribution</strong> و<strong>GameMonetize</strong> و<strong>HTMLGames</strong> و<strong>Famobi</strong> و<strong>Gamezop</strong> و<strong>GameSnacks</strong> و<strong>Tibo Games</strong> و<strong>iDev.Games</strong> و<strong>itch.io</strong> و<strong>GitHub</strong> و<strong>js13kGames</strong>. تعمل الألعاب الخارجية داخل إطارات معزولة آمنة (sandboxed iframes)، وقد تخضع لسياسات الخصوصية والإعلانات الخاصة بالمزود الأصلي.</p>
       </section>
 
       <section class="policy-card">
@@ -291,13 +291,13 @@ footer{
       </section>
 
       <section class="policy-card">
-        <h3>06. الاحتفاظ بالبيانات وطلب الحذف</h3>
-        <p>يظل ملف اللاعب الخاص بك محفوظًا طالما بقي حسابك نشطًا. يمكنك في أي وقت تسجيل الخروج، أو إلغاء ربط التطبيق من إعدادات حساب Google لديك، أو مراسلتنا لطلب حذف حسابك وكافة بيانات ملف اللاعب وسجل المباريات نهائيًا.</p>
+        <h3>06. الاحتفاظ بالبيانات وحقوق المستخدم وطلب الحذف</h3>
+        <p>يظل ملف اللاعب واسم المستخدم الفريد محفوظين طالما بقي حسابك نشطًا. يحق لك في أي وقت تعديل اسم المستخدم الخاص بك، أو تسجيل الخروج، أو إلغاء ربط التطبيق من إعدادات حساب Google أو GitHub لديك، أو التواصل معنا لطلب حذف حسابك وكافة بيانات ملفك وسجل مبارياتك نهائيًا خلال مدة معقولة.</p>
       </section>
 
       <section class="policy-card">
         <h3>07. خصوصية الأطفال والتعديلات على السياسة</h3>
-        <p>خدماتنا غير موجهة لجمع بيانات شخصية من الأطفال دون السن القانوني في بلدهم. قد نقوم بتحديث هذه السياسة عند إضافة ميزات جديدة مع توضيح تاريخ آخر تحديث في أعلى الصفحة.</p>
+        <p>خدماتنا غير موجهة لجمع بيانات شخصية من الأطفال دون السن القانوني المعتمد في بلدانهم دون إشراف ولي الأمر. قد يتم تحديث هذه السياسة لمواكبة المزايا الجديدة مع تحديث التاريخ الموضح أعلى الصفحة فور النشر.</p>
       </section>
     </div>
 
@@ -309,40 +309,41 @@ footer{
     <div class="policy-sections">
       <section class="policy-card">
         <h3>01. قبول الاتفاقية ونطاق الخدمة</h3>
-        <p>باستخدامك لموقع ZUNVORA (<strong>zunvora.pages.dev</strong>) أو تطبيق Android الرسمي أو إصدار iOS، فإنك توافق على الالتزام بشروط الاستخدام الحالية الفعلية الموضحة هنا، وتتحمل مسؤولية استخدام الحساب والالتزام بقواعد اللعب النظيف.</p>
+        <p>باستخدامك لموقع ZUNVORA (<strong>zunvora.pages.dev</strong>) أو تطبيق Android الرسمي أو إصدار iOS، فإنك تقر بموافقتك الكاملة على شروط اتفاقية الاستخدام هذه وتلتزم باحترام القواعد المنظمة للمنصة والألعاب.</p>
       </section>
 
       <section class="policy-card">
-        <h3>02. حسابات المستخدمين والأمان</h3>
+        <h3>02. حسابات المستخدمين، الأسماء الفريدة وحماية العلامة</h3>
         <ul>
-          <li>أنت مسؤول عن سرية بيانات تسجيل الدخول الخاصة بك (بريد إلكتروني أو حساب Google) وعن أي نشاط يتم عبر حسابك.</li>
-          <li>حسابات الضيف مرتبطة بجلسة المتصفح أو التطبيق الحالية؛ وفقدان بيانات الجهاز أو مسحها قد يؤدي لفقدان التقدم ما لم تقم بربط الحساب بـ Google.</li>
-          <li>يحق لإدارة المنصة تقييد أو تعطيل الحسابات التي تستخدم الغش، التحايل على غرف اللعب، أو إساءة استخدام خدمات Firebase.</li>
+          <li>أنت مسؤول عن سرية بيانات تسجيل الدخول الخاصة بك وعن كافة الأنشطة المنفذة عبر حسابك.</li>
+          <li>كل اسم مستخدم مخصص للاعب واحد فقط على المنصة ولا يجوز استخدام اسم مسجل مسبقًا للاعب آخر.</li>
+          <li>الاسم التجاري <strong>ZUNVORA</strong> وكافة الصيغ المشابهة له (مثل <code>zunvora</code> / <code>Zunvora</code>) محجوز حصريًا لمالك المنصة؛ ويُمنع منعًا باتًا استخدامه أو انتحال صفة إدارة المنصة من قِبل أي مستخدم آخر.</li>
+          <li>حسابات الضيف مرتبطة بجلسة المتصفح أو التطبيق، ويُوصى بربط الحساب عبر Google أو GitHub لحفظ اسمك الفريد وسجل مبارياتك عبر الأجهزة.</li>
         </ul>
       </section>
 
       <section class="policy-card">
-        <h3>03. قواعد اللعب الجماعي والمحتوى المضمن</h3>
+        <h3>03. قواعد اللعب النظيف والسلوك المحظور</h3>
         <ul>
-          <li>تُقدَّم الألعاب الجماعية المباشرة (XO، Connect 4، Snakes &amp; Ladders، Classic Ludo) للتسلية واللعب التنافسي النظيف دون استخدام أدوات أتمتة أو تلاعب بنتائج المباريات.</li>
-          <li>الألعاب المضمنة من جهات خارجية (Tibo Games، Playgama، iDev.Games) تبقى مملوكة لأصحابها ومزوديها الأصليين وتخضع لشروطهم داخل إطارات التشغيل المضمنة.</li>
+          <li>تُقدَّم الألعاب الجماعية المباشرة (XO، Connect 4، Snakes &amp; Ladders، Classic Ludo) للتسلية واللعب التنافسي النظيف دون استخدام برمجيات غش أو أتمتة أو تلاعب بالغرف.</li>
+          <li>يُحظر إرسال طلبات ضارة أو محاولة اختراق واجهات البرمجة أو تعطيل تجربة اللاعبين الآخرين.</li>
+          <li>يحق لإدارة ZUNVORA تقييد أو تعليق أي حساب أو تحرير أي اسم مستخدم يخالف هذه الاتفاقية.</li>
         </ul>
       </section>
 
       <section class="policy-card">
-        <h3>04. حدود المسؤولية وتوافر الخدمة</h3>
-        <p>تُقدَّم منصة ZUNVORA «كما هي» وحسب التوافر الفني للشبكة وخوادم Firebase ومزودي الألعاب الخارجيين، وقد تخضع للصيانة أو التحديث الدوري دون التزام بتعويض عن انقطاع الإنترنت أو توقف مزود خارجي.</p>
+        <h3>04. الملكية الفكرية والألعاب المضمنة</h3>
+        <p>تعود حقوق العلامة التجارية وتصميم المنصة وألعاب ZUNVORA الأصلية لمالك المنصة. أما الألعاب المضمنة من الناشرين والشركاء (مثل 4J Games وPlaypager وPlaygama وGamePix وGameDistribution وGameMonetize وOnlineGames.io وYIV Games وHTMLGames وFamobi وGamezop وGameSnacks وTibo Games وiDev.Games وغيرها) فتظل مملوكة لأصحابها ومطوريها الأصليين وتخضع لشروطهم داخل إطارات التشغيل.</p>
       </section>
 
-      <section class="incomplete-callout">
-        <h3>05. بنود قانونية غير مكتملة وتحتاج إلى استكمال من مالك المنصة</h3>
-        <p>توضح هذه الفقرة بشفافية أن البنود القانونية التالية <strong>غير مكتملة حاليًا</strong> ولا تتضمن نصوصًا ملزمة جاهزة إلا بعد أن يحددها مالك المشروع رسميًا:</p>
-        <ul>
-          <li><strong>الاختصاص القضائي والقانون الواجب التطبيق:</strong> لم يُحدد بعد البلد أو المحكمة المختصة بتفسير هذه الاتفاقية.</li>
-          <li><strong>بيانات الكيان القانوني والعنوان التجاري الرسمي:</strong> لم تُدرج بعد بيانات السجل القانوني أو العنوان البريدي للمنشأة المالكة.</li>
-          <li><strong>شروط المدفوعات والاسترداد والاشتراكات:</strong> غير مُفعّلة لأن المنصة الحالية مجانية ولا تتضمن معالجة مدفوعات مالية مباشرة.</li>
-          <li><strong>آلية تسوية النزاعات والتحكيم:</strong> غير مكتملة وتحتاج إلى صياغة واعتماد قانوني وفق سياسة المالك.</li>
-        </ul>
+      <section class="policy-card">
+        <h3>05. إخلاء المسؤولية وحدودها وتوافر الخدمة</h3>
+        <p>تُقدَّم منصة ZUNVORA مجانًا «كما هي» وحسب التوافر الفني للشبكة وخوادم Firebase ومزودي الألعاب الخارجيين دون اشتراكات أو مدفوعات مالية مباشرة داخل المنصة. لا تتحمل ZUNVORA المسؤولية عن الأعطال الناتجة عن انقطاع اتصال الإنترنت لدى المستخدم أو صيانة الخدمات السحابية أو توقف أي مضمّن خارجي، وفي جميع الأحوال تقتصر المسؤولية القصوى للمنصة على الحد الأقصى المسموح به بموجب الأنظمة المعمول بها.</p>
+      </section>
+
+      <section class="policy-card">
+        <h3>06. التعديلات على الاتفاقية وحل النزاعات</h3>
+        <p>يحتفظ مالك المنصة بحق تحديث أو تعديل بنود اتفاقية الاستخدام هذه في أي وقت لتعزيز أمان المستخدمين وجودة الخدمة، ويُعد استمرار استخدامك للمنصة بعد نشر التعديلات موافقةً ضمنية عليها. وفي حال نشوء أي استفسار أو نزاع قانوني، يتم السعي لتسويته وديًا أولًا عبر البريد الرسمي للدعم الموضح أدناه قبل اللجوء لأي إجراء رسمي أمام الجهات المختصة.</p>
       </section>
     </div>
   </div>
@@ -362,44 +363,45 @@ footer{
 
       <section class="policy-card">
         <h3>02. Information We Collect</h3>
-        <p>We collect only the minimum data needed to operate multiplayer accounts and preserve progress:</p>
+        <p>We apply strict data minimization and store only what is required to run multiplayer accounts and unique player identities:</p>
         <ul>
-          <li><strong>Firebase Authentication Account Data:</strong> When signing in with Google or email/password, we process your display name, email address, and unique user identifier (UID). Guest mode generates an anonymous session UID.</li>
-          <li><strong>Player Profile &amp; Match History (Firestore):</strong> We store your player handle, public Player ID, experience points (XP), rank tier, win/draw/loss counts, and recent multiplayer match history.</li>
+          <li><strong>Firebase Authentication Account Data:</strong> When signing in with Google, GitHub, Email/Password (or Twitter/X once enabled), we process your display name, email address, and unique user identifier (UID). Guest mode generates an anonymous session UID that can be linked later to a permanent account.</li>
+          <li><strong>Player Profile &amp; Unique Username (Firestore):</strong> We store your unique exclusive username (enforced against duplicates), public Player ID, win/draw/loss counts, and recent multiplayer match history.</li>
           <li><strong>Real-Time Room State:</strong> Temporary 6-digit room codes, selected multiplayer game mode, and participant display names in active rooms.</li>
-          <li><strong>Local Preferences:</strong> Preferred language, background music mute state, and offline asset cache stored locally on your device.</li>
-          <li><strong>Android APK Push Notification Tokens:</strong> When signed in inside the official Android APK app only, your device FCM token and app version are stored in Firebase Realtime Database strictly to deliver Android APK notifications. Web and iPhone visitors do not register APK notification tokens.</li>
+          <li><strong>Local Preferences:</strong> Selected theme (light/dark), interface language, music state, play counts, and optional experimental browser notification toggle stored locally on your device.</li>
+          <li><strong>Announcements &amp; Optional Notifications:</strong> Owner announcements are delivered in-app to signed-in users via a non-intrusive top banner. Browser notifications (Experimental Beta) never auto-prompt and only request permission when you explicitly tap the opt-in control in your profile. Official Android APK builds may optionally register FCM device tokens for app notifications.</li>
         </ul>
       </section>
 
       <section class="policy-card">
-        <h3>03. How We Use Information</h3>
+        <h3>03. How We Use &amp; Protect Information</h3>
         <ul>
-          <li>Authenticate players securely and sync stats across web and mobile apps.</li>
+          <li>Authenticate players securely and sync your unique username and match history across web and mobile apps.</li>
+          <li>Guarantee uniqueness of player usernames and block impersonation of reserved brand names.</li>
           <li>Pair players in quick-match queues and private rooms for XO, Connect 4, Snakes &amp; Ladders, and Classic Ludo.</li>
           <li>Send verification or password-reset emails solely when initiated by you.</li>
-          <li>Send official Android APK push notifications to enrolled Android app users via Firebase Cloud Messaging.</li>
+          <li>Enforce zero-trust Firestore Security Rules preventing unauthorized reads, tampering, or cross-user modification.</li>
         </ul>
       </section>
 
       <section class="policy-card">
         <h3>04. Embedded Third-Party HTML5 Games</h3>
-        <p>Online browser titles include official HTML5 embeds from partners such as <strong>Tibo Games</strong>, <strong>Playgama</strong>, and <strong>iDev.Games</strong>. Embedded games run in isolated frames and may apply their respective provider privacy and in-game ad policies.</p>
+        <p>Online browser titles include original ZUNVORA games and official HTML5 embeds from partners such as <strong>4J Games</strong>, <strong>Playpager</strong>, <strong>OnlineGames.io</strong>, <strong>YIV Games</strong>, <strong>Playgama</strong>, <strong>GamePix</strong>, <strong>GameDistribution</strong>, <strong>GameMonetize</strong>, <strong>HTMLGames</strong>, <strong>Famobi</strong>, <strong>Gamezop</strong>, <strong>GameSnacks</strong>, <strong>Tibo Games</strong>, <strong>iDev.Games</strong>, <strong>itch.io</strong>, <strong>GitHub</strong>, and <strong>js13kGames</strong>. Embedded titles run in isolated sandboxed frames and remain subject to their respective provider privacy and ad policies.</p>
       </section>
 
       <section class="policy-card">
         <h3>05. Mobile App Permissions &amp; OAuth</h3>
-        <p>The ZUNVORA Android app does not request access to your contacts, camera, microphone, SMS, or precise GPS location. It uses network permissions (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>), optional Android 13+ notification permission (<code>POST_NOTIFICATIONS</code>), and completes Google Sign-In safely via Android Credential Manager or Chrome Custom Tabs (<code>zunvora://auth-callback</code>) without storing your Google password.</p>
+        <p>The ZUNVORA Android app does not request access to contacts, camera, microphone, SMS, or precise GPS location. It uses network permissions (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>), optional Android 13+ notification permission (<code>POST_NOTIFICATIONS</code>), and completes Google Sign-In safely via Android Credential Manager or Chrome Custom Tabs (<code>zunvora://auth-callback</code>) without storing your Google password.</p>
       </section>
 
       <section class="policy-card">
-        <h3>06. Data Retention &amp; Deletion Requests</h3>
-        <p>Your player profile remains stored while your account is active. You may sign out anytime, revoke access from your Google Account permissions, or contact us directly to request permanent deletion of your profile and match records.</p>
+        <h3>06. Data Retention, Rights &amp; Deletion Requests</h3>
+        <p>Your profile and unique username remain stored while your account is active. You may update your username, sign out anytime, revoke OAuth access from your Google or GitHub account settings, or contact us directly to request permanent deletion of your account and match history.</p>
       </section>
 
       <section class="policy-card">
         <h3>07. Children's Privacy &amp; Policy Updates</h3>
-        <p>ZUNVORA does not knowingly collect personal information from children under the applicable age of consent. Updates to this policy will be reflected by the effective date at the top of this page.</p>
+        <p>ZUNVORA does not knowingly collect personal information from children under the applicable age of consent without guardian supervision. Material updates will be reflected by the effective date at the top of this page.</p>
       </section>
     </div>
 
@@ -411,32 +413,40 @@ footer{
     <div class="policy-sections">
       <section class="policy-card">
         <h3>01. Acceptance &amp; Service Scope</h3>
-        <p>By accessing ZUNVORA (<strong>zunvora.pages.dev</strong>), the Android APK, or the iOS installation, you agree to abide by the active usage rules described on this page and use multiplayer and embedded games fairly.</p>
+        <p>By accessing ZUNVORA (<strong>zunvora.pages.dev</strong>), the Android APK, or the iOS web installation, you agree to abide by these Terms of Service and use all multiplayer rooms and embedded games fairly and lawfully.</p>
       </section>
 
       <section class="policy-card">
-        <h3>02. Accounts &amp; Fair Play</h3>
+        <h3>02. Accounts, Unique Handles &amp; Brand Reservation</h3>
         <ul>
-          <li>You are responsible for keeping your account credentials secure and all activity conducted under your account.</li>
-          <li>Guest sessions depend on local device storage; linking a Google account is recommended to retain stats across devices.</li>
-          <li>Accounts engaging in room tampering, automated abuse, or malicious traffic may be restricted.</li>
+          <li>You are responsible for safeguarding your account credentials and all activity performed under your account.</li>
+          <li>Every username is strictly exclusive to a single player account; claiming another player's active username is prohibited.</li>
+          <li>The <strong>ZUNVORA</strong> brand name and all variations thereof (including <code>zunvora</code> / <code>Zunvora</code>) are exclusively reserved for the platform owner. Non-owner accounts are prohibited from using or impersonating the ZUNVORA name.</li>
+          <li>Guest sessions rely on browser/device storage; linking a Google, GitHub, or permanent account is recommended to preserve your unique username and history across devices.</li>
         </ul>
       </section>
 
       <section class="policy-card">
-        <h3>03. Third-Party Games &amp; Availability</h3>
-        <p>Embedded HTML5 games remain the intellectual property of their respective providers. ZUNVORA is provided on an "as is" and "as available" basis without warranties against third-party embed outages or network interruptions.</p>
+        <h3>03. Acceptable Use &amp; Fair Play</h3>
+        <ul>
+          <li>Live multiplayer games (XO, Connect 4, Snakes &amp; Ladders, Classic Ludo) must be played cleanly without automated bots, cheats, or room exploitation.</li>
+          <li>Abusive traffic, reverse-engineering attempts, or bypassing security controls may result in immediate account restriction or username revocation.</li>
+        </ul>
       </section>
 
-      <section class="incomplete-callout">
-        <h3>04. Incomplete Terms Requiring Owner Finalization</h3>
-        <p>The following legal clauses are <strong>not yet finalized</strong> and require explicit specification by the platform owner:</p>
-        <ul>
-          <li><strong>Governing Law &amp; Jurisdiction:</strong> Applicable national law and competent court venue have not been designated yet.</li>
-          <li><strong>Registered Legal Entity &amp; Mailing Address:</strong> Formal legal entity registration details are not published yet.</li>
-          <li><strong>Commercial Billing &amp; Refund Rules:</strong> Not applicable yet, as the platform currently operates without direct in-app billing.</li>
-          <li><strong>Formal Dispute Resolution Procedure:</strong> Pending owner review and legal adoption.</li>
-        </ul>
+      <section class="policy-card">
+        <h3>04. Intellectual Property &amp; Third-Party Publishers</h3>
+        <p>ZUNVORA branding, original platform code, and original multiplayer modes remain the property of the platform owner. Embedded HTML5 games remain the intellectual property of their respective studios and publishers (including 4J Games, Playpager, Playgama, GamePix, GameDistribution, GameMonetize, OnlineGames.io, YIV Games, HTMLGames, Famobi, Gamezop, GameSnacks, Tibo Games, iDev.Games, and others).</p>
+      </section>
+
+      <section class="policy-card">
+        <h3>05. Service Availability, No-Billing &amp; Limitation of Liability</h3>
+        <p>ZUNVORA is offered free of direct platform charges on an "as is" and "as available" basis. We provide no warranty against user network outages, cloud maintenance, or third-party game embed downtime. To the maximum extent permitted by applicable law, ZUNVORA shall not be liable for indirect or consequential damages arising from use of the platform.</p>
+      </section>
+
+      <section class="policy-card">
+        <h3>06. Amendments &amp; Dispute Resolution</h3>
+        <p>The platform owner reserves the right to revise these Terms of Service to protect users and platform integrity; continued use following updates constitutes acceptance. Any complaint or legal notice should first be submitted to our official support email below for good-faith resolution prior to formal proceedings under applicable law.</p>
       </section>
     </div>
   </div>
@@ -469,9 +479,9 @@ const COPY = {
     navHome: "الألعاب",
     navPrivacy: "سياسة الخصوصية",
     navTerms: "اتفاقية الاستخدام",
-    metaLine: "ZUNVORA · LEGAL & POLICIES · آخر تحديث: 7 ديسمبر 2026",
+    metaLine: "ZUNVORA · LEGAL & POLICIES · آخر تحديث: 17 ديسمبر 2026",
     pageTitle: "المركز القانوني والسياسات (Legal & Policies)",
-    pageLead: "تجمع هذه الصفحة المستقلة الوثائق القانونية الرسمية لمنصة ZUNVORA وتطبيقاتها على الويب وAndroid وiOS بشكل واضح ومنظّم دون إزعاج واجهة اللعب.",
+    pageLead: "تجمع هذه الصفحة القانونية الرسمية سياسة الخصوصية واتفاقية الاستخدام الكاملة لمنصة ZUNVORA وتطبيقاتها على الويب وAndroid وiOS بشكل واضح ومكتمل.",
     jumpPrivacy: "سياسة الخصوصية",
     jumpTerms: "اتفاقية الاستخدام",
     privacyHash: "#privacy-policy",
@@ -488,9 +498,9 @@ const COPY = {
     navHome: "Games",
     navPrivacy: "Privacy Policy",
     navTerms: "Terms of Service",
-    metaLine: "ZUNVORA · LEGAL & POLICIES · Last updated: December 7, 2026",
+    metaLine: "ZUNVORA · LEGAL & POLICIES · Last updated: December 17, 2026",
     pageTitle: "Legal & Policies",
-    pageLead: "Standalone legal hub for ZUNVORA across Web, Android APK, and iOS — containing our active Privacy Policy and Terms of Service.",
+    pageLead: "Official legal hub for ZUNVORA across Web, Android APK, and iOS — containing our complete Privacy Policy and Terms of Service.",
     jumpPrivacy: "Privacy Policy",
     jumpTerms: "Terms of Service",
     privacyHash: "#privacy-policy-en",

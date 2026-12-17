@@ -2,7 +2,7 @@
   "entities": {
     "UserProfile": {
       "title": "UserProfile",
-      "description": "Persistent player profile storing immutable random player code, XP rank progress, and match counters without exposing PII.",
+      "description": "Persistent player profile storing immutable random player code, unique handle metadata, and match counters without exposing PII.",
       "type": "object",
       "properties": {
         "uid": {
@@ -24,6 +24,15 @@
           "minLength": 1,
           "maxLength": 60
         },
+        "handleId": {
+          "type": "string",
+          "description": "Deterministic SHA-256 handle document key referencing /usernames/{handleId}.",
+          "maxLength": 64
+        },
+        "customNameSet": {
+          "type": "boolean",
+          "description": "Whether the user has explicitly claimed a custom unique player name."
+        },
         "email": {
           "type": "string",
           "description": "Account email address stored on owner-only profile.",
@@ -31,7 +40,7 @@
         },
         "xp": {
           "type": "integer",
-          "description": "Total accumulated rank experience points."
+          "description": "Total accumulated account points."
         },
         "wins": {
           "type": "integer",
@@ -73,6 +82,89 @@
         "updatedAt"
       ]
     },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Unique global player username claim preventing duplicate handles and protecting the reserved ZUNVORA brand name.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "UID of the player owning this unique handle.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Original cased username displayed in the UI.",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "normalizedName": {
+          "type": "string",
+          "description": "Lowercase normalized username used for deduplication.",
+          "minLength": 2,
+          "maxLength": 30
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the claim."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "normalizedName",
+        "updatedAt"
+      ]
+    },
+    "BroadcastAnnouncement": {
+      "title": "BroadcastAnnouncement",
+      "description": "Instant owner-sent announcement delivered directly via Firestore to signed-in ZUNVORA accounts.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "Announcement headline.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "description": "Announcement message body.",
+          "minLength": 1,
+          "maxLength": 500
+        },
+        "link": {
+          "type": "string",
+          "description": "Optional deep-link URL within ZUNVORA.",
+          "maxLength": 300
+        },
+        "targetScope": {
+          "type": "string",
+          "description": "Target audience scope.",
+          "enum": ["all_accounts", "web_accounts"]
+        },
+        "senderUid": {
+          "type": "string",
+          "description": "Verified owner Firebase Auth UID.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        }
+      },
+      "required": [
+        "title",
+        "body",
+        "targetScope",
+        "senderUid",
+        "createdAt"
+      ]
+    },
     "MatchHistoryItem": {
       "title": "MatchHistoryItem",
       "description": "Immutable record of a completed match for a player's personal history log.",
@@ -103,7 +195,7 @@
         },
         "xpDelta": {
           "type": "integer",
-          "description": "XP points awarded for this round."
+          "description": "Points awarded for this round."
         },
         "opponentSummary": {
           "type": "string",
@@ -238,7 +330,19 @@
       "schema": {
         "$ref": "#/entities/UserProfile"
       },
-      "description": "Owner-only player profile with immutable random player ID, XP rank, and match stats."
+      "description": "Owner-only player profile with immutable random player ID, unique handle reference, and match stats."
+    },
+    "/usernames/{handleId}": {
+      "schema": {
+        "$ref": "#/entities/UsernameClaim"
+      },
+      "description": "Global unique username claims enforcing one-owner-per-name and blocking Zunvora for non-owners."
+    },
+    "/broadcasts/{broadcastId}": {
+      "schema": {
+        "$ref": "#/entities/BroadcastAnnouncement"
+      },
+      "description": "Owner-sent live broadcast messages readable by signed-in accounts."
     },
     "/users/{userId}/history/{matchId}": {
       "schema": {

@@ -12,6 +12,21 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    function isOwner() {
+      return isSignedIn() && (
+        ('admin' in request.auth.token && request.auth.token.admin == true) ||
+        (
+          'email_verified' in request.auth.token &&
+          'email' in request.auth.token &&
+          request.auth.token.email_verified == true &&
+          request.auth.token.email in [
+            'ahmedkhaled976324@gmail.com',
+            'ahmedff5262@gmail.com'
+          ]
+        )
+      );
+    }
+
     function incoming() {
       return request.resource.data;
     }
@@ -22,6 +37,11 @@ service cloud.firestore {
 
     function isValidId(id) {
       return id is string && id.size() >= 3 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isForbiddenZunvoraName(rawName) {
+      return rawName is string &&
+        rawName.lower().replace('[\\s_\\-.]+', '').matches('.*zunvora.*');
     }
 
     function isValidUserProfile(data) {
@@ -41,6 +61,8 @@ service cloud.firestore {
         'uid',
         'playerCode',
         'displayName',
+        'handleId',
+        'customNameSet',
         'email',
         'xp',
         'wins',
@@ -60,6 +82,8 @@ service cloud.firestore {
       && data.displayName is string
       && data.displayName.size() >= 1
       && data.displayName.size() <= 60
+      && (!('handleId' in data) || (data.handleId is string && data.handleId.size() <= 64))
+      && (!('customNameSet' in data) || data.customNameSet is bool)
       && (!('email' in data) || (data.email is string && data.email.size() <= 160))
       && data.xp is int
       && data.xp >= 0
@@ -74,6 +98,62 @@ service cloud.firestore {
       && data.totalMatches >= 0
       && data.createdAt is timestamp
       && data.updatedAt is timestamp;
+    }
+
+    function isValidUsernameClaim(data) {
+      return data.keys().hasAll([
+        'uid',
+        'displayName',
+        'normalizedName',
+        'updatedAt'
+      ])
+      && data.keys().hasOnly([
+        'uid',
+        'displayName',
+        'normalizedName',
+        'updatedAt'
+      ])
+      && data.uid is string
+      && data.uid.size() >= 1
+      && data.uid.size() <= 128
+      && data.displayName is string
+      && data.displayName.size() >= 2
+      && data.displayName.size() <= 30
+      && data.normalizedName is string
+      && data.normalizedName.size() >= 2
+      && data.normalizedName.size() <= 30
+      && data.updatedAt is timestamp;
+    }
+
+    function isValidBroadcast(data) {
+      return data.keys().hasAll([
+        'title',
+        'body',
+        'targetScope',
+        'senderUid',
+        'createdAt'
+      ])
+      && data.keys().hasOnly([
+        'title',
+        'body',
+        'link',
+        'targetScope',
+        'senderUid',
+        'createdAt'
+      ])
+      && data.title is string
+      && data.title.size() >= 1
+      && data.title.size() <= 120
+      && data.body is string
+      && data.body.size() >= 1
+      && data.body.size() <= 500
+      && (!('link' in data) || (data.link is string && data.link.size() <= 300))
+      && data.targetScope is string
+      && data.targetScope in ['all_accounts', 'web_accounts']
+      && data.senderUid is string
+      && data.senderUid.size() >= 1
+      && data.senderUid.size() <= 128
+      && data.createdAt is timestamp;
     }
 
     function isValidHistoryEntry(data) {
@@ -206,6 +286,44 @@ service cloud.firestore {
       allow list, create, update, delete: if false;
     }
 
+    match /usernames/{handleId} {
+      allow get: if isSignedIn() && isValidId(handleId);
+      allow list: if false;
+
+      allow create: if isSignedIn()
+        && isValidId(handleId)
+        && isValidUsernameClaim(incoming())
+        && incoming().uid == request.auth.uid
+        && incoming().updatedAt <= request.time
+        && ((!isForbiddenZunvoraName(incoming().displayName) && !isForbiddenZunvoraName(incoming().normalizedName)) || isOwner());
+
+      allow update: if isSignedIn()
+        && isValidId(handleId)
+        && isValidUsernameClaim(incoming())
+        && existing().uid == request.auth.uid
+        && incoming().uid == request.auth.uid
+        && incoming().updatedAt <= request.time
+        && ((!isForbiddenZunvoraName(incoming().displayName) && !isForbiddenZunvoraName(incoming().normalizedName)) || isOwner());
+
+      allow delete: if isSignedIn()
+        && isValidId(handleId)
+        && existing().uid == request.auth.uid;
+    }
+
+    match /broadcasts/{broadcastId} {
+      allow get, list: if isSignedIn();
+
+      allow create: if isOwner()
+        && isValidId(broadcastId)
+        && isValidBroadcast(incoming())
+        && incoming().senderUid == request.auth.uid
+        && incoming().createdAt <= request.time;
+
+      allow update: if false;
+
+      allow delete: if isOwner() && isValidId(broadcastId);
+    }
+
     match /users/{userId} {
       allow get: if isSignedIn()
         && isValidId(userId)
@@ -216,6 +334,7 @@ service cloud.firestore {
         && request.auth.uid == userId
         && isValidUserProfile(incoming())
         && incoming().uid == request.auth.uid
+        && (!isForbiddenZunvoraName(incoming().displayName) || isOwner())
         && incoming().xp == 0
         && incoming().wins == 0
         && incoming().losses == 0
@@ -232,12 +351,15 @@ service cloud.firestore {
         && incoming().playerCode == existing().playerCode
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt <= request.time
+        && (incoming().displayName == existing().displayName || !isForbiddenZunvoraName(incoming().displayName) || isOwner())
         && (
-          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'email', 'updatedAt'])
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'displayName', 'handleId', 'customNameSet', 'email', 'updatedAt'
+          ])
           ||
           (
             incoming().diff(existing()).affectedKeys().hasOnly([
-              'xp', 'wins', 'losses', 'draws', 'totalMatches', 'displayName', 'email', 'updatedAt'
+              'xp', 'wins', 'losses', 'draws', 'totalMatches', 'displayName', 'handleId', 'customNameSet', 'email', 'updatedAt'
             ])
             && incoming().xp >= existing().xp
             && incoming().xp <= existing().xp + 50
