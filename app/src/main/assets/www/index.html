@@ -2323,11 +2323,6 @@ body.fs-lock{
   box-shadow:0 4px 12px rgba(15,23,42,0.16)!important;
 }
 .twitter-auth-btn:hover{background:#020617!important;border-color:#38BDF8!important}
-.soon-pill{
-  display:inline-flex;align-items:center;justify-content:center;
-  padding:2px 8px;border-radius:999px;font-size:11px;font-weight:900;
-  background:#FEF3C7;color:#92400E;border:1px solid #FCD34D;margin-inline-start:6px;
-}
 .broadcast-banner{
   display:flex;align-items:center;justify-content:space-between;gap:12px;
   padding:12px 15px;margin-bottom:14px;border-radius:18px;
@@ -3012,7 +3007,6 @@ html.android-app #authScreen .card{
               </svg>
             </div>
             <span id="twitterLoginLabel" class="gsi-material-button-contents">الدخول بحساب تويتر (X)</span>
-            <span id="twitterSoonBadge" class="soon-pill">قريبا</span>
           </div>
         </button>
 
@@ -3438,7 +3432,6 @@ html.android-app #authScreen .card{
           </svg>
         </div>
         <span id="modalTwitterLoginLabel" class="gsi-material-button-contents">الدخول بحساب تويتر (X)</span>
-        <span id="modalTwitterSoonBadge" class="soon-pill">قريبا</span>
       </div>
     </button>
 
@@ -3563,7 +3556,7 @@ html.android-app #authScreen .card{
 <script type="module">
 let initializeApp;
 let getFirestore, doc, getDoc, getDocFromServer, setDoc, deleteDoc, runTransaction, onSnapshot, collection, query, orderBy, limit, getDocs, serverTimestamp;
-let getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, GithubAuthProvider, TwitterAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence;
+let getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, GithubAuthProvider, TwitterAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, linkWithRedirect, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence;
 let getDatabase, rtdbRef, rtdbSet, rtdbGet, onValue, rtdbQuery, limitToLast, rtdbServerTimestamp;
 let firebaseSdksPromise = null;
 let rtdbSdkPromise = null;
@@ -3577,7 +3570,7 @@ function loadFirebaseSdks(){
   ]).then(([appMod, fsMod, authMod]) => {
     initializeApp = appMod.initializeApp;
     ({ getFirestore, doc, getDoc, getDocFromServer, setDoc, deleteDoc, runTransaction, onSnapshot, collection, query, orderBy, limit, getDocs, serverTimestamp } = fsMod);
-    ({ getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, GithubAuthProvider, TwitterAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence } = authMod);
+    ({ getAuth, onAuthStateChanged, signInAnonymously, GoogleAuthProvider, GithubAuthProvider, TwitterAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, linkWithPopup, linkWithRedirect, signInWithCredential, linkWithCredential, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, signOut, setPersistence, browserLocalPersistence, browserSessionPersistence, inMemoryPersistence } = authMod);
   }).catch(err => {
     firebaseSdksPromise = null;
     throw err;
@@ -6059,13 +6052,12 @@ const I18N = {
     html5MultiEmpty: "هذا القسم مهيأ لاستقبال ألعاب HTML5 الجماعية الجديدة التي ستضيفها لاحقًا دون التأثير على لعبة XO الأصلية.",
     offlineBanner: "انقطع الاتصال بالإنترنت. جارٍ محاولة إعادة الاتصال...",
     authTitle: "تسجيل الدخول للمباريات الجماعية",
-    authDesc: "اختر طريقة الدخول عبر Google أو GitHub أو البريد أو كضيف لحفظ اسمك الفريد وسجلك",
+    authDesc: "اختر طريقة الدخول عبر Google أو GitHub أو تويتر (X) أو البريد أو كضيف لحفظ اسمك الفريد وسجلك",
     authModalTitle: "حسابك في ZUNVORA",
-    authModalDesc: "سجّل الدخول عبر Google أو GitHub أو البريد لحفظ اسمك الفريد وسجل مبارياتك.",
+    authModalDesc: "سجّل الدخول عبر Google أو GitHub أو تويتر (X) أو البريد لحفظ اسمك الفريد وسجل مبارياتك.",
     googleBtn: "الدخول بحساب Google",
     githubBtn: "الدخول بحساب GitHub",
     twitterBtn: "الدخول بحساب تويتر (X)",
-    soonBadge: "قريبا",
     emailToggleBtn: "التسجيل عبر البريد الإلكتروني",
     emailDivider: "أو بالبريد الإلكتروني",
     emailSignInTab: "تسجيل الدخول",
@@ -6152,7 +6144,6 @@ const I18N = {
     expNotifyOnStatus: "مفعّلة اختياريًا للتجربة على هذا المتصفح.",
     expNotifyBlocked: "تم رفض إذن الإشعارات من إعدادات المتصفح.",
     expNotifyUnsupported: "متصفحك الحالي لا يدعم إشعارات الويب التجريبية.",
-    twitterSoonToast: "تسجيل الدخول عبر تويتر (X) جاهز وسيتم تفعيله قريبًا فور فتحه من لوحة Firebase.",
     close: "إغلاق",
     ok: "موافق",
     cancel: "إلغاء",
@@ -6295,13 +6286,12 @@ const I18N = {
     html5MultiEmpty: "Ready for new HTML5 multiplayer games you design later without touching Classic XO or Firebase rooms.",
     offlineBanner: "Internet disconnected. Trying to reconnect...",
     authTitle: "Sign In for Multiplayer",
-    authDesc: "Sign in via Google, GitHub, Email, or Guest to claim your unique username and save match history",
+    authDesc: "Sign in via Google, GitHub, Twitter (X), Email, or Guest to claim your unique username and save match history",
     authModalTitle: "ZUNVORA Account",
-    authModalDesc: "Sign in with Google, GitHub, or Email to keep your unique username and match history.",
+    authModalDesc: "Sign in with Google, GitHub, Twitter (X), or Email to keep your unique username and match history.",
     googleBtn: "Continue with Google",
     githubBtn: "Continue with GitHub",
     twitterBtn: "Continue with Twitter (X)",
-    soonBadge: "Soon",
     emailToggleBtn: "Sign in with Email",
     emailDivider: "Or with Email",
     emailSignInTab: "Sign In",
@@ -6388,7 +6378,6 @@ const I18N = {
     expNotifyOnStatus: "Enabled optionally for testing on this browser.",
     expNotifyBlocked: "Notification permission is blocked in browser settings.",
     expNotifyUnsupported: "This browser does not support Web Notifications.",
-    twitterSoonToast: "Twitter (X) sign-in is wired and marked Coming Soon until enabled in Firebase Console.",
     close: "Close",
     ok: "OK",
     cancel: "Cancel",
@@ -8490,7 +8479,6 @@ function applyLanguage(){
   $("googleLoginLabel").textContent = t("googleBtn");
   if($("githubLoginLabel")) $("githubLoginLabel").textContent = t("githubBtn");
   if($("twitterLoginLabel")) $("twitterLoginLabel").textContent = t("twitterBtn");
-  if($("twitterSoonBadge")) $("twitterSoonBadge").textContent = t("soonBadge");
   if($("lobbyEmailToggleLabel")) $("lobbyEmailToggleLabel").textContent = t("emailToggleBtn");
   $("lobbyModeSignIn").textContent = t("emailSignInTab");
   $("lobbyModeSignUp").textContent = t("emailSignUpTab");
@@ -8515,7 +8503,6 @@ function applyLanguage(){
   $("modalGoogleLoginLabel").textContent = t("googleBtn");
   if($("modalGithubLoginLabel")) $("modalGithubLoginLabel").textContent = t("githubBtn");
   if($("modalTwitterLoginLabel")) $("modalTwitterLoginLabel").textContent = t("twitterBtn");
-  if($("modalTwitterSoonBadge")) $("modalTwitterSoonBadge").textContent = t("soonBadge");
   if($("modalEmailToggleLabel")) $("modalEmailToggleLabel").textContent = t("emailToggleBtn");
   $("modalModeSignIn").textContent = t("emailSignInTab");
   $("modalModeSignUp").textContent = t("emailSignUpTab");
@@ -8705,7 +8692,7 @@ function errorText(error){
     "auth/popup-closed-by-user": "تم إغلاق نافذة تسجيل الدخول قبل إكمال العملية.",
     "auth/cancelled-popup-request": "تم إلغاء الطلب السابق، يرجى المحاولة مجددًا.",
     "auth/popup-blocked": "المتصفح منع النافذة المنبثقة. اسمح بالنوافذ المنبثقة ثم أعد المحاولة.",
-    "auth/credential-already-in-use": "حساب Google هذا مرتبط بحساب آخر بالفعل.",
+    "auth/credential-already-in-use": "هذا الحساب مرتبط بحساب لاعب آخر بالفعل.",
     "auth/account-exists-with-different-credential": "يوجد حساب مسجل بهذا البريد الإلكتروني بطريقة دخول أخرى (مثل البريد وكلمة المرور). سجّل الدخول بالطريقة الأصلية أولًا.",
     "auth/email-already-in-use": "هذا البريد الإلكتروني مسجل بالفعل. سجّل الدخول بدلًا من إنشاء حساب.",
     "auth/invalid-email": "صيغة البريد الإلكتروني غير صحيحة.",
@@ -8735,7 +8722,7 @@ function errorText(error){
     "auth/popup-closed-by-user": "Sign-in window was closed before completing.",
     "auth/cancelled-popup-request": "Previous sign-in request was cancelled. Please try again.",
     "auth/popup-blocked": "Browser blocked the sign-in popup. Allow popups and try again.",
-    "auth/credential-already-in-use": "This Google account is already linked to another user.",
+    "auth/credential-already-in-use": "This account is already linked to another user.",
     "auth/account-exists-with-different-credential": "An account already exists with this email using a different sign-in method (such as Email/Password). Sign in with that method first.",
     "auth/email-already-in-use": "This email address is already registered. Sign in instead.",
     "auth/invalid-email": "Invalid email address format.",
@@ -9183,7 +9170,7 @@ function renderProfileModal(){
   };
   body.appendChild(whiteCard);
 
-  // 3. عند الدخول كضيف: إظهار أزرار الربط عبر Google و GitHub وتويتر (قريبا)
+  // 3. عند الدخول كضيف: إظهار أزرار الربط عبر Google و GitHub وتويتر (X)
   if(user && user.isAnonymous){
     const upgradeCard = document.createElement("div");
     upgradeCard.className = "card";
@@ -9220,7 +9207,7 @@ function renderProfileModal(){
     const upTwitter = document.createElement("button");
     upTwitter.type = "button";
     upTwitter.className = "twitter-auth-btn";
-    upTwitter.innerHTML = '<span>' + t("twitterBtn") + '</span><span class="soon-pill">' + t("soonBadge") + '</span>';
+    upTwitter.textContent = t("twitterBtn");
     upTwitter.onclick = () => {
       $("profileBackdrop").hidden = true;
       upgradeGuestWithTwitter();
@@ -10021,6 +10008,14 @@ async function twitterSignInFlow(isUpgrade){
         syncAuthUi(res.user);
       }catch(error){
         pendingLoginToast = "";
+        let inIframe = false;
+        try{ inIframe = window.self !== window.top; }catch(_){ inIframe = true; }
+        const canRedirect = !inIframe && (error?.code === "auth/popup-blocked" || error?.code === "auth/operation-not-supported-in-this-environment");
+        if(canRedirect && typeof linkWithRedirect === "function"){
+          pendingLoginToast = t("linkedTwitter");
+          await linkWithRedirect(auth.currentUser, twitterProvider);
+          return;
+        }
         if(error?.code === "auth/credential-already-in-use" || error?.code === "auth/email-already-in-use"){
           const switchOk = await showConfirmDialog(t("switchTwitterConfirm"));
           if(switchOk){
@@ -10049,14 +10044,12 @@ async function twitterSignInFlow(isUpgrade){
     }
   }catch(error){
     pendingLoginToast = "";
-    const msg = error?.code === "auth/operation-not-allowed"
-      ? t("twitterSoonToast")
-      : errorText(error);
+    const msg = errorText(error);
     if(isUpgrade){
       showNoticeDialog(msg);
     }else{
-      showAuthFeedback(msg, error?.code === "auth/operation-not-allowed" ? "success" : "error");
-      showToast(msg, 4000, error?.code !== "auth/operation-not-allowed");
+      showAuthFeedback(msg, "error");
+      showToast(msg, 4000, true);
     }
   }finally{
     isSigningIn = false;
@@ -12228,7 +12221,14 @@ async function startApp(){
       showToast(errorText(error), 4000, true);
     });
 
-    getRedirectResult(auth).catch(error => {
+    getRedirectResult(auth).then(result => {
+      if(result && result.user){
+        const pid = result.providerId || result.user?.providerData?.[0]?.providerId || "";
+        if(pid === "twitter.com") showToast(t("signedInTwitter"), 3000);
+        else if(pid === "github.com") showToast(t("signedInGithub"), 3000);
+        else if(pid === "google.com") showToast(t("signedInGoogle"), 3000);
+      }
+    }).catch(error => {
       if(error){
         const msg = errorText(error);
         showAuthFeedback(msg, "error");

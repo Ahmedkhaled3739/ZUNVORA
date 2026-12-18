@@ -256,7 +256,7 @@ footer{
         <h3>02. البيانات التي نجمعها ونخزنها</h3>
         <p>نلتزم بمبدأ الحد الأدنى من البيانات لتشغيل الحسابات والألعاب الجماعية وحماية اسم اللاعب:</p>
         <ul>
-          <li><strong>بيانات الحساب والمصادقة (Firebase Authentication):</strong> عند تسجيل الدخول عبر Google أو GitHub أو البريد الإلكتروني (أو عبر تويتر/X فور تفعيله)، نتلقى اسم العرض وعنوان البريد الإلكتروني ومعرّف الحساب الفريد (UID). وعند الدخول كضيف يتم إنشاء معرّف جلسة مجهول يمكنك ترقيته وربطه بحساب دائم لاحقًا.</li>
+          <li><strong>بيانات الحساب والمصادقة (Firebase Authentication):</strong> عند تسجيل الدخول عبر Google أو GitHub أو تويتر (X) أو البريد الإلكتروني، نتلقى اسم العرض وعنوان البريد الإلكتروني ومعرّف الحساب الفريد (UID). وعند الدخول كضيف يتم إنشاء معرّف جلسة مجهول يمكنك ترقيته وربطه بحساب دائم لاحقًا.</li>
           <li><strong>ملف اللاعب واسم المستخدم الفريد في Firestore:</strong> يُحفظ اسم المستخدم الفريد المحجوز لك وحدك (مع منع التكرار بين اللاعبين)، والكود التعريفي (Player ID)، وإحصائيات الفوز والتعادل والخسارة، وسجل آخر المباريات الجماعية.</li>
           <li><strong>بيانات الغرف الفورية:</strong> رموز الغرف المؤقتة، نوع اللعبة الجماعية، وحالة الجولات وأسماء المشاركين أثناء اللعب النشط.</li>
           <li><strong>التفضيلات المحلية على جهازك:</strong> المظهر المختار (الأبيض أو الليلي)، لغة الواجهة، حالة موسيقى الخلفية، وعدد مرات اللعب وإعدادات الإشعارات التجريبية تُحفظ محليًا عبر <code>localStorage</code> / <code>sessionStorage</code> وذاكرة التخزين المؤقت للويب.</li>
@@ -292,7 +292,7 @@ footer{
 
       <section class="policy-card">
         <h3>06. الاحتفاظ بالبيانات وحقوق المستخدم وطلب الحذف</h3>
-        <p>يظل ملف اللاعب واسم المستخدم الفريد محفوظين طالما بقي حسابك نشطًا. يحق لك في أي وقت تعديل اسم المستخدم الخاص بك، أو تسجيل الخروج، أو إلغاء ربط التطبيق من إعدادات حساب Google أو GitHub لديك، أو التواصل معنا لطلب حذف حسابك وكافة بيانات ملفك وسجل مبارياتك نهائيًا خلال مدة معقولة.</p>
+        <p>يظل ملف اللاعب واسم المستخدم الفريد محفوظين طالما بقي حسابك نشطًا. يحق لك في أي وقت تعديل اسم المستخدم الخاص بك، أو تسجيل الخروج، أو إلغاء ربط التطبيق من إعدادات حساب Google أو GitHub أو تويتر (X) لديك، أو التواصل معنا لطلب حذف حسابك وكافة بيانات ملفك وسجل مبارياتك نهائيًا خلال مدة معقولة.</p>
       </section>
 
       <section class="policy-card">
@@ -318,7 +318,7 @@ footer{
           <li>أنت مسؤول عن سرية بيانات تسجيل الدخول الخاصة بك وعن كافة الأنشطة المنفذة عبر حسابك.</li>
           <li>كل اسم مستخدم مخصص للاعب واحد فقط على المنصة ولا يجوز استخدام اسم مسجل مسبقًا للاعب آخر.</li>
           <li>الاسم التجاري <strong>ZUNVORA</strong> وكافة الصيغ المشابهة له (مثل <code>zunvora</code> / <code>Zunvora</code>) محجوز حصريًا لمالك المنصة؛ ويُمنع منعًا باتًا استخدامه أو انتحال صفة إدارة المنصة من قِبل أي مستخدم آخر.</li>
-          <li>حسابات الضيف مرتبطة بجلسة المتصفح أو التطبيق، ويُوصى بربط الحساب عبر Google أو GitHub لحفظ اسمك الفريد وسجل مبارياتك عبر الأجهزة.</li>
+          <li>حسابات الضيف مرتبطة بجلسة المتصفح أو التطبيق، ويُوصى بربط الحساب عبر Google أو GitHub أو تويتر (X) لحفظ اسمك الفريد وسجل مبارياتك عبر الأجهزة.</li>
         </ul>
       </section>
 
@@ -365,7 +365,7 @@ footer{
         <h3>02. Information We Collect</h3>
         <p>We apply strict data minimization and store only what is required to run multiplayer accounts and unique player identities:</p>
         <ul>
-          <li><strong>Firebase Authentication Account Data:</strong> When signing in with Google, GitHub, Email/Password (or Twitter/X once enabled), we process your display name, email address, and unique user identifier (UID). Guest mode generates an anonymous session UID that can be linked later to a permanent account.</li>
+          <li><strong>Firebase Authentication Account Data:</strong> When signing in with Google, GitHub, Twitter (X), or Email/Password, we process your display name, email address (when provided), and unique user identifier (UID). Guest mode generates an anonymous session UID that can be linked later to a permanent account.</li>
           <li><strong>Player Profile &amp; Unique Username (Firestore):</strong> We store your unique exclusive username (enforced against duplicates), public Player ID, win/draw/loss counts, and recent multiplayer match history.</li>
           <li><strong>Real-Time Room State:</strong> Temporary 6-digit room codes, selected multiplayer game mode, and participant display names in active rooms.</li>
           <li><strong>Local Preferences:</strong> Selected theme (light/dark), interface language, music state, play counts, and optional experimental browser notification toggle stored locally on your device.</li>
@@ -396,7 +396,7 @@ footer{
 
       <section class="policy-card">
         <h3>06. Data Retention, Rights &amp; Deletion Requests</h3>
-        <p>Your profile and unique username remain stored while your account is active. You may update your username, sign out anytime, revoke OAuth access from your Google or GitHub account settings, or contact us directly to request permanent deletion of your account and match history.</p>
+        <p>Your profile and unique username remain stored while your account is active. You may update your username, sign out anytime, revoke OAuth access from your Google, GitHub, or Twitter (X) account settings, or contact us directly to request permanent deletion of your account and match history.</p>
       </section>
 
       <section class="policy-card">
@@ -422,7 +422,7 @@ footer{
           <li>You are responsible for safeguarding your account credentials and all activity performed under your account.</li>
           <li>Every username is strictly exclusive to a single player account; claiming another player's active username is prohibited.</li>
           <li>The <strong>ZUNVORA</strong> brand name and all variations thereof (including <code>zunvora</code> / <code>Zunvora</code>) are exclusively reserved for the platform owner. Non-owner accounts are prohibited from using or impersonating the ZUNVORA name.</li>
-          <li>Guest sessions rely on browser/device storage; linking a Google, GitHub, or permanent account is recommended to preserve your unique username and history across devices.</li>
+          <li>Guest sessions rely on browser/device storage; linking a Google, GitHub, Twitter (X), or Email account is recommended to preserve your unique username and history across devices.</li>
         </ul>
       </section>
 
